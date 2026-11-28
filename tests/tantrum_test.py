@@ -31,10 +31,11 @@ async def main():
         r = await pg.evaluate("()=>{tantrum=null;tantrumAfter=null;spellT=-1e9;__step(6);const R=Math.random;Math.random=()=>.99;eachPlant(()=>{st.float=0;st.stage=8;st.adultDay=0;st.goAgain=0;st.nap=0;st.grump=0;st.needs.thirst=0;st.needs.attention=0;st.lightState='ok';});st.day=9;st.goNext=0;st.goRolled=-1;st.night=false;capClear();closeBubble&&closeBubble();let asked=false;for(let i=0;i<60&&!asked;i++){__step(1);asked=!!bubble&&/May .* go\\?/.test(bubble.textContent);}Math.random=R;if(bubble)closeBubble();return asked;}")
         check(r, "with two adults in the room one asks to go even when the dice say no")
         r = await pg.evaluate("()=>{capClear();cat.hold=false;cat.pester=CAT_OUT_AT;cat.state='annoyed';cat.t=1;__step(.3);const s1=cat.state,f=catFrame().catName,on=tantrumOn();__step(TANTRUM_CAT_SIT+.6);const to=cat.to,sulk=cat.sulk,cap=CAP.log.concat(CAP.cur||[]).some(l=>/gone off to the movie room/.test(l.t));for(let i=0;i<900&&cat.state!=='away';i++)__step(.05);const away=cat.state;"
-                              "document.getElementById('leaveBtn').click();document.querySelector('.rmcard[data-id=movie]').click();__step(1);mvCatTap();const found=!cat.sulk&&cat.awayT===0,note=document.querySelector('.mvnote').textContent;return {s1,f,on,to,sulk,cap,away,found,note};}")
+                              "document.getElementById('leaveBtn').click();document.querySelector('.rmcard[data-id=movie]').click();__step(1);mvCatTap();const still=cat.sulk,cross=document.querySelector('.mvnote').textContent;mvPopFlyGo();__step(4);const play=mvCat.playing;clearTimeout(mvPopFlyT);mvPopFly=null;mvFx=[];__step(3);const found=!cat.sulk&&cat.awayT===0,note=document.querySelector('.mvnote').textContent;return {s1,f,on,to,sulk,cap,away,still,cross,play,found,note,here:!!mvCat};}")
         check(r["s1"] == "mad" and r["f"] == "glow" and r["on"], f"a cat pestered to its limit sits with green glowing eyes while the room goes wild: {r}")
         check(r["to"] == "out" and r["sulk"] and r["cap"] and r["away"] == "away", f"then it walks out to the movie room: {r}")
-        check(r["found"] and "come back" in r["note"], f"a pet in the movie room brings it straight back: {r}")
+        check(r["still"] and "still cross" in r["cross"], f"a pet in the movie room is not enough: {r}")
+        check(r["play"] and r["found"] and r["here"] and "cheered up" in r["note"], f"popcorn coaxes it back: {r}")
         check(not errs, f"no page errors: {errs[:2]}")
         await b.close()
     srv.shutdown()

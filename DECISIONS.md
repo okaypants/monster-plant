@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### A cross cat in the movie room has to be coaxed back (Nov 28)
+
+- Jackie: "He might also be in there if he's mad at you and then you have to do something to coax him back".
+- A cat that stormed off from the study is found in the movie room, as before. A pet no longer wins it round: it turns away and a note says popcorn might help.
+- Start the popcorn machine and the cat comes down to play. When the popcorn is gone it has cheered up and comes back to the study with you.
+
 ### The cat only visits the movie room for popcorn (Nov 28)
 
 - Jackie: "I think the cat should only be in the movie room for popcorn when it arrives and then it leaves once it's done".
