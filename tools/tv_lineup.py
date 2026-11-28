@@ -22,6 +22,12 @@ OLD={c['n']:c for c in json.loads(subprocess.run(['git','-C',ROOT,'show','329e42
 CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whaling|game bird|original 1966 commercials|combat',re.I)
 CUT_T=re.compile(r'VIGA|Big Picture|Mikado|Sauvages',re.I) # The Mikado (yellowface) and Rameau's Les Sauvages are left out unwatched
 MUSICKIND=re.compile(r'music|song|band|concert|perform|punk|rock|video clip|live set|gig',re.I)
+def oldculture(i):
+    """Culture keeps only old pieces (Jackie, Nov 28: "I hate the culture section", "I want nice quality stuff old stuff I guess but
+    only internationally top tier ballet opera etc or otherwise quaint but sweet old stuff"): made before 1975, and no lectures or
+    second copies of the 1926 Vitaphone shorts"""
+    m=re.search(r'(18|19|20)\d\d',str(i.get('y') or ''))
+    return bool(m) and int(m.group(0))<1975 and not re.search(r'Spotlight on Opera|Musical Forms|^Giovanni Martinelli sings|^Marion Talley sings',i['t'])
 def oldmusic(i,always=False):
     """music videos and band performances only from before 2000 (Jackie, Nov 28: "I mean no contemporary music videos")"""
     m=re.search(r'(19|20)\d\d',str(i.get('y') or ''));old=bool(m) and int(m.group(0))<2000
@@ -44,6 +50,8 @@ LATE=OLD.get(4,{'list':[]})['list']
 # four shows that were written into the game itself until now (js/movieroom.js, Nov 27)
 OWN={3:[{'id':'pdburnsallen','f':'S01e01TheKleebobCardGame.mp4','t':'Burns and Allen: The Kleebob Card Game','y':'1950','d':1766}],
  4:[{'id':'SherlockHolmes1954','f':'Sherlock Holmes 35 The Case of the Haunted Gainsborough.mp4','t':'Sherlock Holmes: The Case of the Haunted Gainsborough','y':'1954','d':1600}],
+ 17:[{'id':'USAF-11086','f':'USAF-11086.mp4','t':'The Takarazuka Revue: folk dances in kimono','y':'1946','d':1075,'by':'US Air Force film, National Archives; public domain'},
+    {'id':'USAF-11087','f':'USAF-11087.mp4','t':'The Takarazuka Revue: ballet','y':'1946','d':1240,'by':'US Air Force film, National Archives; public domain'}],
  6:[{'id':'tales_of_tomorrow_09_the_crystal_egg','f':'tales_of_tomorrow_9_the_crystal_egg.mp4','t':'Tales of Tomorrow: The Crystal Egg','y':'1951','d':1427},
     {'id':'CaptainZ-Ro','f':'Ep23-560520LeonardoDaVinci.mp4','t':'Captain Z-Ro: Leonardo da Vinci','y':'1956','d':1587}]}
 CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(2)+by(KIDS,'kind','TV cartoon')),
@@ -61,7 +69,7 @@ CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(
  # sort of thing", "a food channel". These come from more places than the Internet Archive, so each item carries its own address.
  (15,'Music Videos','Songs back to back, from jukebox films to the 1990s',[i for i in NEWF('music_videos.md') if i.get('group') not in ('alt','culture') and oldmusic(i,True)]),
  (16,'Alt','Punk, art rock, video art and other strange things',[i for i in NEWF('music_videos.md') if i.get('group')=='alt' and oldmusic(i,True)]+[i for i in NEWF('underground_art.md') if oldmusic(i)]),
- (17,'Culture','Ballet, opera, orchestras, dance and theatre',[i for i in NEWF('music_videos.md') if i.get('group')=='culture']+NEWF('culture.md')),
+ (17,'Culture','Great old ballet, opera, music and dance, and sweet old dance films',[i for i in NEWF('music_videos.md') if i.get('group')=='culture']+[i for i in NEWF('culture.md') if oldculture(i)]),
  (18,'Food','Cooking, baking, markets and food from everywhere',NEWF('food.md')),
  (13,'One-Minute Films','The very first films, a minute or less each',old(11)),
  (0,'Commercials','Old advertisements, shown between the programmes',old(0))]

@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Culture shows only great or sweet old performances (Nov 28)
+
+- Jackie: "I hate the culture section", then "I want nice quality stuff old stuff I guess but only internationally top tier ballet opera etc or otherwise quaint but sweet old stuff etc".
+- Everything recent is off channel 17: the 2010s and 2020s concerts, operas, folk dances, readings and gallery clips. Two 1950s lectures are off too.
+- Left on, all from before 1975: the 1926 Vitaphone opera and violin films (Martinelli, Talley, Elman, Zimbalist, the New York Philharmonic), Menuhin with Doráti (1948), La Argentinita's flamenco, noh (1912), kabuki with Danjūrō IX (1899), Cambodia's royal dancers (1921 and 1965), the Takarazuka Revue (1946), Denishawn, the Salzburg Festival, Diego Rivera painting, and the 1890s to 1900s dance films. 48 pieces, about six hours.
+
 ### Four more channels: Music Videos, Alt, Culture and Food (Nov 28)
 
 - Jackie: "I want like an MTV kind of station and then I also want like a really really cool version of that with underground art shit and weirdness and tons of music and performances", "I almost want like 120 minutes but a channel and all kinds of stuff from punk fugazi shit to klaus nomi and Faust", "I like a ballet. opera, that sort of thing", "Lots of culture", "Also a food channel", "Go real deep and try and look for other places for public domain or things that you can use that will play in our actual TV". Smoking and drinking on screen are fine on the two music channels; music videos must be from before 2000 ("I mean no contemporary music videos"); everything else can be any age. Then: "Music can include any great shit like Richard Buckner and hank Williams are as good to me as mf doom and Nina Simone".
