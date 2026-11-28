@@ -84,6 +84,15 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "when the cat is going after popcorn it shouldnt' do the eating image bcs it shows a tin of food which is weird".
 - In the movie room the cat now puts its head down over the piece (the bow picture) when it eats one. The eating picture with the tin is kept for the tin of treats only.
 
+### The game's 45 scripts are joined into one file for publishing (Nov 28)
+
+- Jackie, asked whether to join them so the game opens more reliably: "Yes, join them".
+- A published copy of the game now fetches one script, `game.js`, where it used to fetch 45 that all had to arrive. `tools/stamp.py`, already run before every push, builds it from the files in `js/` in the order `index.html` lists them.
+- On the computer where the game is worked on, and in the tests, the separate files load as before, so a change shows without stamping.
+- If the joined file ever fails to start the game on a phone, the page's own retry loads the 45 separate files, which is how the game ran until now.
+- `tests/bundle_test.py` checks all three: separate files here, the joined file when asked, and the fallback when the joined file cannot be fetched. Any test can be run against the joined file with `MP_BUNDLE=1`.
+- The pictures are still fetched one by one; they never stopped the game from opening.
+
 ### The room always sits square on the screen (Nov 28)
 
 - Jackie: "sometimes when I open the game, the actual image, the frame, doesn't fill the entire screen. It's sort of offset, if I restart it, then it will fix itself, but how do we make sure the perspective is always correct".

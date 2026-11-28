@@ -459,7 +459,7 @@ body.testing #testBadge{display:block}
 @media (max-height:520px){.screen:not(.journal){padding:8px;overflow:auto}.tsscreen{gap:8px;padding:14px 22px 18px}#dbgBtn{font-size:13px;padding:3px 8px}}
 .vername{font-weight:800;opacity:.85;margin:-4px 0 6px}
 </style>
-<link rel="stylesheet" href="css/textstyle.css?v=20261128102844">
+<link rel="stylesheet" href="css/textstyle.css?v=20261128103030">
 </head>
 <body>
 <div id="rot"><i class="ostars"></i><i class="ostars o2"></i><div class="open"><img class="osprout" src="seedling_sprout1.png" alt=""><h1>Monster Plant</h1><p>Turn your phone sideways to play</p></div></div>
@@ -483,7 +483,7 @@ body.testing #testBadge{display:block}
 <div id="testBadge">TEST MODE</div>
 <!-- the game code, in sections; order matters (main.js last) -->
 <script>/* Is this page the newest? version.txt is read fresh each time; if it differs from this page's stamp, this is a saved old copy, and the page reloads itself at a new address so the newest one is fetched (tools/stamp.py). Not in the tests. */
-window.MP_VERSION='20261128102844';if(!/[?&]test\b/.test(location.search))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==MP_VERSION&&!location.search.includes('v='+t))location.replace(location.pathname+'?v='+t);}).catch(()=>{});</script>
+window.MP_VERSION='20261128103030';if(!/[?&]test\b/.test(location.search))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==MP_VERSION&&!location.search.includes('v='+t))location.replace(location.pathname+'?v='+t);}).catch(()=>{});</script>
 <script>/* SO THE GAME ALWAYS OPENS (Jackie, Nov 28: "Sometimes when I open the game, [I] close it and restart it, and then it does. How do we make
    sure that's more consistent"). The game is 45 script files and its pictures. If one script does not arrive (a patchy connection is
    enough), nothing after it can run, and the loading screen used to sit there until the game was closed and opened again.
@@ -493,57 +493,25 @@ window.MP_VERSION='20261128102844';if(!/[?&]test\b/.test(location.search))fetch(
    missing picture never stopped the game. Tests start it their own way and are left alone. */
 (function(){var K='mp-boot',MAX=2,WAIT=15000,done=false;if(/[?&]test\b/.test(location.search)||navigator.webdriver)return;
  function n(){try{return +sessionStorage.getItem(K)||0}catch(e){return MAX}}
- function again(why){if(done||window.MP_ALIVE)return;done=true;var c=n();if(c<MAX){try{sessionStorage.setItem(K,c+1)}catch(e){}location.reload();return}
+ function again(why){if(done||window.MP_ALIVE)return;done=true;var c=n();if(c<MAX){try{sessionStorage.setItem(K,c+1);if(window.MP_LOADED_AS==='bundle')sessionStorage.setItem('mp-files','1')}catch(e){}location.reload();return} /* a second try loads the separate files, in case it was the joined file that failed */
   var d=document.createElement('div');d.id='bootfail';d.style.cssText='position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#19101b;color:#fdebc9;font:700 18px/1.4 system-ui,sans-serif;text-align:center;padding:24px';
   d.innerHTML='<div>The game could not finish loading.<br>It may be the connection.</div><button type="button" style="font:inherit;padding:10px 22px;border-radius:999px;border:2px solid #fdebc9;background:#fdebc9;color:#341839">Try again</button>';
   d.querySelector('button').onclick=function(){try{sessionStorage.removeItem(K)}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d);}
  addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet')))again('file');else if(t===window&&!window.MP_ALIVE)setTimeout(function(){again('error')},1500);},true);
  addEventListener('pageshow',function(e){if(e.persisted&&!window.MP_ALIVE)again('restored');});
  setTimeout(function(){again('slow')},WAIT);window.MP_BOOT_OK=function(){window.MP_ALIVE=1;try{sessionStorage.removeItem(K)}catch(e){}};})();</script>
-<script src="js/core.js?v=20261128102844"></script>
-<script src="js/textstyle.js?v=20261128102844"></script>
-<script src="js/audio.js?v=20261128102844"></script>
-<script src="js/saving.js?v=20261128102844"></script>
-<script src="js/nudges.js?v=20261128102844"></script>
-<script src="js/names.js?v=20261128102844"></script>
-<script src="js/stories.js?v=20261128102844"></script>
-<script src="js/room.js?v=20261128102844"></script>
-<script src="js/moon.js?v=20261128102844"></script>
-<script src="js/sky.js?v=20261128102844"></script>
-<script src="js/light.js?v=20261128102844"></script>
-<script src="js/plants.js?v=20261128102844"></script>
-<script src="js/paw.js?v=20261128102844"></script>
-<script src="js/growup.js?v=20261128102844"></script>
-<script src="js/care.js?v=20261128102844"></script>
-<script src="js/cat.js?v=20261128102844"></script>
-<script src="js/visions.js?v=20261128102844"></script>
-<script src="js/tantrum.js?v=20261128102844"></script>
-<script src="js/fidgets.js?v=20261128102844"></script>
-<script src="js/seasonal.js?v=20261128102844"></script>
-<script src="js/journal.js?v=20261128102844"></script>
-<script src="js/cratesdb.js?v=20261128102844"></script>
-<script src="js/radio.js?v=20261128102844"></script>
-<script src="js/keepsafe.js?v=20261128102844"></script>
-<script src="js/tarotdata.js?v=20261128102844"></script>
-<script src="js/tarotlore.js?v=20261128102844"></script>
-<script src="js/tarotread.js?v=20261128102844"></script>
-<script src="js/tarot.js?v=20261128102844"></script>
-<script src="js/charts.js?v=20261128102844"></script>
-<script src="js/iching.js?v=20261128102844"></script>
-<script src="js/sampler.js?v=20261128102844"></script>
-<script src="js/scores.js?v=20261128102844"></script>
-<script src="js/moviebooks.js?v=20261128102844"></script>
-<script src="js/movieroom.js?v=20261128102844"></script>
-<script src="js/decor.js?v=20261128102844"></script>
-<script src="js/cupboard.js?v=20261128102844"></script>
-<script src="js/viewerdata.js?v=20261128102844"></script>
-<script src="js/viewer.js?v=20261128102844"></script>
-<script src="js/moonlore.js?v=20261128102844"></script>
-<script src="js/moonpage.js?v=20261128102844"></script>
-<script src="js/input.js?v=20261128102844"></script>
-<script src="js/start.js?v=20261128102844"></script>
-<script src="js/debug.js?v=20261128102844"></script>
-<script src="js/main.js?v=20261128102844"></script>
-<script src="js/help.js?v=20261128102844"></script>
+<script>/* ONE FILE TO FETCH, NOT FORTY-FIVE (Jackie, Nov 28, asked whether to join the game's scripts so it opens more reliably: "Yes, join them").
+   The game's code is written as the separate files listed here, in the order they must run. When the game is stamped for publishing
+   (tools/stamp.py) they are joined, in this order, into one file, game.js, and that one file is what a phone fetches: one thing to
+   arrive, not forty-five that must all arrive.
+   On this computer (localhost), where the code is being worked on and the tests run, the separate files are loaded as before, so a
+   change shows at once without stamping. Add ?bundle to the address to try the joined file here, or ?files to load the separate
+   files anywhere. If the joined file ever fails to start the game on a phone, the page's own retry (above) loads the separate
+   files instead, which is how the game ran until now.
+   TO ADD A SCRIPT: put its name in this list where it must run. Nothing else. (A plain script tag for a js/ file added to this page
+   is also picked up by the stamp tool and moved into the list.) */
+(function(){var F=/*FILES*/['core','textstyle','audio','saving','nudges','names','stories','room','moon','sky','light','plants','paw','growup','care','cat','visions','tantrum','fidgets','seasonal','journal','cratesdb','radio','keepsafe','tarotdata','tarotlore','tarotread','tarot','charts','iching','sampler','scores','moviebooks','movieroom','decor','cupboard','viewerdata','viewer','moonlore','moonpage','input','start','debug','main','help']/*END*/,v=window.MP_VERSION||'',q=location.search,local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),fell=false;try{fell=sessionStorage.getItem('mp-files')==='1'}catch(e){}
+ var files=/[?&]files\b/.test(q)||fell||(local&&!/[?&]bundle\b/.test(q)&&!window.MP_FORCE_BUNDLE); /* MP_FORCE_BUNDLE: the tests set it (MP_BUNDLE=1) to run against the joined file */window.MP_LOADED_AS=files?'files':'bundle';
+ if(files)for(var i=0;i<F.length;i++)document.write('<script src="js/'+F[i]+'.js?v='+v+'"><\/script>');else document.write('<script src="game.js?v='+v+'"><\/script>');})();</script>
 </body>
 </html>
