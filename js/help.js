@@ -38,7 +38,7 @@ const HELP={main:{title:'The study',rows:[
   ['🎹','Scorimba','Play along with a film, or record a score for it.'],
   ['📖','Books','Old writing about the movies.'],
   ['🗄️','Six drawers','Left to right: decorations, string lights, blankets, curtains, ticket stubs, lost and found.'],
-  ['🐈','The cat','Tap to pet.'],
+  ['🐈','The cat','Comes in when the popcorn pops and leaves when it is gone. Tap to pet.'],
   ['🚪','Rooms','Go to another room.']]}};
 let helpEl=null;const helpBtn=document.createElement('button');helpBtn.id='helpBtn';helpBtn.type='button';helpBtn.textContent='?';helpBtn.setAttribute('aria-label','What does what');ui.appendChild(helpBtn);
 function helpClose(){if(helpEl){helpEl.remove();helpEl=null;}}

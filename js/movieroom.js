@@ -113,12 +113,20 @@ let mvCat=null,mvCatT=0;
 function mvCatShow(name,flip){const im=mvEl&&mvEl.querySelector('.mvcat'),f=typeof CATF!=='undefined'&&CATF[name];if(!im||!f||!mvCat)return;
  const put=()=>{const w=f.naturalWidth*mvCat.k,h=f.naturalHeight*mvCat.k;im.src=f.src;im.dataset.pose=name;im.style.cssText='left:'+((mvCat.x-w/2)/MV.W*100)+'%;top:'+((mvCat.y-h)/MV.H*100)+'%;width:'+(w/MV.W*100)+'%;height:'+(h/MV.H*100)+'%'+(flip?';transform:scaleX(-1)':'');im.hidden=false;};
  if(ok(f))put();else f.addEventListener('load',put,{once:true});}
-function mvCatSleep(){if(!mvCat)return;mvCat.awake=false;mvCatShow(mvCat.nap);}
-function mvCatTap(){if(!mvCat)return;clearTimeout(mvCatT);sfx('tick');mvCat.playing=false;if(typeof cat!=='undefined'&&cat.sulk&&cat.state==='away'){cat.sulk=false;cat.awayT=0;mvNote(catName()+' will come back to the study with you.');} /* found sulking here after a tantrum in the study (js/tantrum.js): a pet ends the sulk, and the cat is back in the study when you are */
+function mvCatSleep(){if(!mvCat)return;if(mvCat.guest){mvCatLeave();return;}mvCat.awake=false;mvCatShow(mvCat.nap);}
+/* THE CAT ONLY VISITS FOR POPCORN (Jackie, Nov 28: "I think the cat should only be in the movie room for popcorn when it arrives and then it leaves once it's done").
+   The cat no longer lives in this room. When the machine starts popping it walks in from the left, plays in the popcorn, washes, and walks out again.
+   The one other time it is here is when it has stormed off from the study (js/tantrum.js) and is waiting to be found. */
+function mvCatSulking(){return typeof cat!=='undefined'&&cat.sulk&&cat.state==='away';}
+function mvCatWalk(to,then){if(!mvCat||!mvEl)return;const d=to-mvCat.x;if(Math.abs(d)<8){then();return;}mvCat.x=Math.round(mvCat.x+Math.max(-70,Math.min(70,d)));mvCat.wf=mvCat.wf===1?2:1;mvCatShow((d<0?'walkL':'walk')+mvCat.wf);mvCatT=setTimeout(()=>mvCatWalk(to,then),150);}
+function mvCatArrive(){if(mvCat||!mvEl||!st.started)return;const C=MV_CATPLAY,sp=MV_CAT_SPOTS[1];mvCat={x:-90,y:C.y,k:C.k,sleep:sp.sleep,nap:sp.sleep[0],awake:true,guest:true,walking:true};mvCatWalk(C.x0+60,()=>{mvCat.walking=false;mvCatPlayGo();});}
+function mvCatLeave(){if(!mvCat||!mvEl)return;clearTimeout(mvCatT);mvCat.playing=false;mvCat.walking=true;mvCatWalk(-140,()=>{const im=mvEl.querySelector('.mvcat');if(im)im.hidden=true;mvCat=null;});}
+function mvCatResume(){if(!mvCat)return;mvCat.playing=true;mvCatPlayStep();}
+function mvCatTap(){if(!mvCat||mvCat.walking)return;clearTimeout(mvCatT);sfx('tick');mvCat.playing=false;if(typeof cat!=='undefined'&&cat.sulk&&cat.state==='away'){cat.sulk=false;cat.awayT=0;mvNote(catName()+' will come back to the study with you.');} /* found sulking here after a tantrum in the study (js/tantrum.js): a pet ends the sulk, and the cat is back in the study when you are */
  if(!mvCat.awake){mvCat.awake=true;mvCatShow('sit1');}
  else{mvCatShow('pet1');setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow('pet2');},260);setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow('sit2');},700);}
- mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);}
-function mvCatEnter(){if(!st.started){mvCat=null;return;}const sp=MV_CAT_SPOTS[Math.floor(Math.random()*MV_CAT_SPOTS.length)];mvCat={...sp,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)],awake:false};mvCatSleep();}
+ mvCatT=mvCat.guest?setTimeout(mvCatResume,2200):setTimeout(mvCatSleep,MV_CAT_NAP);}
+function mvCatEnter(){if(!st.started||!mvCatSulking()){mvCat=null;return;}const sp=MV_CAT_SPOTS[Math.floor(Math.random()*MV_CAT_SPOTS.length)];mvCat={...sp,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)],awake:false};mvCatSleep();}
 /* SOUND AND LIGHTS (Jackie, Nov 27: "Maybe the far right gold knob can control lighting (I'd like to be able to turn the room way down
    during a movie) and the receiver can do audio"). The receiver on the right-hand shelf turns the film's sound off and on; sound
    starts on ("I want sound on movies etc if available"). The music on these copies was added by whoever uploaded them and is not
@@ -384,15 +392,15 @@ function mvKernel(x,y,vx,vy,o){mvFx.push(Object.assign({x,y,vx,vy,g:.5,life:400,
    is clear it washes and goes back to sleep. A tap on the cat stops the game for a pet. Its own pictures, swapped whole and
    moved in whole steps; nothing is drawn. */
 const MV_CATPLAY={x0:120,x1:400,y:912,k:.62,reach:48,step:90};
-function mvCatPlayGo(){if(!mvCat||mvCat.playing||!mvEl)return;clearTimeout(mvCatT);const sp=MV_CAT_SPOTS[1];Object.assign(mvCat,{x:Math.max(MV_CATPLAY.x0,Math.min(MV_CATPLAY.x1,mvCat.y>800?mvCat.x:sp.x)),y:MV_CATPLAY.y,k:MV_CATPLAY.k,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)],playing:true,awake:true,ate:0});mvCatShow('sit1');mvCatT=setTimeout(mvCatPlayStep,500);}
+function mvCatPlayGo(){if(!mvEl)return;if(!mvCat){mvCatArrive();return;}if(mvCat.playing||mvCat.walking)return;clearTimeout(mvCatT);const sp=MV_CAT_SPOTS[1];Object.assign(mvCat,{x:Math.max(MV_CATPLAY.x0,Math.min(MV_CATPLAY.x1,mvCat.y>800?mvCat.x:sp.x)),y:MV_CATPLAY.y,k:MV_CATPLAY.k,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)],playing:true,awake:true,ate:0});mvCatShow('sit1');mvCatT=setTimeout(mvCatPlayStep,500);}
 function mvCatPlayStep(){if(!mvEl||!mvCat||!mvCat.playing)return;const C=MV_CATPLAY,P=mvFx.filter(p=>p.pop&&p.x>C.x0-40&&p.x<C.x1+40&&p.y>730&&!(p.rest&&p.life<=40)),rest=P.filter(p=>p.rest);
- if(!mvPopFly&&!rest.length){mvCat.playing=false;mvCatShow('groom1');setTimeout(()=>{if(mvCat&&!mvCat.playing&&mvCat.awake)mvCatShow('groom2');},700);setTimeout(()=>{if(mvCat&&!mvCat.playing&&mvCat.awake)mvCatShow('sit1');},1500);if(mvCat.ate&&mvEl.querySelector('.mvnote').hidden&&!mvInter)mvNote((typeof catName==='function'?catName():'The cat')+' ate '+mvCat.ate+' piece'+(mvCat.ate===1?'':'s')+' of popcorn.');mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);return;}
+ if(!mvPopFly&&!rest.length){mvCat.playing=false;mvCatShow('groom1');setTimeout(()=>{if(mvCat&&!mvCat.playing&&mvCat.awake)mvCatShow('groom2');},700);setTimeout(()=>{if(mvCat&&!mvCat.playing&&mvCat.awake)mvCatShow('sit1');},1500);if(mvCat.ate&&mvEl.querySelector('.mvnote').hidden&&!mvInter)mvNote((typeof catName==='function'?catName():'The cat')+' ate '+mvCat.ate+' piece'+(mvCat.ate===1?'':'s')+' of popcorn.');mvCatT=setTimeout(mvCatSleep,mvCat.guest?2600:MV_CAT_NAP);return;}
  const L=rest.length&&Math.random()<.65?rest:P,t=L.length?L[Math.floor(Math.random()*L.length)]:null;let pose='playbow',flip=mvCat.left,wait=rnd(420,760);
  if(t){const dx=t.x-mvCat.x;flip=dx<0;if(t.rest&&Math.abs(dx)<C.reach){pose='playbow'; /* head down over the piece; the eating picture shows a tin of food, which is wrong here (Jackie, Nov 27) */t.life=1;mvCat.ate++;wait=720;if(Math.random()<.5)sfx('tick');}
   else{mvCat.x=Math.round(Math.max(C.x0,Math.min(C.x1,mvCat.x+Math.max(-C.step,Math.min(C.step,dx)))));pose=t.rest?(Math.abs(dx)>C.step?'stalk':'pounce'):(Math.random()<.6?(dx<0?'leap_l':'leap_r'):'pounce');if(pose==='leap_l'||pose==='leap_r')flip=false;}}
  else pose=['playbow','stalk','sit1'][Math.floor(Math.random()*3)];
  mvCat.left=flip;mvCatShow(pose,flip&&pose!=='sit1');mvCatT=setTimeout(mvCatPlayStep,wait);}
-function mvCatPounce(x){if(!mvCat||mvCat.playing)return;clearTimeout(mvCatT);mvCat.awake=true;if(mvCat.y<800){mvCatShow('sit1');mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);return;} /* on the couch's back it only looks up */mvCatShow(x<mvCat.x?'leap_l':'pounce');setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow('sit1');},900);mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);}
+function mvCatPounce(x){if(!mvCat||mvCat.playing||mvCat.walking)return;clearTimeout(mvCatT);mvCat.awake=true;if(mvCat.y<800){mvCatShow('sit1');mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);return;} /* on the couch's back it only looks up */mvCatShow(x<mvCat.x?'leap_l':'pounce');setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow('sit1');},900);mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);}
 /* holding the machine */
 function mvPopDown(){if(mvPopping)return;const t0=performance.now();mvPopping={t0,spilled:false};mvOver('mvpop','movieroom/acc_machine_pop.png',MV_ON.pop);sfx('tick');mvFxGo();mvPopFlyGo();
  const tick=()=>{if(!mvPopping||!mvEl)return;const held=performance.now()-mvPopping.t0;
@@ -538,7 +546,7 @@ function mvDrawer(k){let h='',pick;if(k==='tickets'){mvTickets();return;}if(k===
    down to the floor beside the couch first, on whichever side is nearer, and the toy is set on the floor next to it. It naps
    there afterwards. Popcorn landing only makes a cat on the floor pounce; on the couch's back it just looks up. */
 function mvCatDown(){if(!mvCat||mvCat.y>800)return;const sp=mvCat.x<835?MV_CAT_SPOTS[1]:MV_CAT_SPOTS[2];Object.assign(mvCat,{x:sp.x,y:sp.y,k:sp.k,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)]});}
-function mvToy(t){if(!mvCat){mvNote('The cat is not here.');return;}mvCatDown();const left=mvCat.x>835?-1:1;mvOnCouch('mvtoy',CUB_IMG[t.id].src,{x:mvCat.x+left*86,y:mvCat.y,k:mvCat.k*1.1});sfx('chime');
+function mvToy(t){if(!mvCat||mvCat.walking){mvNote('The cat is not here.');return;}mvCatDown();const left=mvCat.x>835?-1:1;mvOnCouch('mvtoy',CUB_IMG[t.id].src,{x:mvCat.x+left*86,y:mvCat.y,k:mvCat.k*1.1});sfx('chime');
  clearTimeout(mvCatT);mvCat.awake=true;let at=0;for(const [pose,sec] of t.seq){if(!at)mvCatShow(pose);else setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow(pose);},at*1000);at+=sec;} // the same poses, in the same order, as with that toy in the study room
  if(t.pic)setTimeout(()=>{const im=mvEl&&mvEl.querySelector('.mvtoy');if(im)im.src=CUB_IMG[t.pic].src;},300);mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);
  const who=typeof catName==='function'?catName():'The cat';mvNote(who+' '+t.say);}

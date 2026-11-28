@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The cat only visits the movie room for popcorn (Nov 28)
+
+- Jackie: "I think the cat should only be in the movie room for popcorn when it arrives and then it leaves once it's done".
+- The cat no longer sleeps in the movie room. When the popcorn machine starts, it walks in from the left, plays in the popcorn, washes, and walks out.
+- A tap still pets it while it is there; it goes back to the popcorn afterwards.
+- The one exception is a cat that has stormed off from the study: it still waits in the movie room to be found.
+
 ### Decorations checked for size in both rooms (Nov 28)
 
 - Jackie: "Go check all of the decorations ... how they fit size-wise into the movie room, etc, because for instance, the big pumpkin is too big and overlaps the couch slightly at the very least. It should be behind it".
