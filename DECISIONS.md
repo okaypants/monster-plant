@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### A channel is joined in the middle of a programme, never on a commercial (Nov 28)
+
+- Jackie: "It seems like each channel automatically starts with a commercial, which doesn't seem correct. I feel like it should randomly start, like in the middle of something".
+- Two of every three items on a channel are commercials, so a random pick nearly always found one. Tuning in now picks a programme (a show, short or newsreel), with longer ones likelier as on a real channel, and joins it part-way through. After each programme comes a break of two commercials, then the next programme.
+
 ### Every channel gets its own newsreels, fun shorts and aimed ads (Nov 28)
 
 - Jackie, of Culture: "only fun shorts on culture stuff", "To go with performances and docs", "And news reels and related ads". Then for every channel: "I want related news reels and only related ads and everything else too, like all the other channels", "just pepper around the ones that kind of could apply to anything cause they're just general ads", "target those ads to channels the way real advertising people", and "fun shorts for every single channel and ensuring that they're either related to them or, you know, fun or appropriate at least".
