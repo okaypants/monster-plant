@@ -2,10 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
-### A channel is joined in the middle of a programme, never on a commercial (Nov 28)
+### Fewer commercials, and a channel is joined in the middle of whatever is on (Nov 28)
 
 - Jackie: "It seems like each channel automatically starts with a commercial, which doesn't seem correct. I feel like it should randomly start, like in the middle of something".
-- Two of every three items on a channel are commercials, so a random pick nearly always found one. Tuning in now picks a programme (a show, short or newsreel), with longer ones likelier as on a real channel, and joins it part-way through. After each programme comes a break of two commercials, then the next programme.
+- Two of every three items on a channel are commercials, so a random pick nearly always found one.
+- Then: "It's OK if [it] lands in the middle of an ad. It's just that I think you might have to reduce the frequency of ads if it's constantly landing on them". A break of one or two commercials now comes after about eight minutes of programmes rather than after each one. Tuning in lands part-way through whatever is on: a commercial about one time in eight, otherwise a programme (a longer one likelier, as on a real channel).
 
 ### Every channel gets its own newsreels, fun shorts and aimed ads (Nov 28)
 
