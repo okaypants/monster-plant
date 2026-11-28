@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Measuring games live at the kitchen scale only (Nov 28)
+
+- Jackie: "I don't want like conversion quizzes to go along with like all the other things I do, so maybe there can be like a scale there. Now when you touch the scale, you do like, yeah, a conversion game or something that's like low steaks and chill and fun with colors and stuff and cute things and behaviors and activities".
+- Cooking never stops to quiz you about measures. The kitchen scale, when tapped, opens a measuring game of its own: calm, colourful, cute, with no timer and no way to lose. Its exact shape is still to be chosen.
+
 ### Four choices for the greenhouse and the kitchen (Nov 28)
 
 - Jackie: "Your picks across the board". Nothing is built yet; these settle the plan.
