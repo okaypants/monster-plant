@@ -5774,15 +5774,17 @@ function mvChanLeave(){const ch=mvChan;if(!ch||ch.live||!mvEl)return;const now=D
 function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};const now=Date.now()/1000;
  if(!fromStart&&ch.resume){const r=ch.resume;ch.resume=null;if(r.pos<r.it.d-3){ch.on={it:r.it,t0:now-r.pos};return {it:r.it,off:r.pos};}} // watched five minutes or more before leaving: it picks up exactly where you left it
  if(!fromStart&&ch.on&&ch.leftAt&&now-ch.leftAt<MV_CH_HOLD){const pos=now-ch.on.t0;if(pos<ch.on.it.d-3)return {it:ch.on.it,off:pos};} // back within five minutes: the same thing is still on, further along by the time away
- /* Tuning in lands part-way through a programme, never on a commercial (Jackie, Nov 28: "It seems like each channel automatically
-    starts with a commercial, which doesn't seem correct ... it should randomly start, like in the middle of something"). A longer
-    programme is likelier to be on, as on a real channel. Once on, programmes and breaks take turns: after a programme comes a break
-    of two commercials, then another programme. */
- const L=ch.list,shows=L.filter(x=>!x.ad),ads=L.filter(x=>x.ad),last=ch.on&&ch.on.it;
+ /* Fewer commercials, and tuning in lands in the middle of whatever is on (Jackie, Nov 28: "it should randomly start, like in the
+    middle of something", then "It's OK if [it] lands in the middle of an ad. It's just that I think you might have to reduce the
+    frequency of ads if it's constantly landing on them"). A break of one or two commercials comes after about eight minutes of
+    programmes, not after every one. Tuning in finds a commercial about one time in eight, as often as one is on; otherwise a
+    programme, a longer one likelier, as on a real channel. Either way it is joined part-way through. */
+ const L=ch.list,shows=L.filter(x=>!x.ad),ads=L.filter(x=>x.ad),last=ch.on&&ch.on.it,BREAK=480;
  const any=(P,w)=>{let t=0;for(const x of P)t+=w(x);let r=Math.random()*t;for(const x of P){r-=w(x);if(r<=0)return x;}return P[P.length-1];},fresh=P=>P.length>1?P.filter(x=>x!==last):P;
  let it,off=0;
- if(fromStart&&ads.length&&last&&(!last.ad||(ch.brk||0)<2)){it=any(fresh(ads),()=>1);ch.brk=last.ad?(ch.brk||0)+1:1;}
- else{it=any(fresh(shows.length?shows:L),x=>Math.max(30,x.d||0));ch.brk=0;if(!fromStart&&!it.ad&&it.d>=40)off=Math.floor(Math.random()*it.d*.85);}
+ if(fromStart&&ads.length&&last&&(last.ad?(ch.brk||0)<(ch.brkN||1):(ch.prog||0)>=BREAK)){if(!last.ad){ch.brk=0;ch.brkN=1+(Math.random()<.5?1:0);ch.prog=0;}it=any(fresh(ads),()=>1);ch.brk=(ch.brk||0)+1;}
+ else if(!fromStart&&ads.length&&Math.random()<.125){it=any(ads,()=>1);ch.brk=1;ch.brkN=1;ch.prog=0;if(it.d>=10)off=Math.floor(Math.random()*it.d*.8);}
+ else{it=any(fresh(shows.length?shows:L),x=>Math.max(30,x.d||0));ch.prog=(fromStart?ch.prog||0:Math.random()*BREAK)+(it.d||0);if(!fromStart&&it.d>=40)off=Math.floor(Math.random()*it.d*.85);}
  ch.on={it,t0:now-off};return {it,off};}
 function mvTune(ch,fromStart){if(!mvEl||!ch)return;mvTicketOff();if(mvChan&&mvChan!==ch)mvChanLeave();if(mvChan!==ch||!ch.since)ch.since=Date.now()/1000;ch.leftAt=0;mvChan=ch;const a=mvChanPick(ch,fromStart),f=mvChanFilm(ch,a.it);mvSeekTo=a.off;mvRemShow();mvGuideClose();if(!fromStart)sfx('tick'); /* no click when one thing follows another on a channel, only when you change it yourself (Jackie, Nov 27: "no click between segments in channels") */
  if(mvState==='open'&&!mvInter){mvFilm=f;mvEl.dataset.paused='';mvMode='film';mvStart();mvBanner(ch,ch.live?ch.about:a.it.t);mvNote('');}
