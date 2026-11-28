@@ -484,6 +484,22 @@ body.testing #testBadge{display:block}
 <!-- the game code, in sections; order matters (main.js last) -->
 <script>/* Is this page the newest? version.txt is read fresh each time; if it differs from this page's stamp, this is a saved old copy, and the page reloads itself at a new address so the newest one is fetched (tools/stamp.py). Not in the tests. */
 window.MP_VERSION='20261128095702';if(!/[?&]test\b/.test(location.search))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==MP_VERSION&&!location.search.includes('v='+t))location.replace(location.pathname+'?v='+t);}).catch(()=>{});</script>
+<script>/* SO THE GAME ALWAYS OPENS (Jackie, Nov 28: "Sometimes when I open the game, [I] close it and restart it, and then it does. How do we make
+   sure that's more consistent"). The game is 45 script files and its pictures. If one script does not arrive (a patchy connection is
+   enough), nothing after it can run, and the loading screen used to sit there until the game was closed and opened again.
+   Now the page watches itself start: if a script or the style sheet fails to load, if an error stops it before the room is up,
+   or if the room is still not up after 15 seconds, it loads itself again, by itself, up to twice. If that still fails it says
+   so plainly with a button to try again. Once the room is running the count is cleared. Pictures are not part of this: a
+   missing picture never stopped the game. Tests start it their own way and are left alone. */
+(function(){var K='mp-boot',MAX=2,WAIT=15000,done=false;if(/[?&]test\b/.test(location.search)||navigator.webdriver)return;
+ function n(){try{return +sessionStorage.getItem(K)||0}catch(e){return MAX}}
+ function again(why){if(done||window.MP_ALIVE)return;done=true;var c=n();if(c<MAX){try{sessionStorage.setItem(K,c+1)}catch(e){}location.reload();return}
+  var d=document.createElement('div');d.id='bootfail';d.style.cssText='position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#19101b;color:#fdebc9;font:700 18px/1.4 system-ui,sans-serif;text-align:center;padding:24px';
+  d.innerHTML='<div>The game could not finish loading.<br>It may be the connection.</div><button type="button" style="font:inherit;padding:10px 22px;border-radius:999px;border:2px solid #fdebc9;background:#fdebc9;color:#341839">Try again</button>';
+  d.querySelector('button').onclick=function(){try{sessionStorage.removeItem(K)}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d);}
+ addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet')))again('file');else if(t===window&&!window.MP_ALIVE)setTimeout(function(){again('error')},1500);},true);
+ addEventListener('pageshow',function(e){if(e.persisted&&!window.MP_ALIVE)again('restored');});
+ setTimeout(function(){again('slow')},WAIT);window.MP_BOOT_OK=function(){window.MP_ALIVE=1;try{sessionStorage.removeItem(K)}catch(e){}};})();</script>
 <script src="js/core.js?v=20261128095702"></script>
 <script src="js/textstyle.js?v=20261128095702"></script>
 <script src="js/audio.js?v=20261128095702"></script>

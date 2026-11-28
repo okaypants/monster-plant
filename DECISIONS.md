@@ -83,6 +83,13 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "when the cat is going after popcorn it shouldnt' do the eating image bcs it shows a tin of food which is weird".
 - In the movie room the cat now puts its head down over the piece (the bow picture) when it eats one. The eating picture with the tin is kept for the tin of treats only.
 
+### The game retries by itself when it fails to open (Nov 28)
+
+- Jackie: "Sometimes when I open the game, the close it and restart it, and then it does. How do we make sure that's more consistent".
+- The game is 45 script files and its pictures. If one script did not arrive, which a patchy connection is enough to cause, nothing after it could run and the loading screen stayed up until the game was closed and opened again.
+- The page now watches itself start. If a script or the style sheet fails to load, if an error stops it before the room is up, or if the room is still not up after 15 seconds, it loads itself again by itself, up to twice. If it still fails it says "The game could not finish loading. It may be the connection." with a Try again button.
+- Not done, and the real cure: joining the 45 scripts into one file, so there is one thing to fetch and far fewer chances to fail. That changes how the game is built and published, so it is a decision for her.
+
 ### Every sound is made calm enough to hear a hundred times (Nov 28)
 
 - Jackie: "All sounds should be like super ASMR, even if they're like repetitive, and you hear it a lot. It should be very chill. Use some academic research into technically chill sounds that we can hear a lot".

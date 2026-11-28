@@ -18,6 +18,6 @@ function loop(now){try{awayInTab();}catch(e){showErr('away: '+e.message);}const 
 // the game starts once every picture is in (the loading screen covers the room until then; core.js). The first frame is drawn before the screen next shows, so the room is complete the moment it appears.
 // ask for every weight of the lettering right away, not on first use, so pages are laid out with the real letters (the journal re-lays itself if one arrives late)
 if(document.fonts&&document.fonts.load)[500,600,700,800].forEach(w=>document.fonts.load(w+' 16px Nunito').catch(()=>{}));
-whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame(loop);
+whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame(loop);if(window.MP_BOOT_OK)MP_BOOT_OK(); /* the room is up: the page stops watching itself start (index.html) */
  setInterval(()=>{if(st.started)save();if(dbgOpen)dbgSync();},500);
  startFlow();});
