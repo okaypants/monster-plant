@@ -2,6 +2,16 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The kitchen scale has four measuring games, in both kinds of units (Nov 28)
+
+- Jackie: "Kitchen: all 4 and both units".
+- Tapping the scale offers four games. Each unit has its own colour, and there is no timer and no way to lose.
+  - **Balance it:** something sits on one pan of an old two-pan scale, and you add or take off coloured weights or spoonfuls on the other until it levels. Then the card shows what you found, such as a stick of butter = 8 tablespoons = 113 grams.
+  - **The striped jar:** you fill a measure by scoops, each kind of scoop pouring its own coloured sand (16 tablespoons or 48 teaspoons to a cup). The jar fills in layered stripes and goes on the pantry shelf as a keepsake.
+  - **Weigh the monsters:** a monster or the cat hops on the scale, you guess in silly units ("about 40 eggs"), and the needle settles on the real number. The cat will not sit still.
+  - **Matching cards:** flip cards to find equal pairs, such as 3 teaspoons and 1 tablespoon.
+- Both kinds of units are shown side by side: cups, spoons, ounces and pounds next to grams and millilitres. Every measure is real.
+
 ### The greenhouse is one screen and starts with three plants (Nov 28)
 
 - Jackie: "number one a but no close supper zooming", "number four A".
