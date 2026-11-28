@@ -75,6 +75,15 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "when the cat is going after popcorn it shouldnt' do the eating image bcs it shows a tin of food which is weird".
 - In the movie room the cat now puts its head down over the piece (the bow picture) when it eats one. The eating picture with the tin is kept for the tin of treats only.
 
+### Every sound is made calm enough to hear a hundred times (Nov 28)
+
+- Jackie: "All sounds should be like super ASMR, even if they're like repetitive, and you hear it a lot. It should be very chill. Use some academic research into technically chill sounds that we can hear a lot".
+- The research and its sources are in `research_notes/sound/chill_sounds.md`. In short: sounds are rated unpleasant when their energy is at 2,500 to 5,500 Hz (Kumar 2008); annoyance grows with loudness, sharpness and any wobble or buzz (Zwicker and Fastl); high pitch and fast repetition read as urgent (Edworthy 1991); a sound startles only if it reaches full strength within about 15 thousandths of a second; and people with ASMR report low-pitched, complex, unhurried sounds working best (Barratt 2017).
+- What changed, for the page turn, the letter, the pop, the tummy rumble and the tap: nothing above 1,900 Hz; every sound swells in over at least 20 thousandths of a second; recordings play a little slower, lower and quieter; each play varies a little in pitch and loudness; and the same sound cannot start twice within a twentieth of a second.
+- The varying is ordinary sound-design practice. I did not find a study for it.
+- The radio, the films, the sampler and Scorimba are music or film sound and are not touched. The made-up sounds turned off on Nov 16 stay off.
+- Nobody has listened to the result: it was built from the rules, not by ear.
+
 ### The tap is a soft boop, not the recorded knock (Nov 28)
 
 - Jackie, after the recorded tap was played softer: "It's softer, but the quality still sounds like banging or something, chopping, not a little soft fingertip boop".

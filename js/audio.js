@@ -4,11 +4,26 @@
    Soft on purpose (Jackie, Nov 16: a lot of the sounds were abrasive). Everything goes through one quiet bus with a gentle
    low-pass, so nothing is sharp or hissy: sine and triangle tones only (no sawtooth or square buzz), noise only low or
    mid (no high hiss), and no attack faster than 8 ms (no clicks). The tap 'tick' is a tiny soft knock. */
+/* EVERY SOUND IS CALM ENOUGH TO HEAR A HUNDRED TIMES (Jackie, Nov 28: "All sounds should be like super ASMR, even if they're like
+   repetitive, and you hear it a lot. It should be very chill. Use some academic research into technically chill sounds that we can
+   hear a lot"). The research and its sources are in research_notes/sound/chill_sounds.md. The rules it gives, and CHILL below:
+     top    nothing above about 1,900 Hz: sounds are rated unpleasant when their energy is at 2,500 to 5,500 Hz (Kumar 2008),
+            and sharpness adds to annoyance (Zwicker and Fastl)
+     rise   every sound swells in over at least 20 ms: a sound startles only if it reaches full strength within about 15 ms
+     rate   recordings play a little slower and lower: higher pitch reads as urgent (Edworthy 1991); low, complex sounds are
+            what people with ASMR report working best (Barratt 2017)
+     level  quieter: loudness is the first term of annoyance
+     vary   each play differs a little in pitch and loudness, so a sound heard often is never exactly the same twice (craft
+            practice; not from those papers)
+     gap    the same sound cannot start twice within 50 ms: fast repetition reads as urgent, and quick taps would rattle */
+const CHILL={top:1900,rise:.02,rate:.93,level:.6,pitchVary:.03,levelVary:.1,gap:.05},chillLast={};
+function chillOk(n){const t=AC.currentTime;if(t-(chillLast[n]||-1)<CHILL.gap)return false;chillLast[n]=t;return true;}
+const chillVary=v=>1+(Math.random()*2-1)*v;
 let AC=null,NB=null,BUS=null;
-const SFX_VOL=.6,SFX_TOP=2600; // the bus: overall loudness, and the brightest any sound gets (Hz)
+const SFX_VOL=.5,SFX_TOP=1900; // the bus: overall loudness, and the brightest any sound gets (Hz)
 function audioInit(){try{AC=new (window.AudioContext||window.webkitAudioContext)();NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=SFX_TOP;lp.Q.value=.5;BUS=AC.createGain();BUS.gain.value=SFX_VOL;BUS.connect(lp).connect(AC.destination);recLoad();}catch(e){AC=null;}}
-function env(gn,t0,a,peak,dur){a=Math.max(a,.008);gn.gain.setValueAtTime(0.0001,t0);gn.gain.exponentialRampToValueAtTime(peak,t0+a);gn.gain.exponentialRampToValueAtTime(0.0001,t0+Math.max(dur,a+.02));}
+function env(gn,t0,a,peak,dur){a=Math.max(a,CHILL.rise);gn.gain.setValueAtTime(0.0001,t0);gn.gain.exponentialRampToValueAtTime(peak,t0+a);gn.gain.exponentialRampToValueAtTime(0.0001,t0+Math.max(dur,a+.02));}
 function noise(t0,dur,type,f,q,peak,a=0.02){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=AC.createGain();env(gn,t0,a,peak,dur);s.connect(fl).connect(gn).connect(BUS);s.start(t0,Math.random());s.stop(t0+dur+.05);return {s,fl,gn};}
 function tone(t0,dur,type,f0,f1,peak,a=0.02){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);const gn=AC.createGain();env(gn,t0,a,peak,dur);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;o.connect(lp).connect(gn).connect(BUS);o.start(t0);o.stop(t0+dur+.05);return o;}
 // All off (Jackie, Nov 16: "I dislike them period"). The made-up synth sounds stay silent until Garry's real sounds
@@ -20,23 +35,23 @@ const SFX_OFF=new Set(['tick','page','pop','chime','boing','purr','giggle','hmm'
 const SFX_ALL=['tick','page','letter','paper','pop','chime','boing','purr','giggle','hmm','hum','sigh','pour','blub','slurp','burp','crunch','crinkle','fsss','soil','rumble'];
 // Real recordings Jackie picked (Nov 16), all CC0 from Freesound, trimmed and evened out (see sounds/CREDITS.md).
 // These play instead of the synth sound of the same name. v is how loud each one plays.
-const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},tick:{f:'tap',v:.13,lp:850,rate:.9,ease:.008},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
+const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},tick:{f:'tap',v:.13,lp:850,rate:.9},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
 const REC_BUF={};
 function recLoad(){for(const [n,r] of Object.entries(REC))fetch('sounds/'+r.f+'.m4a').then(x=>x.ok?x.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{REC_BUF[n]=b;}).catch(()=>{});}
 /* THE TAP IS GENTLE (Jackie, Nov 28: "the click that goes off every time you click something is kind of a harsh sound. Maybe we need to
    chill that out a little bit"). The same recording, played softer: about a third as loud, a touch lower, with its sharp top taken
    off (lp, a low-pass in Hz) and its first few thousandths of a second eased in (ease) so it has no hard edge. The other
    recordings play as they did. */
-function recPlay(n){const b=REC_BUF[n];if(!b)return;const r=REC[n],s=AC.createBufferSource();s.buffer=b;if(r.rate)s.playbackRate.value=r.rate;const g=AC.createGain(),t=AC.currentTime;
- if(r.ease){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(r.v,t+r.ease);}else g.gain.value=r.v;let node=s;if(r.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=r.lp;f.Q.value=.5;node=s.connect(f);}node.connect(g).connect(AC.destination);s.start();}
+function recPlay(n){const b=REC_BUF[n];if(!b||!chillOk(n))return;const r=REC[n],s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter(),t=AC.currentTime,v=r.v*CHILL.level*chillVary(CHILL.levelVary);
+ s.buffer=b;s.playbackRate.value=(r.rate||CHILL.rate)*chillVary(CHILL.pitchVary);f.type='lowpass';f.frequency.value=r.lp||CHILL.top;f.Q.value=.4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+CHILL.rise);s.connect(f).connect(g).connect(AC.destination);s.start();}
 /* A SOFT FINGERTIP BOOP (Jackie, Nov 28, after the recorded tap was played softer: "the quality still sounds like banging or something,
    chopping, not a little soft fingertip boop"). The recording is a knock however quietly it is played, so the tap is no longer
    the recording: it is one round, low note that swells in over a fiftieth of a second, dips a little in pitch and fades inside
    a sixth of a second. No noise in it and no hard start, so nothing to bang. This is the one made-up sound that plays; on
    Nov 16 she turned the made-up sounds off, and the rest of them stay off. sounds/tap.m4a is kept but not used. */
-const BOOP={f0:392,f1:311,dur:.16,peak:.07,rise:.02};let boopAt=0;
-function boop(){const t=AC.currentTime+.005;if(t-boopAt<.04)return;boopAt=t;const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1,t+BOOP.dur);
- lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
+const BOOP={f0:370,f1:294,dur:.18,peak:.06,rise:.024};let boopAt=0;
+function boop(){const t=AC.currentTime+.005;if(t-boopAt<CHILL.gap)return;boopAt=t;const pv=chillVary(CHILL.pitchVary),lv=chillVary(CHILL.levelVary);const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0*pv,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1*pv,t+BOOP.dur);
+ lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak*lv,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
  o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+BOOP.dur+.05);}
 function sfx(n,force){if(!AC||!BUS)return;if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
