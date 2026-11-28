@@ -7,6 +7,7 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "number one a but no close supper zooming", "number four A".
 - The greenhouse is a single screen, like the movie room. Nothing zooms into a close-up; potting, sowing and labelling happen right there in the room.
 - It is built bare first with three plants (resurrection fern, pink sundew, maypop) to get the feel right, and the other nine come after.
+- Jackie: "letter A" (for the butterflies). Butterflies fly in through the open roof vents and are seen in the room; birds stay outside at the feeder and bath.
 
 ### Measuring games live at the kitchen scale only (Nov 28)
 
