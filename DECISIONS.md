@@ -49,6 +49,12 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "when the cat is going after popcorn it shouldnt' do the eating image bcs it shows a tin of food which is weird".
 - In the movie room the cat now puts its head down over the piece (the bow picture) when it eats one. The eating picture with the tin is kept for the tin of treats only.
 
+### The tap is a soft boop, not the recorded knock (Nov 28)
+
+- Jackie, after the recorded tap was played softer: "It's softer, but the quality still sounds like banging or something, chopping, not a little soft fingertip boop".
+- A recording of a knock is a knock however quietly it plays. The tap is now one round, low note that swells in, dips a little and fades within a sixth of a second, with no hard start. Taps closer together than a twenty-fifth of a second make one boop, not two.
+- It is a made-up sound, and on Nov 16 she turned those off ("I dislike them period"). This one plays because she asked for it; all the others stay off. The recording `sounds/tap.m4a` is kept but unused.
+
 ### The tap sound is gentler (Nov 28)
 
 - Jackie: "I think the click that goes off every time you click something is kind of a harsh sound. Maybe we need to chill that out a little bit".

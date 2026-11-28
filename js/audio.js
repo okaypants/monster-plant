@@ -29,7 +29,16 @@ function recLoad(){for(const [n,r] of Object.entries(REC))fetch('sounds/'+r.f+'.
    recordings play as they did. */
 function recPlay(n){const b=REC_BUF[n];if(!b)return;const r=REC[n],s=AC.createBufferSource();s.buffer=b;if(r.rate)s.playbackRate.value=r.rate;const g=AC.createGain(),t=AC.currentTime;
  if(r.ease){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(r.v,t+r.ease);}else g.gain.value=r.v;let node=s;if(r.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=r.lp;f.Q.value=.5;node=s.connect(f);}node.connect(g).connect(AC.destination);s.start();}
-function sfx(n,force){if(!AC||!BUS)return;if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
+/* A SOFT FINGERTIP BOOP (Jackie, Nov 28, after the recorded tap was played softer: "the quality still sounds like banging or something,
+   chopping, not a little soft fingertip boop"). The recording is a knock however quietly it is played, so the tap is no longer
+   the recording: it is one round, low note that swells in over a fiftieth of a second, dips a little in pitch and fades inside
+   a sixth of a second. No noise in it and no hard start, so nothing to bang. This is the one made-up sound that plays; on
+   Nov 16 she turned the made-up sounds off, and the rest of them stay off. sounds/tap.m4a is kept but not used. */
+const BOOP={f0:392,f1:311,dur:.16,peak:.07,rise:.02};let boopAt=0;
+function boop(){const t=AC.currentTime+.005;if(t-boopAt<.04)return;boopAt=t;const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1,t+BOOP.dur);
+ lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
+ o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+BOOP.dur+.05);}
+function sfx(n,force){if(!AC||!BUS)return;if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
 case'crinkle':for(let i=0;i<5;i++)noise(t+i*rnd(.04,.08),.05,'bandpass',1600,1.2,.025,.01);break;
 case'rumble':{const o=tone(t,.9,'sine',70,55,.22,.12);const l=AC.createOscillator();l.frequency.value=6;const lg=AC.createGain();lg.gain.value=8;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+1);break;}
