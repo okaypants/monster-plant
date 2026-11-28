@@ -23,6 +23,11 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - The couch's left arm is drawn over the floor piece, so anything that ever reaches the couch goes behind it.
 - The study needed no change: nothing there covers anything it should not.
 
+### Bags of soil in place of the greenhouse's metal tub (Nov 28)
+
+- Jackie, on the first greenhouse picture: "I love this", "The water bucket is weird", "I would swap the water bucket for maybe bags of soil with one open and slumping with a little soil spilled out".
+- The round metal tub (meant as the bog) is taken out of the room picture. The front left corner gets a heap of soil bags, one open and slumped with soil spilled in front. Where the sundew's wet place goes is still open; until then it lives in a shallow bowl on a bench.
+
 ### The kitchen scale has four measuring games, in both kinds of units (Nov 28)
 
 - Jackie: "Kitchen: all 4 and both units".
