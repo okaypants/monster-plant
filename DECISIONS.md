@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Four more channels: Music Videos, Alt, Culture and Food (Nov 28)
+
+- Jackie: "I want like an MTV kind of station and then I also want like a really really cool version of that with underground art shit and weirdness and tons of music and performances", "I almost want like 120 minutes but a channel and all kinds of stuff from punk fugazi shit to klaus nomi and Faust", "I like a ballet. opera, that sort of thing", "Lots of culture", "Also a food channel", "Go real deep and try and look for other places for public domain or things that you can use that will play in our actual TV". Smoking and drinking on screen are fine on the two music channels; music videos must be from before 2000 ("I mean no contemporary music videos"); everything else can be any age. Then: "Music can include any great shit like Richard Buckner and hank Williams are as good to me as mf doom and Nina Simone".
+- 15 Music Videos (77): the first music films, 1926 to 1930: Vitaphone and Movietone band and singer shorts, Fleischer sing-alongs with the bouncing ball, and music cartoons. 16 Alt (64): video synthesizers, glitch and VHS pieces, stop-motion, Kerala shadow puppets, odd animation, Harry Partch, and three 1990s live sets under free licences. 17 Culture (142): ballet, opera, orchestras, noh, Cambodian and other dance, art and poetry. 18 Food (112): cooking shows, cooking and food films, and Dutch newsreels of markets and bakeries.
+- These come from the Internet Archive, Wikimedia Commons, the Library of Congress and the Dutch Open Images archive, all public domain or under CC0, CC BY or CC BY-SA. The info key shows who made each one, which those licences ask for.
+- Music by famous artists, from Fugazi and Klaus Nomi to Hank Williams and Nina Simone, is still owned, even where an Archive upload is marked public domain. None of it is used.
+- Left out unwatched: anything noted as possible caricature, The Mikado (yellowface), Rameau's Les Sauvages, and items the research said must be watched first.
+
 ### The television gets thirteen channels of real old TV (Nov 28)
 
 - Jackie: "make sure that the channels that we have on the TV, like a deep in content", "make sure that none of the content on the channels crosses over the film library, except very, very rarely", "I want like plenty of TV", "I only want one of those weather channels", "dig deep for like old TV episodes", "with really deep programming". She took the proposed lineup and names with "Great".
