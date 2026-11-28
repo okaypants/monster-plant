@@ -52,15 +52,45 @@ cv.addEventListener('pointerdown',()=>{if(!cub.item)cubClose();}); // tap away
 addEventListener('resize',()=>setTimeout(cubPlace,50));
 function cubPos(e){const [x,y]=toGame(e);cub.x=x+(rightHand()?-30:30)/S;cub.y=y-46/S;cub.over=catHit(cub.x,cub.y)||catHit(x,y);}
 function cubGrab(s,e){cub.item=s;cubPos(e);cub.t=performance.now();sfx('pop');addEventListener('pointermove',cubMove);addEventListener('pointerup',cubUp);addEventListener('pointercancel',cubUp);}
-function cubMove(e){if(cub.item)cubPos(e);}
+function cubMove(e){if(cub.item){cubPos(e);chaseStart();}}
+/* THE CAT CHASES THE FEATHER (Jackie, Nov 28: "we should make the feather tool play time a little more fun too, like maybe you can like
+   follow the feather as you like drag it around or something, and if it catches it then you know what you tell me"). While the
+   feather wand is in your hand and the cat is willing, the cat comes down to the floor and runs after it wherever you drag
+   it, turning to face it. Bring the feather within reach and the cat pounces, or leaps if it is high, and catches it: a pop,
+   a heart, a little trust, and it holds the catch for a moment before you can tease it again. Hold the feather too high and
+   the cat sits and watches it. After five catches, or when its patience runs low, it is happily worn out and the wand goes
+   back in the cupboard. A shy cat or a cat in a huff does not chase. Its own pictures, swapped whole and moved in whole steps. */
+const CHASE={speed:330,reach:74,high:290,hold:.6,max:5,near:900};
+function chaseOk(){return !!cub.item&&cub.item.id==='wand'&&catTrust()>=TRUST_SHY&&!patLow()&&!cat.huff&&!['annoyed','settle','loafwake','fedup','away','mad','play','pet'].includes(cat.state)&&!st.night;}
+function chaseStart(){if(cat.state==='chase'||!chaseOk()||Math.abs(cub.x-cat.x)>CHASE.near)return;if(cat.state==='sleep'&&catTrust()<TRUST_FOND)return; /* only a cat that is fond of you wakes for it */
+ const woke=cat.state==='sleep';cat.state='chase';cat.t=0;cat.path=null;cat.caught=0;cat.chaseHold=0;cat.chaseF='sit1';cat.chaseFlip=false;cat.spot='floor';cat.y=SURFACE.floor;cat.sc=catSc(DEPTH.floor);cat.x=Math.round(clamp(cat.x,90,W-90));
+ tell(catName()+(woke?' wakes up and':'')+' is after the feather.',{kind:'info',who:'cat'});}
+function chaseEnd(tired){const N=catName();cat.state='wake';cat.t=1.2;cat.chaseHold=0;if(tired){tell(N+' caught the feather '+cat.caught+' times and is happily worn out.',{kind:'info',who:'cat'});if(cub.item){cub.over=false;cubUp();}}}
+function chaseStep(dt){if(!cub.item||cub.item.id!=='wand'){chaseEnd(false);return;}if(cat.chaseHold>0){cat.chaseHold-=dt;return;}
+ const dx=cub.x-cat.x,up=cat.y-cub.y;cat.dir=dx<0?-1:1;
+ if(Math.abs(dx)>CHASE.reach){cat.x=Math.round(clamp(cat.x+Math.sign(dx)*Math.min(Math.abs(dx)-CHASE.reach+4,CHASE.speed*dt),90,W-90));cat.chaseF='walk';cat.chaseFlip=dx<0;return;}
+ if(up>CHASE.high){cat.chaseF='sit1';cat.chaseFlip=false;return;} // too high to reach: it sits and watches
+ cat.caught++;cat.chaseHold=CHASE.hold;const leap=up>150;cat.chaseF=leap?(dx<0?'leap_l':'leap_r'):'pounce';cat.chaseFlip=!leap&&dx<0;sfx('pop');const b=catBox();if(b)burst('heart',b.x+b.w/2,b.y,1);trustGain(.012);patHit(.07);
+ if(cat.caught===1)tell(catName()+' caught the feather!',{kind:'info',who:'cat'});if(typeof bump==='function')bump('catPlays');
+ if(cat.caught>=CHASE.max||patLow())setTimeout(()=>{if(cat.state==='chase')chaseEnd(true);},CHASE.hold*1000);}
+function chaseFrame(){return cat.chaseF==='walk'?CATF['walk'+(Math.floor(T*8)%2+1)]:CATF[cat.chaseF]||CATF.sit1;}
 function cubUp(){removeEventListener('pointermove',cubMove);removeEventListener('pointerup',cubUp);removeEventListener('pointercancel',cubUp);
  const s=cub.item,over=cub.over;cub.item=null;cub.over=false;cub.t=performance.now();if(!s)return;if(over)cubGive(s);else sfx('tick');}
 // the cat is offered a toy
-function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});
- if(['annoyed','settle','loafwake','fedup'].includes(cat.state)||cat.huff){say(N+' is not in the mood for the '+s.name+'.');return;}
+/* A TREAT ALWAYS MAKES IT UP (Jackie, Nov 28: her friend "is trying to play with a cat, but she thinks it's mad at her because it like won't
+   play with anything and it won't let her pet it, so how does she get it back to normal"). Two different cats look like that: a
+   new, shy cat that does not trust you yet, and a cat that has been petted or pestered past its patience. Neither said what
+   to do. Now the tin of treats works on both, whatever mood the cat is in: a shy cat creeps over, eats, and trusts you a
+   good deal more; a cat in a huff forgives you and its patience is full again. And every line that turns you down now says
+   how to put it right. */
+function cubTreat(s){const N=catName(),shy=catTrust()<TRUST_SHY,huffy=!!cat.huff||patLow()||['annoyed','settle','loafwake','fedup'].includes(cat.state)||(cat.pester||0)>0;if(cat.state==='away'||cat.state==='mad')return false;
+ if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patFull();cat.pester=0;cat.huff=0;cat.huffN=0;cat.shyT=0;trustGain(shy?.12:.05);sfx(s.sfx||'pop');setTimeout(()=>sfx('purr'),1800);
+ tell(shy?N+' creeps over and eats a few treats. '+N+' trusts you a little more.':huffy?N+' forgives you and eats a few treats.':N+' eats a few treats.',{kind:'info',who:'cat'});if(typeof bump==='function')bump('catPlays');save();return true;}
+function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});if(s.id==='tin'&&cubTreat(s))return;
+ if(['annoyed','settle','loafwake','fedup'].includes(cat.state)||cat.huff){say(N+' is not in the mood for the '+s.name+'. Give '+N+' a minute alone, or a treat from the tin.');return;}
  if(catTrust()<TRUST_SHY){if(cat.state==='sleep'){say(N+' sleeps on.');return;}
-  if(cat.state!=='walk'){cat.state='look';cat.t=0;cat.lookNap=0;cat.faceX=null;}trustGain(.03);say(N+' watches the '+s.name+' from a safe distance.');return;}
- if(patLow()){say(N+' has had enough play for now.');return;}
+  if(cat.state!=='walk'){cat.state='look';cat.t=0;cat.lookNap=0;cat.faceX=null;}trustGain(.03);say(N+' is still shy and watches the '+s.name+' from a safe distance. Treats from the tin help.');return;}
+ if(patLow()){say(N+' has had enough play for now. A nap or a treat will fix that.');return;}
  const woke=cat.state==='sleep';if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}
  cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patHit(.18);trustGain(.03);sfx(s.sfx||'pop');if(s.id==='tin')setTimeout(()=>sfx('purr'),1800);
  say(woke?N+' wakes up and '+s.say:N+' '+s.say);if(typeof bump==='function')bump('catPlays');save();}

@@ -80,6 +80,7 @@ function catUpdate(dt){if(cat.hold)return; // held still by the debug Nudge tool
  else if(cat.state==='look'){if(cat.t>CAT_LOOK_T){if(cat.lookNap>0){cat.state='sleep';cat.t=0;cat.nap=cat.lookNap;}else{cat.state='wake';cat.t=1.2;}}} // it looked at a monster growing up (js/growup.js); back to its nap
  else if(cat.state==='sniff'){if(cat.t>1.6){cat.state='wake';cat.t=1.2;}}
  else if(cat.state==='wake'){if(cat.t>2.6){const bk=cat.back&&cat.pat>=1?backSpot():null;catGo(bk||catPick());}} // after a walk-off, once patience is full: a fond cat may come back over
+ else if(cat.state==='chase'){chaseStep(dt);} // running after the feather wand in your hand (js/cupboard.js)
  else if(cat.state==='mad'){if(cat.t>TANTRUM_CAT_SIT){cat.sulk=true;tell(catName()+' has gone off to the movie room.',{kind:'important',who:'cat'});catExit();}} // it sits and glares with green eyes while the room goes wild, then walks out (js/tantrum.js)
  else if(cat.state==='annoyed'){if(cat.t>.5)huffWalk();} // it gets up and goes
  else if(cat.state==='fedup'){if(cat.t>2.4){cat.state='sleep';cat.t=0;cat.nap=rnd(30,70);}} // the last pet it'll take: it sits, twitches its tail, then settles back
@@ -110,7 +111,7 @@ function catFrame0(){if(cat.force&&CATF[cat.force])return CATF[cat.force]; // de
  if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return CATF[cat.state==='present'&&T%3.4<.3?'sit2':'sit1']; // only the existing frames: sit, never an expression
  if(cat.state==='settle')return CATF[cat.huffF==='sit2'?'sit2':'sit1'];
  if(cat.state==='loafwake')return CATF.loaf1;
- if(cat.state==='play')return cubFrame();
+ if(cat.state==='play')return cubFrame();if(cat.state==='chase')return chaseFrame();
  if(cat.state==='pet')return cat.belly?CATF.belly:CATF['pet'+(catPetF()+1)];
  if(cat.state==='walk'&&(cat.pauseT||0)>0)return cat.walkPet?CATF['pet'+(catPetF()+1)]:CATF.sit1; // stopped for a touch: turned toward you, leaning in
  if(cat.state==='walk'&&(cat.stutter||0)>0)return CATF[(cat.dir<0?'walkL':'walk')+(cat.stF||1)]; // mid-stride, held a moment
@@ -120,10 +121,10 @@ const catPetF=()=>Math.floor(T*4)%2; // petted frame; the back-scratcher rocks w
 // Whole pixels only; never more than 1 px. Drawn by repeating one row low in the body, so he stays on his surface.
 const BREATH=4.6;const catBreath=()=>{const u=(T%BREATH)/BREATH;return u>.3&&u<.7?1:0;};
 function catBox(){const f=catFrame();if(!ok(f))return null;const k=cat.sc*catK(f),w=Math.round(f.naturalWidth*k),h=Math.round(f.naturalHeight*k);const [nx,ny]=catNudge(),s1=CATF.sit1,shift=f.old&&CAT_DIR==='old_cat'&&cat.state==='pet'&&ok(s1)?Math.round((f.naturalWidth-s1.naturalWidth)/2*k):0; /* the old petted frames line up with his sitting body */return {f,k,x:Math.round(cat.x-w/2+shift)+nx,y:Math.round(cat.y-h+bottomPad(f)*k)+ny,w,h};} // paws/body on the surface line
-function catPose(){if(cat.state==='mad')return 'sit';if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return 'sit';if(cat.state==='settle')return 'sit';if(cat.state==='loafwake')return 'loaf';return cat.state==='sleep'?cat.pose:cat.state==='walk'?'walk':cat.state==='pet'?(cat.belly?'belly':'pet'):cat.state==='wake'&&cat.t<1.2?'yawn':'sit';}
-function catNudge(){return NUDGE.cat[catPose()+'|'+(cat.state==='walk'?'floor':cat.spot)]||[0,0];}
+function catPose(){if(cat.state==='mad')return 'sit';if(cat.state==='chase')return cat.chaseF==='walk'?'walk':'sit';if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return 'sit';if(cat.state==='settle')return 'sit';if(cat.state==='loafwake')return 'loaf';return cat.state==='sleep'?cat.pose:cat.state==='walk'?'walk':cat.state==='pet'?(cat.belly?'belly':'pet'):cat.state==='wake'&&cat.t<1.2?'yawn':'sit';}
+function catNudge(){return NUDGE.cat[catPose()+'|'+(cat.state==='walk'||cat.state==='chase'?'floor':cat.spot)]||[0,0];}
 let catLit=null; // the room's light where the cat is (js/light.js), set by drawCat
-function catImg(f,x,y,w,h){const old=f.old;f=litPic(f,catLit); /* the lit copy doesn't carry .old, so read it first (or the cat walks left backwards in dim light) */if((old&&cat.state==='walk'&&cat.dir<0)||((cat.state==='settle'||cat.state==='loafwake')&&cat.away)||((cat.state==='look'||cat.state==='present')&&cat.faceX!=null&&cat.faceX>cat.x)){ /* turned toward a monster that just grew up: its tail away from it */g.save();g.translate(x+w,y);g.scale(-1,1);g.drawImage(f,0,0,w,h);g.restore();}else g.drawImage(f,x,y,w,h);} // the old cat walks left by mirroring its walk; winding down, it sits facing a little away (mirrored so its back end is toward you)
+function catImg(f,x,y,w,h){const old=f.old;f=litPic(f,catLit); /* the lit copy doesn't carry .old, so read it first (or the cat walks left backwards in dim light) */if((old&&cat.state==='walk'&&cat.dir<0)||(cat.state==='chase'&&cat.chaseFlip)||((cat.state==='settle'||cat.state==='loafwake')&&cat.away)||((cat.state==='look'||cat.state==='present')&&cat.faceX!=null&&cat.faceX>cat.x)){ /* turned toward a monster that just grew up: its tail away from it */g.save();g.translate(x+w,y);g.scale(-1,1);g.drawImage(f,0,0,w,h);g.restore();}else g.drawImage(f,x,y,w,h);} // the old cat walks left by mirroring its walk; winding down, it sits facing a little away (mirrored so its back end is toward you)
 // one part of the frame moved by whole pixels (the rest drawn as is): the region is drawn from the picture shifted by dx,dy, so no gap opens
 function catShifted(b,rx,ry,rw,rh,dx,dy){g.save();g.beginPath();g.rect(b.x-4,b.y-4,b.w+8,b.h+8);g.rect(rx,ry,rw,rh);g.clip('evenodd');catImg(b.f,b.x,b.y,b.w,b.h);g.restore();
  g.save();g.beginPath();g.rect(rx,ry,rw,rh);g.clip();catImg(b.f,b.x+dx,b.y+dy,b.w,b.h);g.restore();}
@@ -192,6 +193,7 @@ function walkTouch(){const tr=catTrust(),b=catBox();
  cat.pauseT=1.4;cat.walkPet=true;cat.pets++;patHit(.05);sfx('purr');if(b)burst('heart',b.x+b.w/2,b.y,1);trustGain(.01);} // trusting: stops, turns to you, leans in for one pet, then carries on
 function petCat(x){const tr=catTrust();const b=catBox();cat.touchX=x??cat.x;
  if(cat.state==='walk'){walkTouch();return;}
+ if(cat.state==='chase')return; // busy with the feather
  if(cat.state==='annoyed')return; // already getting up to go
  if(cat.state==='settle'||cat.state==='loafwake'){patHit();cat.pester=(cat.pester||0)+1;huffWalk();return;} // winding down: it gets up and moves farther. It never scolds; it just goes.
  if(cat.state==='fedup'){patHit();catLeave();return;} // you kept going: it has had enough

@@ -84,6 +84,16 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "when the cat is going after popcorn it shouldnt' do the eating image bcs it shows a tin of food which is weird".
 - In the movie room the cat now puts its head down over the piece (the bow picture) when it eats one. The eating picture with the tin is kept for the tin of treats only.
 
+### Watering without aiming, a treat that wins the cat back, and the feather chase (Nov 28)
+
+- Jackie: "my friends are playing and they said that they find watering the plants really hard, like they don't always end up watering in it. I kind of do too ... I almost feel like you should just like drag it over and then it'll water itself without having to tap anything".
+- **Watering.** The cup is in your hand the moment you touch the water cooler, so one drag from the cooler to a plant does it. Held over a plant for a quarter of a second it pours by itself. "Over" is generous: the spout over the plant, or your finger on it. A tap that misses used to throw the cup away, which was the usual way it failed; now the cup stays in your hand and a line says "Hold the cup over a plant and it pours." A tap back on the cooler puts it down. The cup has to be carried a little way from the cooler before it will pour by itself, so a plant beside the cooler is not watered just by picking the cup up.
+- Jackie: "my friend is trying to play with a cat, but she thinks it's mad at her because it like won't play with anything and it won't let her pet it, so how does she get it back to normal".
+- **The cat.** Two different cats look like that: a new cat that is still shy, and a cat petted or pestered past its patience. Neither said what to do. The tin of treats now works on both, in any mood: a shy cat creeps over, eats and trusts you a good deal more; a cat in a huff forgives you and its patience is full. Every line that turns a toy down now says how to put it right ("Give Toast a minute alone, or a treat from the tin").
+- Jackie: "we should make the feather tool play time a little more fun too, like maybe you can like follow the feather as you like drag it around or something, and if it catches it then you know what you tell me".
+- **The feather.** With the feather wand in your hand, a willing cat comes down to the floor and runs after it wherever you drag it, turning to face it. Within reach it pounces, or leaps if the feather is high, and catches it: a pop, a heart, a little trust, and it holds the catch a moment. Too high, it sits and watches. After five catches, or when its patience runs low, it is happily worn out and the wand goes back in the cupboard. A shy cat or a cat in a huff does not chase.
+- The cheat sheet's lines for the water cooler and the cat say the new ways.
+
 ### The game's 45 scripts are joined into one file for publishing (Nov 28)
 
 - Jackie, asked whether to join them so the game opens more reliably: "Yes, join them".

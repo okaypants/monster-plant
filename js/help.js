@@ -8,7 +8,7 @@
 const HELP={main:{title:'The study',rows:[
   ['🌱','Your monster','Tap to pet it. Drag it to move it somewhere else.'],
   ['🏷️','A name tag','Tap to open that monster’s journal.'],
-  ['💧','Water cooler','Tap to take a cup of water, then tap a monster to water it.'],
+  ['💧','Water cooler','Drag the cup from the cooler and hold it over a monster. It pours by itself.'],
   ['🧊','Mini fridge','Snacks. Drag one to a monster.'],
   ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Jackie, Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
   ['⭐','Star cupboard','Cat toys, decorations and string lights.'],
@@ -23,7 +23,7 @@ const HELP={main:{title:'The study',rows:[
   ['🃏','Moon box','Birth charts, tarot and I Ching readings.'], /* Jackie, Nov 27: "Moon box has birth charts, tarot, and i ching readings" */
   ['🖼️','Picture viewer','Old pictures to look through.'],
   ['🔒','Lockbox','Keep your game safe with a backup.'],
-  ['🐈','The cat','Tap to pet.'],
+  ['🐈','The cat','Tap to pet. Drag the feather wand and it chases. If it walks off, a treat from the tin makes up.'],
   ['✨','Everything else','Bounces, rattles or rustles when you tap it.'],
   ['🚪','Rooms','Go to another room.']]},
  movie:{title:'The movie room',rows:[

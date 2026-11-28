@@ -269,7 +269,7 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
  if(typeof depthLines!=='undefined'&&depthLines&&st.started)drawDepthLines(); // debug only: each spot's depth and size
  const ph=phase(st.dayT);
  if(held.tool){const x=mx|0,y=my|0;
-  if(held.tool==='can')drawCarafeHeld(x,y);
+  if(held.tool==='can'){drawCarafeHeld(x,y);canHover(x,y);} // held over a plant, it pours by itself (js/care.js)
   else{const k=overK(x,y),R=(a,b,c,d)=>g.fillRect(Math.round(x+a*k),Math.round(y+b*k),Math.round(c*k),Math.round(d*k)); // a book, sized for the depth it's held at
    g.fillStyle=C.out;R(-28,-36,56,72);g.fillStyle=(BOOK_LOOK[held.item&&held.item.id]||{c:C.out}).c;R(-24,-32,48,64);g.fillStyle=C.ivory;R(-16,-20,32,4);}}
  drawFeed(); // a treat being dragged to a monster (care.js)

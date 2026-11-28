@@ -14,7 +14,8 @@ cv.addEventListener('mousemove',e=>{[mx,my]=toGame(e);cv.style.cursor=held.tool?
 cv.addEventListener('mouseleave',()=>{mx=my=-99;});
 function focusPlantAt(x,y,box){if(!(st.others||[]).length)return;const hk=box==='can'?holdK(x,y):1,hit=()=>st.stage>=0&&(box==='can'?pourOver(x,y,hk):box?onPlant(x,y):onPlantPx(x,y));
  let best=-2,by=-1;eachPlant(i=>{if(hit()&&baseY()>by){by=baseY();best=i;}});if(best>=0){swapIn(best);ACT=st.id;}}
-cv.addEventListener('pointerdown',e=>{const [fx0,fy0]=toGame(e);if(st.started)focusPlantAt(fx0,fy0,held.tool==='can'?'can':!!held.tool);if(!st.started||st.stage<0||held.tool)return;const [x,y]=toGame(e);if(onPlantPx(x,y)){drag.down=true;drag.id=st.id;drag.sx=x;drag.sy=y;}});
+let canFresh=0;
+cv.addEventListener('pointerdown',e=>{const [fx0,fy0]=toGame(e);if(st.started)focusPlantAt(fx0,fy0,held.tool==='can'?'can':!!held.tool);if(!st.started||st.stage<0||held.tool)return;const [x,y]=toGame(e);if(!st.night&&!onPlantPx(x,y)&&(inR(x,y,CAN)||inR(x,y,COOLER))&&!document.querySelector('.screen')&&!bubble){canTake(x,y);mx=x;my=y;canFresh=performance.now();return;} /* the cup is in your hand as soon as you touch the cooler, so you can drag straight to a plant */if(onPlantPx(x,y)){drag.down=true;drag.id=st.id;drag.sx=x;drag.sy=y;}});
 cv.addEventListener('pointermove',e=>{const [x,y]=toGame(e);mx=x;my=y;if(drag.down&&!drag.on&&Math.hypot(x-drag.sx,y-drag.sy)>14){drag.on=true;drag.from={perch:st.perch,free:st.free&&{...st.free},seed:(st.place||{}).seed};sfx('soil');closeBubble();}});
 addEventListener('pointerup',e=>{if(!drag.down)return;drag.down=false;if(!drag.on)return;drag.on=false;drag.justDropped=true;
  const gp=stageGroup();
@@ -55,11 +56,15 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
   if(inR(x,y,WALL_LAMP)){st.wall=st.wall===false;save();return;}
   if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');save();return;}
   openBubble(x-120,y-90,'Wake up for a new day?'+tsChoices(CHOICES.wake),{y:()=>{closeBubble();wake();},n:closeBubble});return;} // any other tap asks whether to wake up
- const on=held.tool==='can'?(faceAt(x),pourOver(x,y,holdK(x,y))):held.tool?onPlant(x,y):onPlantPx(x,y);
+ if(held.tool==='can'){if(performance.now()-canFresh<700)return; /* the tap that picked it up never pours */
+  faceAt(x);const id=canTarget(x,y);if(id!=null){canPour(id,x,y);return;} /* a tap on a plant, or with the spout over it, pours */
+  if(inR(x,y,CAN)||inR(x,y,COOLER)){held.tool=null;sfx('tick');return;} /* tapped back onto the cooler: put down */
+  tell('Hold the cup over a plant and it pours.',{kind:'teach',key:'canHow'});return;} /* a miss keeps the cup in your hand */
+ const on=held.tool?onPlant(x,y):onPlantPx(x,y);
  if(held.tool&&on){useTool(x,y);return;}
  if(held.tool){held.tool=null;return;}
  if(on){if(growTap())return; /* ready to grow up: it grows now (js/growup.js) */pet();return;}
- if(inR(x,y,CAN)||inR(x,y,COOLER)){held.tool='can';carryFace.dir=0;sfx('blub');return;} // the water cooler: you take the cup, filled, to water with
+ if(inR(x,y,CAN)||inR(x,y,COOLER)){canTake(x,y);canFresh=performance.now();return;} // the water cooler: you take the cup, filled, to water with
  // treats only come from the mini fridge (Jackie, Nov 18; it was the SNACKS cabinet)
  if(inR(x,y,JAR)){openSnacks(x,y);return;}
  if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');return;}

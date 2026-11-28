@@ -23,7 +23,21 @@ function pourOver(x,y,k){if(st.stage<0||behindCurtain())return false;const p=pou
 // Never call these inside eachPlant (they loop over the plants themselves).
 function holdK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(st.stage>=0&&pourOver(x,y,depthK(plantDepth())))d=plantDepth();});return depthK(d);}
 function overK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(onPlant(x,y))d=plantDepth();});return depthK(d);}
-function drawCarafeHeld(x,y){faceAt(x);const c=carafeAt(x,y),k=holdK(x,y);let over=false;eachPlant(()=>{if(pourOver(x,y,k))over=true;});drawCarried(over?CARRY.pour:CARRY.tilt,c.x,c.y,CARRY_SC*k,carryFace.dir<0);}
+/* WATERING WITHOUT AIMING (Jackie, Nov 28: her friends "find watering the plants really hard, like they don't always end up watering
+   in it. I kind of do too ... it's hard to tell what you're doing. I almost feel like you should just like drag it over and then
+   it'll water itself without having to tap anything"). Three changes:
+   - The cup comes into your hand the moment you touch the water cooler, so one drag from the cooler to a plant does it.
+   - Held over a plant for about a quarter of a second, the cup pours by itself. "Over" is generous: the spout over the plant,
+     or your finger on the plant, either counts.
+   - A tap that misses no longer throws the cup away (that was the usual way it failed). The cup stays in your hand until it has
+     poured, you tap the cooler to put it back, or twenty seconds pass. */
+const CAN_DWELL=260,CAN_KEEP=20000,CAN_AWAY=45;let canOn={id:null,t:0},canSince=0,canFrom=null; /* CAN_AWAY: the cup has to be carried this far from where it was picked up before it will pour by itself, so a plant standing beside the cooler is not watered just by picking the cup up */
+function canTake(x,y){held.tool='can';carryFace.dir=0;canOn={id:null,t:0};canSince=performance.now();canFrom=x==null?null:{x,y};sfx('blub');}
+function canTarget(x,y){const k=holdK(x,y);let id=null,by=-1;eachPlant(()=>{if(st.stage>=0&&!behindCurtain()&&(pourOver(x,y,k)||onPlant(x,y))&&baseY()>by){by=baseY();id=st.id;}});return id;} // the plant nearest the front, if several
+function canPour(id,x,y){const i=(st.others||[]).findIndex(q=>q.id===id);if(st.id!==id&&i>=0){swapIn(i);ACT=st.id;}if(st.id!==id)return false;useTool(x,y);canOn={id:null,t:0};return true;}
+function canHover(x,y){if(held.tool!=='can')return;const now=performance.now();if(now-canSince>CAN_KEEP){held.tool=null;return;}if(canFrom){if(Math.hypot(x-canFrom.x,y-canFrom.y)<CAN_AWAY)return;canFrom=null;}const id=canTarget(x,y);if(id==null){canOn.id=null;return;}
+ if(canOn.id!==id){canOn={id,t:now};return;}if(now-canOn.t>=CAN_DWELL)canPour(id,x,y);}
+function drawCarafeHeld(x,y){faceAt(x);const c=carafeAt(x,y),k=holdK(x,y);let over=false;eachPlant(()=>{if(pourOver(x,y,k)||onPlant(x,y))over=true;}); /* tips to pour as soon as it is over a plant either way */drawCarried(over?CARRY.pour:CARRY.tilt,c.x,c.y,CARRY_SC*k,carryFace.dir<0);}
 const SNACKS=[ // Jackie's treats, good -> evil. Treats are optional; regular servings grow a cultivated trait (names are placeholders)
  {id:'solar',name:'Solar gummies',ge:.10,s:'slurp',trait:'Orbiting sun'},
  {id:'peat',name:'Peat moss',ge:.06,s:'crunch',trait:'Moss sprout'},
