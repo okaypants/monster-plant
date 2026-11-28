@@ -19,7 +19,7 @@ MYST=blocks('mystery_anthology.md')[0];COM=blocks('sitcoms_variety_quiz.md')[0];
 OLD={c['n']:c for c in json.loads(subprocess.run(['git','-C',ROOT,'show','329e425:movieroom/channels.json'],capture_output=True,text=True).stdout)['channels']} # the channels as they were before this lineup, so running this again gives the same result
 # Left out because nobody has watched them yet and their notes say they may hold something the game does not show: cigarette
 # sponsors, recruiting, caricature, whaling or game birds; and one modern show (The VIGA Show, 2009) that is not old television.
-CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whaling|game bird|original 1966 commercials|combat',re.I)
+CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whaling|game bird|original 1966 commercials|combat|orientalist|stage-Japanese|losing a baby|asylum|under occupation|Tonto|Geronimo|licence not settled|exoticising|watch first|war-helmet|war talk|painted nudes|2026 upload|missile|destroyer|V-2|check content|fist-fight|trim or skip|too long for an ad',re.I)
 CUT_T=re.compile(r'VIGA|Big Picture|Mikado|Sauvages',re.I) # The Mikado (yellowface) and Rameau's Les Sauvages are left out unwatched
 MUSICKIND=re.compile(r'music|song|band|concert|perform|punk|rock|video clip|live set|gig',re.I)
 def oldculture(i):
@@ -33,11 +33,21 @@ def oldmusic(i,always=False):
     m=re.search(r'(19|20)\d\d',str(i.get('y') or ''));old=bool(m) and int(m.group(0))<2000
     return old or not (always or MUSICKIND.search(str(i.get('kind',''))))
 def ok(i):return not CUT.search(i.get('flag') or '') and not CUT_T.search(i['t'])
+import unicodedata
+def _norm(t):t=unicodedata.normalize('NFKD',str(t).lower());return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)','',t))
+# every film in the film library, from its shelves in js/movieroom.js and movieroom/library.json: the channels never show one of them
+# (Jackie, Nov 28: "none of the content on the channels crosses over the film library")
+_js=open(os.path.join(ROOT,'js','movieroom.js')).read();_js=_js[_js.index('const MV_SHELVES='):]
+LIB_T={_norm(t) for t in re.findall(r"\bt:'((?:[^'\\]|\\.)*)'",_js[:_js.index('];')])}|{_norm(f['t']) for sh in json.load(open(os.path.join(ROOT,'movieroom','library.json')))['shelves'] for f in sh['films']}
+LIB_ID={m for m in re.findall(r"\bid:'([^']+)'",_js[:_js.index('];')])}|{f['id'] for sh in json.load(open(os.path.join(ROOT,'movieroom','library.json')))['shelves'] for f in sh['films']}
+def inlib(i):
+    n=_norm(i['t']);src=i.get('src') or ''
+    return n in LIB_T or any(len(k)>7 and k in n for k in LIB_T) or any('/'+x+'/' in src for x in LIB_ID if len(x)>5) or i.get('id') in LIB_ID
 def NEWF(fn):
     """the checked list in one of the newer research files, if it is there yet; only usable licences (public domain, CC0, CC BY, CC BY-SA)"""
     if not os.path.exists(os.path.join(TV,fn)):return []
     B=blocks(fn);L=[i for b in B for i in b if isinstance(i,dict) and i.get('src')]
-    L=[i for i in L if not re.search(r'\bNC\b|non.?commercial|ND\b|no.?deriv',str(i.get('lic','')),re.I) and ok(i)]
+    L=[i for i in L if not re.search(r'\bNC\b|non.?commercial|ND\b|no.?deriv',str(i.get('lic','')),re.I) and ok(i) and not inlib(i) and 'openbeelden.nl' not in i['src']] # the Dutch archive's own server takes about 18 seconds to start a file, so only its copies on the Internet Archive are used
     for i in L:
         i['t']=re.sub(r',\s*Orlando$','',i['t']) # the place is left off the title
         if not i.get('group') and re.match(r'alt\b',str(i.get('flag') or '')):i['group']='alt'
@@ -69,10 +79,11 @@ CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(
  # sort of thing", "a food channel". These come from more places than the Internet Archive, so each item carries its own address.
  (15,'Music Videos','Songs back to back, from jukebox films to the 1990s',[i for i in NEWF('music_videos.md') if i.get('group') not in ('alt','culture') and oldmusic(i,True)]),
  (16,'Alt','Punk, art rock, video art and other strange things',[i for i in NEWF('music_videos.md') if i.get('group')=='alt' and oldmusic(i,True)]+[i for i in NEWF('underground_art.md') if oldmusic(i)]),
- (17,'Culture','Great old ballet, opera, music and dance, and sweet old dance films',[i for i in NEWF('music_videos.md') if i.get('group')=='culture']+[i for i in NEWF('culture.md') if oldculture(i)]),
+ (17,'Culture','Great old ballet, opera, music and dance, and sweet old dance films',[i for i in NEWF('music_videos.md') if i.get('group')=='culture']+[i for i in NEWF('culture.md') if oldculture(i)]+[i for i in NEWF('culture_extras.md') if i.get('group') in ('short','newsreel')]),
  (18,'Food','Cooking, baking, markets and food from everywhere',NEWF('food.md')),
  (13,'One-Minute Films','The very first films, a minute or less each',old(11)),
- (0,'Commercials','Old advertisements, shown between the programmes',old(0))]
+ (0,'Commercials','Old advertisements, shown between the programmes',old(0)),
+ (-17,'Culture ads','Old ads for records, pianos and the like, shown between programmes on Culture only',[i for i in NEWF('culture_extras.md') if i.get('group')=='ad'])]
 cache=json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 def url(i):
     if i.get('src'):return i['src']
@@ -90,15 +101,31 @@ def h264(i):
         tail=rng(u,'-1048576');v=True if b'avc1' in tail else (False if b'moov' in tail else None)
     if v is not None:cache[u]=v # an unanswered request (Wikimedia Commons turns away quick repeats) is asked again next time
     return v
+# NEWSREELS AND AIMED ADS (Jackie, Nov 28: "I want related news reels and only related ads and everything else too, like all the other
+# channels", "just pepper around the ones that kind of could apply to anything cause they're just general ads", "target those ads to
+# channels the way real advertising people"). A newsreel joins the programmes of each channel it suits; an ad is shown on the
+# channels it is aimed at, and a general ad anywhere.
+NEWS=NEWF('newsreels.md')+NEWF('shorts.md') # fun shorts for every channel too (Jackie, Nov 28: "fun shorts for every single channel and ensuring that they're either related to them or, you know, fun or appropriate at least")
+CH=[(n,name,about,items+[i for i in NEWS if n in (i.get('for') or [])]) for n,name,about,items in CH]
+ADS=NEWF('ads.md')
+def adtag():
+    """the channels each of the old ads already in use is aimed at, from the second list in ads.md"""
+    if not os.path.exists(os.path.join(TV,'ads.md')):return {}
+    B=blocks('ads.md');T={}
+    for b in B[1:]:
+        for i in b:
+            if isinstance(i,dict) and i.get('src_or_id'):T[i['src_or_id']]=i.get('for') or ['general']
+    return T
 seen=set();out=[]
 for n,name,about,items in CH:
     L=[]
     for i in OWN.get(n,[])+items:
-        k=url(i)
-        if k in seen:continue
-        seen.add(k);L.append(i)
+        k=url(i);extra=any(i is x for x in NEWS) # a short or a newsreel may run on every channel it suits
+        if (k in seen and not extra) or any(url(x)==k for x in L):continue
+        if not extra:seen.add(k)
+        L.append(i)
     out.append([n,name,about,L])
-todo=[i for _,_,_,L in out for i in L]
+todo=[i for _,_,_,L in out for i in L]+ADS # the ads are checked too
 with ThreadPoolExecutor(2) as ex:res=list(ex.map(h264,todo))
 json.dump(cache,open(CACHE,'w'),indent=0)
 good={url(i) for i,r in zip(todo,res) if r or (r is None and url(i).startswith('https://upload.wikimedia.org/'))} # Wikimedia Commons turns away quick repeats; its files were checked by the research itself
@@ -111,8 +138,31 @@ for n,name,about,L in out:
         e.update({'t':i['t'],'y':str(i.get('y') or ''),'d':int(round(float(i.get('d') or 0)))})
         if i.get('credit') or i.get('by'):e['by']=i.get('credit') or i.get('by') # who made it, which a CC BY licence asks to be shown
         keep.append(e)
-    J['channels'].append({'n':n,'name':name,'about':about,'list':keep})
+    if n<0:
+        for c in J['channels']:
+            if c['n']==-n and keep:c['ads']=keep # a channel's own commercials
+    else:J['channels'].append({'n':n,'name':name,'about':about,'list':keep})
     print(f"{n:>2} {name:<17} {len(keep):>4} kept of {len(L):>4}  {sum(x['d'] for x in keep)/3600:5.1f} h")
 bad=[(i['t'],url(i),r) for i in todo for r in [None] if url(i) not in good]
 print(len(bad),'files left out as not H.264 or not reachable');[print('  ',b) for b in bad[:40]]
+T=adtag();base=[c for c in J['channels'] if c['n']==0][0]['list'] if any(c['n']==0 for c in J['channels']) else []
+def aim(e):
+    """the channels an ad is for: its tag in ads.md, looked up by its address or Archive identifier"""
+    for k in (e.get('src'),e.get('id'),'https://archive.org/download/'+str(e.get('id'))+'/'+str(e.get('f'))):
+        if k in T:return T[k]
+    return ['general']
+pool=[(e,aim(e)) for e in base]
+for i in ADS:
+    if url(i) in good and (i.get('d') or 0)>0:
+        pool.append(({'id':'tv:'+i['src'].rsplit('/',1)[-1][:60],'src':i['src'],'t':i['t'],'y':str(i.get('y') or ''),'d':int(round(float(i['d'])))},i.get('for') or ['general']))
+if ADS:
+    for c in J['channels']:
+        if c['n'] in (0,13):continue
+        mine=[e for e,f in pool if c['n'] in f];gen=[e for e,f in pool if 'general' in f]
+        own=c.get('ads') or []
+        aimed=own+[e for e in mine if e not in own]
+        seq=[];n=max(len(aimed),(len(gen)+2)//3)*4 if aimed else len(gen) # three aimed ads to every general one, as an ad buyer would place them
+        for k in range(n):seq.append(gen[(k//4)%len(gen)] if (k%4==3 or not aimed) else aimed[(k-k//4)%len(aimed)])
+        c['ads']=seq
+        print(f"   ads on {c['n']:>2}: {len(aimed)} aimed, {len(gen)} general, {len(seq)} slots")
 json.dump(J,open(os.path.join(ROOT,'movieroom','channels.json'),'w'),ensure_ascii=False,indent=1)

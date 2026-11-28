@@ -2,6 +2,15 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Every channel gets its own newsreels, fun shorts and aimed ads (Nov 28)
+
+- Jackie, of Culture: "only fun shorts on culture stuff", "To go with performances and docs", "And news reels and related ads". Then for every channel: "I want related news reels and only related ads and everything else too, like all the other channels", "just pepper around the ones that kind of could apply to anything cause they're just general ads", "target those ads to channels the way real advertising people", and "fun shorts for every single channel and ensuring that they're either related to them or, you know, fun or appropriate at least".
+- Newsreel stories (Universal Newsreel and the Dutch Polygoon newsreels) and fun old shorts (trick films, early cartoons, novelty and how-it's-made films) now run among each channel's programmes, each on the channels whose subject it suits. A short or newsreel can run on more than one channel. Culture also gets shorts about artists, instrument makers and festivals, and newsreels of ballet, concerts and exhibitions.
+- About 280 old commercials, each aimed at the channels it suits: toys and cereal on Kids and Cartoons, groceries and kitchens on Food and How-to, records and radios on the music channels and Culture. General ads (soap, cars, soda, appliances) are peppered in: three aimed ads to every general one on each channel.
+- Nothing on a channel is a film in the film library: the build compares titles and addresses and drops any match (six fun shorts were already library films).
+- Files served by the Dutch archive's own site (openbeelden.nl) are left out: each takes about 18 seconds to start. Its newsreels that are also on the Internet Archive play from there.
+- Left out unwatched: newsreels filmed under the German occupation of the Netherlands, ads with Tonto or a Geronimo toy line, art films whose licence is not settled, items with exoticising narration or mixed war footage, and anything else noted as needing a look first.
+
 ### Culture shows only great or sweet old performances (Nov 28)
 
 - Jackie: "I hate the culture section", then "I want nice quality stuff old stuff I guess but only internationally top tier ballet opera etc or otherwise quaint but sweet old stuff etc".
