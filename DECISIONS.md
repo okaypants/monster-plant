@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The television gets thirteen channels of real old TV (Nov 28)
+
+- Jackie: "make sure that the channels that we have on the TV, like a deep in content", "make sure that none of the content on the channels crosses over the film library, except very, very rarely", "I want like plenty of TV", "I only want one of those weather channels", "dig deep for like old TV episodes", "with really deep programming". She took the proposed lineup and names with "Great".
+- 2 Cartoons, 3 Comedy, 4 Mystery, 5 Spooky, 6 Space, 7 Westerns, 8 Kids, 9 Music, 10 Nature, 11 How-to, 12 Weather, 13 One-Minute Films, 14 Test Card. About 800 programmes, some 280 hours, nearly all 1950s and 1960s television marked public domain on the Internet Archive, plus NASA and other US government films. `tools/tv_lineup.py` builds `movieroom/channels.json` from the research in `research_notes/movieroom/tv/` and checks that every file is H.264 video.
+- Taken off: Yesterday's Tomorrow and Travelogue (the same kinds of film as the library's sponsored, travel and city shelves), The Late Show (its shows went to Comedy, Mystery, Space, Westerns and Kids), North America from Space, and the 2009 NASA clips on Space. The One-Minute Films stay a library shelf too, the one crossing.
+- Left out unwatched because their notes warn of something: episodes whose sponsors sold cigarettes, a show with its 1966 ads, Army recruiting shows, Soundies that may hold caricature or could not be identified, films that may show whaling or game birds, The Lone Ranger (Tonto's speech), and a 2009 cooking show. Two old files that are not H.264 were also dropped.
+- Coming: a music video channel, an alternative one in the spirit of 120 Minutes ("from punk fugazi shit to klaus nomi and Faust"; "Really just cool whatever"), a culture channel ("ballet. opera, that sort of thing"), and a food channel. Smoking and drinking on screen are fine on the two music channels, and the alternative one can be strange. Music videos must be from before 2000 ("I mean no contemporary music videos").
+
 ### No commercials on the one-minute films channel (Nov 28)
 
 - Jackie: "the one minute films channel doesn't have any commercials because they're too long for that format".
