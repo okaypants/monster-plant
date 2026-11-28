@@ -5549,7 +5549,7 @@ const MV_SHELVES=[
   {t:'A Trip to Jupiter',by:'Segundo de Chomón, France, 1909',len:'8 min',id:'silent-le-voyage-sur-jupiter-aka-a-trip-to-jupiter',f:'Le voyage sur Jupiter AKA A Trip to Jupiter.mp4'},
   {t:'Venice, Queen of the Adriatic',by:'Gaumont, France, 1912, in early colour',len:'8 min',id:'1912-chronochrome-gaumont-venice',f:'1912 Chronochrome Gaumont Venice.ia.mp4'}]}];
 const MV_REMOTE={x:1326,y:380,w:54,h:96};
-const mvSrc=f=>f.src?(f.loop&&/noaa\.gov/.test(f.src)?f.src+'?t='+Math.floor(Date.now()/12e5):f.src)/* only the satellite loops are asked for afresh; the Internet Archive refuses a file's address with anything added to it, which is why the television channels said they could not start */:'https://archive.org/download/'+encodeURIComponent(f.id)+'/'+encodeURIComponent(f.f); // a live loop is asked for afresh every twenty minutes
+const mvSrc=f=>f.src?(f.loop&&/noaa\.gov/.test(f.src)?f.src+'?t='+Math.floor(Date.now()/12e5):f.src)/* only the satellite loops are asked for afresh; the Internet Archive refuses a file's address with anything added to it, which is why the television channels said they could not start */:'https://archive.org/download/'+encodeURIComponent(f.id)+'/'+f.f.split('/').map(encodeURIComponent).join('/'); /* a file in a folder of its item keeps its slash */// a live loop is asked for afresh every twenty minutes
 let mvFilm=null; /* nothing is on until you choose (Jackie, Nov 27: "when the screen opens by tapping IT shouldn't automatically play anything it should be black until you select") */
 let mvEl=null,mvState='closed',mvTimer=0;
 function movieRoomOpen(){return !!(mvEl&&mvEl.isConnected);}
@@ -5693,17 +5693,10 @@ addEventListener('message',e=>{if(!kalEl||e.source!==kalEl.querySelector('iframe
      a stream, so they are kept together here to be corrected. */
 const MV_LIVE=[
  {id:'goes-pnw',t:'The Pacific Northwest from space',by:'NOAA weather satellite, the last few hours',src:'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/GOES18-PNW-GEOCOLOR-600x600.mp4',loop:true},
- {id:'goes-usa',t:'North America from space',by:'NOAA weather satellite, the last few hours',src:'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/CONUS/GEOCOLOR/GOES19-CONUS-GEOCOLOR-625x375.mp4',loop:true},
- /* Old television that plays in the room's own screen as it is (Jackie, Nov 27: "remove the youtube ones from the TV and instead find
-    live feeds that will just play in the room as is if possible otherwise find tv shows or something you can put in there";
-    "something that seems tv like i guess as long as it's kind of good"). Each is a file on the Internet Archive marked public
-    domain there (the test card is under a Creative Commons attribution licence), checked on Nov 27 to answer as a video. */
- {id:'tv-test',t:'Test card',by:'Television test patterns, 1950s · Internet Archive',src:'https://archive.org/download/IMB_SF_R30_C9/IMB_SF_R30_C9_512kb.mp4',loop:true},
- {id:'tv-egg',t:'The Crystal Egg',by:'Tales of Tomorrow, 1951 · science fiction',src:'https://archive.org/download/tales_of_tomorrow_09_the_crystal_egg/tales_of_tomorrow_9_the_crystal_egg.mp4'},
- {id:'tv-holmes',t:'The Case of the Haunted Gainsborough',by:'Sherlock Holmes, 1954 · mystery',src:'https://archive.org/download/SherlockHolmes1954/Sherlock%20Holmes%2035%20The%20Case%20of%20the%20Haunted%20Gainsborough.mp4'},
- {id:'tv-zro',t:'Leonardo da Vinci',by:'Captain Z-Ro, 1956 · a time machine show for children',src:'https://archive.org/download/CaptainZ-Ro/Ep23-560520LeonardoDaVinci.mp4'},
- {id:'tv-burns',t:'The Kleebob Card Game',by:'Burns and Allen, 1950 · comedy',src:'https://archive.org/download/pdburnsallen/S01e01TheKleebobCardGame.mp4'},
- {id:'tv-bet',t:'You Bet Your Life',by:'Groucho Marx, 1950s · quiz show',src:'https://archive.org/download/You_Bet_Your_Life_Groucho/You_Bet_Your_Life_Groucho_Marx.ia.mp4'}];
+ /* only one weather satellite (Jackie, Nov 28: "I only want one of those weather channels"); North America from space was taken off.
+    The test card is a file on the Internet Archive under a Creative Commons attribution licence. The old television shows that
+    were listed here are now in movieroom/channels.json with the rest (tools/tv_lineup.py). */
+ {id:'tv-test',t:'Test card',by:'Television test patterns, 1950s · Internet Archive',src:'https://archive.org/download/IMB_SF_R30_C9/IMB_SF_R30_C9_512kb.mp4',loop:true}];
 /* The live cameras that were here (NASA's and the Geological Survey's) are only given out through YouTube's player, which had to
    open as a close-up; they were taken off. What follows is how that close-up worked, kept in case a camera comes back. */
 /* A live camera on the room's own screen (Jackie, Nov 27: "Can you not figure out a way to kind of incorporate the youtube ones into
@@ -5738,14 +5731,18 @@ function mvLiveOn(ch){if(ch.yt){mvTv(ch);return;}mvChoose(ch);} // a satellite l
    row tunes to it, or its number can be typed on the remote. */
 let MV_MORE=[]; /* shelves of the film library made from the channels (Jackie, Nov 27: "don't forget to include titles there and in the film library", "as well as super super short films", "in both"): the very short first films, each to be watched from its start or scored */
 let MV_CH=[],mvChan=null,mvSeekTo=0,mvRemEl=null,mvDigits='',mvDigitT=0,mvGuideT=0;
-const MV_CH_OWN=[{n:4,add:[{src:MV_LIVE[3].src,t:'The Crystal Egg',y:'1951',d:1427},{src:MV_LIVE[4].src,t:'The Case of the Haunted Gainsborough',y:'1954',d:1600},{src:MV_LIVE[5].src,t:'Captain Z-Ro: Leonardo da Vinci',y:'1956',d:1587},{src:MV_LIVE[6].src,t:'Burns and Allen: The Kleebob Card Game',y:'1950',d:1766},{src:MV_LIVE[7].src,t:'You Bet Your Life',y:'1950s',d:1765}]}],
- MV_CH_LIVE=[{n:8,name:'The Northwest from Space',about:'A weather satellite, the last few hours',live:MV_LIVE[0]},{n:9,name:'North America from Space',about:'A weather satellite, the last few hours',live:MV_LIVE[1]},{n:10,name:'Test Card',about:'Nothing is on',live:MV_LIVE[2]}];
-function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice()}));for(const o of MV_CH_OWN){let c=L.find(q=>q.n===o.n);if(!c){c={n:o.n,name:'The Late Show',about:'Old television: drama, comedy and quiz',list:[]};L.push(c);}c.list=o.add.concat(c.list);}
- {const lenOf=d=>d<90?Math.round(d)+' sec':Math.round(d/60)+' min',mk=(c,it)=>({id:it.id||('tv:'+it.t),f:it.f,src:it.src,t:it.t,by:c.name+(it.y?', '+it.y:''),len:lenOf(it.d),d:it.d}),sh=L.find(c=>c.n===11),rest=L.filter(c=>c.n>0&&c.n!==11);MV_MORE=[];
+/* the lineup (Jackie, Nov 28, "Great" to the proposed channels and names): 2 Cartoons, 3 Comedy, 4 Mystery, 5 Spooky, 6 Space,
+   7 Westerns, 8 Kids, 9 Music, 10 Nature, 11 How-to, 12 Weather, 13 One-Minute Films, 14 Test Card. Each has its own subject, and
+   none shows what is in the film library except the one-minute films ("none of the content on the channels crosses over the film
+   library, except very, very rarely"). */
+const MV_SHORT_N=13,
+ MV_CH_LIVE=[{n:12,name:'Weather',about:'The Northwest from space, the last few hours',live:MV_LIVE[0]},{n:14,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
+function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice()}));
+ {const lenOf=d=>d<90?Math.round(d)+' sec':Math.round(d/60)+' min',mk=(c,it)=>({id:it.id||('tv:'+it.t),f:it.f,src:it.src,t:it.t,by:c.name+(it.y?', '+it.y:''),len:lenOf(it.d),d:it.d}),sh=L.find(c=>c.n===MV_SHORT_N);MV_MORE=[];
   if(sh&&sh.list.length)MV_MORE.push({id:'short',name:'One-minute films',pic:'movieroom/acc_reel.png',about:'The very first films, a minute or less each.',films:sh.list.map(it=>mk(sh,it)).sort((a,b)=>a.d-b.d)});
   /* what the channels show stays on the channels (Jackie, Nov 27: "the channels should not be in the film archive tho"); only the one-minute films are also a shelf */}
  const ads=(L.find(c=>c.n===0)||{list:[]}).list; /* old commercials are programmed in between the films, two at a time, as a station would (Jackie, Nov 27: "old commercials programmed in") */
- for(const c of L){if(c.n===0||c.n===11||!ads.length)continue; /* none on the one-minute films: a commercial is as long as the film (Jackie, Nov 28: "the one minute films channel doesn't have any commercials because they're too long for that format") */const out=[];c.list.forEach((it,k)=>{out.push(it);for(let j=0;j<2;j++)out.push(Object.assign({ad:1},ads[(k*2+j+c.n*5)%ads.length]));});c.list=out;}
+ for(const c of L){if(c.n===0||c.n===MV_SHORT_N||!ads.length)continue; /* none on the one-minute films: a commercial is as long as the film (Jackie, Nov 28: "the one minute films channel doesn't have any commercials because they're too long for that format") */const out=[];c.list.forEach((it,k)=>{out.push(it);for(let j=0;j<2;j++)out.push(Object.assign({ad:1},ads[(k*2+j+c.n*5)%ads.length]));});c.list=out;}
  MV_CH=L.filter(c=>c.n>0&&c.list.length).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);}
 /* THE LIBRARY'S SECOND HELPING (Jackie, Nov 27: "I want a much bigger film library", "including film and tv that have fallen into
    public domain before their time and other ephemera as good as what you've already found", "a larger quantity of viewing
