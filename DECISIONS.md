@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### A channel starts what it finds from the beginning (Nov 28)
+
+- Jackie: "Actually, starting in the middle of programs causes a lag, so let's not do that".
+- Tuning in still picks at random (a commercial about one time in eight), but plays it from its start. Going back within five minutes to a channel you left, or after watching it five minutes, still finds your place, as decided on Nov 27.
+
 ### Fewer commercials, and a channel is joined in the middle of whatever is on (Nov 28)
 
 - Jackie: "It seems like each channel automatically starts with a commercial, which doesn't seem correct. I feel like it should randomly start, like in the middle of something".
