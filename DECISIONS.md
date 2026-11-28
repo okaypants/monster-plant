@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Decorations checked for size in both rooms (Nov 28)
+
+- Jackie: "Go check all of the decorations ... how they fit size-wise into the movie room, etc, because for instance, the big pumpkin is too big and overlaps the couch slightly at the very least. It should be behind it".
+- All 63 floor pieces were pictured in the movie room and in the study. In the movie room the big pumpkin is now about the size of the other pieces (it was half as big again and touched the couch), and the tree is a little smaller.
+- In the movie room every piece stands lower and slightly further left, so none covers the decorations drawer or its handle, and none touches the couch.
+- The couch's left arm is drawn over the floor piece, so anything that ever reaches the couch goes behind it.
+- The study needed no change: nothing there covers anything it should not.
+
 ### The kitchen scale has four measuring games, in both kinds of units (Nov 28)
 
 - Jackie: "Kitchen: all 4 and both units".

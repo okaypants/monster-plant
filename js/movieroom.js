@@ -486,10 +486,15 @@ function mvLightsSet(n){st.mvLights=n||'';if(st.started)save();mvLightsDraw();sf
    the screen and the couch are left clear. The floor piece stands on the floor at the left, just below the left unit, at
    MV_DECOR.fk times its size in the study. (They used to be one garland along the couch's back and a small floor piece in the
    front left corner.) */
-const MV_DECOR={gl:{x:238,y:196,k:1.05},gr:{x:1437,y:196,k:1.05},f:{x:192,y:806},fk:1.4};
-function mvDecorShow(){if(!mvEl)return;if(typeof decorOld==='function')decorOld('mvDecor');const id=st.mvDecor,gd=((id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id))||{}).garland||'';for(const c of ['.mvgarland','.mvgarland2','.mvfloorpiece']){const e=mvEl.querySelector(c);if(e)e.hidden=true;}
+/* SIZES CHECKED AGAINST THE ROOM (Jackie, Nov 28: "the big pumpkin is too big and overlaps the couch slightly at the very least. It
+   should be behind it"). Every piece now stands lower and a little further left, clear of the decorations drawer above it and
+   of the couch beside it; the big pumpkin and the tree are drawn at MV_DECOR.pk and .tk times their pictures, close to the
+   other pieces' size; and the couch's own left arm (movieroom/couch_arm.png, tools/couch_arm.py) is laid over the piece, so
+   anything that does reach the couch goes behind it. */
+const MV_DECOR={gl:{x:238,y:196,k:1.05},gr:{x:1437,y:196,k:1.05},f:{x:180,y:850},fk:1.4,pk:.5,tk:.62},MV_ARM_AT={x:280,y:690,w:122,h:251};
+function mvDecorShow(){if(!mvEl)return;if(typeof decorOld==='function')decorOld('mvDecor');const id=st.mvDecor,gd=((id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id))||{}).garland||'';for(const c of ['.mvgarland','.mvgarland2','.mvfloorpiece','.mvarm']){const e=mvEl.querySelector(c);if(e)e.hidden=true;}
  if(gd){mvOnCouch('mvgarland','decor/g_'+gd+'.png',MV_DECOR.gl);mvOnCouch('mvgarland2','decor/g_'+gd+'.png',MV_DECOR.gr);}const s=id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id),fl=s&&s.floor;
- if(fl)mvOnCouch('mvfloorpiece',fl==='pumpkin'?'pumpkin1.png':fl==='tree'?'tree1.png':'decor/'+fl+'.png',{x:MV_DECOR.f.x,y:MV_DECOR.f.y,k:(fl==='pumpkin'||fl==='tree'?.5:1)*MV_DECOR.fk});}
+ if(fl){const fp=mvOnCouch('mvfloorpiece',fl==='pumpkin'?'pumpkin1.png':fl==='tree'?'tree1.png':'decor/'+fl+'.png',{x:MV_DECOR.f.x,y:MV_DECOR.f.y,k:fl==='pumpkin'?MV_DECOR.pk:fl==='tree'?MV_DECOR.tk:MV_DECOR.fk},true),arm=mvOver('mvarm','movieroom/couch_arm.png',MV_ARM_AT,0,true);if(fp&&arm)fp.after(arm);}}
 function mvDecorSet(id){st.mvDecor=id||'';if(st.started)save();mvDecorShow();mvLightsDraw();sfx(id?'chime':'tick');mvNote(id?'The decorations are out.':'The decorations are back in the drawer.');} /* a set is its thing for the floor and its garland, which hangs on both shelf units (Jackie, Nov 27: "I don't want them separate, I want sets") */
 /* THE BLANKETS DRAWER (Jackie, Nov 27: "i like curtains, lost and found, blankets, and ticket stubs"). Six throws from her sheet take
    the place of the cream throw over the left end of the couch's back. Each is one picture laid over the room's own, covering
