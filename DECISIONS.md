@@ -83,6 +83,11 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "when the cat is going after popcorn it shouldnt' do the eating image bcs it shows a tin of food which is weird".
 - In the movie room the cat now puts its head down over the piece (the bow picture) when it eats one. The eating picture with the tin is kept for the tin of treats only.
 
+### The room always sits square on the screen (Nov 28)
+
+- Jackie: "sometimes when I open the game, the actual image, the frame, doesn't fill the entire screen. It's sort of offset, if I restart it, then it will fix itself, but how do we make sure the perspective is always correct".
+- Not reproduced here; three weak points in how the room is fitted were found and closed. A phone opened sideways can report its upright size: the game now notices the mismatch and uses the screen's own measurements turned the right way. The room was placed relative to the page, which can be left scrolled a little: it is now placed relative to the screen, and any scroll is put back. And the room is re-fitted on more occasions: when the page is shown again or comes to the front, when the phone reports a new visible area, and several times in the first three seconds after opening.
+
 ### The game retries by itself when it fails to open (Nov 28)
 
 - Jackie: "Sometimes when I open the game, the close it and restart it, and then it does. How do we make sure that's more consistent".

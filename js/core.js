@@ -5,8 +5,23 @@ const cv=document.getElementById('c'),g=cv.getContext('2d');g.imageSmoothingEnab
 const wrap=document.getElementById('wrap'),ui=document.getElementById('ui');
 const TOP_CUT=36; /* the ceiling trim, the top 36 rows of the room's picture, is not shown (Jackie, Nov 26: "Can we zoom the room slightly and get rid of the upper border"): the room is sized to fit without it, so it comes out a little larger on a wide screen, and the rows are clipped away */
 let S=1,FIT_RIGHT=0; // FIT_RIGHT: screen width the debug drawer takes on the right; the room fits beside it instead of under it
-function fit(){const vw=(document.documentElement.clientWidth||innerWidth)-FIT_RIGHT,vh=document.documentElement.clientHeight||innerHeight;S=Math.min(vw/W,vh/(H-TOP_CUT));wrap.style.setProperty('--cut',TOP_CUT*S+'px');wrap.style.top=(vh-TOP_CUT*S)/2+'px';wrap.style.setProperty('--S',S);wrap.style.setProperty('--u',Math.max(3,Math.round(5*S))+'px');/* --u: one outline 'pixel' of the caption bubble */cv.style.width=W*S+'px';cv.style.height=H*S+'px';wrap.style.width=W*S+'px';wrap.style.height=H*S+'px';wrap.style.left=vw/2+'px';}
-addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('load',fit);setInterval(fit,1000);fit(); // keep the whole room on screen on iPad/phones
+/* THE ROOM ALWAYS SITS SQUARE ON THE SCREEN (Jackie, Nov 28: "sometimes when I open the game, the actual image, the frame, doesn't fill
+   the entire screen. It's sort of offset, if I restart it, then it will fix itself"). Three things could leave it off, and each
+   is closed:
+   1. A phone opened sideways can report the size it had upright for a moment, or for good, with no word that it changed.
+      viewSize() notices when the reported shape disagrees with the way the phone is held and takes the screen's own
+      measurements turned the right way.
+   2. The page could be left scrolled a little (it is a touch taller than the screen on purpose, for a strip at the bottom of
+      upright iPhones), and the room was placed relative to the page. The room is now placed relative to the screen itself
+      (position:fixed in index.html), and any scroll is put back to the top.
+   3. The room was only re-fitted when the window said it had changed size, plus once a second. It is now also re-fitted
+      when the page is shown again, comes back to the front, or the phone reports a new visible area, and a few times in the
+      first seconds after opening, when a phone is still settling. */
+function viewSize(){const de=document.documentElement;let w=de.clientWidth||innerWidth,h=de.clientHeight||innerHeight;
+ try{const land=matchMedia('(orientation:landscape)').matches,sw=screen.width,sh=screen.height;if(sw&&sh&&w&&h&&(w>h)!==land&&Math.abs(w-h)>40){const a=Math.max(sw,sh),b=Math.min(sw,sh);w=land?a:b;h=land?b:a;}}catch(e){}
+ return [w,h];}
+function fit(){if(window.scrollX||window.scrollY)try{window.scrollTo(0,0);}catch(e){}const V=viewSize(),vw=V[0]-FIT_RIGHT,vh=V[1];S=Math.min(vw/W,vh/(H-TOP_CUT));wrap.style.setProperty('--cut',TOP_CUT*S+'px');wrap.style.top=(vh-TOP_CUT*S)/2+'px';wrap.style.setProperty('--S',S);wrap.style.setProperty('--u',Math.max(3,Math.round(5*S))+'px');/* --u: one outline 'pixel' of the caption bubble */cv.style.width=W*S+'px';cv.style.height=H*S+'px';wrap.style.width=W*S+'px';wrap.style.height=H*S+'px';wrap.style.left=vw/2+'px';}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>{fit();setTimeout(fit,300);setTimeout(fit,900);});addEventListener('load',fit);addEventListener('pageshow',fit);addEventListener('focus',fit);document.addEventListener('visibilitychange',()=>{if(!document.hidden){fit();setTimeout(fit,300);}});if(window.visualViewport)visualViewport.addEventListener('resize',fit);for(const ms of [60,250,600,1500,3000])setTimeout(fit,ms);setInterval(fit,1000);fit(); // keep the whole room on screen on iPad/phones
 // LOADING SCREEN (Jackie, Nov 10): every picture asked for while the game's code loads is counted; the loading screen (#loading in index.html)
 // covers the room until each one has arrived (or failed, so it can never wait forever), then main.js starts the game.
 let LOAD_LEFT=0,LOAD_GO=null,LOADED=false;
