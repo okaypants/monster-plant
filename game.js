@@ -1347,7 +1347,7 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
  if(typeof depthLines!=='undefined'&&depthLines&&st.started)drawDepthLines(); // debug only: each spot's depth and size
  const ph=phase(st.dayT);
  if(held.tool){const x=mx|0,y=my|0;
-  if(held.tool==='can')drawCarafeHeld(x,y);
+  if(held.tool==='can'){drawCarafeHeld(x,y);canHover(x,y);} // held over a plant, it pours by itself (js/care.js)
   else{const k=overK(x,y),R=(a,b,c,d)=>g.fillRect(Math.round(x+a*k),Math.round(y+b*k),Math.round(c*k),Math.round(d*k)); // a book, sized for the depth it's held at
    g.fillStyle=C.out;R(-28,-36,56,72);g.fillStyle=(BOOK_LOOK[held.item&&held.item.id]||{c:C.out}).c;R(-24,-32,48,64);g.fillStyle=C.ivory;R(-16,-20,32,4);}}
  drawFeed(); // a treat being dragged to a monster (care.js)
@@ -2226,7 +2226,21 @@ function pourOver(x,y,k){if(st.stage<0||behindCurtain())return false;const p=pou
 // Never call these inside eachPlant (they loop over the plants themselves).
 function holdK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(st.stage>=0&&pourOver(x,y,depthK(plantDepth())))d=plantDepth();});return depthK(d);}
 function overK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(onPlant(x,y))d=plantDepth();});return depthK(d);}
-function drawCarafeHeld(x,y){faceAt(x);const c=carafeAt(x,y),k=holdK(x,y);let over=false;eachPlant(()=>{if(pourOver(x,y,k))over=true;});drawCarried(over?CARRY.pour:CARRY.tilt,c.x,c.y,CARRY_SC*k,carryFace.dir<0);}
+/* WATERING WITHOUT AIMING (Jackie, Nov 28: her friends "find watering the plants really hard, like they don't always end up watering
+   in it. I kind of do too ... it's hard to tell what you're doing. I almost feel like you should just like drag it over and then
+   it'll water itself without having to tap anything"). Three changes:
+   - The cup comes into your hand the moment you touch the water cooler, so one drag from the cooler to a plant does it.
+   - Held over a plant for about a quarter of a second, the cup pours by itself. "Over" is generous: the spout over the plant,
+     or your finger on the plant, either counts.
+   - A tap that misses no longer throws the cup away (that was the usual way it failed). The cup stays in your hand until it has
+     poured, you tap the cooler to put it back, or twenty seconds pass. */
+const CAN_DWELL=260,CAN_KEEP=20000,CAN_AWAY=45;let canOn={id:null,t:0},canSince=0,canFrom=null; /* CAN_AWAY: the cup has to be carried this far from where it was picked up before it will pour by itself, so a plant standing beside the cooler is not watered just by picking the cup up */
+function canTake(x,y){held.tool='can';carryFace.dir=0;canOn={id:null,t:0};canSince=performance.now();canFrom=x==null?null:{x,y};sfx('blub');}
+function canTarget(x,y){const k=holdK(x,y);let id=null,by=-1;eachPlant(()=>{if(st.stage>=0&&!behindCurtain()&&(pourOver(x,y,k)||onPlant(x,y))&&baseY()>by){by=baseY();id=st.id;}});return id;} // the plant nearest the front, if several
+function canPour(id,x,y){const i=(st.others||[]).findIndex(q=>q.id===id);if(st.id!==id&&i>=0){swapIn(i);ACT=st.id;}if(st.id!==id)return false;useTool(x,y);canOn={id:null,t:0};return true;}
+function canHover(x,y){if(held.tool!=='can')return;const now=performance.now();if(now-canSince>CAN_KEEP){held.tool=null;return;}if(canFrom){if(Math.hypot(x-canFrom.x,y-canFrom.y)<CAN_AWAY)return;canFrom=null;}const id=canTarget(x,y);if(id==null){canOn.id=null;return;}
+ if(canOn.id!==id){canOn={id,t:now};return;}if(now-canOn.t>=CAN_DWELL)canPour(id,x,y);}
+function drawCarafeHeld(x,y){faceAt(x);const c=carafeAt(x,y),k=holdK(x,y);let over=false;eachPlant(()=>{if(pourOver(x,y,k)||onPlant(x,y))over=true;}); /* tips to pour as soon as it is over a plant either way */drawCarried(over?CARRY.pour:CARRY.tilt,c.x,c.y,CARRY_SC*k,carryFace.dir<0);}
 const SNACKS=[ // Jackie's treats, good -> evil. Treats are optional; regular servings grow a cultivated trait (names are placeholders)
  {id:'solar',name:'Solar gummies',ge:.10,s:'slurp',trait:'Orbiting sun'},
  {id:'peat',name:'Peat moss',ge:.06,s:'crunch',trait:'Moss sprout'},
@@ -2583,6 +2597,7 @@ function catUpdate(dt){if(cat.hold)return; // held still by the debug Nudge tool
  else if(cat.state==='look'){if(cat.t>CAT_LOOK_T){if(cat.lookNap>0){cat.state='sleep';cat.t=0;cat.nap=cat.lookNap;}else{cat.state='wake';cat.t=1.2;}}} // it looked at a monster growing up (js/growup.js); back to its nap
  else if(cat.state==='sniff'){if(cat.t>1.6){cat.state='wake';cat.t=1.2;}}
  else if(cat.state==='wake'){if(cat.t>2.6){const bk=cat.back&&cat.pat>=1?backSpot():null;catGo(bk||catPick());}} // after a walk-off, once patience is full: a fond cat may come back over
+ else if(cat.state==='chase'){chaseStep(dt);} // running after the feather wand in your hand (js/cupboard.js)
  else if(cat.state==='mad'){if(cat.t>TANTRUM_CAT_SIT){cat.sulk=true;tell(catName()+' has gone off to the movie room.',{kind:'important',who:'cat'});catExit();}} // it sits and glares with green eyes while the room goes wild, then walks out (js/tantrum.js)
  else if(cat.state==='annoyed'){if(cat.t>.5)huffWalk();} // it gets up and goes
  else if(cat.state==='fedup'){if(cat.t>2.4){cat.state='sleep';cat.t=0;cat.nap=rnd(30,70);}} // the last pet it'll take: it sits, twitches its tail, then settles back
@@ -2613,7 +2628,7 @@ function catFrame0(){if(cat.force&&CATF[cat.force])return CATF[cat.force]; // de
  if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return CATF[cat.state==='present'&&T%3.4<.3?'sit2':'sit1']; // only the existing frames: sit, never an expression
  if(cat.state==='settle')return CATF[cat.huffF==='sit2'?'sit2':'sit1'];
  if(cat.state==='loafwake')return CATF.loaf1;
- if(cat.state==='play')return cubFrame();
+ if(cat.state==='play')return cubFrame();if(cat.state==='chase')return chaseFrame();
  if(cat.state==='pet')return cat.belly?CATF.belly:CATF['pet'+(catPetF()+1)];
  if(cat.state==='walk'&&(cat.pauseT||0)>0)return cat.walkPet?CATF['pet'+(catPetF()+1)]:CATF.sit1; // stopped for a touch: turned toward you, leaning in
  if(cat.state==='walk'&&(cat.stutter||0)>0)return CATF[(cat.dir<0?'walkL':'walk')+(cat.stF||1)]; // mid-stride, held a moment
@@ -2623,10 +2638,10 @@ const catPetF=()=>Math.floor(T*4)%2; // petted frame; the back-scratcher rocks w
 // Whole pixels only; never more than 1 px. Drawn by repeating one row low in the body, so he stays on his surface.
 const BREATH=4.6;const catBreath=()=>{const u=(T%BREATH)/BREATH;return u>.3&&u<.7?1:0;};
 function catBox(){const f=catFrame();if(!ok(f))return null;const k=cat.sc*catK(f),w=Math.round(f.naturalWidth*k),h=Math.round(f.naturalHeight*k);const [nx,ny]=catNudge(),s1=CATF.sit1,shift=f.old&&CAT_DIR==='old_cat'&&cat.state==='pet'&&ok(s1)?Math.round((f.naturalWidth-s1.naturalWidth)/2*k):0; /* the old petted frames line up with his sitting body */return {f,k,x:Math.round(cat.x-w/2+shift)+nx,y:Math.round(cat.y-h+bottomPad(f)*k)+ny,w,h};} // paws/body on the surface line
-function catPose(){if(cat.state==='mad')return 'sit';if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return 'sit';if(cat.state==='settle')return 'sit';if(cat.state==='loafwake')return 'loaf';return cat.state==='sleep'?cat.pose:cat.state==='walk'?'walk':cat.state==='pet'?(cat.belly?'belly':'pet'):cat.state==='wake'&&cat.t<1.2?'yawn':'sit';}
-function catNudge(){return NUDGE.cat[catPose()+'|'+(cat.state==='walk'?'floor':cat.spot)]||[0,0];}
+function catPose(){if(cat.state==='mad')return 'sit';if(cat.state==='chase')return cat.chaseF==='walk'?'walk':'sit';if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return 'sit';if(cat.state==='settle')return 'sit';if(cat.state==='loafwake')return 'loaf';return cat.state==='sleep'?cat.pose:cat.state==='walk'?'walk':cat.state==='pet'?(cat.belly?'belly':'pet'):cat.state==='wake'&&cat.t<1.2?'yawn':'sit';}
+function catNudge(){return NUDGE.cat[catPose()+'|'+(cat.state==='walk'||cat.state==='chase'?'floor':cat.spot)]||[0,0];}
 let catLit=null; // the room's light where the cat is (js/light.js), set by drawCat
-function catImg(f,x,y,w,h){const old=f.old;f=litPic(f,catLit); /* the lit copy doesn't carry .old, so read it first (or the cat walks left backwards in dim light) */if((old&&cat.state==='walk'&&cat.dir<0)||((cat.state==='settle'||cat.state==='loafwake')&&cat.away)||((cat.state==='look'||cat.state==='present')&&cat.faceX!=null&&cat.faceX>cat.x)){ /* turned toward a monster that just grew up: its tail away from it */g.save();g.translate(x+w,y);g.scale(-1,1);g.drawImage(f,0,0,w,h);g.restore();}else g.drawImage(f,x,y,w,h);} // the old cat walks left by mirroring its walk; winding down, it sits facing a little away (mirrored so its back end is toward you)
+function catImg(f,x,y,w,h){const old=f.old;f=litPic(f,catLit); /* the lit copy doesn't carry .old, so read it first (or the cat walks left backwards in dim light) */if((old&&cat.state==='walk'&&cat.dir<0)||(cat.state==='chase'&&cat.chaseFlip)||((cat.state==='settle'||cat.state==='loafwake')&&cat.away)||((cat.state==='look'||cat.state==='present')&&cat.faceX!=null&&cat.faceX>cat.x)){ /* turned toward a monster that just grew up: its tail away from it */g.save();g.translate(x+w,y);g.scale(-1,1);g.drawImage(f,0,0,w,h);g.restore();}else g.drawImage(f,x,y,w,h);} // the old cat walks left by mirroring its walk; winding down, it sits facing a little away (mirrored so its back end is toward you)
 // one part of the frame moved by whole pixels (the rest drawn as is): the region is drawn from the picture shifted by dx,dy, so no gap opens
 function catShifted(b,rx,ry,rw,rh,dx,dy){g.save();g.beginPath();g.rect(b.x-4,b.y-4,b.w+8,b.h+8);g.rect(rx,ry,rw,rh);g.clip('evenodd');catImg(b.f,b.x,b.y,b.w,b.h);g.restore();
  g.save();g.beginPath();g.rect(rx,ry,rw,rh);g.clip();catImg(b.f,b.x+dx,b.y+dy,b.w,b.h);g.restore();}
@@ -2695,6 +2710,7 @@ function walkTouch(){const tr=catTrust(),b=catBox();
  cat.pauseT=1.4;cat.walkPet=true;cat.pets++;patHit(.05);sfx('purr');if(b)burst('heart',b.x+b.w/2,b.y,1);trustGain(.01);} // trusting: stops, turns to you, leans in for one pet, then carries on
 function petCat(x){const tr=catTrust();const b=catBox();cat.touchX=x??cat.x;
  if(cat.state==='walk'){walkTouch();return;}
+ if(cat.state==='chase')return; // busy with the feather
  if(cat.state==='annoyed')return; // already getting up to go
  if(cat.state==='settle'||cat.state==='loafwake'){patHit();cat.pester=(cat.pester||0)+1;huffWalk();return;} // winding down: it gets up and moves farther. It never scolds; it just goes.
  if(cat.state==='fedup'){patHit();catLeave();return;} // you kept going: it has had enough
@@ -6270,15 +6286,45 @@ cv.addEventListener('pointerdown',()=>{if(!cub.item)cubClose();}); // tap away
 addEventListener('resize',()=>setTimeout(cubPlace,50));
 function cubPos(e){const [x,y]=toGame(e);cub.x=x+(rightHand()?-30:30)/S;cub.y=y-46/S;cub.over=catHit(cub.x,cub.y)||catHit(x,y);}
 function cubGrab(s,e){cub.item=s;cubPos(e);cub.t=performance.now();sfx('pop');addEventListener('pointermove',cubMove);addEventListener('pointerup',cubUp);addEventListener('pointercancel',cubUp);}
-function cubMove(e){if(cub.item)cubPos(e);}
+function cubMove(e){if(cub.item){cubPos(e);chaseStart();}}
+/* THE CAT CHASES THE FEATHER (Jackie, Nov 28: "we should make the feather tool play time a little more fun too, like maybe you can like
+   follow the feather as you like drag it around or something, and if it catches it then you know what you tell me"). While the
+   feather wand is in your hand and the cat is willing, the cat comes down to the floor and runs after it wherever you drag
+   it, turning to face it. Bring the feather within reach and the cat pounces, or leaps if it is high, and catches it: a pop,
+   a heart, a little trust, and it holds the catch for a moment before you can tease it again. Hold the feather too high and
+   the cat sits and watches it. After five catches, or when its patience runs low, it is happily worn out and the wand goes
+   back in the cupboard. A shy cat or a cat in a huff does not chase. Its own pictures, swapped whole and moved in whole steps. */
+const CHASE={speed:330,reach:74,high:290,hold:.6,max:5,near:900};
+function chaseOk(){return !!cub.item&&cub.item.id==='wand'&&catTrust()>=TRUST_SHY&&!patLow()&&!cat.huff&&!['annoyed','settle','loafwake','fedup','away','mad','play','pet'].includes(cat.state)&&!st.night;}
+function chaseStart(){if(cat.state==='chase'||!chaseOk()||Math.abs(cub.x-cat.x)>CHASE.near)return;if(cat.state==='sleep'&&catTrust()<TRUST_FOND)return; /* only a cat that is fond of you wakes for it */
+ const woke=cat.state==='sleep';cat.state='chase';cat.t=0;cat.path=null;cat.caught=0;cat.chaseHold=0;cat.chaseF='sit1';cat.chaseFlip=false;cat.spot='floor';cat.y=SURFACE.floor;cat.sc=catSc(DEPTH.floor);cat.x=Math.round(clamp(cat.x,90,W-90));
+ tell(catName()+(woke?' wakes up and':'')+' is after the feather.',{kind:'info',who:'cat'});}
+function chaseEnd(tired){const N=catName();cat.state='wake';cat.t=1.2;cat.chaseHold=0;if(tired){tell(N+' caught the feather '+cat.caught+' times and is happily worn out.',{kind:'info',who:'cat'});if(cub.item){cub.over=false;cubUp();}}}
+function chaseStep(dt){if(!cub.item||cub.item.id!=='wand'){chaseEnd(false);return;}if(cat.chaseHold>0){cat.chaseHold-=dt;return;}
+ const dx=cub.x-cat.x,up=cat.y-cub.y;cat.dir=dx<0?-1:1;
+ if(Math.abs(dx)>CHASE.reach){cat.x=Math.round(clamp(cat.x+Math.sign(dx)*Math.min(Math.abs(dx)-CHASE.reach+4,CHASE.speed*dt),90,W-90));cat.chaseF='walk';cat.chaseFlip=dx<0;return;}
+ if(up>CHASE.high){cat.chaseF='sit1';cat.chaseFlip=false;return;} // too high to reach: it sits and watches
+ cat.caught++;cat.chaseHold=CHASE.hold;const leap=up>150;cat.chaseF=leap?(dx<0?'leap_l':'leap_r'):'pounce';cat.chaseFlip=!leap&&dx<0;sfx('pop');const b=catBox();if(b)burst('heart',b.x+b.w/2,b.y,1);trustGain(.012);patHit(.07);
+ if(cat.caught===1)tell(catName()+' caught the feather!',{kind:'info',who:'cat'});if(typeof bump==='function')bump('catPlays');
+ if(cat.caught>=CHASE.max||patLow())setTimeout(()=>{if(cat.state==='chase')chaseEnd(true);},CHASE.hold*1000);}
+function chaseFrame(){return cat.chaseF==='walk'?CATF['walk'+(Math.floor(T*8)%2+1)]:CATF[cat.chaseF]||CATF.sit1;}
 function cubUp(){removeEventListener('pointermove',cubMove);removeEventListener('pointerup',cubUp);removeEventListener('pointercancel',cubUp);
  const s=cub.item,over=cub.over;cub.item=null;cub.over=false;cub.t=performance.now();if(!s)return;if(over)cubGive(s);else sfx('tick');}
 // the cat is offered a toy
-function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});
- if(['annoyed','settle','loafwake','fedup'].includes(cat.state)||cat.huff){say(N+' is not in the mood for the '+s.name+'.');return;}
+/* A TREAT ALWAYS MAKES IT UP (Jackie, Nov 28: her friend "is trying to play with a cat, but she thinks it's mad at her because it like won't
+   play with anything and it won't let her pet it, so how does she get it back to normal"). Two different cats look like that: a
+   new, shy cat that does not trust you yet, and a cat that has been petted or pestered past its patience. Neither said what
+   to do. Now the tin of treats works on both, whatever mood the cat is in: a shy cat creeps over, eats, and trusts you a
+   good deal more; a cat in a huff forgives you and its patience is full again. And every line that turns you down now says
+   how to put it right. */
+function cubTreat(s){const N=catName(),shy=catTrust()<TRUST_SHY,huffy=!!cat.huff||patLow()||['annoyed','settle','loafwake','fedup'].includes(cat.state)||(cat.pester||0)>0;if(cat.state==='away'||cat.state==='mad')return false;
+ if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patFull();cat.pester=0;cat.huff=0;cat.huffN=0;cat.shyT=0;trustGain(shy?.12:.05);sfx(s.sfx||'pop');setTimeout(()=>sfx('purr'),1800);
+ tell(shy?N+' creeps over and eats a few treats. '+N+' trusts you a little more.':huffy?N+' forgives you and eats a few treats.':N+' eats a few treats.',{kind:'info',who:'cat'});if(typeof bump==='function')bump('catPlays');save();return true;}
+function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});if(s.id==='tin'&&cubTreat(s))return;
+ if(['annoyed','settle','loafwake','fedup'].includes(cat.state)||cat.huff){say(N+' is not in the mood for the '+s.name+'. Give '+N+' a minute alone, or a treat from the tin.');return;}
  if(catTrust()<TRUST_SHY){if(cat.state==='sleep'){say(N+' sleeps on.');return;}
-  if(cat.state!=='walk'){cat.state='look';cat.t=0;cat.lookNap=0;cat.faceX=null;}trustGain(.03);say(N+' watches the '+s.name+' from a safe distance.');return;}
- if(patLow()){say(N+' has had enough play for now.');return;}
+  if(cat.state!=='walk'){cat.state='look';cat.t=0;cat.lookNap=0;cat.faceX=null;}trustGain(.03);say(N+' is still shy and watches the '+s.name+' from a safe distance. Treats from the tin help.');return;}
+ if(patLow()){say(N+' has had enough play for now. A nap or a treat will fix that.');return;}
  const woke=cat.state==='sleep';if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}
  cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patHit(.18);trustGain(.03);sfx(s.sfx||'pop');if(s.id==='tin')setTimeout(()=>sfx('purr'),1800);
  say(woke?N+' wakes up and '+s.say:N+' '+s.say);if(typeof bump==='function')bump('catPlays');save();}
@@ -6578,7 +6624,8 @@ cv.addEventListener('mousemove',e=>{[mx,my]=toGame(e);cv.style.cursor=held.tool?
 cv.addEventListener('mouseleave',()=>{mx=my=-99;});
 function focusPlantAt(x,y,box){if(!(st.others||[]).length)return;const hk=box==='can'?holdK(x,y):1,hit=()=>st.stage>=0&&(box==='can'?pourOver(x,y,hk):box?onPlant(x,y):onPlantPx(x,y));
  let best=-2,by=-1;eachPlant(i=>{if(hit()&&baseY()>by){by=baseY();best=i;}});if(best>=0){swapIn(best);ACT=st.id;}}
-cv.addEventListener('pointerdown',e=>{const [fx0,fy0]=toGame(e);if(st.started)focusPlantAt(fx0,fy0,held.tool==='can'?'can':!!held.tool);if(!st.started||st.stage<0||held.tool)return;const [x,y]=toGame(e);if(onPlantPx(x,y)){drag.down=true;drag.id=st.id;drag.sx=x;drag.sy=y;}});
+let canFresh=0;
+cv.addEventListener('pointerdown',e=>{const [fx0,fy0]=toGame(e);if(st.started)focusPlantAt(fx0,fy0,held.tool==='can'?'can':!!held.tool);if(!st.started||st.stage<0||held.tool)return;const [x,y]=toGame(e);if(!st.night&&!onPlantPx(x,y)&&(inR(x,y,CAN)||inR(x,y,COOLER))&&!document.querySelector('.screen')&&!bubble){canTake(x,y);mx=x;my=y;canFresh=performance.now();return;} /* the cup is in your hand as soon as you touch the cooler, so you can drag straight to a plant */if(onPlantPx(x,y)){drag.down=true;drag.id=st.id;drag.sx=x;drag.sy=y;}});
 cv.addEventListener('pointermove',e=>{const [x,y]=toGame(e);mx=x;my=y;if(drag.down&&!drag.on&&Math.hypot(x-drag.sx,y-drag.sy)>14){drag.on=true;drag.from={perch:st.perch,free:st.free&&{...st.free},seed:(st.place||{}).seed};sfx('soil');closeBubble();}});
 addEventListener('pointerup',e=>{if(!drag.down)return;drag.down=false;if(!drag.on)return;drag.on=false;drag.justDropped=true;
  const gp=stageGroup();
@@ -6619,11 +6666,15 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
   if(inR(x,y,WALL_LAMP)){st.wall=st.wall===false;save();return;}
   if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');save();return;}
   openBubble(x-120,y-90,'Wake up for a new day?'+tsChoices(CHOICES.wake),{y:()=>{closeBubble();wake();},n:closeBubble});return;} // any other tap asks whether to wake up
- const on=held.tool==='can'?(faceAt(x),pourOver(x,y,holdK(x,y))):held.tool?onPlant(x,y):onPlantPx(x,y);
+ if(held.tool==='can'){if(performance.now()-canFresh<700)return; /* the tap that picked it up never pours */
+  faceAt(x);const id=canTarget(x,y);if(id!=null){canPour(id,x,y);return;} /* a tap on a plant, or with the spout over it, pours */
+  if(inR(x,y,CAN)||inR(x,y,COOLER)){held.tool=null;sfx('tick');return;} /* tapped back onto the cooler: put down */
+  tell('Hold the cup over a plant and it pours.',{kind:'teach',key:'canHow'});return;} /* a miss keeps the cup in your hand */
+ const on=held.tool?onPlant(x,y):onPlantPx(x,y);
  if(held.tool&&on){useTool(x,y);return;}
  if(held.tool){held.tool=null;return;}
  if(on){if(growTap())return; /* ready to grow up: it grows now (js/growup.js) */pet();return;}
- if(inR(x,y,CAN)||inR(x,y,COOLER)){held.tool='can';carryFace.dir=0;sfx('blub');return;} // the water cooler: you take the cup, filled, to water with
+ if(inR(x,y,CAN)||inR(x,y,COOLER)){canTake(x,y);canFresh=performance.now();return;} // the water cooler: you take the cup, filled, to water with
  // treats only come from the mini fridge (Jackie, Nov 18; it was the SNACKS cabinet)
  if(inR(x,y,JAR)){openSnacks(x,y);return;}
  if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');return;}
@@ -7037,7 +7088,7 @@ whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame
 const HELP={main:{title:'The study',rows:[
   ['🌱','Your monster','Tap to pet it. Drag it to move it somewhere else.'],
   ['🏷️','A name tag','Tap to open that monster’s journal.'],
-  ['💧','Water cooler','Tap to take a cup of water, then tap a monster to water it.'],
+  ['💧','Water cooler','Drag the cup from the cooler and hold it over a monster. It pours by itself.'],
   ['🧊','Mini fridge','Snacks. Drag one to a monster.'],
   ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Jackie, Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
   ['⭐','Star cupboard','Cat toys, decorations and string lights.'],
@@ -7052,7 +7103,7 @@ const HELP={main:{title:'The study',rows:[
   ['🃏','Moon box','Birth charts, tarot and I Ching readings.'], /* Jackie, Nov 27: "Moon box has birth charts, tarot, and i ching readings" */
   ['🖼️','Picture viewer','Old pictures to look through.'],
   ['🔒','Lockbox','Keep your game safe with a backup.'],
-  ['🐈','The cat','Tap to pet.'],
+  ['🐈','The cat','Tap to pet. Drag the feather wand and it chases. If it walks off, a treat from the tin makes up.'],
   ['✨','Everything else','Bounces, rattles or rustles when you tap it.'],
   ['🚪','Rooms','Go to another room.']]},
  movie:{title:'The movie room',rows:[
