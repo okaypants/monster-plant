@@ -20,10 +20,15 @@ const SFX_OFF=new Set(['tick','page','pop','chime','boing','purr','giggle','hmm'
 const SFX_ALL=['tick','page','letter','paper','pop','chime','boing','purr','giggle','hmm','hum','sigh','pour','blub','slurp','burp','crunch','crinkle','fsss','soil','rumble'];
 // Real recordings Jackie picked (Nov 16), all CC0 from Freesound, trimmed and evened out (see sounds/CREDITS.md).
 // These play instead of the synth sound of the same name. v is how loud each one plays.
-const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},tick:{f:'tap',v:.35},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
+const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},tick:{f:'tap',v:.13,lp:850,rate:.9,ease:.008},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
 const REC_BUF={};
 function recLoad(){for(const [n,r] of Object.entries(REC))fetch('sounds/'+r.f+'.m4a').then(x=>x.ok?x.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{REC_BUF[n]=b;}).catch(()=>{});}
-function recPlay(n){const b=REC_BUF[n];if(!b)return;const s=AC.createBufferSource();s.buffer=b;const g=AC.createGain();g.gain.value=REC[n].v;s.connect(g).connect(AC.destination);s.start();}
+/* THE TAP IS GENTLE (Jackie, Nov 28: "the click that goes off every time you click something is kind of a harsh sound. Maybe we need to
+   chill that out a little bit"). The same recording, played softer: about a third as loud, a touch lower, with its sharp top taken
+   off (lp, a low-pass in Hz) and its first few thousandths of a second eased in (ease) so it has no hard edge. The other
+   recordings play as they did. */
+function recPlay(n){const b=REC_BUF[n];if(!b)return;const r=REC[n],s=AC.createBufferSource();s.buffer=b;if(r.rate)s.playbackRate.value=r.rate;const g=AC.createGain(),t=AC.currentTime;
+ if(r.ease){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(r.v,t+r.ease);}else g.gain.value=r.v;let node=s;if(r.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=r.lp;f.Q.value=.5;node=s.connect(f);}node.connect(g).connect(AC.destination);s.start();}
 function sfx(n,force){if(!AC||!BUS)return;if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
 case'crinkle':for(let i=0;i<5;i++)noise(t+i*rnd(.04,.08),.05,'bandpass',1600,1.2,.025,.01);break;
@@ -41,7 +46,7 @@ case'page':case'paper':noise(t,.22,'bandpass',1100,.7,.045,.04);noise(t+.17,.2,'
 case'chime':[523,659,784,1047].forEach((f,i)=>tone(t+i*.13,.8,'sine',f,0,.05,.015));break;
 case'giggle':[480,560,500,600].forEach((f,i)=>tone(t+i*.1,.1,'triangle',f,0,.03,.01));break;
 case'blub':tone(t,.15,'sine',300,130,.09,.01);tone(t+.18,.15,'sine',270,115,.07,.01);break;
-case'tick':tone(t,.06,'sine',620,480,.025,.008);break; // every tap: a tiny soft knock, not a hiss
+case'tick':tone(t,.07,'sine',440,360,.012,.012);break; // every tap: a tiny soft knock, not a hiss
 case'soil':noise(t,.3,'lowpass',700,.8,.1,.03);break;
 case'pop':tone(t,.12,'sine',440,720,.07,.01);break;
 }}

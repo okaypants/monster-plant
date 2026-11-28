@@ -49,6 +49,11 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "when the cat is going after popcorn it shouldnt' do the eating image bcs it shows a tin of food which is weird".
 - In the movie room the cat now puts its head down over the piece (the bow picture) when it eats one. The eating picture with the tin is kept for the tin of treats only.
 
+### The tap sound is gentler (Nov 28)
+
+- Jackie: "I think the click that goes off every time you click something is kind of a harsh sound. Maybe we need to chill that out a little bit".
+- It is the same recording, played about a third as loud and a touch lower, with its sharp top filtered off and its first instant eased in so it has no hard edge. The other sounds are unchanged.
+
 ### Every book's pages are set cleanly (Nov 27)
 
 - Jackie: "reformat all of the books so they are clean and readable and wonderful".
