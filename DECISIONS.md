@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The greenhouse is one screen and starts with three plants (Nov 28)
+
+- Jackie: "number one a but no close supper zooming", "number four A".
+- The greenhouse is a single screen, like the movie room. Nothing zooms into a close-up; potting, sowing and labelling happen right there in the room.
+- It is built bare first with three plants (resurrection fern, pink sundew, maypop) to get the feel right, and the other nine come after.
+
 ### Measuring games live at the kitchen scale only (Nov 28)
 
 - Jackie: "I don't want like conversion quizzes to go along with like all the other things I do, so maybe there can be like a scale there. Now when you touch the scale, you do like, yeah, a conversion game or something that's like low steaks and chill and fun with colors and stuff and cute things and behaviors and activities".
