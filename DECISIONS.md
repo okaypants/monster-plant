@@ -23,6 +23,11 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - The couch's left arm is drawn over the floor piece, so anything that ever reaches the couch goes behind it.
 - The study needed no change: nothing there covers anything it should not.
 
+### The greenhouse has its own cool, cute look (Nov 28)
+
+- Jackie: "I don't want it overly warm", "I would like its own unique fresh style", "Japanese, but not too yellow and orange, but not too super bright either", "Cute".
+- The greenhouse is drawn fresh, not reworked from the first picture. Its palette is cool and light: celadon, mint, sage, dusty teal, misty blue-grey and cream, with small peach-pink and lilac accents. Woods are pale, metal is pewter or pastel-painted, and there is almost no yellow or orange and no golden glow. Shapes are soft, rounded and a little toy-like, with blue-grey outlines. The floor is grey-green stone tiles instead of red brick.
+
 ### Bags of soil in place of the greenhouse's metal tub (Nov 28)
 
 - Jackie, on the first greenhouse picture: "I love this", "The water bucket is weird", "I would swap the water bucket for maybe bags of soil with one open and slumping with a little soil spilled out".
