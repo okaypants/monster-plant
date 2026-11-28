@@ -11,7 +11,10 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
   - **Weigh the monsters:** a monster or the cat hops on the scale, you guess in silly units ("about 40 eggs"), and the needle settles on the real number. The cat will not sit still.
   - **Matching cards:** flip cards to find equal pairs, such as 3 teaspoons and 1 tablespoon.
 - Both kinds of units are shown side by side: cups, spoons, ounces and pounds next to grams and millilitres. Every measure is real.
-- Jackie: "I wanted to be kind of pedagogically sound where you end up accidentally actually learning how to convert units". The games should really teach the conversions through play, without feeling like lessons. How they do that is still being settled.
+- Jackie: "I wanted to be kind of pedagogically sound where you end up accidentally actually learning how to convert units". The games should really teach the conversions through play, without feeling like lessons.
+- Jackie: "But it's also fun and cute and psychologically satisfy and does not feel like work because there's no such thing as losing".
+- How they teach: hands first and numbers last; one step at a time (teaspoons and tablespoons, then tablespoons and cups, cups and pints, ounces and pounds, grams and kilograms, and last the crossings between the two kinds); the same fact met in every game; guess, then see; everyday things to measure against (a paperclip is about a gram, a stick of butter is half a cup); hints that fade but can always be tapped back; old pairs coming back in the cards days later; and recipe cards that give both kinds of units.
+- How it feels: there is no losing and nothing is marked wrong. A miss tips the scale, overfills the jar or flips a card back, and you carry on. Every pour, scoop and level has its own sound and movement, finishing anything gets a chime and a little celebration, and what you make is kept.
 
 ### The greenhouse is one screen and starts with three plants (Nov 28)
 
