@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### No commercials on the one-minute films channel (Nov 28)
+
+- Jackie: "the one minute films channel doesn't have any commercials because they're too long for that format".
+- Channel 11 plays its films back to back. The other channels still show two old commercials after each programme.
+
 ### A cross cat in the movie room has to be coaxed back (Nov 28)
 
 - Jackie: "He might also be in there if he's mad at you and then you have to do something to coax him back".
