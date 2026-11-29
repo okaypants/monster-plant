@@ -19,7 +19,7 @@ MYST=blocks('mystery_anthology.md')[0];COM=blocks('sitcoms_variety_quiz.md')[0];
 OLD={c['n']:c for c in json.loads(subprocess.run(['git','-C',ROOT,'show','329e425:movieroom/channels.json'],capture_output=True,text=True).stdout)['channels']} # the channels as they were before this lineup, so running this again gives the same result
 # Left out because nobody has watched them yet and their notes say they may hold something the game does not show: cigarette
 # sponsors, recruiting, caricature, whaling or game birds; and one modern show (The VIGA Show, 2009) that is not old television.
-CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whaling|game bird|original 1966 commercials|combat|orientalist|stage-Japanese|losing a baby|asylum|under occupation|Tonto|Geronimo|licence not settled|exoticising|watch first|war-helmet|war talk|painted nudes|2026 upload|missile|destroyer|V-2|check content|fist-fight|trim or skip|too long for an ad',re.I)
+CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whaling|game bird|original 1966 commercials|combat|orientalist|stage-Japanese|losing a baby|asylum|under occupation|Tonto|Geronimo|licence not settled|exoticising|watch first|war-helmet|war talk|painted nudes|2026 upload|missile|destroyer|V-2|check content|fist-fight|trim or skip|too long for an ad|narration tone|religious message|military mentions|wartime|processed|Indigenous|chimp in clothes|may show anatomy',re.I)
 CUT_T=re.compile(r'VIGA|Big Picture|Mikado|Sauvages',re.I) # The Mikado (yellowface) and Rameau's Les Sauvages are left out unwatched
 MUSICKIND=re.compile(r'music|song|band|concert|perform|punk|rock|video clip|live set|gig',re.I)
 def oldculture(i):
@@ -64,12 +64,13 @@ OWN={3:[{'id':'pdburnsallen','f':'S01e01TheKleebobCardGame.mp4','t':'Burns and A
     {'id':'USAF-11087','f':'USAF-11087.mp4','t':'The Takarazuka Revue: ballet','y':'1946','d':1240,'by':'US Air Force film, National Archives; public domain'}],
  6:[{'id':'tales_of_tomorrow_09_the_crystal_egg','f':'tales_of_tomorrow_9_the_crystal_egg.mp4','t':'Tales of Tomorrow: The Crystal Egg','y':'1951','d':1427},
     {'id':'CaptainZ-Ro','f':'Ep23-560520LeonardoDaVinci.mp4','t':'Captain Z-Ro: Leonardo da Vinci','y':'1956','d':1587}]}
+CUR=NEWF('curiosities.md') # the curiosity films (Nov 28); one may run on each channel it suits
 CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(2)+by(KIDS,'kind','TV cartoon')),
- (3,'Comedy','Sitcoms, variety and quiz shows',[i for i in LATE if re.search(r'Lucy|Hillbillies|Bet Your Life|Mama',i['t'])]+[i for i in COM if ok(i)]),
- (4,'Mystery','Detectives and whodunits',[i for i in LATE if 'Sherlock' in i['t']]+by(MYST,'kind','detective')),
- (5,'Spooky','Strange tales and ghost stories',by(MYST,'kind','spooky')),
+ (3,'Rerun TV','Old television: comedy, quiz shows, detectives, strange tales and westerns',[i for i in LATE if re.search(r'Lucy|Hillbillies|Bet Your Life|Mama',i['t'])]+[i for i in COM if ok(i)]+[i for i in LATE if 'Sherlock' in i['t']]+by(MYST,'kind','detective')+by(MYST,'kind','spooky')+[i for i in LATE if 'Cisco' in i['f']]+by(KIDS,'kind','western')),
+ (4,'Yesterday’s Tomorrow','Films about the future, the home and how things are made',old(3)+[i for i in CUR if 'tomorrow' in (i.get('for') or [])]),
+ (5,'Travelogue','Old films of cities, trains and far places',old(7)+[i for i in CUR if 'travel' in (i.get('for') or [])]),
  (6,'Space','Space adventures and the real space age',[i for i in LATE if 'Tomorrow' in i['t']]+by(KIDS,'kind','space')+by(MYST,'kind','sci-fi')+[i for i in by(SCI,'group','science-space') if not SCI_KIDS.search(i['t']) and not SCI_HOW.search(i['t'])]),
- (7,'Westerns','Cowboys and cowgirls of the old West',[i for i in LATE if 'Cisco' in i['f']]+by(KIDS,'kind','western')),
+ (7,'Science Films','Science shown and explained, with experiments, diagrams and machines',[i for i in CUR if 'science' in (i.get('for') or [])]),
  (8,'Kids','Puppets, circuses, magic and Mr. Wizard',[i for i in LATE if 'Robin_Hood' in i['id']]+by(KIDS,'kind','puppets-young')+by(KIDS,'kind','other')+[i for i in SCI if ok(i) and SCI_KIDS.search(i['t'])]),
  (9,'Music','Old music on television: swing, jazz, country and rock and roll',[i for i in MUS if ok(i)]),
  (10,'Nature','Animals, parks, forests and the sea',old(5)+by(SCI,'group','nature')),
@@ -81,6 +82,7 @@ CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(
  (16,'Alt','Punk, art rock, video art and other strange things',[i for i in NEWF('music_videos.md') if i.get('group')=='alt' and oldmusic(i,True)]+[i for i in NEWF('underground_art.md') if oldmusic(i)]),
  (17,'Culture','Great old ballet, opera, music and dance, and sweet old dance films',[i for i in NEWF('music_videos.md') if i.get('group')=='culture']+[i for i in NEWF('culture.md') if oldculture(i)]+[i for i in NEWF('culture_extras.md') if i.get('group') in ('short','newsreel')]),
  (18,'Food','Cooking, baking, markets and food from everywhere',NEWF('food.md')),
+ (19,'Odd Films','Strange and wonderful films that fit nowhere else',[i for i in CUR if 'odd' in (i.get('for') or [])]),
  (13,'One-Minute Films','The very first films, a minute or less each',old(11)),
  (0,'Commercials','Old advertisements, shown between the programmes',old(0)),
  (-17,'Culture ads','Old ads for records, pianos and the like, shown between programmes on Culture only',[i for i in NEWF('culture_extras.md') if i.get('group')=='ad'])]
@@ -105,9 +107,13 @@ def h264(i):
 # channels", "just pepper around the ones that kind of could apply to anything cause they're just general ads", "target those ads to
 # channels the way real advertising people"). A newsreel joins the programmes of each channel it suits; an ad is shown on the
 # channels it is aimed at, and a general ad anywhere.
+ADS0=NEWF('ads.md')
 NEWS=NEWF('newsreels.md')+NEWF('shorts.md') # fun shorts for every channel too (Jackie, Nov 28: "fun shorts for every single channel and ensuring that they're either related to them or, you know, fun or appropriate at least")
+# Comedy, Mystery, Spooky and Westerns became Rerun TV (3) on Nov 28; shorts, newsreels and ads aimed at them go there
+FOLD={4:3,5:3,7:3}
+for i in NEWS+ADS0:i['for']=sorted({FOLD.get(n,n) for n in (i.get('for') or [])},key=str)
 CH=[(n,name,about,items+[i for i in NEWS if n in (i.get('for') or [])]) for n,name,about,items in CH]
-ADS=NEWF('ads.md')
+ADS=ADS0
 def adtag():
     """the channels each of the old ads already in use is aimed at, from the second list in ads.md"""
     if not os.path.exists(os.path.join(TV,'ads.md')):return {}
@@ -120,7 +126,7 @@ seen=set();out=[]
 for n,name,about,items in CH:
     L=[]
     for i in OWN.get(n,[])+items:
-        k=url(i);extra=any(i is x for x in NEWS) # a short or a newsreel may run on every channel it suits
+        k=url(i);extra=any(i is x for x in NEWS+CUR) # a short or a newsreel may run on every channel it suits
         if (k in seen and not extra) or any(url(x)==k for x in L):continue
         if not extra:seen.add(k)
         L.append(i)
@@ -149,7 +155,7 @@ T=adtag();base=[c for c in J['channels'] if c['n']==0][0]['list'] if any(c['n']=
 def aim(e):
     """the channels an ad is for: its tag in ads.md, looked up by its address or Archive identifier"""
     for k in (e.get('src'),e.get('id'),'https://archive.org/download/'+str(e.get('id'))+'/'+str(e.get('f'))):
-        if k in T:return T[k]
+        if k in T:return [FOLD.get(n,n) for n in T[k]]
     return ['general']
 pool=[(e,aim(e)) for e in base]
 for i in ADS:

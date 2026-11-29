@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Old TV goes on one channel, and the curiosity channels come back (Nov 28)
+
+- Jackie: "I feel like it's all old TV shows and movies now, and not as fun as it was before. I feel like it was just like getting enraptured by the channels before, and now it just feels like [MeTV] or [Nick at Nite]". She took all three suggestions: fold the old TV together ("folding them all back into one channel is fine"), bring back the curiosity channels, and lean every channel toward short strange pieces. Its name: she does not want The Late Show ("I hate the late show": it sounds like a talk show) and chose "rerun TV".
+- 3 Rerun TV holds every old episode that was on Comedy, Mystery, Spooky and Westerns, with their shorts, newsreels and ads.
+- 4 Yesterday's Tomorrow (129 films) and 5 Travelogue (108) are back, with their old films and many more ephemeral films that are not in the library. New: 7 Science Films (53) and 19 Odd Films (68). A curiosity film may run on each of these channels it suits. Left out unwatched: 1940s goodwill films whose narration about Latin America may talk down, science films that may end with a sermon, and films noted for wartime or military talk.
+- When a channel picks what comes next, a piece of fifteen minutes or less is twice as likely as a long episode.
+
 ### A channel starts what it finds from the beginning (Nov 28)
 
 - Jackie: "Actually, starting in the middle of programs causes a lag, so let's not do that".
