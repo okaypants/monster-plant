@@ -5778,7 +5778,7 @@ function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};
     middle of something", then "It's OK if [it] lands in the middle of an ad. It's just that I think you might have to reduce the
     frequency of ads if it's constantly landing on them"). A break of one or two commercials comes after about eight minutes of
     programmes, not after every one. Tuning in finds a commercial about one time in eight, as often as one is on; otherwise a
-    programme, a longer one likelier, as on a real channel. Either way it starts from its beginning: joining part-way through made the
+    programme, a short one likelier. Either way it starts from its beginning: joining part-way through made the
     picture wait while the file was fetched from the middle (Jackie, Nov 28: "starting in the middle of programs causes a lag, so let's
     not do that"). Going back to a channel you just left still finds the same thing further along, as she asked on Nov 27. */
  const L=ch.list,shows=L.filter(x=>!x.ad),ads=L.filter(x=>x.ad),last=ch.on&&ch.on.it,BREAK=480;
@@ -5786,7 +5786,7 @@ function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};
  let it,off=0;
  if(fromStart&&ads.length&&last&&(last.ad?(ch.brk||0)<(ch.brkN||1):(ch.prog||0)>=BREAK)){if(!last.ad){ch.brk=0;ch.brkN=1+(Math.random()<.5?1:0);ch.prog=0;}it=any(fresh(ads),()=>1);ch.brk=(ch.brk||0)+1;}
  else if(!fromStart&&ads.length&&Math.random()<.125){it=any(ads,()=>1);ch.brk=1;ch.brkN=1;ch.prog=0;}
- else{it=any(fresh(shows.length?shows:L),x=>Math.max(30,x.d||0));ch.prog=(fromStart?ch.prog||0:Math.random()*BREAK)+(it.d||0);}
+ else{it=any(fresh(shows.length?shows:L),x=>(x.d||0)<=900?2:1); /* short pieces come up twice as often as long episodes, so flipping keeps finding something strange (Jackie, Nov 28: "it was just like getting enraptured by the channels before, and now it just feels like [MeTV] or [Nick at Nite]") */ch.prog=(fromStart?ch.prog||0:Math.random()*BREAK)+(it.d||0);}
  ch.on={it,t0:now-off};return {it,off};}
 function mvTune(ch,fromStart){if(!mvEl||!ch)return;mvTicketOff();if(mvChan&&mvChan!==ch)mvChanLeave();if(mvChan!==ch||!ch.since)ch.since=Date.now()/1000;ch.leftAt=0;mvChan=ch;const a=mvChanPick(ch,fromStart),f=mvChanFilm(ch,a.it);mvSeekTo=a.off;mvRemShow();mvGuideClose();if(!fromStart)sfx('tick'); /* no click when one thing follows another on a channel, only when you change it yourself (Jackie, Nov 27: "no click between segments in channels") */
  if(mvState==='open'&&!mvInter){mvFilm=f;mvEl.dataset.paused='';mvMode='film';mvStart();mvBanner(ch,ch.live?ch.about:a.it.t);mvNote('');}
