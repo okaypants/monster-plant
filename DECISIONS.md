@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Journal names have no emoji, and the cat's rating says what it is (Dec 2)
+
+- Jackie: "in the journal, they don't need emojis next to their names and the rating under the cat should be more clear idk that it is".
+- Names in the journal are the name alone, with no sign in front.
+- Under the cat's picture there is now a line saying how much the cat trusts you, four paws with the unearned ones faint, and the level in words (Still shy, Lets you pet, Fond of you, Adores you). The hand is gone.
+
 ### The journal's section labels are words alone (Dec 2)
 
 - Jackie: "Likes and Quirks don't need emojis next to them bexause they have text".

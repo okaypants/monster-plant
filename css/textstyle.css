@@ -156,5 +156,7 @@
 .tsemo::before{content:attr(data-e)}
 .journal .tsname img.tssym{display:none}
 .journal .tsname .tsemo{font-size:.8em;margin-right:.18em}
+/* names in the journal are the name alone, with no sign in front (Jackie, Dec 2: "in the journal, they don't need emojis next to their names") */
+.journal .jname .tsemo,.journal .jname .tssym{display:none}
 .journal .jlab .tslabicon.tsemo{width:auto;height:auto;font-size:1.05em}
 .journal .jrib .tssym.tsemo{width:auto;height:auto;font-size:22px;margin:0}
