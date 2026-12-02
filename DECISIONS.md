@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Song & Dance is renamed On Set and Stage (Dec 2)
+
+- Jackie: "Maybe call song and dance On set and stage".
+- The channel that was Culture, then Song & Dance, is now On Set and Stage. Its place on the dial and its programmes are unchanged.
+
 ### The three trilogy books are one group, Fantasy trilogy trivia (Dec 2)
 
 - Jackie: "combine the three tolkien books in the movie room bokoshelf into one category that doesn't say red noe blue one etc and bare just under "fantasy trilogy trivia"".
