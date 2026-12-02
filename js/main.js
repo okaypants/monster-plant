@@ -14,7 +14,14 @@ function update(dt){const sp=gameSpeed();T+=dt;catUpdate(PAUSED?0:dt);
 let lastWall=Date.now();
 function awayInTab(){const w=Date.now(),gap=(w-lastWall)/1000;lastWall=w;if(gap<60||!st.started||plantCount()===0)return;
  const said=catchUp(gap);said.forEach((x,i)=>tell((i===0?'While you were away: ':'')+x,{kind:'important',key:'tabaway'+i}));if(said.length)save();}
-function loop(now){try{awayInTab();}catch(e){showErr('away: '+e.message);}const dt=Math.min(.1,(now-last)/1000);last=now;try{update(dt);}catch(e){showErr('update: '+e.message);}try{draw();}catch(e){showErr('draw: '+e.message);}requestAnimationFrame(loop);}
+/* THIRTY FRAMES A SECOND, AND NO DRAWING UNDER A COVER (Jackie, Dec 2, after the phone review: "A, B and D"). The room was repainted
+   at the screen's own rate, 60 to 120 times a second, though its pictures change a few times a second; and it was repainted while
+   the movie room or the sampler covered every bit of it. The loop now takes at most 30 frames a second, and while one of those
+   screens is open the room is still updated but not painted. */
+const FRAME_MS=1000/30;
+function roomCovered(){return (typeof movieRoomOpen==='function'&&movieRoomOpen())||(typeof samplerOpen==='function'&&samplerOpen());}
+function loop(now){requestAnimationFrame(loop);if(now-last<FRAME_MS-2)return; // a frame that comes too soon is passed over (2 ms of slack, so a 60 Hz screen gives every other frame)
+ try{awayInTab();}catch(e){showErr('away: '+e.message);}const dt=Math.min(.1,(now-last)/1000);last=now;try{update(dt);}catch(e){showErr('update: '+e.message);}if(!roomCovered())try{draw();}catch(e){showErr('draw: '+e.message);}}
 // the game starts once every picture is in (the loading screen covers the room until then; core.js). The first frame is drawn before the screen next shows, so the room is complete the moment it appears.
 // ask for every weight of the lettering right away, not on first use, so pages are laid out with the real letters (the journal re-lays itself if one arrives late)
 if(document.fonts&&document.fonts.load)[500,600,700,800].forEach(w=>document.fonts.load(w+' 16px Nunito').catch(()=>{}));
