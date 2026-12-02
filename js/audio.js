@@ -53,14 +53,15 @@ const BOOP={f0:370,f1:294,dur:.18,peak:.06,rise:.024};let boopAt=0;
 function boop(){const t=AC.currentTime+.005;if(t-boopAt<CHILL.gap)return;boopAt=t;const pv=chillVary(CHILL.pitchVary),lv=chillVary(CHILL.levelVary);const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0*pv,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1*pv,t+BOOP.dur);
  lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak*lv,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
  o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+BOOP.dur+.05);}
-/* THE SOUND RESTS WHEN NOTHING IS PLAYING. A running sound system keeps the phone's speaker circuit awake even in silence, which costs battery all
-   the while the game is open. Four seconds after the last sound it is put to sleep, and the next sound wakes it. The radio plays through it too,
-   so it never rests while the radio is on. */
-const AC_REST_MS=4000;let acRestT=0;
+/* THE SOUND RESTS ONLY WHILE THE GAME IS HIDDEN. For an hour on Dec 2 it also rested four seconds after the last sound and was woken by
+   the next one. A phone only lets a sound system be woken from inside a tap, and most of the game's sounds come from timers, so once it had
+   rested it stayed silent (Jackie, Dec 2: "I noticed there are no sounds at all in-game anymore. Is that on purpose?"). Now it sleeps when
+   the game is hidden, to save battery there, and wakes when the game is back and on every tap or key. */
 function acBusy(){return typeof radio!=='undefined'&&radio.on;}
 function acRest(){if(AC&&AC.state==='running'&&!acBusy())try{AC.suspend();}catch(e){}}
-function acWake(){if(!AC)return;if(AC.state==='suspended'&&!document.hidden)try{AC.resume();}catch(e){}clearTimeout(acRestT);acRestT=setTimeout(acRest,AC_REST_MS);}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)acRest();});
+function acWake(){if(!AC)return;if(AC.state!=='running'&&AC.state!=='closed'&&!document.hidden)try{AC.resume();}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)acRest();else acWake();});
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,acWake,{capture:true,passive:true}));
 function sfx(n,force){if(!AC||!BUS)return;acWake();if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
 case'crinkle':for(let i=0;i<5;i++)noise(t+i*rnd(.04,.08),.05,'bandpass',1600,1.2,.025,.01);break;

@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The sounds are back: the sound system no longer rests after four quiet seconds (Dec 2)
+
+- Jackie: "I noticed there are no sounds at all in-game anymore. Is that on purpose?"
+- Not on purpose. A battery change earlier the same day put the sound system to sleep four seconds after the last sound and woke it on the next one. A phone only allows that waking from inside a tap, and most sounds come from timers, so the game went silent.
+- The sound system now sleeps only while the game is hidden, and wakes when the game is back and on every tap or key. The battery saving while the game is open and quiet is given up.
+
 ### The Crates introduction is rewritten (Dec 2)
 
 - Jackie: "Rewrite the crates description: The crates is a functional sampler that uses records and sounds in the public domain, such as 78s from the early 1900s. Use the search function and keywords to browse files. Hold a pad while it plays to keep that snippet on a pad then edit and crop. Once you've built a couple samples, tap the pads to build a beat and song. A completed song can be sent to the radio on the desk where it may come on now and then. Something like that".
