@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Three fixes from the phone review: fewer saves, fewer frames, and a warning when a save fails (Dec 2)
+
+- Jackie asked for a review of "the entire game for its resource consumption and potential affect on a users smartphone", "especially with longterm feature use". The report is reports/Phone resource review.md. Of its twelve fixes she chose "A, B and D" first.
+- A: the whole save was written twice a second. It is now written every 15 seconds, whenever something changes as before, and when the game is hidden or closed. The closing save is skipped if the save on the phone is not the one this page last wrote, so a backup just put back or a fresh start is not overwritten.
+- B: the room is drawn at most 30 times a second, and not at all while the movie room or the sampler covers it.
+- D: when the phone will not take a save, the game says so once each visit and points to Keep it safe.
+
 ### Each tarot spread is cut the way it would be at a table (Dec 2)
 
 - Jackie: "I think the deck tapping for single card and celtic etc shoud all represent how you would cut the deck for each irl".

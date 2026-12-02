@@ -31,7 +31,7 @@ let TESTING=false;const TEST_KEY='mp-test';
 /* A SAVE THAT FAILS SAYS SO (Jackie, Dec 2, after the phone review: "A, B and D"). When the phone would not take the save (its
    storage is full, or the browser is in a private window) the game played on and said nothing, and the progress was gone on the
    next visit. It now says so once each visit, and points to the backup page. */
-let saveFailed=false;
-function save(){st.lastSeen=Date.now();try{localStorage.setItem(TESTING?TEST_KEY:KEY,JSON.stringify(st));}catch(e){if(!TESTING&&!saveFailed){saveFailed=true;try{tell('This phone would not save the game just now, so progress may be lost when the game closes. The last page of the journal, Keep it safe, can save a backup file.',{kind:'important',key:'savefail'});}catch(e2){}}}if(!TESTING&&typeof ksMaybeCopy==='function')ksMaybeCopy();} // copies on the phone: js/keepsafe.js
+let saveFailed=false,saveLast=null; // saveLast: the words of the last save this page wrote, so it can tell when something else has written since (js/main.js)
+function save(){st.lastSeen=Date.now();try{const j=JSON.stringify(st);localStorage.setItem(TESTING?TEST_KEY:KEY,j);saveLast=j;}catch(e){if(!TESTING&&!saveFailed){saveFailed=true;try{tell('This phone would not save the game just now, so progress may be lost when the game closes. The last page of the journal, Keep it safe, can save a backup file.',{kind:'important',key:'savefail'});}catch(e2){}}}if(!TESTING&&typeof ksMaybeCopy==='function')ksMaybeCopy();} // copies on the phone: js/keepsafe.js
 function withPlant(id,f){if(st.id===id)return f();const i=(st.others||[]).findIndex(q=>q.id===id);if(i<0)return;swapIn(i);try{f();}finally{swapIn(i);}}
 const LOADED_LAST_SEEN=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}').lastSeen||0;}catch(e){return 0;}})();

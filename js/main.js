@@ -31,5 +31,6 @@ whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame
     timer now writes every 15 seconds, and the game also saves when it is hidden or closed, which is when a phone is about to
     put it away. */
  let saveN=0;setInterval(()=>{if(st.started&&++saveN>=30){saveN=0;save();}if(dbgOpen)dbgSync();},500);
- const saveOnLeave=()=>{if(st.started)save();};document.addEventListener('visibilitychange',()=>{if(document.hidden)saveOnLeave();});addEventListener('pagehide',saveOnLeave);
+ const saveOnLeave=()=>{let same=false;try{same=saveLast!==null&&localStorage.getItem(TESTING?TEST_KEY:KEY)===saveLast;}catch(e){}if(st.started&&same)save();}; // not when the save on the phone is no longer the one this page wrote (a backup was just put back, or the game was started over): that one must stand
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveOnLeave();});addEventListener('pagehide',saveOnLeave);
  startFlow();});
