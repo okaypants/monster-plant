@@ -3266,7 +3266,7 @@ function bornLine(){return temperament().replace('It seems ','Born ').replace(/\
 
 /* ---------- the book ---------- */
 function jdiv(cls,kids=[],txt){const e=document.createElement('div');e.className=cls;if(txt!=null)e.textContent=txt;for(const k of kids)if(k)e.appendChild(k);return e;}
-const LAB_ICON={Likes:'like' /* a thumbs-up: it was a sun, which read as the plant's light and sat beside the real light sign (Jackie, Dec 2: "The Sun Next to likes is confusing.") */,Friends:'heart',Quirks:'quirk'}; // small rust pixel icons over these sections
+const LAB_ICON={}; // the section labels are words alone: Likes, Friends and Quirks had small signs beside them, which the words did not need (Jackie, Dec 2: "Likes and Quirks don't need emojis next to them bexause they have text")
 function jlabel(t){const l=jdiv('jlab',[],null);if(LAB_ICON[t])l.appendChild(tsEmo(LAB_ICON[t],'tslabicon tsemo'));l.appendChild(document.createTextNode(t));return l;}
 function fitBook(){if(!jEl)return;const noRib=jEl.classList.contains('archive'),r=wrap.getBoundingClientRect(),k=Math.min(r.width*.96/JB.w,r.height*.95/(JB.h+(noRib?0:JB.rib))),dy=noRib?-Math.round(JB.rib/2*k):0; // the Files have no ribbons: their room goes to the pages
  jEl.bookK=k;const bk=jEl.querySelector('.jbook');bk.style.setProperty('--jk',k);bk.style.transform=`translate(-50%,calc(-50% + ${dy}px)) scale(${k})`;} // --jk keeps small print at 14px or more on screen (css/textstyle.css)
