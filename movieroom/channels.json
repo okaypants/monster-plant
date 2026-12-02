@@ -12657,1663 +12657,6 @@
    ]
   },
   {
-   "n": 9,
-   "name": "Music",
-   "about": "Whole music shows: variety, big bands, jazz, country and concerts",
-   "list": [
-    {
-     "id": "SteveAllenPlymouthIntro",
-     "f": "Steve Allen Plymouth_KidShow.mp4",
-     "t": "Clips from The Steve Allen Show",
-     "y": "1960",
-     "d": 72,
-     "by": "Steve Allen, Tony Bennett, Erroll Garner and others"
-    },
-    {
-     "id": "Promo_Hootenanny_ABC-TV_1963_Saturday_Night",
-     "f": "Promo_Hootenanny_ABC-TV_1963_Saturday_Night_512kb.mp4",
-     "t": "Hootenanny promo (ABC)",
-     "y": "1963",
-     "d": 60,
-     "by": "Hootenanny cast"
-    },
-    {
-     "id": "SpikeJonesInPersonTrailerliveShow",
-     "f": "Trailer-SpikeJonesInPerson_512kb.mp4",
-     "t": "Spike Jones In Person (theatre trailer)",
-     "y": "1950s",
-     "d": 71,
-     "by": "Spike Jones and His City Slickers"
-    },
-    {
-     "id": "gov.archives.arc.49773",
-     "f": "gov.archives.arc.49773_512kb.mp4",
-     "t": "Dance Americana",
-     "y": "1956",
-     "d": 1432,
-     "by": "dancers (after Rod Alexander's Dance Jubilee)"
-    },
-    {
-     "id": "FrankSinatra1951",
-     "f": "FrankSinatra1951.ia.mp4",
-     "t": "The Frank Sinatra Show, May 5 1951",
-     "y": "1951",
-     "d": 2643,
-     "by": "Frank Sinatra, June Hutton, Dagmar"
-    },
-    {
-     "id": "Musical-varietySeriestheTonyMartinShow1954higherQuality",
-     "f": "TonyMartinShow1954.mp4",
-     "t": "The Tony Martin Show",
-     "y": "1954",
-     "d": 869,
-     "by": "Tony Martin"
-    },
-    {
-     "id": "Party1950s",
-     "f": "ArthurMurrayPartyJohnnieRay.mp4",
-     "t": "The Arthur Murray Party, Feb 15 1954",
-     "y": "1954",
-     "d": 875,
-     "by": "Arthur and Kathryn Murray, Johnnie Ray"
-    },
-    {
-     "id": "Freedy_Martin",
-     "f": "Freddy_Martin.ia.mp4",
-     "t": "The Freddy Martin Show",
-     "y": "1951",
-     "d": 1393,
-     "by": "Freddy Martin Orchestra, Merv Griffin"
-    },
-    {
-     "id": "CokeTime_Mrs-Brady",
-     "f": "CokeTime-MrsBrady.ia.mp4",
-     "t": "Coke Time, Nov 5 1954",
-     "y": "1954",
-     "d": 872,
-     "by": "Eddie Fisher, Florence Henderson"
-    },
-    {
-     "id": "CokeTime1953",
-     "f": "CokeTime1953Upgraded_512kb.mp4",
-     "t": "Coke Time (1953)",
-     "y": "1953",
-     "d": 863,
-     "by": "Eddie Fisher, Diahann Carroll"
-    },
-    {
-     "id": "PerryComokraftMusicHall1959",
-     "f": "PerryComo-kraftMusicaHall-january171959_512kb.mp4",
-     "t": "Kraft Music Hall, Jan 17 1959",
-     "y": "1959",
-     "d": 3409,
-     "by": "Perry Como, Rosemary Clooney, Nat King Cole"
-    },
-    {
-     "id": "EpisodeOfTheDinahShoreShowFrom1956",
-     "f": "DinahShore1956.mp4",
-     "t": "The Dinah Shore Show (1956)",
-     "y": "1956",
-     "d": 861,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "GE_Presents_The_Bing_Crosby_Show_-_Debut",
-     "f": "GE_Presents_The_Bing_Crosby_Show_-_Debut_512kb.mp4",
-     "t": "The Bing Crosby Show (GE), debut",
-     "y": "1950s",
-     "d": 1581,
-     "by": "Bing Crosby"
-    },
-    {
-     "id": "Lbines-RetroVisionTheaterPresentsArtFordJazzParty669",
-     "f": "Lbines-RetroVisionTheaterPresentsArtFordJazzParty669_512kb.mp4",
-     "t": "Art Ford's Jazz Party",
-     "y": "1958",
-     "d": 3018,
-     "by": "Art Ford and jazz guests"
-    },
-    {
-     "id": "TheEdselShow1957",
-     "f": "EdselShow.ia.mp4",
-     "t": "The Edsel Show",
-     "y": "1957",
-     "d": 3568,
-     "by": "Bing Crosby, Frank Sinatra, Louis Armstrong, Rosemary Clooney"
-    },
-    {
-     "id": "toast-of-the-town-s-02-e-21-divx",
-     "f": "Toast Of The Town S02E21 divx.mp4",
-     "t": "Toast of the Town, Feb 5 1950",
-     "y": "1950",
-     "d": 3564,
-     "by": "Ed Sullivan, Teresa Brewer, Rosita Serrano"
-    },
-    {
-     "id": "colgate-s-3-e-31-teresa-brewer-divx",
-     "f": "Colgate S3E31 (Teresa Brewer) divx.mp4",
-     "t": "Colgate Comedy Hour, Apr 26 1953",
-     "y": "1953",
-     "d": 3101,
-     "by": "Abbott and Costello, Teresa Brewer, Hoagy Carmichael"
-    },
-    {
-     "id": "george-jessel-show-zeckendorf-teresa-brewer",
-     "f": "George Jessel Show (Zeckendorf, Teresa Brewer) divx.mp4",
-     "t": "The George Jessel Show, Oct 18 1953",
-     "y": "1953",
-     "d": 1211,
-     "by": "George Jessel, Teresa Brewer"
-    },
-    {
-     "id": "perrycomomarch311960divx",
-     "f": "Perry Como March 31 1960 divx+ac3.mp4",
-     "t": "Perry Como's Kraft Music Hall, Mar 31 1960",
-     "y": "1960",
-     "d": 3558,
-     "by": "Perry Como, Jane Morgan, The Four Lads"
-    },
-    {
-     "id": "perry-como-october-5-1960",
-     "f": "Perry Como -October 5 1960 (Fabian) divx+ac3.mp4",
-     "t": "Perry Como Show, Oct 5 1960",
-     "y": "1960",
-     "d": 3558,
-     "by": "Perry Como, Frankie Avalon, Fabian, Ethel Merman"
-    },
-    {
-     "id": "chanceofalifetime_202004",
-     "f": "Chance of a Lifetime.mp4",
-     "t": "Chance of a Lifetime (talent show)",
-     "y": "1956",
-     "d": 1769,
-     "by": "Dennis James and contestants"
-    },
-    {
-     "id": "OZZIE_AND_HARRIET_ep_Ricky_The_Drummer",
-     "f": "OZZIE_AND_HARRIET_ep_Ricky_The_Drummer_512kb.mp4",
-     "t": "Ozzie and Harriet: Ricky the Drummer",
-     "y": "1950s",
-     "d": 1487,
-     "by": "Ricky Nelson"
-    },
-    {
-     "id": "GoodyearFrolics",
-     "f": "GoodyearFrolics.mp4",
-     "t": "The Goodyear Frolics",
-     "y": "1950s",
-     "d": 868,
-     "by": "country variety cast"
-    },
-    {
-     "id": "GreatNew1952",
-     "f": "GreatNew1952_512kb.mp4",
-     "t": "A Great New Star",
-     "y": "1952",
-     "d": 736,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "JuniorPr1946",
-     "f": "JuniorPr1946_512kb.mp4",
-     "t": "Junior Prom",
-     "y": "1946",
-     "d": 1276,
-     "by": "teen cast"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Boris%20Karloff.mp4",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowBorisKarloff/The%20Rosemary%20Clooney%20Show%20-%20Boris%20Karloff.mp4",
-     "t": "The Rosemary Clooney Show: Boris Karloff as guest",
-     "y": "1957",
-     "d": 1762,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Boris Karloff"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Judy%20Canova.mp4",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowJudyCanova/The%20Rosemary%20Clooney%20Show%20-%20Judy%20Canova.mp4",
-     "t": "The Rosemary Clooney Show: Judy Canova as guest",
-     "y": "1956",
-     "d": 1532,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Judy Canova"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Buster%20Keaton.mp4",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowBusterKeaton/The%20Rosemary%20Clooney%20Show%20-%20Buster%20Keaton.mp4",
-     "t": "The Rosemary Clooney Show: Buster Keaton as guest",
-     "y": "1956",
-     "d": 1547,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Buster Keaton, Gail Stone"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Tony%20Curtis.mp4",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowTonyCurtis/The%20Rosemary%20Clooney%20Show%20-%20Tony%20Curtis.mp4",
-     "t": "The Rosemary Clooney Show: Tony Curtis as guest",
-     "y": "1956",
-     "d": 1556,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Tony Curtis"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Johnny%20Mercer.mp4",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowJohnnyMercer/The%20Rosemary%20Clooney%20Show%20-%20Johnny%20Mercer.mp4",
-     "t": "The Rosemary Clooney Show: Johnny Mercer as guest",
-     "y": "1956",
-     "d": 1555,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Johnny Mercer"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Tennessee%20Ernie%20Fo",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowTennesseeErnieFord/The%20Rosemary%20Clooney%20Show%20-%20Tennessee%20Ernie%20Ford.mp4",
-     "t": "The Rosemary Clooney Show: Tennessee Ernie Ford as guest",
-     "y": "1956",
-     "d": 1542,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Tennessee Ernie Ford"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Dorothy%20Malone%20%26",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowDorothyMaloneBobbyTroup/The%20Rosemary%20Clooney%20Show%20-%20Dorothy%20Malone%20%26%20Bobby%20Troup.mp4",
-     "t": "The Rosemary Clooney Show: Bobby Troup as guest",
-     "y": "1956",
-     "d": 1436,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, Bobby Troup, Dorothy Malone, The Hi-Lo's"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Guy%20Mitchell.mp4",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowGuyMitchell/The%20Rosemary%20Clooney%20Show%20-%20Guy%20Mitchell.mp4",
-     "t": "The Rosemary Clooney Show: Guy Mitchell as guest",
-     "y": "1956",
-     "d": 1528,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Guy Mitchell"
-    },
-    {
-     "id": "tv:RosemaryClooneyShow.mp4",
-     "src": "https://archive.org/download/RosemaryClooneyShow/RosemaryClooneyShow.mp4",
-     "t": "The Rosemary Clooney Show: Matt Dennis as guest",
-     "y": "1956",
-     "d": 1529,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Matt Dennis, Frances Bergen"
-    },
-    {
-     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Cesar%20Romero.mp4",
-     "src": "https://archive.org/download/TheRosemaryClooneyShowCesarRomero/The%20Rosemary%20Clooney%20Show%20-%20Cesar%20Romero.mp4",
-     "t": "The Rosemary Clooney Show: Cesar Romero as guest",
-     "y": "1956",
-     "d": 1549,
-     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Cesar Romero"
-    },
-    {
-     "id": "tv:Lux_show_starring_RC_04_03_1958.ia.mp4",
-     "src": "https://archive.org/download/TheLuxShowStarringRosemaryClooney1958/Lux_show_starring_RC_04_03_1958.ia.mp4",
-     "t": "The Lux Show Starring Rosemary Clooney, Apr 3 1958",
-     "y": "1958",
-     "d": 1776,
-     "by": "Rosemary Clooney, John Raitt"
-    },
-    {
-     "id": "tv:The%20Patti%20Page%20Show.mp4",
-     "src": "https://archive.org/download/ThePattiPageShow_201501/The%20Patti%20Page%20Show.mp4",
-     "t": "The Patti Page Show (half-hour edition, 1)",
-     "y": "1955",
-     "d": 1576,
-     "by": "Patti Page, Jack Rael Orchestra"
-    },
-    {
-     "id": "tv:The%20Patti%20Page%20Show%2C%202.mp4",
-     "src": "https://archive.org/download/ThePattiPageShow2/The%20Patti%20Page%20Show%2C%202.mp4",
-     "t": "The Patti Page Show (half-hour edition, 2)",
-     "y": "1955",
-     "d": 1557,
-     "by": "Patti Page, Jack Rael Orchestra"
-    },
-    {
-     "id": "tv:Patti%20Page%20Show%2C%203.mp4",
-     "src": "https://archive.org/download/PattiPageShow3/Patti%20Page%20Show%2C%203.mp4",
-     "t": "The Patti Page Show (half-hour edition, 3)",
-     "y": "1955",
-     "d": 1522,
-     "by": "Patti Page, Jack Rael Orchestra"
-    },
-    {
-     "id": "tv:patti4.mp4",
-     "src": "https://archive.org/download/patti4/patti4.mp4",
-     "t": "The Patti Page Show (half-hour edition, 4)",
-     "y": "1955",
-     "d": 1558,
-     "by": "Patti Page, Jack Rael Orchestra"
-    },
-    {
-     "id": "tv:Music%20Hall.mp4",
-     "src": "https://archive.org/download/MusicHall/Music%20Hall.mp4",
-     "t": "The Music Hall: William Tabbert as guest",
-     "y": "1952",
-     "d": 711,
-     "by": "Patti Page, William Tabbert"
-    },
-    {
-     "id": "tv:pattipage12november1958.mp4",
-     "src": "https://archive.org/download/PattiPage12November1958/pattipage12november1958.mp4",
-     "t": "The Patti Page Oldsmobile Show, Nov 12 1958",
-     "y": "1958",
-     "d": 1756,
-     "by": "Patti Page, Les Paul and Mary Ford, The Four Lads"
-    },
-    {
-     "id": "tv:pattipage15October1958.mp4",
-     "src": "https://archive.org/download/PattiPage15October1958/pattipage15October1958.mp4",
-     "t": "The Patti Page Oldsmobile Show, Oct 15 1958",
-     "y": "1958",
-     "d": 1635,
-     "by": "Patti Page, Steve Lawrence"
-    },
-    {
-     "id": "tv:ThePattiPageShow-23June1956.mp4",
-     "src": "https://archive.org/download/thePattiPageShow-23June1956/ThePattiPageShow-23June1956.mp4",
-     "t": "The Patti Page Show, Jun 23 1956",
-     "y": "1956",
-     "d": 3423,
-     "by": "Patti Page, Guy Mitchell, Bob Hope, Joe Maize and His Cordsmen"
-    },
-    {
-     "id": "tv:TheBigRecord.mp4",
-     "src": "https://archive.org/download/theBigRecord-27thNovember1957/TheBigRecord.mp4",
-     "t": "The Big Record, Nov 27 1957",
-     "y": "1957",
-     "d": 3514,
-     "by": "Patti Page, Erroll Garner, Johnnie Ray, Georgia Gibbs, The Shepherd Sisters"
-    },
-    {
-     "id": "tv:bigrecord.mp4",
-     "src": "https://archive.org/download/bigrecord/bigrecord.mp4",
-     "t": "The Big Record, Apr 23 1958",
-     "y": "1958",
-     "d": 1771,
-     "by": "Patti Page, The Treniers, Gracie Fields, Tony Pastor"
-    },
-    {
-     "id": "tv:liberace1954.ia.mp4",
-     "src": "https://archive.org/download/TheLiberaceShow-1954ChristmasEpisode/liberace1954.ia.mp4",
-     "t": "The Liberace Show: Christmas episode",
-     "y": "1954",
-     "d": 1584,
-     "by": "Liberace, George Liberace Orchestra"
-    },
-    {
-     "id": "tv:LiberaceShow-MusicOfTheDances1956.mp4",
-     "src": "https://archive.org/download/Liberace-MusicOfTheDances/LiberaceShow-MusicOfTheDances1956.mp4",
-     "t": "The Liberace Show: Music of the Dances",
-     "y": "1956",
-     "d": 1548,
-     "by": "Liberace, George Liberace Orchestra"
-    },
-    {
-     "id": "tv:TheLiberaceShow-GreatPersonalities.mp4",
-     "src": "https://archive.org/download/theLiberaceShow-GreatPersonalities/TheLiberaceShow-GreatPersonalities.mp4",
-     "t": "The Liberace Show: Great Personalities",
-     "y": "1954",
-     "d": 1599,
-     "by": "Liberace, Nick Lucas, Gilda Gray"
-    },
-    {
-     "id": "tv:liberacepersonal.mp4",
-     "src": "https://archive.org/download/LiberacePersonalHolidays/liberacepersonal.mp4",
-     "t": "The Liberace Show: Personal Holidays",
-     "y": "1956",
-     "d": 1745,
-     "by": "Liberace"
-    },
-    {
-     "id": "tv:FrankieLaine1954.mp4",
-     "src": "https://archive.org/download/FrankieLaineTime1954/FrankieLaine1954.mp4",
-     "t": "The Frankie Laine Show (1954 episode)",
-     "y": "1954",
-     "d": 1568,
-     "by": "Frankie Laine"
-    },
-    {
-     "id": "tv:Frankie%20Laine.mp4",
-     "src": "https://archive.org/download/FrankieLaine/Frankie%20Laine.mp4",
-     "t": "The Frankie Laine Show (unaired pilot)",
-     "y": "1950",
-     "d": 1662,
-     "by": "Frankie Laine, Patti Page, Tommy Dorsey"
-    },
-    {
-     "id": "tv:FrankieLaineTime5September1956.mp4",
-     "src": "https://archive.org/download/FrankieLaineTime1956/FrankieLaineTime5September1956.mp4",
-     "t": "Frankie Laine Time, Sep 5 1956",
-     "y": "1956",
-     "d": 3526,
-     "by": "Frankie Laine, Johnnie Ray, Eddie Heywood, Ann Gilbert"
-    },
-    {
-     "id": "tv:FrankieLaineTimePart2.mp4",
-     "src": "https://archive.org/download/FrankieLaineTimePart2/FrankieLaineTimePart2.mp4",
-     "t": "Frankie Laine Time, Sep 12 1956",
-     "y": "1956",
-     "d": 1777,
-     "by": "Frankie Laine, Ella Fitzgerald, The Four Lads, Elaine Dunn"
-    },
-    {
-     "id": "tv:eddyarnoldtime%20%28not%20watched%29.mp4",
-     "src": "https://archive.org/download/EddyarnoldtimenotWatched/eddyarnoldtime%20%28not%20watched%29.mp4",
-     "t": "Eddy Arnold Time (episode 1)",
-     "y": "1955",
-     "d": 1598,
-     "by": "Eddy Arnold, Betty Johnson, The Gordonaires, Hank Garland, Roy Wiggins"
-    },
-    {
-     "id": "tv:Eddy%20Arnold%20-%20Misc%20episode%202.mp4",
-     "src": "https://archive.org/download/EddyArnoldMiscEpisode2/Eddy%20Arnold%20-%20Misc%20episode%202.mp4",
-     "t": "Eddy Arnold Time (episode 2)",
-     "y": "1955",
-     "d": 1592,
-     "by": "Eddy Arnold, Betty Johnson, The Gordonaires"
-    },
-    {
-     "id": "tv:The%20Country%20Show.mp4",
-     "src": "https://archive.org/download/TheCountryShow/The%20Country%20Show.mp4",
-     "t": "The Country Show",
-     "y": "1955",
-     "d": 1571,
-     "by": "Grand Ole Opry cast (not listed)"
-    },
-    {
-     "id": "tv:1_Old_american_barn_dance_1953.ia.mp4",
-     "src": "https://archive.org/download/theOldAmericanBarnDance1953/1_Old_american_barn_dance_1953.ia.mp4",
-     "t": "The Old American Barn Dance, show 1",
-     "y": "1953",
-     "d": 1667,
-     "by": "Bill Bailey (host), Kenny Roberts, Kay Brewer, Homer and Jethro, Doc Hopkins, The Candy Mountain Girls"
-    },
-    {
-     "id": "tv:2_Old_american_barn_dance_1953.ia.mp4",
-     "src": "https://archive.org/download/theOldAmericanBarnDance1953/2_Old_american_barn_dance_1953.ia.mp4",
-     "t": "The Old American Barn Dance, show 2",
-     "y": "1953",
-     "d": 1617,
-     "by": "Bill Bailey (host), Johnny Bond, Patsy Montana, Wade Ray, Salty Holmes, Kenny Roberts"
-    },
-    {
-     "id": "tv:3_Old_american_barn_dance_1953.ia.mp4",
-     "src": "https://archive.org/download/theOldAmericanBarnDance1953/3_Old_american_barn_dance_1953.ia.mp4",
-     "t": "The Old American Barn Dance, show 3",
-     "y": "1953",
-     "d": 1656,
-     "by": "Bill Bailey (host), Patsy Montana, Johnny Bond, Kenny Roberts, Johnny Carlson's square dancers"
-    },
-    {
-     "id": "tv:4_Old_american_barn_dance_1953.ia.mp4",
-     "src": "https://archive.org/download/theOldAmericanBarnDance1953/4_Old_american_barn_dance_1953.ia.mp4",
-     "t": "The Old American Barn Dance, show 4",
-     "y": "1953",
-     "d": 1558,
-     "by": "Bill Bailey (host), Patsy Montana, Johnny Bond, Kenny Roberts, Salty Holmes"
-    },
-    {
-     "id": "tv:5_Old_american_barn_dance_1953.ia.mp4",
-     "src": "https://archive.org/download/theOldAmericanBarnDance1953/5_Old_american_barn_dance_1953.ia.mp4",
-     "t": "The Old American Barn Dance, show 5",
-     "y": "1953",
-     "d": 1596,
-     "by": "Bill Bailey (host), Merle Travis, Pee Wee King, Johnny and Jack, The DeZurik Sisters"
-    },
-    {
-     "id": "tv:6_Old_american_barn_dance_1953.ia.mp4",
-     "src": "https://archive.org/download/theOldAmericanBarnDance1953/6_Old_american_barn_dance_1953.ia.mp4",
-     "t": "The Old American Barn Dance, show 6",
-     "y": "1953",
-     "d": 1475,
-     "by": "Bill Bailey (host), Tex Williams, Kenny Roberts, Doc Hopkins, Old Kentucky Thoroughbreds"
-    },
-    {
-     "id": "tv:7_Old_american_barn_dance_1953.ia.mp4",
-     "src": "https://archive.org/download/theOldAmericanBarnDance1953/7_Old_american_barn_dance_1953.ia.mp4",
-     "t": "The Old American Barn Dance, show 7",
-     "y": "1953",
-     "d": 1427,
-     "by": "Bill Bailey (host), Pee Wee King, Tennessee Ernie Ford, The Chordmen, The Polk County Boys"
-    },
-    {
-     "id": "tv:Grand_ole_Opry_03_03_1956.mp4",
-     "src": "https://archive.org/download/GrandOleOpry03031956/Grand_ole_Opry_03_03_1956.mp4",
-     "t": "Grand Ole Opry, Mar 3 1956",
-     "y": "1956",
-     "d": 3579,
-     "by": "Roy Acuff (host), Marty Robbins, Kitty Wells, Chet Atkins, June Carter, Jimmy Dickens, Joni James"
-    },
-    {
-     "id": "tv:Grand_ole_Opry_07_21_1956.mp4",
-     "src": "https://archive.org/download/GrandOleOpry07211956/Grand_ole_Opry_07_21_1956.mp4",
-     "t": "Grand Ole Opry, Jul 21 1956",
-     "y": "1956",
-     "d": 3573,
-     "by": "Carl Smith (host), The Louvin Brothers, Marty Robbins, Grandpa Jones, Minnie Pearl"
-    },
-    {
-     "id": "tv:Grand%20Ole%20Opry%201955%20%28First%20Live%20Telecast%29.ia",
-     "src": "https://archive.org/download/grand-ole-opry-1955-first-live-telecast/Grand%20Ole%20Opry%201955%20%28First%20Live%20Telecast%29.ia.mp4",
-     "t": "Grand Ole Opry (1955 telecast)",
-     "y": "1955",
-     "d": 1787,
-     "by": "Carl Smith (host), Ernest Tubb, Faron Young, Martha Carson, Anita Carter, Chet Atkins, Lonzo and Oscar"
-    },
-    {
-     "id": "tv:DickSinclairsPolkaParade1957.mp4",
-     "src": "https://archive.org/download/DickSinclairsPolkaParade/DickSinclairsPolkaParade1957.mp4",
-     "t": "Dick Sinclair's Polka Parade (1957)",
-     "y": "1957",
-     "d": 1755,
-     "by": "Dick Sinclair (host) and polka bands"
-    },
-    {
-     "id": "tv:Dick%20Sinclair%27s%20Polka%20Parade.mp4",
-     "src": "https://archive.org/download/DickSinclairsPolkaParade_201504/Dick%20Sinclair%27s%20Polka%20Parade.mp4",
-     "t": "Dick Sinclair's Polka Parade (episode 2)",
-     "y": "1957",
-     "d": 1749,
-     "by": "Dick Sinclair (host) and polka bands"
-    },
-    {
-     "id": "tv:Bob_Crosby_show_11_30_53.ia.mp4",
-     "src": "https://archive.org/download/TheBobCrosbyShow1953/Bob_Crosby_show_11_30_53.ia.mp4",
-     "t": "The Bob Crosby Show, Nov 30 1953",
-     "y": "1953",
-     "d": 1769,
-     "by": "Bob Crosby and the Bob Cats, The Modernaires with Paula Kelly, Joanie O'Brien"
-    },
-    {
-     "id": "tv:Bob_Crosby_show_05_02_55.ia.mp4",
-     "src": "https://archive.org/download/TheBobCrosbyShow1955/Bob_Crosby_show_05_02_55.ia.mp4",
-     "t": "The Bob Crosby Show, May 2 1955",
-     "y": "1955",
-     "d": 1734,
-     "by": "Bob Crosby and the Bob Cats, The Modernaires, Johnny Mercer, Carol Richards"
-    },
-    {
-     "id": "tv:The%20Ray%20Anthony%20Show.mp4",
-     "src": "https://archive.org/download/TheRayAnthonyShow/The%20Ray%20Anthony%20Show.mp4",
-     "t": "The Ray Anthony Show, Mar 22 1957",
-     "y": "1957",
-     "d": 3534,
-     "by": "Ray Anthony and His Orchestra"
-    },
-    {
-     "id": "tv:guylombardo-newyearseve.mp4",
-     "src": "https://archive.org/download/GuyLombardo1957-1958TV/guylombardo-newyearseve.mp4",
-     "t": "Guy Lombardo's New Year's Eve Party, Dec 31 1957",
-     "y": "1957",
-     "d": 3565,
-     "by": "Guy Lombardo and His Royal Canadians"
-    },
-    {
-     "id": "tv:Make%20Mine%20Music.mp4",
-     "src": "https://archive.org/download/MakeMineMusic/Make%20Mine%20Music.mp4",
-     "t": "Make Mine Music (1949 episode)",
-     "y": "1949",
-     "d": 863,
-     "by": "Carole Coleman, Bill Skipper, Tony Mottola Trio"
-    },
-    {
-     "id": "tv:Dinah_Shore_Show_1952.ia.mp4",
-     "src": "https://archive.org/download/theDinahShoreShowc1952/Dinah_Shore_Show_1952.ia.mp4",
-     "t": "The Dinah Shore Show (about 1952): Sugar Bush",
-     "y": "1952",
-     "d": 865,
-     "by": "Dinah Shore, The Notables"
-    },
-    {
-     "id": "tv:TheDinahShoreShow%20-%20First%20song%20-%20You%27re%20Undeci",
-     "src": "https://archive.org/download/TheDinahShoreShowFirstSongYoureUndecidedNow/TheDinahShoreShow%20-%20First%20song%20-%20You%27re%20Undecided%20Now.mp4",
-     "t": "The Dinah Shore Show, Jan 8 1952",
-     "y": "1952",
-     "d": 887,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20%27s%20a",
-     "src": "https://archive.org/download/TheDinahShoreShowFirstSongsALovelyDayToday/The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20%27s%20a%20Lovely%20Day%20Today.mp4",
-     "t": "The Dinah Shore Show, Jan 10 1952",
-     "y": "1952",
-     "d": 890,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Show%20-%20Sunny%20Side%20of%20the%20S",
-     "src": "https://archive.org/download/TheDinahShoreShowSunnySideOfTheStreet/The%20Dinah%20Shore%20Show%20-%20Sunny%20Side%20of%20the%20Street.mp4",
-     "t": "The Dinah Shore Show, Jan 15 1952 (date uncertain)",
-     "y": "1952",
-     "d": 878,
-     "by": "Dinah Shore, Ziggy Elman"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Show%20-%20Just%20One%20of%20Those%20T",
-     "src": "https://archive.org/download/TheDinahShoreShowJustOneOfThoseThings/The%20Dinah%20Shore%20Show%20-%20Just%20One%20of%20Those%20Things.mp4",
-     "t": "The Dinah Shore Show, Apr 29 1952",
-     "y": "1952",
-     "d": 874,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Show%20-%208%20October%201953.mp4",
-     "src": "https://archive.org/download/TheDinahShoreShow8October1953/The%20Dinah%20Shore%20Show%20-%208%20October%201953.mp4",
-     "t": "The Dinah Shore Show, Oct 8 1953 (date uncertain)",
-     "y": "1953",
-     "d": 875,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "tv:dinahshore26november1953.mp4",
-     "src": "https://archive.org/download/dinahshore26november1953/dinahshore26november1953.mp4",
-     "t": "The Dinah Shore Show, Nov 26 1953",
-     "y": "1953",
-     "d": 874,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20Red%20Ca",
-     "src": "https://archive.org/download/TheDinahShoreShowFirstSongRedCanary/The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20Red%20Canary.mp4",
-     "t": "The Dinah Shore Show (1953): Red Canary",
-     "y": "1953",
-     "d": 867,
-     "by": "Dinah Shore"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%2012%20January%201958",
-     "src": "https://archive.org/download/TheDinahShoreChevyShow12January1958/The%20Dinah%20Shore%20Chevy%20Show%20-%2012%20January%201958.mp4",
-     "t": "The Dinah Shore Chevy Show, Jan 12 1958",
-     "y": "1958",
-     "d": 3555,
-     "by": "Dinah Shore, Julie Andrews, Chita Rivera, Art Carney"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%2015%20February%20195",
-     "src": "https://archive.org/download/TheDinahShoreChevyShow15February1959/The%20Dinah%20Shore%20Chevy%20Show%20-%2015%20February%201959.mp4",
-     "t": "The Dinah Shore Chevy Show, Feb 15 1959",
-     "y": "1959",
-     "d": 3561,
-     "by": "Dinah Shore, Andre Previn, Vera-Ellen, George Gobel"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%208%20March%20%201959",
-     "src": "https://archive.org/download/TheDinahShoreShow8March1959/The%20Dinah%20Shore%20Chevy%20Show%20-%208%20March%20%201959.mp4",
-     "t": "The Dinah Shore Chevy Show, Mar 8 1959",
-     "y": "1959",
-     "d": 3566,
-     "by": "Dinah Shore, Ella Fitzgerald, Betty Grable, Tony Randall"
-    },
-    {
-     "id": "tv:TheDinahShoreChevyShow-10May1959.mp4",
-     "src": "https://archive.org/download/TheDinahShoreChevyShow10May1959/TheDinahShoreChevyShow-10May1959.mp4",
-     "t": "The Dinah Shore Chevy Show, May 10 1959",
-     "y": "1959",
-     "d": 3599,
-     "by": "Dinah Shore, Marge and Gower Champion, Steve Lawrence"
-    },
-    {
-     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%201%20November%201959",
-     "src": "https://archive.org/download/TheDinahShoreChevyShow1November1959/The%20Dinah%20Shore%20Chevy%20Show%20-%201%20November%201959.mp4",
-     "t": "The Dinah Shore Chevy Show, Nov 1 1959",
-     "y": "1959",
-     "d": 3533,
-     "by": "Dinah Shore, Marcel Marceau, Liane Dayde and Michel Renault, Eddie Constantine"
-    },
-    {
-     "id": "tv:CokeTimeWinter.mp4",
-     "src": "https://archive.org/download/cokeTimeWithEddieFisher-20thJanuary1955EpisodeWithWinterTheme/CokeTimeWinter.mp4",
-     "t": "Coke Time, Jan 20 1955",
-     "y": "1955",
-     "d": 867,
-     "by": "Eddie Fisher"
-    },
-    {
-     "id": "tv:Aint%20She%20Sweet.ia.mp4",
-     "src": "https://archive.org/download/aint-she-sweet/Aint%20She%20Sweet.ia.mp4",
-     "t": "Coke Time: Ain't She Sweet",
-     "y": "1955",
-     "d": 826,
-     "by": "Eddie Fisher"
-    },
-    {
-     "id": "tv:The%20Pat%20Boone%20Chevy%20Showroom.mp4",
-     "src": "https://archive.org/download/ThePatBooneChevyShowroom/The%20Pat%20Boone%20Chevy%20Showroom.mp4",
-     "t": "The Pat Boone Chevy Showroom, Dec 5 1957",
-     "y": "1957",
-     "d": 1770,
-     "by": "Pat Boone, The Fontane Sisters, Stubby Kaye"
-    },
-    {
-     "id": "tv:ThePatBoone-ChevyShowroom13February1958.mp4",
-     "src": "https://archive.org/download/thePatBoone-chevyShowroom-13February1958/ThePatBoone-ChevyShowroom13February1958.mp4",
-     "t": "The Pat Boone Chevy Showroom, Feb 13 1958",
-     "y": "1958",
-     "d": 1546,
-     "by": "Pat Boone, Jimmy Dean, Gina Lollobrigida"
-    },
-    {
-     "id": "tv:TennesseeErnieFordShow-1959_CharlesLaughton_512kb.mp4",
-     "src": "https://archive.org/download/TennesseeErnieFordShow-1959_CharlesLaughton/TennesseeErnieFordShow-1959_CharlesLaughton_512kb.mp4",
-     "t": "The Ford Show with Tennessee Ernie Ford (1959)",
-     "y": "1959",
-     "d": 1319,
-     "by": "Tennessee Ernie Ford, Charles Laughton, The Top Twenty"
-    },
-    {
-     "id": "tv:to_hear_your_banjo_play.mp4",
-     "src": "https://archive.org/download/to_hear_your_banjo_play/to_hear_your_banjo_play.mp4",
-     "t": "To Hear Your Banjo Play",
-     "y": "1947",
-     "d": 966,
-     "by": "Pete Seeger, Woody Guthrie, Sonny Terry, Brownie McGhee, Texas Gladden; narration written by Alan Lomax"
-    },
-    {
-     "id": "tv:T4418_3_c.mp4",
-     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_3_c.mp4",
-     "t": "Romanian Rhapsody No. 2 (Enescu)",
-     "y": "1973",
-     "d": 714,
-     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
-    },
-    {
-     "id": "tv:MGS3078_b.mp4",
-     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/MGS3078_b.mp4",
-     "t": "Pagini alese din operete românești",
-     "y": "1984",
-     "d": 663,
-     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
-    },
-    {
-     "id": "tv:T4418_2_c.mp4",
-     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_2_c.mp4",
-     "t": "Folk music from Mânăstirea Cașin",
-     "y": "1973",
-     "d": 695,
-     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
-    },
-    {
-     "id": "tv:B70555_c.mp4",
-     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/12.februarie/B70555_c.mp4",
-     "t": "Folk songs",
-     "y": "1981",
-     "d": 635,
-     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
-    },
-    {
-     "id": "tv:51046.WEEKNUMMER290-HRE0000D6C1.mp4",
-     "src": "https://archive.org/download/oi51047/51046.WEEKNUMMER290-HRE0000D6C1.mp4",
-     "t": "Fair on the ice",
-     "y": "1926",
-     "d": 70,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:52756.WEEKNUMMER220-HRE0000CEE0.mp4",
-     "src": "https://archive.org/download/oi52757/52756.WEEKNUMMER220-HRE0000CEE0.mp4",
-     "t": "Marga Graf sings",
-     "y": "1922",
-     "d": 270,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:52539.WEEKNUMMER262-HRE000275E1.mp4",
-     "src": "https://archive.org/download/oi52540/52539.WEEKNUMMER262-HRE000275E1.mp4",
-     "t": "Paul Whiteman and his orchestra",
-     "y": "1926",
-     "d": 132,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:27499.WEEKNUMMER310-HRE0001DA77.mp4",
-     "src": "https://archive.org/download/oi27500/27499.WEEKNUMMER310-HRE0001DA77.mp4",
-     "t": "Carnival parade 1931",
-     "y": "1931",
-     "d": 58,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:51654.WEEKNUMMER391-HRE0000DE08.mp4",
-     "src": "https://archive.org/download/oi51655/51654.WEEKNUMMER391-HRE0000DE08.mp4",
-     "t": "Duke Ellington in the Netherlands",
-     "y": "1939",
-     "d": 35,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:30391.WEEKNUMMER464-HRE0001D413.mp4",
-     "src": "https://archive.org/download/oi30392/30391.WEEKNUMMER464-HRE0001D413.mp4",
-     "t": "Bruno Walter rehearses Mahler",
-     "y": "1946",
-     "d": 120,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:52475.WEEKNUMMER512-HRE00015969.mp4",
-     "src": "https://archive.org/download/oi52476/52475.WEEKNUMMER512-HRE00015969.mp4",
-     "t": "Toumanova and Ferrier arrive",
-     "y": "1951",
-     "d": 31,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:52658.WEEKNUMMER512-HRE0001596F.mp4",
-     "src": "https://archive.org/download/oi52659/52658.WEEKNUMMER512-HRE0001596F.mp4",
-     "t": "Open-air Strauss concert",
-     "y": "1951",
-     "d": 105,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:27772.WEEKNUMMER510-HRE000158E7.mp4",
-     "src": "https://archive.org/download/oi27773/27772.WEEKNUMMER510-HRE000158E7.mp4",
-     "t": "Getting ready for carnival",
-     "y": "1951",
-     "d": 98,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:53337.WEEKNUMMER540-HRE0001598C.mp4",
-     "src": "https://archive.org/download/oi53338/53337.WEEKNUMMER540-HRE0001598C.mp4",
-     "t": "Student orchestra arrives in Bergen",
-     "y": "1954",
-     "d": 88,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:53382.WEEKNUMMER582-HRE00015A02.mp4",
-     "src": "https://archive.org/download/oi53383/53382.WEEKNUMMER582-HRE00015A02.mp4",
-     "t": "National Youth Orchestra",
-     "y": "1958",
-     "d": 83,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:11670.WEEKNUMMER594-HRE000162A0.mp4",
-     "src": "https://archive.org/download/oi11669/11670.WEEKNUMMER594-HRE000162A0.mp4",
-     "t": "Belgian Gilles dance",
-     "y": "1959",
-     "d": 76,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:52601.WEEKNUMMER600-HRE0001017D.mp4",
-     "src": "https://archive.org/download/oi52602/52601.WEEKNUMMER600-HRE0001017D.mp4",
-     "t": "London Symphony Orchestra gala",
-     "y": "1960",
-     "d": 95,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:1960-10-31_Satchmo_Swings_In_Congo.mp4",
-     "src": "https://archive.org/download/1960-10-31_Satchmo_Swings_In_Congo/1960-10-31_Satchmo_Swings_In_Congo.mp4",
-     "t": "Satchmo swings in Africa",
-     "y": "1960",
-     "d": 47,
-     "by": "Universal Newsreel, US National Archives (public domain)"
-    },
-    {
-     "id": "tv:WEEKNUMMER732-HRE000166F4.mp4",
-     "src": "https://archive.org/download/oi1433/WEEKNUMMER732-HRE000166F4.mp4",
-     "t": "Synchronised swimming",
-     "y": "1973",
-     "d": 66,
-     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
-    },
-    {
-     "id": "tv:1913-kinetephone%20sound%20film%20%28Jacks%20Joke%29_stab_ch",
-     "src": "https://archive.org/download/1913-kinetephone-sound-film-jacks-joke-8k/1913-kinetephone%20sound%20film%20%28Jacks%20Joke%29_stab_chf3_rhea1_thf4_temp.mp4",
-     "t": "Jack's Joke (Kinetophone)",
-     "y": "1913",
-     "d": 393,
-     "by": "Jack's Joke (Kinetophone), Allen Ramsey / Edison, 1913. Internet Archive (1913-kinetephone-sound-film-jacks-joke-8k). Public domain."
-    },
-    {
-     "id": "tv:Sol%20Violinsky%2C%20the%20Eccentric%20Entertainer%20%281929",
-     "src": "https://archive.org/download/sol-violinsky-the-eccentric-entertainer-1929/Sol%20Violinsky%2C%20the%20Eccentric%20Entertainer%20%281929%29.mp4",
-     "t": "Sol Violinsky, the Eccentric Entertainer",
-     "y": "1929",
-     "d": 438,
-     "by": "Sol Violinsky, the Eccentric Entertainer, Vitaphone, 1929. Internet Archive (sol-violinsky-the-eccentric-entertainer-1929). Public domain."
-    },
-    {
-     "id": "tv:SegundoDeChomnEnAvantLaMusique1907_512kb.mp4",
-     "src": "https://archive.org/download/EnAvantLaMusique/SegundoDeChomnEnAvantLaMusique1907_512kb.mp4",
-     "t": "En avant la musique",
-     "y": "1907",
-     "d": 111,
-     "by": "En avant la musique, Segundo de Chomón, 1907. Internet Archive (EnAvantLaMusique). Public domain."
-    },
-    {
-     "id": "tv:1909SegundoDeChomnLaLeonDeMusique.mp4",
-     "src": "https://archive.org/download/LaLeonDeMusique/1909SegundoDeChomnLaLeonDeMusique.mp4",
-     "t": "La leçon de musique",
-     "y": "1909",
-     "d": 66,
-     "by": "La leçon de musique, Segundo de Chomón, 1909. Internet Archive (LaLeonDeMusique). Public domain."
-    },
-    {
-     "id": "tv:The_Wonderful_Living_Fan_512kb.mp4",
-     "src": "https://archive.org/download/The_Wonderful_Living_Fan/The_Wonderful_Living_Fan_512kb.mp4",
-     "t": "The Wonderful Living Fan",
-     "y": "1904",
-     "d": 198,
-     "by": "The Wonderful Living Fan, Georges Méliès, 1904. Internet Archive (The_Wonderful_Living_Fan). Public domain."
-    },
-    {
-     "id": "tv:SegundoDeChomnLesPapillonsJaponais1908_512kb.mp4",
-     "src": "https://archive.org/download/LesPapillonsJaponais/SegundoDeChomnLesPapillonsJaponais1908_512kb.mp4",
-     "t": "Les papillons japonais",
-     "y": "1908",
-     "d": 248,
-     "by": "Les papillons japonais, Segundo de Chomón, 1908. Internet Archive (LesPapillonsJaponais). Public domain."
-    },
-    {
-     "id": "tv:DanceoftheAges.mp4",
-     "src": "https://archive.org/download/DanceoftheAges/DanceoftheAges.mp4",
-     "t": "Dance of the Ages",
-     "y": "1913",
-     "d": 293,
-     "by": "Dance of the Ages, Edison, 1913. Internet Archive (DanceoftheAges). Public domain."
-    },
-    {
-     "id": "tv:Vitaphone%20Variety%20film%20production%20clip%20from%201926",
-     "src": "https://archive.org/download/vitaphone-variety-film-production-clip-from-1926/Vitaphone%20Variety%20film%20production%20clip%20from%201926.mp4",
-     "t": "Vitaphone variety act, 1926",
-     "y": "1926",
-     "d": 167,
-     "by": "Vitaphone variety act, 1926, Vitaphone, 1926. Internet Archive (vitaphone-variety-film-production-clip-from-1926). Public domain."
-    },
-    {
-     "id": "tv:Magic_Roses_512kb.mp4",
-     "src": "https://archive.org/download/Magic_Roses/Magic_Roses_512kb.mp4",
-     "t": "Magic Roses (Les roses magiques)",
-     "y": "1906",
-     "d": 180,
-     "by": "Magic Roses (Les roses magiques), Segundo de Chomón, 1906. Internet Archive (Magic_Roses). Public domain."
-    },
-    {
-     "id": "tv:SegundoDeChomn-LirisFantastique1912_512kb.mp4",
-     "src": "https://archive.org/download/LirisFantastique/SegundoDeChomn-LirisFantastique1912_512kb.mp4",
-     "t": "L'iris fantastique",
-     "y": "1912",
-     "d": 228,
-     "by": "L'iris fantastique, Segundo de Chomón, 1912. Internet Archive (LirisFantastique). Public domain."
-    }
-   ],
-   "ads": [
-    {
-     "id": "DuMont_Set_Commercial",
-     "f": "Television_Set_Commercial_512kb.mp4",
-     "t": "Classic Commercial for Du Mont Laboratories Television Sets",
-     "y": "1949",
-     "d": 91
-    },
-    {
-     "id": "tv:Coke8March1961_512kb.mp4",
-     "src": "https://archive.org/download/1961ClassicTelevisionCommercialCoca-colawithNelsons/Coke8March1961_512kb.mp4",
-     "t": "Coca-Cola with Ozzie and Harriet Nelson",
-     "y": "1961",
-     "d": 62
-    },
-    {
-     "id": "tv:Rock%20Flowers%20Commercial%201971.mp4",
-     "src": "https://archive.org/download/1971RockFlowersDollsCommercial/Rock%20Flowers%20Commercial%201971.mp4",
-     "t": "Rock Flowers dolls",
-     "y": "1971",
-     "d": 33
-    },
-    {
-     "id": "ExtraEss1938",
-     "f": "ExtraEss1938_512kb.mp4",
-     "t": "Extra (Esso Screen Ad)",
-     "y": "",
-     "d": 61
-    },
-    {
-     "id": "tv:1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "src": "https://archive.org/download/1960sJellOWithAlvinAndTheChipmunks/1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "t": "Jell-O with Alvin and the Chipmunks",
-     "y": "c.1962",
-     "d": 60
-    },
-    {
-     "id": "tv:1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "src": "https://archive.org/download/1977CocaColaCokeAddsLife/1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "t": "Coke Adds Life",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Mustang_512kb.mp4",
-     "src": "https://archive.org/download/FordMustang1966CarCommercial1960sTvAd/Mustang_512kb.mp4",
-     "t": "1966 Mustang with tape player",
-     "y": "1966",
-     "d": 48
-    },
-    {
-     "id": "DuMont_Set_Commercial",
-     "f": "Television_Set_Commercial_512kb.mp4",
-     "t": "Classic Commercial for Du Mont Laboratories Television Sets",
-     "y": "1949",
-     "d": 91
-    },
-    {
-     "id": "tv:1977%20Have%20a%20Pepsi%20Day.mp4",
-     "src": "https://archive.org/download/1977HaveAPepsiDay/1977%20Have%20a%20Pepsi%20Day.mp4",
-     "t": "Have a Pepsi Day",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Hillsbor1959_512kb.mp4",
-     "src": "https://archive.org/download/Hillsbor1959/Hillsbor1959_512kb.mp4",
-     "t": "Hillsborough hideaway TV console",
-     "y": "1959",
-     "d": 153
-    },
-    {
-     "id": "tv:1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "src": "https://archive.org/download/1976KinneyShoesWithKenBerry/1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "t": "Kinney Shoes with Ken Berry",
-     "y": "1976",
-     "d": 30
-    },
-    {
-     "id": "Zarbon_Eats_Little_Children",
-     "f": "Coca-Cola_5_512kb.mp4",
-     "t": "A 5th Classic Commercial for Coca-Cola (20/January/1955)",
-     "y": "1955",
-     "d": 110
-    },
-    {
-     "id": "tv:1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "src": "https://archive.org/download/1955MattelMousegetarWithJimmieDodd/1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "t": "Mousegetar with Jimmie Dodd",
-     "y": "1955",
-     "d": 61
-    },
-    {
-     "id": "tv:rca_victor_512kb.mp4",
-     "src": "https://archive.org/download/rca_victor/rca_victor_512kb.mp4",
-     "t": "RCA Victor",
-     "y": "c.1960s",
-     "d": 67
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s1.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s1.mp4",
-     "t": "7-Up: See the Light (1)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "DeSoto5",
-     "f": "DeSoto5_512kb.mp4",
-     "t": "Classic Car Commercial: 1955 DeSoto",
-     "y": "",
-     "d": 82
-    },
-    {
-     "id": "tv:1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "src": "https://archive.org/download/1965SuzyCuteDollWithLouisArmstrong/1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "t": "Suzy Cute doll with Louis Armstrong",
-     "y": "1964",
-     "d": 59
-    },
-    {
-     "id": "tv:1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosb",
-     "src": "https://archive.org/download/1970sDucksUnlimitedHabitatWithBingCrosby/1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosby.mp4",
-     "t": "Ducks Unlimited with Bing Crosby (PSA)",
-     "y": "c.1975",
-     "d": 30
-    },
-    {
-     "id": "tv:1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "src": "https://archive.org/download/CapnCrunchCereal1960s-70s/1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "t": "Sing Along with Cap'n Crunch",
-     "y": "1965",
-     "d": 63
-    },
-    {
-     "id": "Coke_Commercial",
-     "f": "Coke_Commercial_512kb.mp4",
-     "t": "Classic Coca-Cola Commercial from 1954",
-     "y": "1954",
-     "d": 57
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s2.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s2.mp4",
-     "t": "7-Up: See the Light (2)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "DuMont_Set_Commercial",
-     "f": "Television_Set_Commercial_512kb.mp4",
-     "t": "Classic Commercial for Du Mont Laboratories Television Sets",
-     "y": "1949",
-     "d": 91
-    },
-    {
-     "id": "tv:Coke8March1961_512kb.mp4",
-     "src": "https://archive.org/download/1961ClassicTelevisionCommercialCoca-colawithNelsons/Coke8March1961_512kb.mp4",
-     "t": "Coca-Cola with Ozzie and Harriet Nelson",
-     "y": "1961",
-     "d": 62
-    },
-    {
-     "id": "Chevrolet_Commercial_1956",
-     "f": "Chevrolet1956_512kb.mp4",
-     "t": "1956 Chevrolet Commercial",
-     "y": "",
-     "d": 76
-    },
-    {
-     "id": "tv:Rock%20Flowers%20Commercial%201971.mp4",
-     "src": "https://archive.org/download/1971RockFlowersDollsCommercial/Rock%20Flowers%20Commercial%201971.mp4",
-     "t": "Rock Flowers dolls",
-     "y": "1971",
-     "d": 33
-    },
-    {
-     "id": "tv:1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "src": "https://archive.org/download/1960sJellOWithAlvinAndTheChipmunks/1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "t": "Jell-O with Alvin and the Chipmunks",
-     "y": "c.1962",
-     "d": 60
-    },
-    {
-     "id": "tv:1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "src": "https://archive.org/download/1977CocaColaCokeAddsLife/1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "t": "Coke Adds Life",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:BlueCheer_512kb.mp4",
-     "src": "https://archive.org/download/1950sTelevisionCommercialBlueMagicCheerad1/BlueCheer_512kb.mp4",
-     "t": "Blue Magic Cheer",
-     "y": "c.1954",
-     "d": 62
-    },
-    {
-     "id": "tv:Mustang_512kb.mp4",
-     "src": "https://archive.org/download/FordMustang1966CarCommercial1960sTvAd/Mustang_512kb.mp4",
-     "t": "1966 Mustang with tape player",
-     "y": "1966",
-     "d": 48
-    },
-    {
-     "id": "tv:1977%20Have%20a%20Pepsi%20Day.mp4",
-     "src": "https://archive.org/download/1977HaveAPepsiDay/1977%20Have%20a%20Pepsi%20Day.mp4",
-     "t": "Have a Pepsi Day",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Hillsbor1959_512kb.mp4",
-     "src": "https://archive.org/download/Hillsbor1959/Hillsbor1959_512kb.mp4",
-     "t": "Hillsborough hideaway TV console",
-     "y": "1959",
-     "d": 153
-    },
-    {
-     "id": "tv:1959Edsel-Commercial_512kb.mp4",
-     "src": "https://archive.org/download/1959EdselCommercial_754/1959Edsel-Commercial_512kb.mp4",
-     "t": "Edsel",
-     "y": "1959",
-     "d": 93
-    },
-    {
-     "id": "tv:1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "src": "https://archive.org/download/1976KinneyShoesWithKenBerry/1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "t": "Kinney Shoes with Ken Berry",
-     "y": "1976",
-     "d": 30
-    },
-    {
-     "id": "tv:1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "src": "https://archive.org/download/1955MattelMousegetarWithJimmieDodd/1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "t": "Mousegetar with Jimmie Dodd",
-     "y": "1955",
-     "d": 61
-    },
-    {
-     "id": "tv:rca_victor_512kb.mp4",
-     "src": "https://archive.org/download/rca_victor/rca_victor_512kb.mp4",
-     "t": "RCA Victor",
-     "y": "c.1960s",
-     "d": 67
-    },
-    {
-     "id": "tv:Bufferin_512kb.mp4",
-     "src": "https://archive.org/download/1963BufferinTvCommercialAd/Bufferin_512kb.mp4",
-     "t": "Bufferin",
-     "y": "1963",
-     "d": 94
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s1.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s1.mp4",
-     "t": "7-Up: See the Light (1)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "tv:1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "src": "https://archive.org/download/1965SuzyCuteDollWithLouisArmstrong/1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "t": "Suzy Cute doll with Louis Armstrong",
-     "y": "1964",
-     "d": 59
-    },
-    {
-     "id": "tv:1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosb",
-     "src": "https://archive.org/download/1970sDucksUnlimitedHabitatWithBingCrosby/1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosby.mp4",
-     "t": "Ducks Unlimited with Bing Crosby (PSA)",
-     "y": "c.1975",
-     "d": 30
-    },
-    {
-     "id": "tv:Cue_Toothpaste_512kb.mp4",
-     "src": "https://archive.org/download/1965ClassicCommercialForcueToothpaste/Cue_Toothpaste_512kb.mp4",
-     "t": "Cue Toothpaste",
-     "y": "1965",
-     "d": 66
-    },
-    {
-     "id": "tv:1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "src": "https://archive.org/download/CapnCrunchCereal1960s-70s/1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "t": "Sing Along with Cap'n Crunch",
-     "y": "1965",
-     "d": 63
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s2.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s2.mp4",
-     "t": "7-Up: See the Light (2)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "DuMont_Set_Commercial",
-     "f": "Television_Set_Commercial_512kb.mp4",
-     "t": "Classic Commercial for Du Mont Laboratories Television Sets",
-     "y": "1949",
-     "d": 91
-    },
-    {
-     "id": "tv:1977%20Chevrolet%20Concours.mp4",
-     "src": "https://archive.org/download/1977ChevroletConcours/1977%20Chevrolet%20Concours.mp4",
-     "t": "Chevrolet Concours",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Coke8March1961_512kb.mp4",
-     "src": "https://archive.org/download/1961ClassicTelevisionCommercialCoca-colawithNelsons/Coke8March1961_512kb.mp4",
-     "t": "Coca-Cola with Ozzie and Harriet Nelson",
-     "y": "1961",
-     "d": 62
-    },
-    {
-     "id": "tv:Rock%20Flowers%20Commercial%201971.mp4",
-     "src": "https://archive.org/download/1971RockFlowersDollsCommercial/Rock%20Flowers%20Commercial%201971.mp4",
-     "t": "Rock Flowers dolls",
-     "y": "1971",
-     "d": 33
-    },
-    {
-     "id": "tv:1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "src": "https://archive.org/download/1960sJellOWithAlvinAndTheChipmunks/1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "t": "Jell-O with Alvin and the Chipmunks",
-     "y": "c.1962",
-     "d": 60
-    },
-    {
-     "id": "tv:Coca-Cola_3_512kb.mp4",
-     "src": "https://archive.org/download/Mokuba_Is_Cuddly_and_Loves_Classic_TV/Coca-Cola_3_512kb.mp4",
-     "t": "Coca-Cola (live, NBC)",
-     "y": "1953",
-     "d": 103
-    },
-    {
-     "id": "tv:1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "src": "https://archive.org/download/1977CocaColaCokeAddsLife/1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "t": "Coke Adds Life",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Mustang_512kb.mp4",
-     "src": "https://archive.org/download/FordMustang1966CarCommercial1960sTvAd/Mustang_512kb.mp4",
-     "t": "1966 Mustang with tape player",
-     "y": "1966",
-     "d": 48
-    },
-    {
-     "id": "tv:1977%20Have%20a%20Pepsi%20Day.mp4",
-     "src": "https://archive.org/download/1977HaveAPepsiDay/1977%20Have%20a%20Pepsi%20Day.mp4",
-     "t": "Have a Pepsi Day",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:DeSoto9_512kb.mp4",
-     "src": "https://archive.org/download/Chicken_Butt_9/DeSoto9_512kb.mp4",
-     "t": "DeSoto No. 9",
-     "y": "c.1955",
-     "d": 98
-    },
-    {
-     "id": "tv:Hillsbor1959_512kb.mp4",
-     "src": "https://archive.org/download/Hillsbor1959/Hillsbor1959_512kb.mp4",
-     "t": "Hillsborough hideaway TV console",
-     "y": "1959",
-     "d": 153
-    },
-    {
-     "id": "tv:1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "src": "https://archive.org/download/1976KinneyShoesWithKenBerry/1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "t": "Kinney Shoes with Ken Berry",
-     "y": "1976",
-     "d": 30
-    },
-    {
-     "id": "tv:1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "src": "https://archive.org/download/1955MattelMousegetarWithJimmieDodd/1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "t": "Mousegetar with Jimmie Dodd",
-     "y": "1955",
-     "d": 61
-    },
-    {
-     "id": "tv:abolene_cream_512kb.mp4",
-     "src": "https://archive.org/download/abolene_cream/abolene_cream_512kb.mp4",
-     "t": "Abolene Cream",
-     "y": "c.1960s",
-     "d": 30
-    },
-    {
-     "id": "tv:rca_victor_512kb.mp4",
-     "src": "https://archive.org/download/rca_victor/rca_victor_512kb.mp4",
-     "t": "RCA Victor",
-     "y": "c.1960s",
-     "d": 67
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s1.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s1.mp4",
-     "t": "7-Up: See the Light (1)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "tv:1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "src": "https://archive.org/download/1965SuzyCuteDollWithLouisArmstrong/1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "t": "Suzy Cute doll with Louis Armstrong",
-     "y": "1964",
-     "d": 59
-    },
-    {
-     "id": "tv:allen_carpet_512kb.mp4",
-     "src": "https://archive.org/download/allen_carpet/allen_carpet_512kb.mp4",
-     "t": "Allen Carpets",
-     "y": "c.1960s",
-     "d": 31
-    },
-    {
-     "id": "tv:1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosb",
-     "src": "https://archive.org/download/1970sDucksUnlimitedHabitatWithBingCrosby/1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosby.mp4",
-     "t": "Ducks Unlimited with Bing Crosby (PSA)",
-     "y": "c.1975",
-     "d": 30
-    },
-    {
-     "id": "tv:1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "src": "https://archive.org/download/CapnCrunchCereal1960s-70s/1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "t": "Sing Along with Cap'n Crunch",
-     "y": "1965",
-     "d": 63
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s2.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s2.mp4",
-     "t": "7-Up: See the Light (2)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "tv:Care%20Free%20Sugarless%20Gum%20with%20Dena%20Dietrich.mp4",
-     "src": "https://archive.org/download/CareFreeSugarlessGumWithDenaDietrich/Care%20Free%20Sugarless%20Gum%20with%20Dena%20Dietrich.mp4",
-     "t": "Care*Free Sugarless Gum",
-     "y": "1976",
-     "d": 30
-    },
-    {
-     "id": "DuMont_Set_Commercial",
-     "f": "Television_Set_Commercial_512kb.mp4",
-     "t": "Classic Commercial for Du Mont Laboratories Television Sets",
-     "y": "1949",
-     "d": 91
-    },
-    {
-     "id": "tv:Coke8March1961_512kb.mp4",
-     "src": "https://archive.org/download/1961ClassicTelevisionCommercialCoca-colawithNelsons/Coke8March1961_512kb.mp4",
-     "t": "Coca-Cola with Ozzie and Harriet Nelson",
-     "y": "1961",
-     "d": 62
-    },
-    {
-     "id": "tv:Rock%20Flowers%20Commercial%201971.mp4",
-     "src": "https://archive.org/download/1971RockFlowersDollsCommercial/Rock%20Flowers%20Commercial%201971.mp4",
-     "t": "Rock Flowers dolls",
-     "y": "1971",
-     "d": 33
-    },
-    {
-     "id": "tv:Arrid_deodorant_512kb.mp4",
-     "src": "https://archive.org/download/Classic1965CommercialForArridDeodorant/Arrid_deodorant_512kb.mp4",
-     "t": "Arrid Deodorant",
-     "y": "1965",
-     "d": 64
-    },
-    {
-     "id": "tv:1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "src": "https://archive.org/download/1960sJellOWithAlvinAndTheChipmunks/1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "t": "Jell-O with Alvin and the Chipmunks",
-     "y": "c.1962",
-     "d": 60
-    },
-    {
-     "id": "tv:1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "src": "https://archive.org/download/1977CocaColaCokeAddsLife/1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "t": "Coke Adds Life",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Mustang_512kb.mp4",
-     "src": "https://archive.org/download/FordMustang1966CarCommercial1960sTvAd/Mustang_512kb.mp4",
-     "t": "1966 Mustang with tape player",
-     "y": "1966",
-     "d": 48
-    },
-    {
-     "id": "tv:DeSoto7_512kb.mp4",
-     "src": "https://archive.org/download/DeSoto7/DeSoto7_512kb.mp4",
-     "t": "DeSoto \"Movie Star\"",
-     "y": "c.1955",
-     "d": 69
-    },
-    {
-     "id": "tv:1977%20Have%20a%20Pepsi%20Day.mp4",
-     "src": "https://archive.org/download/1977HaveAPepsiDay/1977%20Have%20a%20Pepsi%20Day.mp4",
-     "t": "Have a Pepsi Day",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Hillsbor1959_512kb.mp4",
-     "src": "https://archive.org/download/Hillsbor1959/Hillsbor1959_512kb.mp4",
-     "t": "Hillsborough hideaway TV console",
-     "y": "1959",
-     "d": 153
-    },
-    {
-     "id": "tv:1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "src": "https://archive.org/download/1976KinneyShoesWithKenBerry/1976%20Kinney%20Shoes%20with%20Ken%20Berry.mp4",
-     "t": "Kinney Shoes with Ken Berry",
-     "y": "1976",
-     "d": 30
-    },
-    {
-     "id": "tv:DeSoto2_512kb.mp4",
-     "src": "https://archive.org/download/DeSoto2/DeSoto2_512kb.mp4",
-     "t": "1954 DeSoto",
-     "y": "1954",
-     "d": 91
-    },
-    {
-     "id": "tv:1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "src": "https://archive.org/download/1955MattelMousegetarWithJimmieDodd/1955%20Mattel%20Mousegetar%20with%20Jimmie%20Dodd.mp4",
-     "t": "Mousegetar with Jimmie Dodd",
-     "y": "1955",
-     "d": 61
-    },
-    {
-     "id": "tv:rca_victor_512kb.mp4",
-     "src": "https://archive.org/download/rca_victor/rca_victor_512kb.mp4",
-     "t": "RCA Victor",
-     "y": "c.1960s",
-     "d": 67
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s1.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s1.mp4",
-     "t": "7-Up: See the Light (1)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "tv:DeSoto3_512kb.mp4",
-     "src": "https://archive.org/download/DeSoto3/DeSoto3_512kb.mp4",
-     "t": "1954 DeSoto (No. 2)",
-     "y": "1954",
-     "d": 92
-    },
-    {
-     "id": "tv:1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "src": "https://archive.org/download/1965SuzyCuteDollWithLouisArmstrong/1965%20Suzy%20Cute%20doll%20with%20Louis%20Armstrong.mp4",
-     "t": "Suzy Cute doll with Louis Armstrong",
-     "y": "1964",
-     "d": 59
-    },
-    {
-     "id": "tv:1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosb",
-     "src": "https://archive.org/download/1970sDucksUnlimitedHabitatWithBingCrosby/1970s%20Ducks%20Unlimited%20%20Habitat%20with%20Bing%20Crosby.mp4",
-     "t": "Ducks Unlimited with Bing Crosby (PSA)",
-     "y": "c.1975",
-     "d": 30
-    },
-    {
-     "id": "tv:1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "src": "https://archive.org/download/CapnCrunchCereal1960s-70s/1965%20Sing%20Along%20with%20Cap%27n%20Crunch.mp4",
-     "t": "Sing Along with Cap'n Crunch",
-     "y": "1965",
-     "d": 63
-    },
-    {
-     "id": "tv:DeSoto4_512kb.mp4",
-     "src": "https://archive.org/download/DeSoto4/DeSoto4_512kb.mp4",
-     "t": "DeSoto safety",
-     "y": "c.1955",
-     "d": 88
-    },
-    {
-     "id": "tv:SeeTheLightOf7-up1970s2.mp4",
-     "src": "https://archive.org/download/1970s7UpSeeTheLight1/SeeTheLightOf7-up1970s2.mp4",
-     "t": "7-Up: See the Light (2)",
-     "y": "1975",
-     "d": 60
-    },
-    {
-     "id": "DuMont_Set_Commercial",
-     "f": "Television_Set_Commercial_512kb.mp4",
-     "t": "Classic Commercial for Du Mont Laboratories Television Sets",
-     "y": "1949",
-     "d": 91
-    },
-    {
-     "id": "tv:Coke8March1961_512kb.mp4",
-     "src": "https://archive.org/download/1961ClassicTelevisionCommercialCoca-colawithNelsons/Coke8March1961_512kb.mp4",
-     "t": "Coca-Cola with Ozzie and Harriet Nelson",
-     "y": "1961",
-     "d": 62
-    },
-    {
-     "id": "tv:DeSoto6_512kb.mp4",
-     "src": "https://archive.org/download/DeSoto6/DeSoto6_512kb.mp4",
-     "t": "DeSoto drive safely",
-     "y": "c.1955",
-     "d": 79
-    },
-    {
-     "id": "tv:Rock%20Flowers%20Commercial%201971.mp4",
-     "src": "https://archive.org/download/1971RockFlowersDollsCommercial/Rock%20Flowers%20Commercial%201971.mp4",
-     "t": "Rock Flowers dolls",
-     "y": "1971",
-     "d": 33
-    },
-    {
-     "id": "tv:1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "src": "https://archive.org/download/1960sJellOWithAlvinAndTheChipmunks/1960s%20Jell-o%20with%20Alvin%20and%20the%20Chipmunks.mp4",
-     "t": "Jell-O with Alvin and the Chipmunks",
-     "y": "c.1962",
-     "d": 60
-    },
-    {
-     "id": "tv:1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "src": "https://archive.org/download/1977CocaColaCokeAddsLife/1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
-     "t": "Coke Adds Life",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Ivory_Snow_512kb.mp4",
-     "src": "https://archive.org/download/Ivory_Snow/Ivory_Snow_512kb.mp4",
-     "t": "Ivory Snow",
-     "y": "1960",
-     "d": 58
-    },
-    {
-     "id": "tv:Mustang_512kb.mp4",
-     "src": "https://archive.org/download/FordMustang1966CarCommercial1960sTvAd/Mustang_512kb.mp4",
-     "t": "1966 Mustang with tape player",
-     "y": "1966",
-     "d": 48
-    },
-    {
-     "id": "tv:1977%20Have%20a%20Pepsi%20Day.mp4",
-     "src": "https://archive.org/download/1977HaveAPepsiDay/1977%20Have%20a%20Pepsi%20Day.mp4",
-     "t": "Have a Pepsi Day",
-     "y": "1977",
-     "d": 30
-    },
-    {
-     "id": "tv:Hillsbor1959_512kb.mp4",
-     "src": "https://archive.org/download/Hillsbor1959/Hillsbor1959_512kb.mp4",
-     "t": "Hillsborough hideaway TV console",
-     "y": "1959",
-     "d": 153
-    },
-    {
-     "id": "tv:RemingtonRandOctober2nd1955_512kb.mp4",
-     "src": "https://archive.org/download/Remington1955/RemingtonRandOctober2nd1955_512kb.mp4",
-     "t": "Remington Rand shaver",
-     "y": "1955",
-     "d": 109
-    }
-   ]
-  },
-  {
    "n": 10,
    "name": "Nature",
    "about": "Animals, parks, forests and the sea",
@@ -21359,7 +19702,7 @@
   {
    "n": 17,
    "name": "Culture",
-   "about": "Great old ballet, opera, music and dance, and sweet old dance films",
+   "about": "Music shows, jazz and big bands, ballet, opera and dance",
    "list": [
     {
      "id": "USAF-11086",
@@ -21968,6 +20311,974 @@
      "y": "1958",
      "d": 83,
      "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "SteveAllenPlymouthIntro",
+     "f": "Steve Allen Plymouth_KidShow.mp4",
+     "t": "Clips from The Steve Allen Show",
+     "y": "1960",
+     "d": 72,
+     "by": "Steve Allen, Tony Bennett, Erroll Garner and others"
+    },
+    {
+     "id": "Promo_Hootenanny_ABC-TV_1963_Saturday_Night",
+     "f": "Promo_Hootenanny_ABC-TV_1963_Saturday_Night_512kb.mp4",
+     "t": "Hootenanny promo (ABC)",
+     "y": "1963",
+     "d": 60,
+     "by": "Hootenanny cast"
+    },
+    {
+     "id": "SpikeJonesInPersonTrailerliveShow",
+     "f": "Trailer-SpikeJonesInPerson_512kb.mp4",
+     "t": "Spike Jones In Person (theatre trailer)",
+     "y": "1950s",
+     "d": 71,
+     "by": "Spike Jones and His City Slickers"
+    },
+    {
+     "id": "gov.archives.arc.49773",
+     "f": "gov.archives.arc.49773_512kb.mp4",
+     "t": "Dance Americana",
+     "y": "1956",
+     "d": 1432,
+     "by": "dancers (after Rod Alexander's Dance Jubilee)"
+    },
+    {
+     "id": "FrankSinatra1951",
+     "f": "FrankSinatra1951.ia.mp4",
+     "t": "The Frank Sinatra Show, May 5 1951",
+     "y": "1951",
+     "d": 2643,
+     "by": "Frank Sinatra, June Hutton, Dagmar"
+    },
+    {
+     "id": "Musical-varietySeriestheTonyMartinShow1954higherQuality",
+     "f": "TonyMartinShow1954.mp4",
+     "t": "The Tony Martin Show",
+     "y": "1954",
+     "d": 869,
+     "by": "Tony Martin"
+    },
+    {
+     "id": "Party1950s",
+     "f": "ArthurMurrayPartyJohnnieRay.mp4",
+     "t": "The Arthur Murray Party, Feb 15 1954",
+     "y": "1954",
+     "d": 875,
+     "by": "Arthur and Kathryn Murray, Johnnie Ray"
+    },
+    {
+     "id": "Freedy_Martin",
+     "f": "Freddy_Martin.ia.mp4",
+     "t": "The Freddy Martin Show",
+     "y": "1951",
+     "d": 1393,
+     "by": "Freddy Martin Orchestra, Merv Griffin"
+    },
+    {
+     "id": "CokeTime_Mrs-Brady",
+     "f": "CokeTime-MrsBrady.ia.mp4",
+     "t": "Coke Time, Nov 5 1954",
+     "y": "1954",
+     "d": 872,
+     "by": "Eddie Fisher, Florence Henderson"
+    },
+    {
+     "id": "CokeTime1953",
+     "f": "CokeTime1953Upgraded_512kb.mp4",
+     "t": "Coke Time (1953)",
+     "y": "1953",
+     "d": 863,
+     "by": "Eddie Fisher, Diahann Carroll"
+    },
+    {
+     "id": "PerryComokraftMusicHall1959",
+     "f": "PerryComo-kraftMusicaHall-january171959_512kb.mp4",
+     "t": "Kraft Music Hall, Jan 17 1959",
+     "y": "1959",
+     "d": 3409,
+     "by": "Perry Como, Rosemary Clooney, Nat King Cole"
+    },
+    {
+     "id": "EpisodeOfTheDinahShoreShowFrom1956",
+     "f": "DinahShore1956.mp4",
+     "t": "The Dinah Shore Show (1956)",
+     "y": "1956",
+     "d": 861,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "GE_Presents_The_Bing_Crosby_Show_-_Debut",
+     "f": "GE_Presents_The_Bing_Crosby_Show_-_Debut_512kb.mp4",
+     "t": "The Bing Crosby Show (GE), debut",
+     "y": "1950s",
+     "d": 1581,
+     "by": "Bing Crosby"
+    },
+    {
+     "id": "Lbines-RetroVisionTheaterPresentsArtFordJazzParty669",
+     "f": "Lbines-RetroVisionTheaterPresentsArtFordJazzParty669_512kb.mp4",
+     "t": "Art Ford's Jazz Party",
+     "y": "1958",
+     "d": 3018,
+     "by": "Art Ford and jazz guests"
+    },
+    {
+     "id": "TheEdselShow1957",
+     "f": "EdselShow.ia.mp4",
+     "t": "The Edsel Show",
+     "y": "1957",
+     "d": 3568,
+     "by": "Bing Crosby, Frank Sinatra, Louis Armstrong, Rosemary Clooney"
+    },
+    {
+     "id": "toast-of-the-town-s-02-e-21-divx",
+     "f": "Toast Of The Town S02E21 divx.mp4",
+     "t": "Toast of the Town, Feb 5 1950",
+     "y": "1950",
+     "d": 3564,
+     "by": "Ed Sullivan, Teresa Brewer, Rosita Serrano"
+    },
+    {
+     "id": "colgate-s-3-e-31-teresa-brewer-divx",
+     "f": "Colgate S3E31 (Teresa Brewer) divx.mp4",
+     "t": "Colgate Comedy Hour, Apr 26 1953",
+     "y": "1953",
+     "d": 3101,
+     "by": "Abbott and Costello, Teresa Brewer, Hoagy Carmichael"
+    },
+    {
+     "id": "george-jessel-show-zeckendorf-teresa-brewer",
+     "f": "George Jessel Show (Zeckendorf, Teresa Brewer) divx.mp4",
+     "t": "The George Jessel Show, Oct 18 1953",
+     "y": "1953",
+     "d": 1211,
+     "by": "George Jessel, Teresa Brewer"
+    },
+    {
+     "id": "perrycomomarch311960divx",
+     "f": "Perry Como March 31 1960 divx+ac3.mp4",
+     "t": "Perry Como's Kraft Music Hall, Mar 31 1960",
+     "y": "1960",
+     "d": 3558,
+     "by": "Perry Como, Jane Morgan, The Four Lads"
+    },
+    {
+     "id": "perry-como-october-5-1960",
+     "f": "Perry Como -October 5 1960 (Fabian) divx+ac3.mp4",
+     "t": "Perry Como Show, Oct 5 1960",
+     "y": "1960",
+     "d": 3558,
+     "by": "Perry Como, Frankie Avalon, Fabian, Ethel Merman"
+    },
+    {
+     "id": "chanceofalifetime_202004",
+     "f": "Chance of a Lifetime.mp4",
+     "t": "Chance of a Lifetime (talent show)",
+     "y": "1956",
+     "d": 1769,
+     "by": "Dennis James and contestants"
+    },
+    {
+     "id": "OZZIE_AND_HARRIET_ep_Ricky_The_Drummer",
+     "f": "OZZIE_AND_HARRIET_ep_Ricky_The_Drummer_512kb.mp4",
+     "t": "Ozzie and Harriet: Ricky the Drummer",
+     "y": "1950s",
+     "d": 1487,
+     "by": "Ricky Nelson"
+    },
+    {
+     "id": "GoodyearFrolics",
+     "f": "GoodyearFrolics.mp4",
+     "t": "The Goodyear Frolics",
+     "y": "1950s",
+     "d": 868,
+     "by": "country variety cast"
+    },
+    {
+     "id": "GreatNew1952",
+     "f": "GreatNew1952_512kb.mp4",
+     "t": "A Great New Star",
+     "y": "1952",
+     "d": 736,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "JuniorPr1946",
+     "f": "JuniorPr1946_512kb.mp4",
+     "t": "Junior Prom",
+     "y": "1946",
+     "d": 1276,
+     "by": "teen cast"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Boris%20Karloff.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowBorisKarloff/The%20Rosemary%20Clooney%20Show%20-%20Boris%20Karloff.mp4",
+     "t": "The Rosemary Clooney Show: Boris Karloff as guest",
+     "y": "1957",
+     "d": 1762,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Boris Karloff"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Judy%20Canova.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowJudyCanova/The%20Rosemary%20Clooney%20Show%20-%20Judy%20Canova.mp4",
+     "t": "The Rosemary Clooney Show: Judy Canova as guest",
+     "y": "1956",
+     "d": 1532,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Judy Canova"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Buster%20Keaton.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowBusterKeaton/The%20Rosemary%20Clooney%20Show%20-%20Buster%20Keaton.mp4",
+     "t": "The Rosemary Clooney Show: Buster Keaton as guest",
+     "y": "1956",
+     "d": 1547,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Buster Keaton, Gail Stone"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Tony%20Curtis.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowTonyCurtis/The%20Rosemary%20Clooney%20Show%20-%20Tony%20Curtis.mp4",
+     "t": "The Rosemary Clooney Show: Tony Curtis as guest",
+     "y": "1956",
+     "d": 1556,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Tony Curtis"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Johnny%20Mercer.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowJohnnyMercer/The%20Rosemary%20Clooney%20Show%20-%20Johnny%20Mercer.mp4",
+     "t": "The Rosemary Clooney Show: Johnny Mercer as guest",
+     "y": "1956",
+     "d": 1555,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Johnny Mercer"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Tennessee%20Ernie%20Fo",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowTennesseeErnieFord/The%20Rosemary%20Clooney%20Show%20-%20Tennessee%20Ernie%20Ford.mp4",
+     "t": "The Rosemary Clooney Show: Tennessee Ernie Ford as guest",
+     "y": "1956",
+     "d": 1542,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Tennessee Ernie Ford"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Dorothy%20Malone%20%26",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowDorothyMaloneBobbyTroup/The%20Rosemary%20Clooney%20Show%20-%20Dorothy%20Malone%20%26%20Bobby%20Troup.mp4",
+     "t": "The Rosemary Clooney Show: Bobby Troup as guest",
+     "y": "1956",
+     "d": 1436,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, Bobby Troup, Dorothy Malone, The Hi-Lo's"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Guy%20Mitchell.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowGuyMitchell/The%20Rosemary%20Clooney%20Show%20-%20Guy%20Mitchell.mp4",
+     "t": "The Rosemary Clooney Show: Guy Mitchell as guest",
+     "y": "1956",
+     "d": 1528,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Guy Mitchell"
+    },
+    {
+     "id": "tv:RosemaryClooneyShow.mp4",
+     "src": "https://archive.org/download/RosemaryClooneyShow/RosemaryClooneyShow.mp4",
+     "t": "The Rosemary Clooney Show: Matt Dennis as guest",
+     "y": "1956",
+     "d": 1529,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Matt Dennis, Frances Bergen"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Cesar%20Romero.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowCesarRomero/The%20Rosemary%20Clooney%20Show%20-%20Cesar%20Romero.mp4",
+     "t": "The Rosemary Clooney Show: Cesar Romero as guest",
+     "y": "1956",
+     "d": 1549,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Cesar Romero"
+    },
+    {
+     "id": "tv:Lux_show_starring_RC_04_03_1958.ia.mp4",
+     "src": "https://archive.org/download/TheLuxShowStarringRosemaryClooney1958/Lux_show_starring_RC_04_03_1958.ia.mp4",
+     "t": "The Lux Show Starring Rosemary Clooney, Apr 3 1958",
+     "y": "1958",
+     "d": 1776,
+     "by": "Rosemary Clooney, John Raitt"
+    },
+    {
+     "id": "tv:The%20Patti%20Page%20Show.mp4",
+     "src": "https://archive.org/download/ThePattiPageShow_201501/The%20Patti%20Page%20Show.mp4",
+     "t": "The Patti Page Show (half-hour edition, 1)",
+     "y": "1955",
+     "d": 1576,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:The%20Patti%20Page%20Show%2C%202.mp4",
+     "src": "https://archive.org/download/ThePattiPageShow2/The%20Patti%20Page%20Show%2C%202.mp4",
+     "t": "The Patti Page Show (half-hour edition, 2)",
+     "y": "1955",
+     "d": 1557,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:Patti%20Page%20Show%2C%203.mp4",
+     "src": "https://archive.org/download/PattiPageShow3/Patti%20Page%20Show%2C%203.mp4",
+     "t": "The Patti Page Show (half-hour edition, 3)",
+     "y": "1955",
+     "d": 1522,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:patti4.mp4",
+     "src": "https://archive.org/download/patti4/patti4.mp4",
+     "t": "The Patti Page Show (half-hour edition, 4)",
+     "y": "1955",
+     "d": 1558,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:Music%20Hall.mp4",
+     "src": "https://archive.org/download/MusicHall/Music%20Hall.mp4",
+     "t": "The Music Hall: William Tabbert as guest",
+     "y": "1952",
+     "d": 711,
+     "by": "Patti Page, William Tabbert"
+    },
+    {
+     "id": "tv:pattipage12november1958.mp4",
+     "src": "https://archive.org/download/PattiPage12November1958/pattipage12november1958.mp4",
+     "t": "The Patti Page Oldsmobile Show, Nov 12 1958",
+     "y": "1958",
+     "d": 1756,
+     "by": "Patti Page, Les Paul and Mary Ford, The Four Lads"
+    },
+    {
+     "id": "tv:pattipage15October1958.mp4",
+     "src": "https://archive.org/download/PattiPage15October1958/pattipage15October1958.mp4",
+     "t": "The Patti Page Oldsmobile Show, Oct 15 1958",
+     "y": "1958",
+     "d": 1635,
+     "by": "Patti Page, Steve Lawrence"
+    },
+    {
+     "id": "tv:ThePattiPageShow-23June1956.mp4",
+     "src": "https://archive.org/download/thePattiPageShow-23June1956/ThePattiPageShow-23June1956.mp4",
+     "t": "The Patti Page Show, Jun 23 1956",
+     "y": "1956",
+     "d": 3423,
+     "by": "Patti Page, Guy Mitchell, Bob Hope, Joe Maize and His Cordsmen"
+    },
+    {
+     "id": "tv:TheBigRecord.mp4",
+     "src": "https://archive.org/download/theBigRecord-27thNovember1957/TheBigRecord.mp4",
+     "t": "The Big Record, Nov 27 1957",
+     "y": "1957",
+     "d": 3514,
+     "by": "Patti Page, Erroll Garner, Johnnie Ray, Georgia Gibbs, The Shepherd Sisters"
+    },
+    {
+     "id": "tv:bigrecord.mp4",
+     "src": "https://archive.org/download/bigrecord/bigrecord.mp4",
+     "t": "The Big Record, Apr 23 1958",
+     "y": "1958",
+     "d": 1771,
+     "by": "Patti Page, The Treniers, Gracie Fields, Tony Pastor"
+    },
+    {
+     "id": "tv:liberace1954.ia.mp4",
+     "src": "https://archive.org/download/TheLiberaceShow-1954ChristmasEpisode/liberace1954.ia.mp4",
+     "t": "The Liberace Show: Christmas episode",
+     "y": "1954",
+     "d": 1584,
+     "by": "Liberace, George Liberace Orchestra"
+    },
+    {
+     "id": "tv:LiberaceShow-MusicOfTheDances1956.mp4",
+     "src": "https://archive.org/download/Liberace-MusicOfTheDances/LiberaceShow-MusicOfTheDances1956.mp4",
+     "t": "The Liberace Show: Music of the Dances",
+     "y": "1956",
+     "d": 1548,
+     "by": "Liberace, George Liberace Orchestra"
+    },
+    {
+     "id": "tv:TheLiberaceShow-GreatPersonalities.mp4",
+     "src": "https://archive.org/download/theLiberaceShow-GreatPersonalities/TheLiberaceShow-GreatPersonalities.mp4",
+     "t": "The Liberace Show: Great Personalities",
+     "y": "1954",
+     "d": 1599,
+     "by": "Liberace, Nick Lucas, Gilda Gray"
+    },
+    {
+     "id": "tv:liberacepersonal.mp4",
+     "src": "https://archive.org/download/LiberacePersonalHolidays/liberacepersonal.mp4",
+     "t": "The Liberace Show: Personal Holidays",
+     "y": "1956",
+     "d": 1745,
+     "by": "Liberace"
+    },
+    {
+     "id": "tv:FrankieLaine1954.mp4",
+     "src": "https://archive.org/download/FrankieLaineTime1954/FrankieLaine1954.mp4",
+     "t": "The Frankie Laine Show (1954 episode)",
+     "y": "1954",
+     "d": 1568,
+     "by": "Frankie Laine"
+    },
+    {
+     "id": "tv:Frankie%20Laine.mp4",
+     "src": "https://archive.org/download/FrankieLaine/Frankie%20Laine.mp4",
+     "t": "The Frankie Laine Show (unaired pilot)",
+     "y": "1950",
+     "d": 1662,
+     "by": "Frankie Laine, Patti Page, Tommy Dorsey"
+    },
+    {
+     "id": "tv:FrankieLaineTime5September1956.mp4",
+     "src": "https://archive.org/download/FrankieLaineTime1956/FrankieLaineTime5September1956.mp4",
+     "t": "Frankie Laine Time, Sep 5 1956",
+     "y": "1956",
+     "d": 3526,
+     "by": "Frankie Laine, Johnnie Ray, Eddie Heywood, Ann Gilbert"
+    },
+    {
+     "id": "tv:FrankieLaineTimePart2.mp4",
+     "src": "https://archive.org/download/FrankieLaineTimePart2/FrankieLaineTimePart2.mp4",
+     "t": "Frankie Laine Time, Sep 12 1956",
+     "y": "1956",
+     "d": 1777,
+     "by": "Frankie Laine, Ella Fitzgerald, The Four Lads, Elaine Dunn"
+    },
+    {
+     "id": "tv:eddyarnoldtime%20%28not%20watched%29.mp4",
+     "src": "https://archive.org/download/EddyarnoldtimenotWatched/eddyarnoldtime%20%28not%20watched%29.mp4",
+     "t": "Eddy Arnold Time (episode 1)",
+     "y": "1955",
+     "d": 1598,
+     "by": "Eddy Arnold, Betty Johnson, The Gordonaires, Hank Garland, Roy Wiggins"
+    },
+    {
+     "id": "tv:Eddy%20Arnold%20-%20Misc%20episode%202.mp4",
+     "src": "https://archive.org/download/EddyArnoldMiscEpisode2/Eddy%20Arnold%20-%20Misc%20episode%202.mp4",
+     "t": "Eddy Arnold Time (episode 2)",
+     "y": "1955",
+     "d": 1592,
+     "by": "Eddy Arnold, Betty Johnson, The Gordonaires"
+    },
+    {
+     "id": "tv:The%20Country%20Show.mp4",
+     "src": "https://archive.org/download/TheCountryShow/The%20Country%20Show.mp4",
+     "t": "The Country Show",
+     "y": "1955",
+     "d": 1571,
+     "by": "Grand Ole Opry cast (not listed)"
+    },
+    {
+     "id": "tv:1_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/1_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 1",
+     "y": "1953",
+     "d": 1667,
+     "by": "Bill Bailey (host), Kenny Roberts, Kay Brewer, Homer and Jethro, Doc Hopkins, The Candy Mountain Girls"
+    },
+    {
+     "id": "tv:2_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/2_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 2",
+     "y": "1953",
+     "d": 1617,
+     "by": "Bill Bailey (host), Johnny Bond, Patsy Montana, Wade Ray, Salty Holmes, Kenny Roberts"
+    },
+    {
+     "id": "tv:3_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/3_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 3",
+     "y": "1953",
+     "d": 1656,
+     "by": "Bill Bailey (host), Patsy Montana, Johnny Bond, Kenny Roberts, Johnny Carlson's square dancers"
+    },
+    {
+     "id": "tv:4_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/4_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 4",
+     "y": "1953",
+     "d": 1558,
+     "by": "Bill Bailey (host), Patsy Montana, Johnny Bond, Kenny Roberts, Salty Holmes"
+    },
+    {
+     "id": "tv:5_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/5_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 5",
+     "y": "1953",
+     "d": 1596,
+     "by": "Bill Bailey (host), Merle Travis, Pee Wee King, Johnny and Jack, The DeZurik Sisters"
+    },
+    {
+     "id": "tv:6_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/6_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 6",
+     "y": "1953",
+     "d": 1475,
+     "by": "Bill Bailey (host), Tex Williams, Kenny Roberts, Doc Hopkins, Old Kentucky Thoroughbreds"
+    },
+    {
+     "id": "tv:7_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/7_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 7",
+     "y": "1953",
+     "d": 1427,
+     "by": "Bill Bailey (host), Pee Wee King, Tennessee Ernie Ford, The Chordmen, The Polk County Boys"
+    },
+    {
+     "id": "tv:Grand_ole_Opry_03_03_1956.mp4",
+     "src": "https://archive.org/download/GrandOleOpry03031956/Grand_ole_Opry_03_03_1956.mp4",
+     "t": "Grand Ole Opry, Mar 3 1956",
+     "y": "1956",
+     "d": 3579,
+     "by": "Roy Acuff (host), Marty Robbins, Kitty Wells, Chet Atkins, June Carter, Jimmy Dickens, Joni James"
+    },
+    {
+     "id": "tv:Grand_ole_Opry_07_21_1956.mp4",
+     "src": "https://archive.org/download/GrandOleOpry07211956/Grand_ole_Opry_07_21_1956.mp4",
+     "t": "Grand Ole Opry, Jul 21 1956",
+     "y": "1956",
+     "d": 3573,
+     "by": "Carl Smith (host), The Louvin Brothers, Marty Robbins, Grandpa Jones, Minnie Pearl"
+    },
+    {
+     "id": "tv:Grand%20Ole%20Opry%201955%20%28First%20Live%20Telecast%29.ia",
+     "src": "https://archive.org/download/grand-ole-opry-1955-first-live-telecast/Grand%20Ole%20Opry%201955%20%28First%20Live%20Telecast%29.ia.mp4",
+     "t": "Grand Ole Opry (1955 telecast)",
+     "y": "1955",
+     "d": 1787,
+     "by": "Carl Smith (host), Ernest Tubb, Faron Young, Martha Carson, Anita Carter, Chet Atkins, Lonzo and Oscar"
+    },
+    {
+     "id": "tv:DickSinclairsPolkaParade1957.mp4",
+     "src": "https://archive.org/download/DickSinclairsPolkaParade/DickSinclairsPolkaParade1957.mp4",
+     "t": "Dick Sinclair's Polka Parade (1957)",
+     "y": "1957",
+     "d": 1755,
+     "by": "Dick Sinclair (host) and polka bands"
+    },
+    {
+     "id": "tv:Dick%20Sinclair%27s%20Polka%20Parade.mp4",
+     "src": "https://archive.org/download/DickSinclairsPolkaParade_201504/Dick%20Sinclair%27s%20Polka%20Parade.mp4",
+     "t": "Dick Sinclair's Polka Parade (episode 2)",
+     "y": "1957",
+     "d": 1749,
+     "by": "Dick Sinclair (host) and polka bands"
+    },
+    {
+     "id": "tv:Bob_Crosby_show_11_30_53.ia.mp4",
+     "src": "https://archive.org/download/TheBobCrosbyShow1953/Bob_Crosby_show_11_30_53.ia.mp4",
+     "t": "The Bob Crosby Show, Nov 30 1953",
+     "y": "1953",
+     "d": 1769,
+     "by": "Bob Crosby and the Bob Cats, The Modernaires with Paula Kelly, Joanie O'Brien"
+    },
+    {
+     "id": "tv:Bob_Crosby_show_05_02_55.ia.mp4",
+     "src": "https://archive.org/download/TheBobCrosbyShow1955/Bob_Crosby_show_05_02_55.ia.mp4",
+     "t": "The Bob Crosby Show, May 2 1955",
+     "y": "1955",
+     "d": 1734,
+     "by": "Bob Crosby and the Bob Cats, The Modernaires, Johnny Mercer, Carol Richards"
+    },
+    {
+     "id": "tv:The%20Ray%20Anthony%20Show.mp4",
+     "src": "https://archive.org/download/TheRayAnthonyShow/The%20Ray%20Anthony%20Show.mp4",
+     "t": "The Ray Anthony Show, Mar 22 1957",
+     "y": "1957",
+     "d": 3534,
+     "by": "Ray Anthony and His Orchestra"
+    },
+    {
+     "id": "tv:guylombardo-newyearseve.mp4",
+     "src": "https://archive.org/download/GuyLombardo1957-1958TV/guylombardo-newyearseve.mp4",
+     "t": "Guy Lombardo's New Year's Eve Party, Dec 31 1957",
+     "y": "1957",
+     "d": 3565,
+     "by": "Guy Lombardo and His Royal Canadians"
+    },
+    {
+     "id": "tv:Make%20Mine%20Music.mp4",
+     "src": "https://archive.org/download/MakeMineMusic/Make%20Mine%20Music.mp4",
+     "t": "Make Mine Music (1949 episode)",
+     "y": "1949",
+     "d": 863,
+     "by": "Carole Coleman, Bill Skipper, Tony Mottola Trio"
+    },
+    {
+     "id": "tv:Dinah_Shore_Show_1952.ia.mp4",
+     "src": "https://archive.org/download/theDinahShoreShowc1952/Dinah_Shore_Show_1952.ia.mp4",
+     "t": "The Dinah Shore Show (about 1952): Sugar Bush",
+     "y": "1952",
+     "d": 865,
+     "by": "Dinah Shore, The Notables"
+    },
+    {
+     "id": "tv:TheDinahShoreShow%20-%20First%20song%20-%20You%27re%20Undeci",
+     "src": "https://archive.org/download/TheDinahShoreShowFirstSongYoureUndecidedNow/TheDinahShoreShow%20-%20First%20song%20-%20You%27re%20Undecided%20Now.mp4",
+     "t": "The Dinah Shore Show, Jan 8 1952",
+     "y": "1952",
+     "d": 887,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20%27s%20a",
+     "src": "https://archive.org/download/TheDinahShoreShowFirstSongsALovelyDayToday/The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20%27s%20a%20Lovely%20Day%20Today.mp4",
+     "t": "The Dinah Shore Show, Jan 10 1952",
+     "y": "1952",
+     "d": 890,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20Sunny%20Side%20of%20the%20S",
+     "src": "https://archive.org/download/TheDinahShoreShowSunnySideOfTheStreet/The%20Dinah%20Shore%20Show%20-%20Sunny%20Side%20of%20the%20Street.mp4",
+     "t": "The Dinah Shore Show, Jan 15 1952 (date uncertain)",
+     "y": "1952",
+     "d": 878,
+     "by": "Dinah Shore, Ziggy Elman"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20Just%20One%20of%20Those%20T",
+     "src": "https://archive.org/download/TheDinahShoreShowJustOneOfThoseThings/The%20Dinah%20Shore%20Show%20-%20Just%20One%20of%20Those%20Things.mp4",
+     "t": "The Dinah Shore Show, Apr 29 1952",
+     "y": "1952",
+     "d": 874,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%208%20October%201953.mp4",
+     "src": "https://archive.org/download/TheDinahShoreShow8October1953/The%20Dinah%20Shore%20Show%20-%208%20October%201953.mp4",
+     "t": "The Dinah Shore Show, Oct 8 1953 (date uncertain)",
+     "y": "1953",
+     "d": 875,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:dinahshore26november1953.mp4",
+     "src": "https://archive.org/download/dinahshore26november1953/dinahshore26november1953.mp4",
+     "t": "The Dinah Shore Show, Nov 26 1953",
+     "y": "1953",
+     "d": 874,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20Red%20Ca",
+     "src": "https://archive.org/download/TheDinahShoreShowFirstSongRedCanary/The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20Red%20Canary.mp4",
+     "t": "The Dinah Shore Show (1953): Red Canary",
+     "y": "1953",
+     "d": 867,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%2012%20January%201958",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow12January1958/The%20Dinah%20Shore%20Chevy%20Show%20-%2012%20January%201958.mp4",
+     "t": "The Dinah Shore Chevy Show, Jan 12 1958",
+     "y": "1958",
+     "d": 3555,
+     "by": "Dinah Shore, Julie Andrews, Chita Rivera, Art Carney"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%2015%20February%20195",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow15February1959/The%20Dinah%20Shore%20Chevy%20Show%20-%2015%20February%201959.mp4",
+     "t": "The Dinah Shore Chevy Show, Feb 15 1959",
+     "y": "1959",
+     "d": 3561,
+     "by": "Dinah Shore, Andre Previn, Vera-Ellen, George Gobel"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%208%20March%20%201959",
+     "src": "https://archive.org/download/TheDinahShoreShow8March1959/The%20Dinah%20Shore%20Chevy%20Show%20-%208%20March%20%201959.mp4",
+     "t": "The Dinah Shore Chevy Show, Mar 8 1959",
+     "y": "1959",
+     "d": 3566,
+     "by": "Dinah Shore, Ella Fitzgerald, Betty Grable, Tony Randall"
+    },
+    {
+     "id": "tv:TheDinahShoreChevyShow-10May1959.mp4",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow10May1959/TheDinahShoreChevyShow-10May1959.mp4",
+     "t": "The Dinah Shore Chevy Show, May 10 1959",
+     "y": "1959",
+     "d": 3599,
+     "by": "Dinah Shore, Marge and Gower Champion, Steve Lawrence"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%201%20November%201959",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow1November1959/The%20Dinah%20Shore%20Chevy%20Show%20-%201%20November%201959.mp4",
+     "t": "The Dinah Shore Chevy Show, Nov 1 1959",
+     "y": "1959",
+     "d": 3533,
+     "by": "Dinah Shore, Marcel Marceau, Liane Dayde and Michel Renault, Eddie Constantine"
+    },
+    {
+     "id": "tv:CokeTimeWinter.mp4",
+     "src": "https://archive.org/download/cokeTimeWithEddieFisher-20thJanuary1955EpisodeWithWinterTheme/CokeTimeWinter.mp4",
+     "t": "Coke Time, Jan 20 1955",
+     "y": "1955",
+     "d": 867,
+     "by": "Eddie Fisher"
+    },
+    {
+     "id": "tv:Aint%20She%20Sweet.ia.mp4",
+     "src": "https://archive.org/download/aint-she-sweet/Aint%20She%20Sweet.ia.mp4",
+     "t": "Coke Time: Ain't She Sweet",
+     "y": "1955",
+     "d": 826,
+     "by": "Eddie Fisher"
+    },
+    {
+     "id": "tv:The%20Pat%20Boone%20Chevy%20Showroom.mp4",
+     "src": "https://archive.org/download/ThePatBooneChevyShowroom/The%20Pat%20Boone%20Chevy%20Showroom.mp4",
+     "t": "The Pat Boone Chevy Showroom, Dec 5 1957",
+     "y": "1957",
+     "d": 1770,
+     "by": "Pat Boone, The Fontane Sisters, Stubby Kaye"
+    },
+    {
+     "id": "tv:ThePatBoone-ChevyShowroom13February1958.mp4",
+     "src": "https://archive.org/download/thePatBoone-chevyShowroom-13February1958/ThePatBoone-ChevyShowroom13February1958.mp4",
+     "t": "The Pat Boone Chevy Showroom, Feb 13 1958",
+     "y": "1958",
+     "d": 1546,
+     "by": "Pat Boone, Jimmy Dean, Gina Lollobrigida"
+    },
+    {
+     "id": "tv:TennesseeErnieFordShow-1959_CharlesLaughton_512kb.mp4",
+     "src": "https://archive.org/download/TennesseeErnieFordShow-1959_CharlesLaughton/TennesseeErnieFordShow-1959_CharlesLaughton_512kb.mp4",
+     "t": "The Ford Show with Tennessee Ernie Ford (1959)",
+     "y": "1959",
+     "d": 1319,
+     "by": "Tennessee Ernie Ford, Charles Laughton, The Top Twenty"
+    },
+    {
+     "id": "tv:to_hear_your_banjo_play.mp4",
+     "src": "https://archive.org/download/to_hear_your_banjo_play/to_hear_your_banjo_play.mp4",
+     "t": "To Hear Your Banjo Play",
+     "y": "1947",
+     "d": 966,
+     "by": "Pete Seeger, Woody Guthrie, Sonny Terry, Brownie McGhee, Texas Gladden; narration written by Alan Lomax"
+    },
+    {
+     "id": "tv:T4418_3_c.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_3_c.mp4",
+     "t": "Romanian Rhapsody No. 2 (Enescu)",
+     "y": "1973",
+     "d": 714,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:MGS3078_b.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/MGS3078_b.mp4",
+     "t": "Pagini alese din operete românești",
+     "y": "1984",
+     "d": 663,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:T4418_2_c.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_2_c.mp4",
+     "t": "Folk music from Mânăstirea Cașin",
+     "y": "1973",
+     "d": 695,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:B70555_c.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/12.februarie/B70555_c.mp4",
+     "t": "Folk songs",
+     "y": "1981",
+     "d": 635,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:51046.WEEKNUMMER290-HRE0000D6C1.mp4",
+     "src": "https://archive.org/download/oi51047/51046.WEEKNUMMER290-HRE0000D6C1.mp4",
+     "t": "Fair on the ice",
+     "y": "1926",
+     "d": 70,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:52756.WEEKNUMMER220-HRE0000CEE0.mp4",
+     "src": "https://archive.org/download/oi52757/52756.WEEKNUMMER220-HRE0000CEE0.mp4",
+     "t": "Marga Graf sings",
+     "y": "1922",
+     "d": 270,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:52539.WEEKNUMMER262-HRE000275E1.mp4",
+     "src": "https://archive.org/download/oi52540/52539.WEEKNUMMER262-HRE000275E1.mp4",
+     "t": "Paul Whiteman and his orchestra",
+     "y": "1926",
+     "d": 132,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:27499.WEEKNUMMER310-HRE0001DA77.mp4",
+     "src": "https://archive.org/download/oi27500/27499.WEEKNUMMER310-HRE0001DA77.mp4",
+     "t": "Carnival parade 1931",
+     "y": "1931",
+     "d": 58,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:51654.WEEKNUMMER391-HRE0000DE08.mp4",
+     "src": "https://archive.org/download/oi51655/51654.WEEKNUMMER391-HRE0000DE08.mp4",
+     "t": "Duke Ellington in the Netherlands",
+     "y": "1939",
+     "d": 35,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:30391.WEEKNUMMER464-HRE0001D413.mp4",
+     "src": "https://archive.org/download/oi30392/30391.WEEKNUMMER464-HRE0001D413.mp4",
+     "t": "Bruno Walter rehearses Mahler",
+     "y": "1946",
+     "d": 120,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:52475.WEEKNUMMER512-HRE00015969.mp4",
+     "src": "https://archive.org/download/oi52476/52475.WEEKNUMMER512-HRE00015969.mp4",
+     "t": "Toumanova and Ferrier arrive",
+     "y": "1951",
+     "d": 31,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:52658.WEEKNUMMER512-HRE0001596F.mp4",
+     "src": "https://archive.org/download/oi52659/52658.WEEKNUMMER512-HRE0001596F.mp4",
+     "t": "Open-air Strauss concert",
+     "y": "1951",
+     "d": 105,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:27772.WEEKNUMMER510-HRE000158E7.mp4",
+     "src": "https://archive.org/download/oi27773/27772.WEEKNUMMER510-HRE000158E7.mp4",
+     "t": "Getting ready for carnival",
+     "y": "1951",
+     "d": 98,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:53337.WEEKNUMMER540-HRE0001598C.mp4",
+     "src": "https://archive.org/download/oi53338/53337.WEEKNUMMER540-HRE0001598C.mp4",
+     "t": "Student orchestra arrives in Bergen",
+     "y": "1954",
+     "d": 88,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:11670.WEEKNUMMER594-HRE000162A0.mp4",
+     "src": "https://archive.org/download/oi11669/11670.WEEKNUMMER594-HRE000162A0.mp4",
+     "t": "Belgian Gilles dance",
+     "y": "1959",
+     "d": 76,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:52601.WEEKNUMMER600-HRE0001017D.mp4",
+     "src": "https://archive.org/download/oi52602/52601.WEEKNUMMER600-HRE0001017D.mp4",
+     "t": "London Symphony Orchestra gala",
+     "y": "1960",
+     "d": 95,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:1960-10-31_Satchmo_Swings_In_Congo.mp4",
+     "src": "https://archive.org/download/1960-10-31_Satchmo_Swings_In_Congo/1960-10-31_Satchmo_Swings_In_Congo.mp4",
+     "t": "Satchmo swings in Africa",
+     "y": "1960",
+     "d": 47,
+     "by": "Universal Newsreel, US National Archives (public domain)"
+    },
+    {
+     "id": "tv:WEEKNUMMER732-HRE000166F4.mp4",
+     "src": "https://archive.org/download/oi1433/WEEKNUMMER732-HRE000166F4.mp4",
+     "t": "Synchronised swimming",
+     "y": "1973",
+     "d": 66,
+     "by": "Polygoon / Nederlands Instituut voor Beeld en Geluid, via Open Images, CC BY-SA 3.0 NL"
+    },
+    {
+     "id": "tv:1913-kinetephone%20sound%20film%20%28Jacks%20Joke%29_stab_ch",
+     "src": "https://archive.org/download/1913-kinetephone-sound-film-jacks-joke-8k/1913-kinetephone%20sound%20film%20%28Jacks%20Joke%29_stab_chf3_rhea1_thf4_temp.mp4",
+     "t": "Jack's Joke (Kinetophone)",
+     "y": "1913",
+     "d": 393,
+     "by": "Jack's Joke (Kinetophone), Allen Ramsey / Edison, 1913. Internet Archive (1913-kinetephone-sound-film-jacks-joke-8k). Public domain."
+    },
+    {
+     "id": "tv:Sol%20Violinsky%2C%20the%20Eccentric%20Entertainer%20%281929",
+     "src": "https://archive.org/download/sol-violinsky-the-eccentric-entertainer-1929/Sol%20Violinsky%2C%20the%20Eccentric%20Entertainer%20%281929%29.mp4",
+     "t": "Sol Violinsky, the Eccentric Entertainer",
+     "y": "1929",
+     "d": 438,
+     "by": "Sol Violinsky, the Eccentric Entertainer, Vitaphone, 1929. Internet Archive (sol-violinsky-the-eccentric-entertainer-1929). Public domain."
+    },
+    {
+     "id": "tv:SegundoDeChomnEnAvantLaMusique1907_512kb.mp4",
+     "src": "https://archive.org/download/EnAvantLaMusique/SegundoDeChomnEnAvantLaMusique1907_512kb.mp4",
+     "t": "En avant la musique",
+     "y": "1907",
+     "d": 111,
+     "by": "En avant la musique, Segundo de Chomón, 1907. Internet Archive (EnAvantLaMusique). Public domain."
+    },
+    {
+     "id": "tv:1909SegundoDeChomnLaLeonDeMusique.mp4",
+     "src": "https://archive.org/download/LaLeonDeMusique/1909SegundoDeChomnLaLeonDeMusique.mp4",
+     "t": "La leçon de musique",
+     "y": "1909",
+     "d": 66,
+     "by": "La leçon de musique, Segundo de Chomón, 1909. Internet Archive (LaLeonDeMusique). Public domain."
+    },
+    {
+     "id": "tv:The_Wonderful_Living_Fan_512kb.mp4",
+     "src": "https://archive.org/download/The_Wonderful_Living_Fan/The_Wonderful_Living_Fan_512kb.mp4",
+     "t": "The Wonderful Living Fan",
+     "y": "1904",
+     "d": 198,
+     "by": "The Wonderful Living Fan, Georges Méliès, 1904. Internet Archive (The_Wonderful_Living_Fan). Public domain."
+    },
+    {
+     "id": "tv:SegundoDeChomnLesPapillonsJaponais1908_512kb.mp4",
+     "src": "https://archive.org/download/LesPapillonsJaponais/SegundoDeChomnLesPapillonsJaponais1908_512kb.mp4",
+     "t": "Les papillons japonais",
+     "y": "1908",
+     "d": 248,
+     "by": "Les papillons japonais, Segundo de Chomón, 1908. Internet Archive (LesPapillonsJaponais). Public domain."
+    },
+    {
+     "id": "tv:DanceoftheAges.mp4",
+     "src": "https://archive.org/download/DanceoftheAges/DanceoftheAges.mp4",
+     "t": "Dance of the Ages",
+     "y": "1913",
+     "d": 293,
+     "by": "Dance of the Ages, Edison, 1913. Internet Archive (DanceoftheAges). Public domain."
+    },
+    {
+     "id": "tv:Vitaphone%20Variety%20film%20production%20clip%20from%201926",
+     "src": "https://archive.org/download/vitaphone-variety-film-production-clip-from-1926/Vitaphone%20Variety%20film%20production%20clip%20from%201926.mp4",
+     "t": "Vitaphone variety act, 1926",
+     "y": "1926",
+     "d": 167,
+     "by": "Vitaphone variety act, 1926, Vitaphone, 1926. Internet Archive (vitaphone-variety-film-production-clip-from-1926). Public domain."
+    },
+    {
+     "id": "tv:Magic_Roses_512kb.mp4",
+     "src": "https://archive.org/download/Magic_Roses/Magic_Roses_512kb.mp4",
+     "t": "Magic Roses (Les roses magiques)",
+     "y": "1906",
+     "d": 180,
+     "by": "Magic Roses (Les roses magiques), Segundo de Chomón, 1906. Internet Archive (Magic_Roses). Public domain."
+    },
+    {
+     "id": "tv:SegundoDeChomn-LirisFantastique1912_512kb.mp4",
+     "src": "https://archive.org/download/LirisFantastique/SegundoDeChomn-LirisFantastique1912_512kb.mp4",
+     "t": "L'iris fantastique",
+     "y": "1912",
+     "d": 228,
+     "by": "L'iris fantastique, Segundo de Chomón, 1912. Internet Archive (LirisFantastique). Public domain."
     }
    ],
    "ads": [

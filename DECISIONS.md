@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Music is folded into Culture (Dec 2)
+
+- Jackie: "Fold Music into Culture or make it like PBS or something".
+- Channel 23, Music, is gone. Its whole music shows are on Culture (5), which is now the public-television kind of station: music shows, jazz and big bands beside the ballet, opera and dance. Music Videos (22) is unchanged.
+
 ### Goodnight is only in the journal (Dec 2)
 
 - Jackie: "Change goodnight option to only if you click the journal not the bed or chair etc".
