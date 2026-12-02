@@ -7,6 +7,7 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "the leaves of the plants in the movie room are being obscured by decoration. Also the popcorn machine is different and illogically obscures decoration when its popping".
 - The leaves that trail down from the two plants on top of the shelf units are cut out of the room's picture (tools/shelf_leaves.py) and laid back over the garlands.
 - The popping picture was a separate, larger drawing of another machine laid over the whole machine, garland included. It is now the room's own machine with its glass filled to the kettle (tools/popcorn_machine.py), and it covers the glass only, so the garland stays in front of the awning.
+- The soda fountain had the same fault, and asked whether to fix it Jackie said "Yes, fix it". Its pouring pictures were larger drawings of another fountain. Each is now only a stream from the chosen tap to the drip tray (tools/soda_pour.py), on the room's own fountain.
 
 ### Likes and Friends in the journal are words (Dec 2)
 
