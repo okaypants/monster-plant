@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Channels: going back, a stay-tuned card, no Kids channel, a wider weather view (Dec 2)
+
+- Jackie: "I Think when switching channels you should be able to go back to what was playing before", "Like in a normal feeling way time wise - like a french thing was playing on space channel that i flipped past then when i went back it was something else". Going back to a channel now finds what was on, further along by the time away, until that programme would really have ended. This was meant to work for five minutes already but never did, because of a mistake in the order of two steps.
+- Jackie: "Maybe there should be an old school stay tuned type image while the video loads on channels". While a channel's picture is fetched the screen shows colour bars with STAY TUNED and the channel's name. Channels only.
+- Jackie: "Get rid of the kids channel and redistribute the items". Channel 8 is gone. Its items went to Rerun TV, Science Films, Travelogue, Yesterday's Tomorrow, Culture and Odd Films by subject; ones another channel already had were not added twice (tools/no_kids.py, to be run again after the channels are rebuilt).
+- Jackie: "Swap the content in the weather channel for something more universal". The weather channel was the Pacific Northwest from space. It is now the widest view the satellite gives as a film: the Americas, the Atlantic and the west of Africa and Europe. There is no whole-Earth film from that source.
+
 ### Night never outlasts the night (Dec 2)
 
 - Jackie: "I just refreshed and it says it's night but rn it's actually daytime".
