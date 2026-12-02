@@ -12,4 +12,7 @@ for Wands, Cups, Swords and Pentacles, 01 the Ace to 10, then 11 Page, 12 Knight
 back.png is the roses and lilies of the 1909 deck's back, drawn by Jackie in the same style as an ornament of vines (Jackie: "I want the design based on the
 actual ryder waithe"). It was drawn in four colours (back_navy, back_pink, back_purple, back_cyan); back.png is the navy one.
 
+Ten numbered cards were drawn with the wrong number of cups, pentacles, swords or wands. tools/tarot_counts.py puts the number right
+with each card's own pixels (an object already on the card copied, or one painted out); nothing on them is drawn new.
+
 The meanings in js/tarotdata.js are from A. E. Waite, *The Pictorial Key to the Tarot* (1910, public domain), via Wikisource.

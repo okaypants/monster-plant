@@ -8,6 +8,7 @@ import os
 from PIL import Image
 import numpy as np
 from scipy import ndimage as nd
+import tarot_counts
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SRC=os.path.join(ROOT,'art_src','tarot');OUT=os.path.join(ROOT,'tarot');W,H=320,640
 M=lambda a,b:['M%02d'%i for i in range(a,b+1)]
 S=lambda s,a,b:['%s%02d'%(s,i) for i in range(a,b+1)]
@@ -75,6 +76,7 @@ def main():
             ox=(im2.width-W)//2;card=im2.crop((ox,im2.height-H,ox+W,im2.height)).convert('RGBA') # a card a little taller than the rest loses the extra from its top; the name band always stays
             if code in ERASE:card=erase(card,*ERASE[code])
             if code in FLAT:card=flat(card,*FLAT[code])
+            if code in tarot_counts.FIX:card=tarot_counts.fix(code,card) # the right number of cups, pentacles, swords or wands (tools/tarot_counts.py)
             card.putalpha(MASK)
             card.quantize(colors=128,method=Image.FASTOCTREE).save(os.path.join(OUT,code+'.png'),optimize=True);done.append((code,round((x1-x0)/(y1-y0),3)))
     codes=sorted(c for c,_ in done);assert len(codes)==78==len(set(codes)),len(codes)

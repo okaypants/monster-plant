@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Ten numbered tarot cards show the right number of things (Dec 2)
+
+- Jackie: "Not all of the tarot cards have the correct representation of numbered things". All forty numbered cards were counted. Thirty were right. Ten were wrong: Nine of Cups showed 7, Six of Pentacles 5, Seven of Pentacles 6, Nine of Pentacles 5, Ten of Pentacles 9, Six of Swords 5, Eight of Swords 6, Nine of Swords 8, Ten of Swords 9, and Seven of Wands 8.
+- Asked whether to patch them or redraw them in ChatGPT, Jackie chose "You patch them". Each card is put right with its own pixels: an object already drawn on the card is copied to make up the number, re-spaced where the row or ring needs it, or (Seven of Wands) one is painted out with the colours beside it. Nothing is drawn new. `tools/tarot_counts.py` does it each time the deck is cut, and `tests/tarot_count_test.py` counts the objects on all ten.
+- **Why:** a numbered card should show its number. Patching keeps every other pixel of Jackie's drawings, where a redraw could change the style and come back with the wrong count again.
+
 ### Each film is on the one channel it fits best, and each commercial runs only where it suits (Dec 2)
 
 - Jackie: "Review all of the channels content including commercials and carefully consider how and where they best fit (research content if necessary) - if they do not easily fit in any category, set aside for something new or reconsideration", "for instance, told by a tooth should be in how to", "and a car commercial shouldn't be in the cartoon channel", "I also noticed a juggling video that was misidentified as a music video".
