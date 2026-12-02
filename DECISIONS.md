@@ -2,6 +2,10 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The movie room's name on the walking-over screen is green, as on the opening screen (Dec 2)
+
+- Jackie: "'Movie room' is not very readable on the transition screen". The name was dark brown on the dark night sky, because a rule meant for cream cards reached it. It now has the opening screen's green at the same size.
+
 ### Five more fixes from the phone review (Dec 2)
 
 - Asked what the other fixes were and which to do, Jackie said "Whatever is best". C, E, G, K and L were done. H (the radio keeping the screen awake) changes a choice she made on purpose, F (smaller picture files) needs a look at each picture, and I and J are larger pieces of work, so those four wait for her to ask.

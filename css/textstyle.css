@@ -67,6 +67,8 @@
 #rot,#loading{color:#fdebc9}
 .open{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .open h1{margin:0;font-size:36px;font-weight:800;line-height:1.1;color:#c8d145;text-shadow:3px 3px 0 #4a2a4f}
+/* the walking-over screen sits inside a .screen, whose card rule above would turn its name dark brown on the dark sky: it keeps the opening screen's green */
+.screen .mvload .open h1{font-size:36px!important;color:#c8d145}
 .open p{margin:0;font-size:18px;font-weight:700}
 #loading .kshint{color:#b9aee0}
 .osprout{display:block;width:73px;height:93px;image-rendering:pixelated}
