@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The phone always gets the newest channel list (Dec 2)
+
+- Jackie: "it's still not called performances"
+- The site had the new name, but the game asked for the channel list at an address the phone had saved, so it kept an old copy. The address now carries the version, like the scripts do, so every update brings a fresh list. The film library and the bookshelf lists are asked for the same way.
+
 ### On Set and Stage is now Performances (Dec 2)
 
 - Jackie: "Maybe we should call on set and stage Performances?"
