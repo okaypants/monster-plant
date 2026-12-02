@@ -237,15 +237,21 @@ let MV_CH=[],mvChan=null,mvSeekTo=0,mvRemEl=null,mvDigits='',mvDigitT=0,mvGuideT
    7 Westerns, 8 Kids, 9 Music, 10 Nature, 11 How-to, 12 Weather, 13 One-Minute Films, 14 Test Card. Each has its own subject, and
    none shows what is in the film library except the one-minute films ("none of the content on the channels crosses over the film
    library, except very, very rarely"). */
+/* THE DIAL IS LAID OUT LIKE CABLE (Jackie, Dec 2: "Let's reorder the channels", "Let's mimic actual cable order style"). The low
+   numbers are the broadcast stations, with gaps between them as on a real dial: old television, cartoons, the arts station, the
+   odd independent one, the weather and the news. Then the cable tier in its usual blocks: music in the twenties, home and food,
+   then science and the outdoors, then history. The test card is far up at 99. The numbers in movieroom/channels.json are the
+   channels' own, which the tools that build the lineup go by; MV_DIAL gives each the number shown on the remote. */
+const MV_DIAL={3:2/* Rerun TV */,2:4/* Cartoons */,17:5/* Culture */,19:7/* Odd Films */,20:11/* News */,15:22/* Music Videos */,9:23/* Music */,16:24/* Video Art */,18:27/* Food */,11:28/* How-to */,7:31/* Science Films */,6:32/* Space */,10:33/* Nature */,5:34/* Travelogue */,4:36/* Nexterday */};
 const MV_SHORT_N=13,
- MV_CH_LIVE=[{n:12,name:'Weather',about:'The Earth from space, the last few hours',live:MV_LIVE[0]},{n:14,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
+ MV_CH_LIVE=[{n:9,name:'Weather',about:'The Earth from space, the last few hours',live:MV_LIVE[0]},{n:99,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
 function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice(),ads:c.ads})); /* a channel may bring its own commercials (Jackie, Nov 28: Culture gets "news reels and related ads") */
  {const lenOf=d=>d<90?Math.round(d)+' sec':Math.round(d/60)+' min',mk=(c,it)=>({id:it.id||('tv:'+it.t),f:it.f,src:it.src,t:it.t,by:c.name+(it.y?', '+it.y:''),len:lenOf(it.d),d:it.d}),sh=L.find(c=>c.n===MV_SHORT_N);MV_MORE=[];
   if(sh&&sh.list.length)MV_MORE.push({id:'short',name:'One-minute films',pic:'movieroom/acc_reel.png',about:'The very first films, a minute or less each.',films:sh.list.map(it=>mk(sh,it)).sort((a,b)=>a.d-b.d)});
   /* what the channels show stays on the channels (Jackie, Nov 27: "the channels should not be in the film archive tho"); only the one-minute films are also a shelf */}
  const ads=(L.find(c=>c.n===0)||{list:[]}).list; /* old commercials are programmed in between the films, two at a time, as a station would (Jackie, Nov 27: "old commercials programmed in") */
  for(const c of L){const A=c.ads&&c.ads.length?c.ads:ads;if(c.n===0||c.n===MV_SHORT_N||!A.length)continue; /* none on the one-minute films: a commercial is as long as the film (Jackie, Nov 28: "the one minute films channel doesn't have any commercials because they're too long for that format") */const out=[];c.list.forEach((it,k)=>{out.push(it);for(let j=0;j<2;j++)out.push(Object.assign({ad:1},A[(k*2+j+c.n*5)%A.length]));});c.list=out;}
- MV_CH=L.filter(c=>c.n>0&&c.n!==MV_SHORT_N&&c.list.length).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);} /* the one-minute films are not a channel any more: they are kept for the film library, where they are a shelf of their own (Jackie, Dec 2: "Get rid of one minute movies and reserve them for the film catalogue") */
+ MV_CH=L.filter(c=>c.n>0&&c.n!==MV_SHORT_N&&c.list.length).map(c=>Object.assign(c,{n:MV_DIAL[c.n]||c.n})).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);} /* the one-minute films are not a channel any more: they are kept for the film library, where they are a shelf of their own (Jackie, Dec 2: "Get rid of one minute movies and reserve them for the film catalogue") */
 /* THE LIBRARY'S SECOND HELPING (Jackie, Nov 27: "I want a much bigger film library", "including film and tv that have fallen into
    public domain before their time and other ephemera as good as what you've already found", "a larger quantity of viewing
    options"). movieroom/library.json, made and checked by tools/library_build.py, holds more collections: abstract films, Dada,

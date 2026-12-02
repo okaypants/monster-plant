@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The dial is laid out like cable, with a News channel, and Nexterday (Dec 2)
+
+- Jackie: "Let's reorder the channels", "Let's mimic actual cable order style". Low numbers are the broadcast stations, with gaps as on a real dial; the cable tier follows in blocks; the test card is at 99.
+- The dial: 2 Rerun TV, 4 Cartoons, 5 Culture, 7 Odd Films, 9 Weather, 11 News, 22 Music Videos, 23 Music, 24 Video Art, 27 Food, 28 How-to, 31 Science Films, 32 Space, 33 Nature, 34 Travelogue, 36 Nexterday, 99 Test Card.
+- Jackie: "I've noticed we don't have a news channel". News is 120 public-domain Universal newsreels, 1929 to 1967, from the Internet Archive. Only the lighter stories: the war years and anything about war, killing, disasters or spying are left out by title (tools/news_build.py). The stories are American in outlook.
+- Jackie: "Call 11 Futureland", then "Or actually Nexterday". 11 was Yesterday's Tomorrow in the order she had been shown; that channel is now Nexterday.
+- "Keep Video Art" (Jackie) for the channel that was Alt.
+
 ### The Alt channel is called Video Art (Dec 2)
 
 - Jackie: "Alt is a weird title for the content that is there as it is".

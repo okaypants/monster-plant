@@ -79,7 +79,7 @@ SONGS=[i for i in NEWF('music_songs.md') if oldmusic(i,True) and not SKIP_MUS.se
 CUR=NEWF('curiosities.md') # the curiosity films (Nov 28); one may run on each channel it suits
 CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(2)+by(KIDS,'kind','TV cartoon')),
  (3,'Rerun TV','Old television: comedy, quiz shows, detectives, strange tales and westerns',[i for i in LATE if re.search(r'Lucy|Hillbillies|Bet Your Life|Mama',i['t'])]+[i for i in COM if ok(i)]+[i for i in LATE if 'Sherlock' in i['t']]+by(MYST,'kind','detective')+by(MYST,'kind','spooky')+[i for i in LATE if 'Cisco' in i['f']]+by(KIDS,'kind','western')),
- (4,'Yesterday’s Tomorrow','Films about the future, the home and how things are made',old(3)+[i for i in CUR if 'tomorrow' in (i.get('for') or [])]),
+ (4,'Nexterday','Films about the future, the home and how things are made',old(3)+[i for i in CUR if 'tomorrow' in (i.get('for') or [])]),
  (5,'Travelogue','Old films of cities, trains and far places',old(7)+[i for i in CUR if 'travel' in (i.get('for') or [])]),
  (6,'Space','Space adventures and the real space age',[i for i in LATE if 'Tomorrow' in i['t']]+by(KIDS,'kind','space')+by(MYST,'kind','sci-fi')+[i for i in by(SCI,'group','science-space') if not SCI_KIDS.search(i['t']) and not SCI_HOW.search(i['t'])]),
  (7,'Science Films','Science shown and explained, with experiments, diagrams and machines',[i for i in CUR if 'science' in (i.get('for') or [])]),
