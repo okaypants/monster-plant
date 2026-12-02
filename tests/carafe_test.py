@@ -2,7 +2,7 @@
 
 Run from the repository root:  python tests/carafe_test.py
 On an iPhone 13 held sideways (touch), for a kid and for an adult: pick up the carafe and check that the tilt and pour
-frames face the way the carafe moved (mirrored when moving left; a jiggle under 12 px never flips it, holding still keeps
+frames face the way the carafe moved (mirrored when moving left; a jiggle under 48 px never flips it, holding still keeps
 its facing, the spout is always on the side it faces), that the carafe sits up and to the left of the finger, that tapping
 with the spout over the plant waters it (drops land under the spout), and that a tap with only the finger on the plant
 but the spout off it doesn't pour. Then the journal's left-handed setting: frames not mirrored, carafe up and to the
@@ -81,10 +81,10 @@ async def main():
                 check(dc and dc["y"] < 300 and ((dc["x"] < 400) if hand == "right" else (dc["x"] > 400)),
                       f"{name}/{hand}: carafe not up and to the {'left' if hand == 'right' else 'right'} of the finger: {dc}")
                 # turning: a jiggle doesn't flip it, a few pixels the new way does, holding still keeps it
-                for x, want, what in ((406, True, "a 6 px jiggle right flipped it"), (400, True, "jiggling back flipped it"),
-                                      (414, False, "14 px to the right didn't turn it to face right"), (414, False, "held still, it turned back"),
-                                      (420, False, "moving on right turned it"), (412, False, "an 8 px jiggle left flipped it"),
-                                      (406, True, "14 px back to the left didn't turn it to face left")):
+                for x, want, what in ((420, True, "a 20 px jiggle right flipped it"), (400, True, "jiggling back flipped it"),
+                                      (450, False, "50 px to the right didn't turn it to face right"), (450, False, "held still, it turned back"),
+                                      (470, False, "moving on right turned it"), (440, False, "a 30 px jiggle left flipped it"),
+                                      (420, True, "50 px back to the left didn't turn it to face left")):
                     dc = await hold_at(x, 300)
                     check(dc and dc["flip"] == want, f"{name}/{hand}: {what}: {dc}")
                     sp = await pg.evaluate(f"()=>pourPoint({x},300,1)")
@@ -93,7 +93,7 @@ async def main():
                 # the spout over the plant: the pour frame, and a tap waters it
                 face = -1 if mirrored else 1
                 aim = await pg.evaluate(f"()=>{{const d0=carryFace.dir;carryFace.dir={face};const b=plantBox(),d=pourPoint(0,0,depthK(plantDepth()));carryFace.dir=d0;return {{x:b.x+b.w/2-d.x,y:b.y+b.h*.3-d.y}};}}")
-                await hold_at(aim["x"] - face * 80, aim["y"])  # come in from the far side, moving the way it should face
+                await hold_at(aim["x"] - face * 260, aim["y"])  # come in from well off the far side, moving the way it should face (once its spout is over the plant it no longer turns)
                 dc = await hold_at(aim["x"], aim["y"])
                 if not dc:
                     fails.append(f"{name}/{hand}: nothing carried"); break

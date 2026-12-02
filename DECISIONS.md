@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The water cup turns less readily, so it is easier to pour (Dec 2)
+
+- Jackie: "make the left right drink thing less sensitive so its easier to pour". Taken to mean the cup of water in the study, which faces left or right the way it is moved.
+- It turned after 12 px of movement the other way, and each turn throws the spout about 140 px to the cup's other side, so a wobble over a plant swung the water off it. It now takes 48 px to turn, it does not turn while its spout is over a plant, and a plant lost for under a quarter of a second keeps the pour it had coming.
+
 ### In the movie room a garland hangs behind the shelf plants' leaves, and the popping machine is the room's own machine (Dec 2)
 
 - Jackie: "the leaves of the plants in the movie room are being obscured by decoration. Also the popcorn machine is different and illogically obscures decoration when its popping".
