@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Odd Films is renamed Blind Box (Dec 2)
+
+- Jackie: "Rename Odd Films  Blind Box".
+- The channel of strange films that fit nowhere else is now Blind Box. Its place on the dial and its programmes are unchanged.
+
 ### Song & Dance is renamed On Set and Stage (Dec 2)
 
 - Jackie: "Maybe call song and dance On set and stage".
