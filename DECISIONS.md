@@ -2,6 +2,17 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The cat has one favourite nap, and the journal's last drawn icons are emojis (Dec 2)
+
+- Jackie: "Also the cat should only have one favorite spot to nap and all the icons shold be rea lemojis".
+- The cat's page shows one Favorite nap, the spot napped in most. It showed the top three.
+- The rug sign and the journal's page arrows were still drawn in pixels. They are emojis now. There is no rug emoji, so the rug is a brown square, and the favourite nap now has the spot's name written beside its sign.
+
+### The Likes label has a thumbs-up, not a sun (Dec 2)
+
+- Jackie: "The Sun Next to likes is confusing."
+- The small sign beside the word Likes in the journal was a sun. It is now a thumbs-up. The sun, parasol or moon under it still shows which light the plant likes.
+
 ### The stay-tuned card waits four seconds (Dec 2)
 
 - Jackie: "Wait four seconds", after hearing that channel pictures usually take two to five seconds to arrive, so a two-second wait showed the card nearly every time.

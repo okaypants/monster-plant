@@ -46,7 +46,7 @@ function tsGlyphURL(name,color,px=2){const key=name+color+px;if(tsGlyphCache.has
    stuff nd the stars are lame in there"). Each pixel sign has an emoji that stands for it in the journal: a monster's own sign
    beside its name and on its ribbon, the cat's paw, and the small signs over the sections. Everywhere else (captions, name tags)
    the pixel sign stays, because it has to be told apart at a very small size. No stars. */
-const TS_EMO={star:'☁️',drop:'🌼',leaf:'🌿',triangle:'🍄',moon:'🌙',diamond:'🐚',ring:'🫧',paw:'🐾',sun:'☀️',heart:'💞',lock:'🔒',plane:'✈️',quirk:'🌀'};
+const TS_EMO={star:'☁️',drop:'🌼',leaf:'🌿',triangle:'🍄',moon:'🌙',diamond:'🐚',ring:'🫧',paw:'🐾',sun:'☀️',heart:'💞',lock:'🔒',plane:'✈️',quirk:'🌀',like:'👍'};
 function tsEmo(name,cls='tsemo'){const s=document.createElement('span');s.className=cls;s.dataset.e=TS_EMO[name]||''; /* drawn by the style sheet, so the words around it read the same to everything else */s.setAttribute('aria-hidden','true');return s;}
 function tsGlyph(name,color,cls='tssym',px=2){const im=document.createElement('img');im.className=cls;im.alt='';im.src=tsGlyphURL(name,color,px);im.setAttribute('aria-hidden','true');return im;}
 
