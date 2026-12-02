@@ -39,7 +39,7 @@ def split(j):
 STAGE_ABOUT = 'Performances of every kind: music shows and single songs, ballet, opera and dance, jugglers, clowns, magic and the circus'
 def one_stage(j):
     ch = {c['n']: c for c in j['channels']}; st = ch[17]; st['about'] = STAGE_ABOUT; have = {x.get('id') for x in st['list']}
-    for n in (15, 21):
+    for n in ((15, 21) if not any(x.get('seg') for x in ch.get(15, {'list': []})['list']) else (21,)):
         c = ch.get(n)
         if not c: continue
         for x in c['list']:
@@ -88,6 +88,32 @@ def variety(j):
             if not any(y.get('id') == x.get('id') for y in ch[23]['list']): ch[23]['list'].append(x)
     if ch[17].get('ads') and not ch[23].get('ads'): ch[23]['ads'] = list(ch[17]['ads'])
     print('Variety Shows', len(ch[23]['list']), '| On Set and Stage', len(ch[17]['list']), '| Rerun TV', len(ch[3]['list']))
+# MUSIC VIDEOS AGAIN (Jackie, Dec 2: "Actually let's also have a music video channel with short segments on music and stuff after 5-10 music
+# videos - music videos themselves sould be no longer than 5 minutes"). Channel 15 comes back holding the single songs of five minutes or
+# less that were on it before the fold (WAS15), taken out of On Set and Stage. Short newsreel pieces about music are marked seg: the game
+# plays one after every five to ten songs (mvChanPick in js/movieroom.js).
+MV = {'n': 15, 'name': 'Music Videos', 'about': 'Songs one after another, five minutes or less each, with a short piece about music now and then'}
+SEGS = ('National Youth Orchestra', 'Hootenanny promo', 'Spike Jones In Person', 'Bruno Walter rehearses Mahler', 'Open-air Strauss concert',
+        'London Symphony Orchestra gala', 'Satchmo swings in Africa', 'Satchmo Swings in Congo', 'Student orchestra arrives in Bergen',
+        'Paul Whiteman and his orchestra', 'Duke Ellington in the Netherlands', 'A New Note in Music')
+def music_videos(j):
+    import subprocess
+    was = json.loads(subprocess.run(['git', '-C', os.path.dirname(P), 'show', '3a110c7^:movieroom/channels.json'], capture_output=True, text=True).stdout)
+    WAS15 = {x.get('id') for c in was['channels'] if c['n'] == 15 for x in c['list']}
+    ch = {c['n']: c for c in j['channels']}; st = ch[17]
+    if 15 not in ch:
+        m = dict(MV, list=[]); j['channels'].insert(j['channels'].index(st), m); ch[15] = m
+        if st.get('ads'): m['ads'] = list(st['ads'])
+    ch[15].update(MV); have = {x.get('id') for x in ch[15]['list']}; titles = {x.get('t') for x in ch[15]['list']}
+    songs = [x for x in st['list'] if x.get('id') in WAS15 and (x.get('d') or 0) <= 300]
+    segs = [x for x in st['list'] if any(x.get('t', '').startswith(k) for k in SEGS)]
+    st['list'] = [x for x in st['list'] if x not in songs and x not in segs]
+    for x in songs + segs:
+        if x in segs: x['seg'] = 1
+        if x.get('id') not in have and x.get('t') not in titles: ch[15]['list'].append(x); have.add(x.get('id')); titles.add(x.get('t'))
+    for x in ch[15]['list']:
+        if any(x.get('t', '').startswith(k) for k in SEGS): x['seg'] = 1
+    print('Music Videos', sum(1 for x in ch[15]['list'] if not x.get('seg')), 'songs,', sum(1 for x in ch[15]['list'] if x.get('seg')), 'segments | On Set and Stage', len(st['list']))
 if __name__ == '__main__':
     j = json.load(open(P, encoding='utf-8')); ch = {c['n']: c for c in j['channels']}
     for i, a, b in MOVES:
@@ -99,4 +125,5 @@ if __name__ == '__main__':
     one_stage(j)
     misfits(j)
     variety(j)
+    music_videos(j)
     json.dump(j, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

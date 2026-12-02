@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Music Videos is a channel again, with short pieces about music between runs of songs (Dec 2)
+
+- Jackie: "Actually let's also have a music video channel with short segments on music and stuff after 5-10 music videos - music videos themselves sould be no longer than 5 minutes".
+- Music Videos is back at 22 on the dial with 110 single songs, each five minutes or less. Songs longer than that stay on On Set and Stage.
+- After every five to ten songs it plays one short piece about music. There are twelve to start with, all old newsreel stories about orchestras and musicians.
+
 ### A new Variety Shows channel for hosted shows (Dec 2)
 
 - Jackie: "Move the variety song shows hosted by someone to reruns or start a new variety show channel with those kinds of shows with many different acts and a host".
