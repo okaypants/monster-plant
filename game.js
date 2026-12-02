@@ -6146,7 +6146,10 @@ const ROOMS=[{id:'main',name:'The study room',pic:'movieroom/thumb_main.png'},{i
 let roomsEl=null;
 function roomNow(){return movieRoomOpen()?'movie':'main';}
 function closeRooms(){if(roomsEl){roomsEl.remove();roomsEl=null;}}
-function goRoom(id){closeRooms();if(id===roomNow())return;if(id==='movie')openMovieRoom();else closeMovieRoom();sfx('paper');}
+/* THE RADIO GOES OFF WHEN YOU LEAVE ITS ROOM (Jackie, Dec 2: "The radio keeps playing after you move to another room. Have it
+   automatically turn off."). It is the study's radio, so going to any other room switches it off, and its panel is closed. It stays
+   off when you come back, until you turn it on. */
+function goRoom(id){closeRooms();if(id===roomNow())return;if(roomNow()==='main'&&typeof radio!=='undefined'){radio.hold=false;if(typeof radioPanelClose==='function')radioPanelClose();if(radio.on)radioOff(false);}if(id==='movie')openMovieRoom();else closeMovieRoom();sfx('paper');}
 function openRooms(){
  if(roomsEl)return;const v=mvEl&&mvEl.querySelector('video');if(v&&!v.paused){v.pause();mvEl.dataset.paused='1';}
  roomsEl=document.createElement('div');roomsEl.className='screen rooms';const here=roomNow();
