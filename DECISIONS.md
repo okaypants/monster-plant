@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The stay-tuned card waits two seconds (Dec 2)
+
+- Jackie: "Cue the stay tuned screen between channels only after two seconds".
+- The card now shows only if a channel's picture has still not come after two seconds. A picture that comes sooner never shows it.
+
 ### Movie room: tappable string lights and a "Walking over" cover (Dec 2)
 
 - Jackie: "Make it so you can turn off the string lights by clicking them in the movie room". A tap on the strand across the top turns the lights off or on. They stay hanging, unlit.
