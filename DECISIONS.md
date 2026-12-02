@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Scorimba: kalimba options on top, recording below (Dec 2)
+
+- Jackie: "It looks like you mistook what I wanted from corimba. I want the options for the kalimba up top and i want the recording options below."
+- The kalimba's options (sound, key, scale, shape, octave, glide, hold, takes) are always showing above the picture. The recording buttons are back under it. The KALIMBA options button is gone because nothing needs opening, and the ? and ✕ are back on the picture's top corners.
+
 ### The Walking over cover is back and lasts two seconds (Dec 2)
 
 - Jackie: "I think the walking over cover should last like 2 seconds".
