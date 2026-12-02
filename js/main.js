@@ -19,5 +19,10 @@ function loop(now){try{awayInTab();}catch(e){showErr('away: '+e.message);}const 
 // ask for every weight of the lettering right away, not on first use, so pages are laid out with the real letters (the journal re-lays itself if one arrives late)
 if(document.fonts&&document.fonts.load)[500,600,700,800].forEach(w=>document.fonts.load(w+' 16px Nunito').catch(()=>{}));
 whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame(loop);if(window.MP_BOOT_OK)MP_BOOT_OK(); /* the room is up: the page stops watching itself start (index.html) */
- setInterval(()=>{if(st.started)save();if(dbgOpen)dbgSync();},500);
+ /* SAVING WHEN IT IS NEEDED (Jackie, Dec 2, after the phone review: "A, B and D"). The whole save was written twice a second for as
+    long as the game was open, about 7,200 writes an hour. Everything that changes the game already saves when it happens, so the
+    timer now writes every 15 seconds, and the game also saves when it is hidden or closed, which is when a phone is about to
+    put it away. */
+ let saveN=0;setInterval(()=>{if(st.started&&++saveN>=30){saveN=0;save();}if(dbgOpen)dbgSync();},500);
+ const saveOnLeave=()=>{if(st.started)save();};document.addEventListener('visibilitychange',()=>{if(document.hidden)saveOnLeave();});addEventListener('pagehide',saveOnLeave);
  startFlow();});
