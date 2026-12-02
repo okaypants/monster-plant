@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### In the movie room a garland hangs behind the shelf plants' leaves, and the popping machine is the room's own machine (Dec 2)
+
+- Jackie: "the leaves of the plants in the movie room are being obscured by decoration. Also the popcorn machine is different and illogically obscures decoration when its popping".
+- The leaves that trail down from the two plants on top of the shelf units are cut out of the room's picture (tools/shelf_leaves.py) and laid back over the garlands.
+- The popping picture was a separate, larger drawing of another machine laid over the whole machine, garland included. It is now the room's own machine with its glass filled to the kettle (tools/popcorn_machine.py), and it covers the glass only, so the garland stays in front of the awning.
+
 ### Likes and Friends in the journal are words (Dec 2)
 
 - Jackie: "the things under 'Likes' etc and areas where emojis are too vague as singular signifiers should be text instead".
