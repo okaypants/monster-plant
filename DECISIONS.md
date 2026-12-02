@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The Caltrans photolog is on Travelogue, not Blind Box (Dec 2)
+
+- Jackie: "there's a caltrans photolog sample that is in blindbox but should be in travelogue imo".
+- Caltrans Photolog Sample is back on Travelogue. It is a drive along a California highway, which is a trip. tools/tv_moves.py no longer sends it to Blind Box when the channels are rebuilt.
+
 ### The remote has a CAST key that sends the film to a television (Dec 2)
 
 - Jackie: "I would like to screencast the movie room to a tv", then "Yes, add it".

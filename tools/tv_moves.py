@@ -56,7 +56,8 @@ MISFITS = [
  (17, 19, 'Modern sculpture on the hill'),                                # painting and sculpture, not performances
  (16, 19, 'In the Street'), (16, 19, 'Morevna'), (16, 19, 'Just Imagine'),  # a street documentary, a new cartoon, a car advertisement
  (16, 17, 'Tholpavakoothu'), (16, 17, 'Harry Partch'), (16, 17, 'Jejune live'),  # shadow puppet theatre and concerts are performances
- (5, 19, 'Caltrans Photolog'), (5, 19, 'Flying Businessman'), (5, 10, "Nature's Cameo"),
+ (5, 19, 'Flying Businessman'),  # the Caltrans photolog stays on Travelogue (Jackie, Dec 2: "should be in travelogue imo")
+ (5, 10, "Nature's Cameo"),
  (5, 22, 'Transportation: Bus'), (5, 22, 'Boats'), (5, 22, 'Air Transportation'),
  (6, 3, 'Lights Out: Just What Happened'),                                  # not a space story; the rest of Lights Out is on Rerun TV
  (7, 22, 'Down the Gasoline Trail'), (7, 19, 'Analyzing Sports With Film')]
