@@ -225,11 +225,12 @@ function plantPages(L,R){
  const gw=grewLine();if(gw)L.appendChild(jdiv('jstamp jgrew',[],gw)); // its latest grow-up, in words (js/growup.js)
  L.appendChild(jdiv('jborn',[],bornLine()));
  // likes: its light, and the last treat it loved (blank until then)
- const fav=st.fav&&TREAT_IMG[st.fav];
- const likes=jdiv('jrow',[jdiv('jgroup',[jlabel('Likes'),jdiv('jicons',[pix(st.pref==='sun'?'sun':st.pref==='shade'?'shade':'night',4),fav?jdiv('jfav',[imgPic(fav,40,40)]):jdiv('jblank')])])]);
+ // in words, not small pictures: one picture alone did not say what it stood for (Jackie, Dec 2: "the things under 'Likes' etc and areas where emojis are too vague as singular signifiers should be text instead")
+ const favT=st.fav&&SNACKS.concat(MASH).find(t=>t.id===st.fav),LIKE_LIGHT={sun:'Sunshine',shade:'Shade',night:'The dark'};
+ const likes=jdiv('jrow',[jdiv('jgroup',[jlabel('Likes'),jdiv('jstamps jlikes',[jdiv('jstamp',[],LIKE_LIGHT[st.pref]||LIKE_LIGHT.night)].concat(favT?[jdiv('jstamp',[],favT.name)]:[]))])]);
  // friends: a tiny portrait of the other plant with a heart or a squiggle, or nothing
  const pals=allRaw().filter(q=>q.id!==id&&q.stage>=4).map(q=>({q,r:rel(st,q)})).filter(o=>o.r==='friends'||o.r==='bicker');
- if(pals.length)likes.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),pix(o.r==='friends'?'heart':'squiggle',4)]))]));
+ if(pals.length)likes.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),jdiv('jstamp',[],o.r==='friends'?'Best friends':'Bickers')]))]));
  R.appendChild(likes);
  const titles=(st.titles||[]).filter(t=>TITLES[t]);
  if(titles.length)R.appendChild(jdiv('jgroup',[jlabel('Titles'),jdiv('jstamps',titles.map(t=>jdiv('jstamp jtitle',[],TITLES[t])))]));
@@ -268,7 +269,7 @@ function catPages(L,R){
  L.appendChild(jdiv('jpaws',Array.from({length:4},(_,i)=>{const e=pix('paw',5);if(i>=paws)e.classList.add('jpawoff');return e;})));
  L.appendChild(jdiv('jdetail',[],['Still shy','Lets you pet','Fond of you','Adores you'][paws-1]));
  const pals=allRaw().filter(q=>q.stage>=0).map(q=>({q,m:catMark(q.id)})).filter(o=>o.m); // each monster: a heart if he naps by it, a squiggle if it spooks him
- if(pals.length)R.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),pix(o.m,4)]))]));
+ if(pals.length)R.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),jdiv('jstamp',[],o.m==='heart'?'Naps close by':'Wary of each other')]))]));
  const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,1); /* one favourite, the spot napped in most (Jackie, Dec 2: "the cat should only have one favorite spot to nap"); it showed the top three */
  if(naps.length)R.appendChild(jdiv('jgroup',[jlabel('Favorite nap'),jdiv('jicons',naps.flatMap(([k])=>[pix(k,5),jdiv('jnapname',[],NAP_NAME[k])]))]));
  const seen=st.catSeen||{};

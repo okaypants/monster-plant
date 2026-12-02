@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Likes and Friends in the journal are words (Dec 2)
+
+- Jackie: "the things under 'Likes' etc and areas where emojis are too vague as singular signifiers should be text instead".
+- A monster's Likes were a small sun, parasol or moon and a picture of a snack. They are now words: Sunshine, Shade or The dark, and the snack's name.
+- Friends showed a portrait with a heart or an anger mark. The portrait stays and the mark is a word: Best friends or Bickers on a monster's page; Naps close by or Wary of each other on the cat's page.
+- Left as they are, because words already sit beside them: the cat's trust paws, the favourite nap spot, the marks on the relationship pages, the pictures in the help lists and the lost property drawer. The remote's rewind, play and fast-forward signs and the star chart's planet signs are standard signs and also stay.
+
 ### The movie room's name on the walking-over screen is green, as on the opening screen (Dec 2)
 
 - Jackie: "'Movie room' is not very readable on the transition screen". The name was dark brown on the dark night sky, because a rule meant for cream cards reached it. It now has the opening screen's green at the same size.
