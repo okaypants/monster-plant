@@ -12,7 +12,7 @@ MOVES = [(i, 6, 4) for i in ('TOTAheadOfHisTime', 'TalesOfTomorrow-AChildIsCryin
 # NEXTERDAY IS ONLY THE FUTURE (Jackie, Dec 2: "Nextderday is like past predictions of the future or speculative fiction or visions of the
 # future and future science. I feel like that is not really what's happening on that channel"; asked where the rest should go: "New channel").
 # Nexterday keeps what matches a phrase in FUTURE; its factory, industry and how-it-works films go to a new channel, The Works (22).
-WORKS = {'n': 22, 'name': 'The Works', 'about': 'How things are made and how they work: factories, railroads, telephones and big building jobs'}
+WORKS = {'n': 22, 'name': 'Industry', 'about': 'How things are made and how they work: factories, railroads, telephones and big building jobs'}
 NEXT_ABOUT = "Yesterday's ideas of the future: predictions, inventions, modern living and speculative fiction"
 FUTURE = ('Tales of Tomorrow', 'Century 21', 'American Look', 'Once Upon a Honeymoon', 'Nation at Your Fingertips', 'Besler', 'Hear and Now', 'Dial D For Design',
           'Magic in the Air', 'Automobile Tomorrow', 'Triumph in Tape', 'Parade of Homes', 'Living Stereo', 'Remote Control', 'Levittown', 'Looking Ahead',

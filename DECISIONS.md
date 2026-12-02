@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The Works is renamed Industry (Dec 2)
+
+- Jackie: "Call it Industry? or something like that".
+- The new channel of factory and how-it-works films is called Industry. It stays at 30 on the dial.
+
 ### Nexterday is only the future, and the factory films have a new channel, The Works (Dec 2)
 
 - Jackie: "Nextderday is like past predictions of the future or speculative fiction or visions of the future and future science. I feel like that is not really what's happening on that channel wwhich has a violin concert?" Asked where the factory and how-things-are-made films should go, a new channel or Science Films: "New channel".
