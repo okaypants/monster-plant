@@ -2,12 +2,12 @@
 ;/* ======== js/core.js ======== */
 'use strict';
 /* Core: canvas + screen fitting, image loading, errors, palette, helpers, captions/bubbles, effects, shared frame state, full screen. */
-const W=1670,H=942; // book room v2 (Jackie's curated room)
+const W=1670,H=942; // book room v2 (the curated room)
 const cv=document.getElementById('c'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
 const wrap=document.getElementById('wrap'),ui=document.getElementById('ui');
-const TOP_CUT=36; /* the ceiling trim, the top 36 rows of the room's picture, is not shown (Jackie, Nov 26: "Can we zoom the room slightly and get rid of the upper border"): the room is sized to fit without it, so it comes out a little larger on a wide screen, and the rows are clipped away */
+const TOP_CUT=36; /* the ceiling trim, the top 36 rows of the room's picture, is not shown (Nov 26: "Can we zoom the room slightly and get rid of the upper border"): the room is sized to fit without it, so it comes out a little larger on a wide screen, and the rows are clipped away */
 let S=1,FIT_RIGHT=0; // FIT_RIGHT: screen width the debug drawer takes on the right; the room fits beside it instead of under it
-/* THE ROOM ALWAYS SITS SQUARE ON THE SCREEN (Jackie, Nov 28: "sometimes when I open the game, the actual image, the frame, doesn't fill
+/* THE ROOM ALWAYS SITS SQUARE ON THE SCREEN (Nov 28: "sometimes when I open the game, the actual image, the frame, doesn't fill
    the entire screen. It's sort of offset, if I restart it, then it will fix itself"). Three things could leave it off, and each
    is closed:
    1. A phone opened sideways can report the size it had upright for a moment, or for good, with no word that it changed.
@@ -23,22 +23,22 @@ function viewSize(){const de=document.documentElement;let w=de.clientWidth||inne
  try{const land=matchMedia('(orientation:landscape)').matches,sw=screen.width,sh=screen.height;if(sw&&sh&&w&&h&&(w>h)!==land&&Math.abs(w-h)>40){const a=Math.max(sw,sh),b=Math.min(sw,sh);w=land?a:b;h=land?b:a;}}catch(e){}
  /* 4. On a phone held sideways the browser's bars slide away a moment after the page opens, and the screen gets taller. The page's
       own height (clientHeight) does not always follow, so the room stayed sized for the shorter screen and sat at the top with a
-      dark strip under it (Jackie, Dec 2: "on landscape the game is not full screen but pushed smaller and up a little"). The
+      dark strip under it (Dec 2: "on landscape the game is not full screen but pushed smaller and up a little"). The
       window's height does follow, so the taller of the two is used. A window height far above the page's is a stale reading
       from before a turn of the phone and is ignored, as is one whose shape disagrees with the way the phone is held. */
  try{const iw=innerWidth,ih=innerHeight;if(iw&&ih&&(iw>ih)===(w>h)){if(ih>h&&ih<=h*1.45)h=ih;if(iw>w&&iw<=w*1.2)w=iw;}}catch(e){}
  return [w,h];}
 function fit(){if(window.scrollX||window.scrollY)try{window.scrollTo(0,0);}catch(e){}const V=viewSize(),vw=V[0]-FIT_RIGHT,vh=V[1];S=Math.min(vw/W,vh/(H-TOP_CUT));wrap.style.setProperty('--cut',TOP_CUT*S+'px');wrap.style.top=(vh-TOP_CUT*S)/2+'px';wrap.style.setProperty('--S',S);wrap.style.setProperty('--u',Math.max(3,Math.round(5*S))+'px');/* --u: one outline 'pixel' of the caption bubble */cv.style.width=W*S+'px';cv.style.height=H*S+'px';wrap.style.width=W*S+'px';wrap.style.height=H*S+'px';wrap.style.left=vw/2+'px';}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>{fit();setTimeout(fit,300);setTimeout(fit,900);});addEventListener('load',fit);addEventListener('pageshow',fit);addEventListener('focus',fit);document.addEventListener('visibilitychange',()=>{if(!document.hidden){fit();setTimeout(fit,300);}});if(window.visualViewport)visualViewport.addEventListener('resize',fit);for(const ms of [60,250,600,1500,3000])setTimeout(fit,ms);setInterval(fit,1000);fit(); // keep the whole room on screen on iPad/phones
-// LOADING SCREEN (Jackie, Nov 10): every picture asked for while the game's code loads is counted; the loading screen (#loading in index.html)
+// LOADING SCREEN (Nov 10): every picture asked for while the game's code loads is counted; the loading screen (#loading in index.html)
 // covers the room until each one has arrived (or failed, so it can never wait forever), then main.js starts the game.
 let LOAD_LEFT=0,LOAD_GO=null,LOADED=false;
 function loadDone(){if(LOADED||!LOAD_GO||LOAD_LEFT>0)return;LOADED=true;const go=LOAD_GO;LOAD_GO=null;go();const l=document.getElementById('loading');if(l)l.remove();}
-/* SO THE ROOM COMES UP PROMPTLY (Jackie, Nov 27: "sometimes monster plant doesn't load screen right away anymore"). The game had come
+/* SO THE ROOM COMES UP PROMPTLY (Nov 27: "sometimes monster plant doesn't load screen right away anymore"). The game had come
    to ask for several hundred pictures before it would show the room, 160 of them decorations that are not needed to draw it. Two
    things now: the decorations' pictures are fetched without being waited for, and the loading screen never waits more than
    LOAD_MAX_MS; anything still on its way then simply appears when it arrives, as every drawing already checks its picture is in. */
-/* THE LOADING SCREEN HOLDS UNTIL THE PICTURES ARE IN (Jackie, Dec 2: "I just loaded monster plant after deleting my temp files and cache
+/* THE LOADING SCREEN HOLDS UNTIL THE PICTURES ARE IN (Dec 2: "I just loaded monster plant after deleting my temp files and cache
    and it was like blanking out while loading images so the load screen really didn't work"). With nothing saved on the phone every
    picture has to be fetched, which takes longer than the seven seconds the loading screen used to wait, so the room came up with
    pictures still missing; and the page's own start-up check (index.html) took a slow first load for a failed one and loaded the page
@@ -51,7 +51,7 @@ function loadWatch(){clearTimeout(LOAD_T);if(LOADED||!LOAD_GO||(typeof TESTING!=
 function loadShow(){const e=document.querySelector('#loading .lpct');if(e&&LOAD_ALL)e.textContent=Math.min(100,Math.round((LOAD_ALL-LOAD_LEFT)/LOAD_ALL*100))+'%';}
 function whenLoaded(go){LOAD_GO=go;LOAD_T0=performance.now();if(window.MP_BOOT_OK)MP_BOOT_OK();loadShow();loadDone();loadWatch();}
 function img(src){const i=new Image();i._src=src;imgWake(i);return i;}
-/* PICTURES FETCHED WHEN THEY ARE WANTED (Jackie, Dec 2, after the phone review: "Whatever is best"). The drawings of all sixteen kinds
+/* PICTURES FETCHED WHEN THEY ARE WANTED (Dec 2, after the phone review: "Whatever is best"). The drawings of all sixteen kinds
    of monster at every age, about 24 MB, were fetched before the game began, though a player has two monsters at most. imgLater
    makes a picture that is not fetched until imgWake is called on it, and lazyPics wraps a list so that reading one of its
    pictures wakes it. A picture woken while the game is still loading is waited for like any other. js/plants.js uses these for
@@ -69,9 +69,9 @@ const padPx=(im,h)=>Math.round(bottomPad(im)*h/im.naturalHeight); // those empty
 let errShown=0;function showErr(t){if(errShown>4)return;errShown++;let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;bottom:8px;max-width:70vw;background:#341839;color:#fdebc9;font:12px monospace;padding:6px 8px;z-index:99;white-space:pre-wrap;opacity:.9';document.body.appendChild(d);}d.textContent+=(d.textContent?'\n':'')+t;}
 addEventListener('error',e=>{if(!e.filename&&!e.lineno)return; // "Script error." with no file = someone else's script (a browser extension or the app showing the page), not the game
  showErr('error: '+e.message+' (line '+e.lineno+')');});
-const FX={};for(const n of['flames','zzz','rumble','dust','thought','puddle','drops','hearts','sparkles','sweat'])FX[n]=[img('fx_'+n+'_1.png'),img('fx_'+n+'_2.png')];
-const FX_SCALE=.7; // all reactions a little smaller (Jackie)
-// ZZZ (Jackie, calm-down): one single Zzz drifts slowly up from a sleeper every 12-20 s and fades out gently. Never two at once in the room.
+const FX={};for(const n of['flames','zzz','rumble','puddle','drops','hearts','sparkles','sweat'])FX[n]=[img('fx_'+n+'_1.png'),img('fx_'+n+'_2.png')];
+const FX_SCALE=.7; // all reactions a little smaller (as requested)
+// ZZZ (as requested, calm-down): one single Zzz drifts slowly up from a sleeper every 12-20 s and fades out gently. Never two at once in the room.
 // Each sleeper calls sleepZ(id,x,y,sc) every frame it's asleep, with the spot the Zzz starts from.
 const ZZ_LIFE=4.5,ZZ_RISE=40;let zzNow=null;const zzNext={};
 function sleepZ(id,x,y,sc){if(FX_OFF.has('zzz'))return;if(zzNow&&T-zzNow.t0>ZZ_LIFE)zzNow=null;
@@ -86,7 +86,7 @@ const FX_OFF=new Set();let PAUSED=false;function gameSpeed(){return PAUSED?0:st.
 function fx(n,x,y,rate=3,ph=0,sc=FX_SCALE){if(FX_OFF.has(n))return;const f=FX[n][(Math.floor(T*rate+ph))%2];if(!ok(f))return;const w=Math.round(f.naturalWidth*sc),h=Math.round(f.naturalHeight*sc);g.drawImage(f,Math.round(x-w/2),Math.round(y-h/2),w,h);}
 /* ---------- palette ---------- */
 const C={out:'#341839',wine:'#833343',plum:'#490d40',brick:'#b8594d',rust:'#d37259',coral:'#eb905d',peach:'#f5ab6b',sand:'#fbbe7b',cream:'#fcd6a5',ivory:'#fdebc9',lav:'#8d8bb5',vio:'#6c61a4',navy:'#1f3f8f',g1:'#4f7a16',g2:'#70a71c',g3:'#b8d725',g4:'#f2ec6a',fl1:'#d33d3b',fl2:'#f88c26',fl3:'#fcc93f',blue:'#3c9ab4'};
-/* TAMAGOTCHI TIME (Jackie, Nov 8): monsters grow on the real clock, not at Good morning. Seconds in each age at normal speed
+/* TAMAGOTCHI TIME (Nov 8): monsters grow on the real clock, not at Good morning. Seconds in each age at normal speed
    (2x), full rate while cared for: seed 5 min, sprout 1 hour, kid 1 day, teen 2 days. Missing care (thirsty, lonely, wrong light)
    only slows it to half, the same as being away, so keeping the game open never does worse than closing it. Away: half rate,
    at most one age per absence. Nothing ever dies or gets sick. */
@@ -94,7 +94,7 @@ const GROW_FOR={0:300,1:3600,4:86400,6:172800},GROW_SLOW=.5;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const rnd=(a,b)=>a+Math.random()*(b-a);
 const P=6; // comic-mark pixel size
 /* ---------- ui helpers ---------- */
-/* ---------- CAPTIONS (Jackie): a cream rounded pill at the top centre ----------
+/* ---------- CAPTIONS (as requested): a cream rounded pill at the top centre ----------
    tell(text,{kind,key,who}):
      important : always shows (welcome back, a new seed, a new age, a bloom, a title...); bumps a chatty line that's up
      teach     : a teaching tip, shown ONCE EVER (remembered in the save under st.taught[key])
@@ -110,7 +110,7 @@ function capBusy(){return !!document.querySelector('.story')||!!(typeof held!=='
 function capRecent(t){const at=CAP.seen.get(t);return at!=null&&performance.now()-at<CAP_REPEAT;}
 function tell(t,o={}){if(!t)return false;const kind=o.kind||'info',now=performance.now();
  if(kind==='teach'){const k=o.key||t;st.taught=st.taught||{};if(st.taught[k])return false;st.taught[k]=1;}
- /* AN ANSWER TO A TAP (o.now; Jackie, Nov 25: the crystal ball's reading "isn't clear"). A line that answers something you just did, such as the
+ /* AN ANSWER TO A TAP (o.now; Nov 25: the crystal ball's reading "isn't clear"). A line that answers something you just did, such as the
     crystal ball or the moon dial, is shown at once and every time: it takes the place of whatever caption is up, and it is not held back for
     having been said in the last ten minutes, as other lines are. Before this the ball answered once and then said nothing for ten minutes. */
  if(o.now){CAP.q=CAP.q.filter(x=>x.kind==='important');CAP.cur=null;CAP.until=0;CAP.nextAt=now;cap.classList.remove('show');CAP.q.unshift({t,rk:o.key||t,kind,who:o.who??null,dur:clamp(2+t.trim().split(/\s+/).length*.3,3,o.long?16:8)});return true;} // o.long: a long line, such as one of the crystal ball's visions, stays up long enough to read
@@ -122,7 +122,7 @@ function tell(t,o={}){if(!t)return false;const kind=o.kind||'info',now=performan
  if(kind==='important'){const i=CAP.q.findIndex(x=>x.kind!=='important');CAP.q.splice(i<0?CAP.q.length:i,0,item);if(CAP.cur&&CAP.cur.kind==='ambient')CAP.until=now;} // jumps the queue; a chatty line steps aside
  else{CAP.q=CAP.q.filter(x=>x.kind!=='ambient');let i=0;for(let j=0;j<CAP.q.length;j++)if(CAP.q[j].at!=null&&now-CAP.q[j].at<CAP_BURST)i=j+1;CAP.q.splice(i,0,item);if(CAP.q.length>4){let k=-1;for(let j=CAP.q.length-1;j>=0;j--)if(CAP.q[j].kind!=='important'&&CAP.q[j]!==item){k=j;break;}if(k>=0)CAP.q.splice(k,1);}} // the newest reply first; when too many wait, the one furthest back goes
  return true;}
-/* TEXT KEEPS UP WITH WHAT HAPPENS (Jackie, Dec 2: "Sometimes text boxes lag behind the event - how can we correct that"). Lines were shown
+/* TEXT KEEPS UP WITH WHAT HAPPENS (Dec 2: "Sometimes text boxes lag behind the event - how can we correct that"). Lines were shown
    strictly one after another, each for its full 3 to 8 seconds, so with a few waiting a line could come up half a minute after the thing it
    was about. Now a new line hurries the one on screen: the line showing is cut to a short minimum (CAP_MIN, longer for a teaching tip or an
    important line, which are still given time to be read) and the next follows almost at once. And a reply to something you just did
@@ -147,7 +147,7 @@ function capSpeakerX(w){try{if(w==='cat'){const b=catBox();return b?b.x+b.w/2:nu
 function capFaces(){const F=[];try{eachPlant(()=>{if(st.stage<0)return;const b=plantBox();F.push({x0:b.x+b.w*.2,x1:b.x+b.w*.8,y0:b.y+b.h*.2,y1:b.y+b.h*.65});});}catch(e){}return F;}
 let capPlaceT=0;
 function capRight(){const fb=document.getElementById('fsBtn'),r=fb&&fb.getBoundingClientRect(),c=cv.getBoundingClientRect();return r&&r.width?(r.left-c.left)/S-12:W-8;} // keep clear of the buttons at the top right
-function capLeft(){const b=document.getElementById('leaveBtn'),r=b&&b.getBoundingClientRect(),c=cv.getBoundingClientRect();return r&&r.width?(r.right-c.left)/S+12:8;} // and of the Rooms button at the top left, which the words used to run under (Jackie, Nov 27: "the rooms button covers some text")
+function capLeft(){const b=document.getElementById('leaveBtn'),r=b&&b.getBoundingClientRect(),c=cv.getBoundingClientRect();return r&&r.width?(r.right-c.left)/S+12:8;} // and of the Rooms button at the top left, which the words used to run under (Nov 27: "the rooms button covers some text")
 function capPlace(force){const now=performance.now(),R=capRight(),L0=capLeft();if(force)cap.style.maxWidth=Math.round(Math.min(W*.8,R-L0-8)*S)+'px';const bw=cap.offsetWidth/S,bh=cap.offsetHeight/S;if(!bw)return;const top=Math.round(TOP_CUT+H*.02);
  if(force||now-capPlaceT>=400){capPlaceT=now;const F=capFaces();let best=Math.max(L0+bw/2,Math.min(W/2,R-bw/2)); // top centre, or the nearest place along the top that leaves every plant's face clear
   for(const c of[W/2,W*.36,W*.64,W*.25,W*.75]){const x0=c-bw/2,x1=c+bw/2;if(x0<L0||x1>R)continue;if(!F.some(f=>f.x1>x0&&f.x0<x1&&f.y0<top+bh+20)){best=c;break;}}cap.dataset.cx=best;}
@@ -160,14 +160,9 @@ function openBubble(x,y,html,binds,cls=''){closeBubble();const b=document.create
  const r=b.getBoundingClientRect(),wr=wrap.getBoundingClientRect();if(r.right>wr.right)b.style.left=(wr.width-r.width-6)+'px';if(r.bottom>wr.bottom)b.style.top=(wr.height-r.height-6)+'px';if(r.left<wr.left)b.style.left='6px';if(r.top<wr.top)b.style.top='6px';
  b.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',ev=>{ev.stopPropagation();binds[btn.dataset.k]&&binds[btn.dataset.k]();}));const f=b.querySelector('button');f&&f.focus();tsPop(b);}
 function screen(html,binds){const d=document.createElement('div');d.className='screen';d.innerHTML='<div class="tsb tsscreen">'+html+'</div>';d.querySelectorAll('button').forEach(b=>b.classList.add('tsb'));tsPop(d.firstChild);ui.appendChild(d);d.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{binds[b.dataset.k](d);}));const f=d.querySelector('button');f&&f.focus();return d;}
-/* ---------- comic marks ---------- */
-function blocks(map,x,y,c,p=P){x=Math.round(x);y=Math.round(y);g.fillStyle=C.out;map.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1')g.fillRect(x+i*p-2,y+j*p-2,p+4,p+4);}));g.fillStyle=c;map.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1')g.fillRect(x+i*p,y+j*p,p,p);}));}
-const GL={z:['1111','0010','0100','1111'],star:['10101','01110','11111','01110','10101']};
-function flame(x,y,t){const f=Math.sin(t*20+x)>0?P:0;g.fillStyle=C.out;g.fillRect(x-P*1.5-2,y-P*4-f-2,P*3+4,P*5+f+4);g.fillStyle=C.fl1;g.fillRect(x-P*1.5,y-P*2,P*3,P*2);g.fillStyle=C.fl2;g.fillRect(x-P,y-P*3-f,P*2,P*2);g.fillStyle=C.fl3;g.fillRect(x-P/2,y-P*4-f,P,P*1.5);}
-function heart(x,y){blocks(['1101','1111','0110'],x,y,C.fl1,4);}
 let last=performance.now(),T=0,blink=0;const parts=[];const held={tool:null,item:null};let mx=-99,my=-99; // no hints on objects (RULES.md 10): needs show only on the plant
 function burst(k,x,y,n,c){for(let i=0;i<n;i++)parts.push({k,x:x+rnd(-30,30),y:y+rnd(-20,20),vx:rnd(-40,40),vy:k==='heart'?rnd(-110,-60):k==='spark'?rnd(-70,-20):rnd(-50,50),g:k==='heart'||k==='spark'?0:k==='drop'?700:300,t:k==='heart'?1.1:k==='spark'?.9:.7,c});} // 'spark': the sparkle effect, once (growing up)
-// FULL SCREEN (Jackie): works where the browser allows it (desktop, Android, iPad). iPhones don't let a web page go full screen inside the viewer.
+// FULL SCREEN (as requested): works where the browser allows it (desktop, Android, iPad). iPhones don't let a web page go full screen inside the viewer.
 document.getElementById('fsBtn').addEventListener('click',e=>{e.stopPropagation();const d=document,el=d.documentElement;
  const on=d.fullscreenElement||d.webkitFullscreenElement;
  try{if(on){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
@@ -180,7 +175,7 @@ document.addEventListener('fullscreenchange',()=>setTimeout(fit,100));document.a
 
 ;/* ======== js/textstyle.js ======== */
 'use strict';
-/* TEXT STYLE (Jackie, Nov 10): one look for every word in the game. The colors and shapes are here and in css/textstyle.css;
+/* TEXT STYLE (Nov 10): one look for every word in the game. The colors and shapes are here and in css/textstyle.css;
    everything else (captions, speech bubbles, notes, Sloth's letters, the FILES drawer, journal pages, name tags, buttons,
    the FILES placard) uses them. Cream paper, cocoa ink, 3px cocoa outline, big round corners, a hard cocoa shadow (rounded Nov 15).
    Every text color is at least 4.5:1 on its paper and every icon at least 3:1 (tests/textstyle_shots.py checks). */
@@ -223,7 +218,7 @@ const tsGlyphCache=new Map();
 function tsGlyphURL(name,color,px=2){const key=name+color+px;if(tsGlyphCache.has(key))return tsGlyphCache.get(key);
  const m=TS_GLYPH[name]||(typeof ICONS!=='undefined'&&ICONS[name]);if(!m)return '';const c=document.createElement('canvas');c.width=m[0].length*px;c.height=m.length*px;const x=c.getContext('2d');x.fillStyle=color;
  m.forEach((r,j)=>[...r].forEach((v,i)=>{if(v!=='.')x.fillRect(i*px,j*px,px,px);}));const u=c.toDataURL();tsGlyphCache.set(key,u);return u;}
-/* IN THE JOURNAL THE SIGNS ARE REAL EMOJI (Jackie, Nov 27: "i need good emojis in the monsters journals too like the clouds and
+/* IN THE JOURNAL THE SIGNS ARE REAL EMOJI (Nov 27: "i need good emojis in the monsters journals too like the clouds and
    stuff nd the stars are lame in there"). Each pixel sign has an emoji that stands for it in the journal: a monster's own sign
    beside its name and on its ribbon, the cat's paw, and the small signs over the sections. Everywhere else (captions, name tags)
    the pixel sign stays, because it has to be told apart at a very small size. No stars. */
@@ -245,7 +240,7 @@ function tsNamify(el){const known=tsNamesKnown();if(!known.length)return tsKeepN
    if(at<t.length)f.appendChild(document.createTextNode(t.slice(at)));c.replaceWith(f);}
   else if(c.nodeType===1&&!c.classList.contains('tsname')&&c.tagName!=='BUTTON'&&c.tagName!=='INPUT')walk(c);}};
  walk(el);return tsKeepName(el);}
-// "Sloth, PhD" never breaks across two lines (Jackie, Nov 10): wrapped in a no-wrap span, the words themselves unchanged
+// "Sloth, PhD" never breaks across two lines (Nov 10): wrapped in a no-wrap span, the words themselves unchanged
 const SLOTH_NAME='Sloth, PhD';
 function tsKeepName(el){const w=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3&&c.nodeValue.includes(SLOTH_NAME)&&!(c.parentElement&&c.parentElement.classList.contains('tsnowrap'))){const f=document.createDocumentFragment();c.nodeValue.split(SLOTH_NAME).forEach((t,i)=>{if(i){const sp=document.createElement('span');sp.className='tsnowrap';sp.textContent=SLOTH_NAME;f.appendChild(sp);}if(t)f.appendChild(document.createTextNode(t));});c.replaceWith(f);}else if(c.nodeType===1)w(c);}};w(el);return el;}
 
@@ -256,7 +251,7 @@ function tsChoices(list){list=list.map(([k,l,...r])=>[k,l.split(SLOTH_NAME).join
 
 /* words appear in 2-3 stepped pops (never a fade, never a typewriter); with the phone's reduce-motion setting they just appear */
 const tsCalm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-// Sloth's postage stamp: a paw print (Jackie, Nov 10)
+// Sloth's postage stamp: a paw print (Nov 10)
 function tsStampHTML(px=4){return '<span class="jlstamp"><img class="jpix" alt="" aria-hidden="true" src="'+tsGlyphURL('paw',TS.mintInk,px)+'"></span>';}
 function tsPop(el){if(!el)return;el.classList.remove('tspop');void el.offsetWidth;el.classList.add('tspop');}
 
@@ -264,10 +259,10 @@ function tsPop(el){if(!el)return;el.classList.remove('tspop');void el.offsetWidt
 'use strict';
 /* Audio: real recorded sounds (REC, in sounds/) and the old synth sounds (sfx, all muted). Sound slots for Garry are fplay() in fidgets.js. */
 /* ---------- audio ----------
-   Soft on purpose (Jackie, Nov 16: a lot of the sounds were abrasive). Everything goes through one quiet bus with a gentle
+   Soft on purpose (Nov 16: a lot of the sounds were abrasive). Everything goes through one quiet bus with a gentle
    low-pass, so nothing is sharp or hissy: sine and triangle tones only (no sawtooth or square buzz), noise only low or
    mid (no high hiss), and no attack faster than 8 ms (no clicks). The tap 'tick' is a tiny soft knock. */
-/* EVERY SOUND IS CALM ENOUGH TO HEAR A HUNDRED TIMES (Jackie, Nov 28: "All sounds should be like super ASMR, even if they're like
+/* EVERY SOUND IS CALM ENOUGH TO HEAR A HUNDRED TIMES (Nov 28: "All sounds should be like super ASMR, even if they're like
    repetitive, and you hear it a lot. It should be very chill. Use some academic research into technically chill sounds that we can
    hear a lot"). The research and its sources are in research_notes/sound/chill_sounds.md. The rules it gives, and CHILL below:
      top    nothing above about 1,900 Hz: sounds are rated unpleasant when their energy is at 2,500 to 5,500 Hz (Kumar 2008),
@@ -289,36 +284,36 @@ function audioInit(){try{AC=new (window.AudioContext||window.webkitAudioContext)
 function env(gn,t0,a,peak,dur){a=Math.max(a,CHILL.rise);gn.gain.setValueAtTime(0.0001,t0);gn.gain.exponentialRampToValueAtTime(peak,t0+a);gn.gain.exponentialRampToValueAtTime(0.0001,t0+Math.max(dur,a+.02));}
 function noise(t0,dur,type,f,q,peak,a=0.02){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=AC.createGain();env(gn,t0,a,peak,dur);s.connect(fl).connect(gn).connect(BUS);s.start(t0,Math.random());s.stop(t0+dur+.05);return {s,fl,gn};}
 function tone(t0,dur,type,f0,f1,peak,a=0.02){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);const gn=AC.createGain();env(gn,t0,a,peak,dur);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;o.connect(lp).connect(gn).connect(BUS);o.start(t0);o.stop(t0+dur+.05);return o;}
-// All off (Jackie, Nov 16: "I dislike them period"). The made-up synth sounds stay silent until Garry's real sounds
+// All off (Nov 16: "I dislike them period"). The made-up synth sounds stay silent until Garry's real sounds
 // arrive; the radio and the sampler play real recordings and are not affected. The debug drawer's Sounds group can still
 // play each one. To bring one back, take it out of SFX_OFF.
-// The five Jackie picked as real recordings (REC below) play anyway. 'paper' is every other paper or book moment
-// (pulling out a book, a letter landing, the curtain): silent, as Jackie chose no sound for pulling out a book.
+// The five that were picked as real recordings (REC below) play anyway. 'paper' is every other paper or book moment
+// (pulling out a book, a letter landing, the curtain): silent, as no sound was chosen for pulling out a book.
 const SFX_OFF=new Set(['tick','page','pop','chime','boing','purr','giggle','hmm','hum','sigh','pour','blub','slurp','burp','crunch','crinkle','fsss','soil','rumble','paper']);
 const SFX_ALL=['tick','page','letter','paper','pop','chime','boing','purr','giggle','hmm','hum','sigh','pour','blub','slurp','burp','crunch','crinkle','fsss','soil','rumble'];
-// Real recordings Jackie picked (Nov 16), all CC0 from Freesound, trimmed and evened out (see sounds/CREDITS.md).
+// Real recordings picked (Nov 16), all CC0 from Freesound, trimmed and evened out (see sounds/CREDITS.md).
 // These play instead of the synth sound of the same name. v is how loud each one plays.
-const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},tick:{f:'tap',v:.13,lp:850,rate:.9},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
+const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
 const REC_BUF={};
 function recLoad(){for(const [n,r] of Object.entries(REC))fetch('sounds/'+r.f+'.m4a').then(x=>x.ok?x.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{REC_BUF[n]=b;}).catch(()=>{});}
-/* THE TAP IS GENTLE (Jackie, Nov 28: "the click that goes off every time you click something is kind of a harsh sound. Maybe we need to
+/* THE TAP IS GENTLE (Nov 28: "the click that goes off every time you click something is kind of a harsh sound. Maybe we need to
    chill that out a little bit"). The same recording, played softer: about a third as loud, a touch lower, with its sharp top taken
    off (lp, a low-pass in Hz) and its first few thousandths of a second eased in (ease) so it has no hard edge. The other
    recordings play as they did. */
 function recPlay(n){const b=REC_BUF[n];if(!b||!chillOk(n))return;const r=REC[n],s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter(),t=AC.currentTime,v=r.v*CHILL.level*chillVary(CHILL.levelVary);
  s.buffer=b;s.playbackRate.value=(r.rate||CHILL.rate)*chillVary(CHILL.pitchVary);f.type='lowpass';f.frequency.value=r.lp||CHILL.top;f.Q.value=.4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+CHILL.rise);s.connect(f).connect(g).connect(AC.destination);s.start();}
-/* A SOFT FINGERTIP BOOP (Jackie, Nov 28, after the recorded tap was played softer: "the quality still sounds like banging or something,
+/* A SOFT FINGERTIP BOOP (Nov 28, after the recorded tap was played softer: "the quality still sounds like banging or something,
    chopping, not a little soft fingertip boop"). The recording is a knock however quietly it is played, so the tap is no longer
    the recording: it is one round, low note that swells in over a fiftieth of a second, dips a little in pitch and fades inside
    a sixth of a second. No noise in it and no hard start, so nothing to bang. This is the one made-up sound that plays; on
-   Nov 16 she turned the made-up sounds off, and the rest of them stay off. sounds/tap.m4a is kept but not used. */
+   Nov 16 the made-up sounds were turned off, and the rest of them stay off. sounds/tap.m4a is kept but not used. */
 const BOOP={f0:370,f1:294,dur:.18,peak:.06,rise:.024};let boopAt=0;
 function boop(){const t=AC.currentTime+.005;if(t-boopAt<CHILL.gap)return;boopAt=t;const pv=chillVary(CHILL.pitchVary),lv=chillVary(CHILL.levelVary);const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0*pv,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1*pv,t+BOOP.dur);
  lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak*lv,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
  o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+BOOP.dur+.05);}
 /* THE SOUND RESTS ONLY WHILE THE GAME IS HIDDEN. For an hour on Dec 2 it also rested four seconds after the last sound and was woken by
    the next one. A phone only lets a sound system be woken from inside a tap, and most of the game's sounds come from timers, so once it had
-   rested it stayed silent (Jackie, Dec 2: "I noticed there are no sounds at all in-game anymore. Is that on purpose?"). Now it sleeps when
+   rested it stayed silent (Dec 2: "I noticed there are no sounds at all in-game anymore. Is that on purpose?"). Now it sleeps when
    the game is hidden, to save battery there, and wakes when the game is back and on every tap or key. */
 function acBusy(){return typeof radio!=='undefined'&&radio.on;}
 function acRest(){if(AC&&AC.state==='running'&&!acBusy())try{AC.suspend();}catch(e){}}
@@ -328,7 +323,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)acRest();el
 function sfx(n,force){if(!AC||!BUS)return;acWake();if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
 case'crinkle':for(let i=0;i<5;i++)noise(t+i*rnd(.04,.08),.05,'bandpass',1600,1.2,.025,.01);break;
-case'rumble':{const o=tone(t,.9,'sine',70,55,.22,.12);const l=AC.createOscillator();l.frequency.value=6;const lg=AC.createGain();lg.gain.value=8;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+1);break;}
 case'hmm':tone(t,.55,'triangle',240,190,.08,.1);break;
 case'hum':tone(t,1.1,'sine',392,370,.06,.25);break;
 case'purr':{const x=noise(t,1.2,'lowpass',320,.8,.16,.15);const l=AC.createOscillator();l.frequency.value=22;const lg=AC.createGain();lg.gain.value=.12;l.connect(lg).connect(x.gn.gain);l.start(t);l.stop(t+1.3);break;}
@@ -342,9 +336,7 @@ case'page':case'paper':noise(t,.22,'bandpass',1100,.7,.045,.04);noise(t+.17,.2,'
 case'chime':[523,659,784,1047].forEach((f,i)=>tone(t+i*.13,.8,'sine',f,0,.05,.015));break;
 case'giggle':[480,560,500,600].forEach((f,i)=>tone(t+i*.1,.1,'triangle',f,0,.03,.01));break;
 case'blub':tone(t,.15,'sine',300,130,.09,.01);tone(t+.18,.15,'sine',270,115,.07,.01);break;
-case'tick':tone(t,.07,'sine',440,360,.012,.012);break; // every tap: a tiny soft knock, not a hiss
 case'soil':noise(t,.3,'lowpass',700,.8,.1,.03);break;
-case'pop':tone(t,.12,'sine',440,720,.07,.01);break;
 }}
 
 ;/* ======== js/saving.js ======== */
@@ -352,22 +344,23 @@ case'pop':tone(t,.12,'sine',440,720,.07,.01);break;
 /* Saving: the save (st), shared room keys (GLOBAL), swapping plants in and out, loading old saves. */
 /* ---------- state ---------- */
 const KEY='mp-proto-v2';
-function fresh(){return {id:1,/* every plant has an id from the start: Start over used to leave the new seed without one until the next reload, which broke its journal (Jackie, Nov 17) */started:false,species:0,stage:-1,timer:0,day:1,dayT:0,night:false,curtain:'open',needs:{thirst:0,hunger:0,attention:0},light:0,lightBad:0,lightState:'ok',ge:0,lc:0,pref:['sun','shade','night'][Math.floor(Math.random()*3)],eye:Math.floor(Math.random()*16),parch:0,credit:0,met:{},over:0,overType:'',nap:0,listen:0,pets:[],hunch:0,hint:{thirst:0,hunger:0,attention:0,light:0},taught:{},speed:2,mode:'visit',hints:'auto',youUsed:-9,archive:[]};}
+function fresh(){return {id:1,/* every plant has an id from the start: Start over used to leave the new seed without one until the next reload, which broke its journal (Nov 17) */started:false,species:0,stage:-1,timer:0,day:1,dayT:0,night:false,curtain:'open',needs:{thirst:0,hunger:0,attention:0},light:0,lightBad:0,lightState:'ok',ge:0,lc:0,pref:['sun','shade','night'][Math.floor(Math.random()*3)],eye:Math.floor(Math.random()*16),parch:0,credit:0,met:{},over:0,overType:'',nap:0,listen:0,pets:[],hunch:0,hint:{thirst:0,hunger:0,attention:0,light:0},taught:{},speed:2,mode:'visit',hints:'auto',youUsed:-9,archive:[]};}
 let st=fresh();
-// MORE THAN ONE PLANT (Jackie, Nov 3): 'st' always holds the ACTIVE plant's fields + shared room state; the other plants wait in st.others.
+// MORE THAN ONE PLANT (Nov 3): 'st' always holds the ACTIVE plant's fields + shared room state; the other plants wait in st.others.
 // eachPlant() swaps each one in, so every existing plant function just works on whichever plant is swapped in.
-const GLOBAL=new Set(['decor','mvBlanket','noLights','lightsDark','lightsKind','mvCurt','mvDecor','mvLights','ballMet','you','catBornAt','home','started','day','dayT','night','curtain','lamp','desk','speed','mode','hints','taught','hint','lastSeen','lastMorning','goldenSaid','catTrust','catGain','catDayN','others','pots','youUsed','nextId','breedDay','giftSeed','bloomT','leftHand','giftAskDay','slothNote','slothJournal','slothSend','catNaps','catSeen','catName','catBond','archive','goNext','goRolled','seedOffer','seedKeep','seedsSent','letterNote','letterFor','letterJournal','letterAgain','letterRolled','sillItem','pawWait','sendSeed','shelf','shelfLast','shelfHist']);
+const GLOBAL=new Set(['wall','mvLightsOff','nightAt','decor','mvBlanket','noLights','lightsDark','lightsKind','mvCurt','mvDecor','mvLights','ballMet','you','catBornAt','home','started','day','dayT','night','curtain','lamp','desk','speed','mode','hints','taught','hint','lastSeen','lastMorning','goldenSaid','catTrust','catGain','catDayN','others','pots','youUsed','nextId','breedDay','giftSeed','bloomT','leftHand','giftAskDay','slothNote','slothJournal','slothSend','catNaps','catSeen','catName','catBond','archive','goNext','goRolled','seedOffer','seedKeep','seedsSent','letterNote','letterFor','letterJournal','letterAgain','letterRolled','sillItem','pawWait','sendSeed','shelf','shelfLast','shelfHist']);
 function freshPlant(){const f=fresh(),o={};for(const k in f)if(!GLOBAL.has(k))o[k]=f[k];o.id=(st.nextId=(st.nextId||1)+1);o.stage=0;giveNature(o);return o;}
 function giveNature(o){const r=()=>{const v=rnd(.36,.6);return Math.random()<.5?v:-v;};o.nge=r();o.nlc=r();if(Math.random()<.25)(Math.random()<.5?o.nge=0:o.nlc=0);o.ge=o.nge;o.lc=o.nlc;} // most seeds lean two ways; some only one
 function swapIn(i){const a={};for(const k of Object.keys(st))if(!GLOBAL.has(k)){a[k]=st[k];delete st[k];}Object.assign(st,st.others[i]);st.others[i]=a;}
 function eachPlant(f){f(-1);const n=(st.others||[]).length;for(let i=0;i<n;i++){swapIn(i);try{f(i);}finally{swapIn(i);}}}
-const MAX_PLANTS=2; // never more than two plants in the room at once (Jackie, Nov 4)
+const MAX_PLANTS=2; // never more than two plants in the room at once (Nov 4)
 function plantCount(){return (st.started&&st.stage>=0?1:0)+(st.others||[]).length;}
 function allRaw(){return [st].concat(st.others||[]);}
 function otherPos(){return allRaw().filter(p=>p.id!==st.id&&p._pos).map(p=>p._pos);}
-/* SLOTH, PhD (Jackie, Nov 10): old saves keep the note on the sill, the note in the journal and the seedling
+/* SLOTH, PhD (Nov 10): old saves keep the note on the sill, the note in the journal and the seedling
    on its way (saved as bugNote, bugJournal, bugSend), and a keepsake's or a leaving monster's destination reads with the new name. The old names appear only on the next lines (tests/old_names_test.py allows them here). */
-function migrateSave(s){if(!s)return s;for(const[a,b]of[['bugNote','slothNote'],['bugJournal','slothJournal'],['bugSend','slothSend']])if(a in s){if(s[b]==null)s[b]=s[a];delete s[a];}
+function migrateSave(s){if(!s)return s;(s.others||[]).forEach(o=>{for(const k of ['wall','mvLightsOff','nightAt'])delete o[k];}); /* these belong to the room, not to a monster: an older save may hold a stale copy in a waiting monster */
+ for(const[a,b]of[['bugNote','slothNote'],['bugJournal','slothJournal'],['bugSend','slothSend']])if(a in s){if(s[b]==null)s[b]=s[a];delete s[a];}
  const fix=v=>typeof v==='string'?v.replace(/Slowmallow|Doctor Bug/g,'Sloth, PhD'):v; // OLD NAMES OK
  for(const e of s.archive||[]){e.dest=fix(e.dest);if(e.snap)e.snap.goDest=fix(e.snap.goDest);if(typeof archTrim==='function')archTrim(e);}
  for(const q of [s].concat(s.others||[]))if(q.goDest)q.goDest=fix(q.goDest);
@@ -378,7 +371,7 @@ st.stage={2:1,3:1,5:6,7:8}[st.stage]??st.stage;for(const q of [st].concat(st.oth
 if(st.id==null)st.id=1;if(st.nge==null&&st.started){st.nge=Math.abs(st.ge)>.15?st.ge*.8:(Math.random()<.5?.4:-.4);st.nlc=Math.abs(st.lc)>.15?st.lc*.8:(Math.random()<.5?.4:-.4);}st.others=(st.others||[]).map(o=>{const f=fresh(),q={};for(const k in f)if(!GLOBAL.has(k))q[k]=f[k];Object.assign(q,o);if(q.nge==null){q.nge=Math.abs(q.ge)>.15?q.ge*.8:.4*(Math.random()<.5?1:-1);q.nlc=Math.abs(q.lc)>.15?q.lc*.8:.4*(Math.random()<.5?1:-1);}return q;});if(st.speed===1)st.speed=2; // old saves -> the five ages
 // TEST MODE (debug): while the debug drawer is open the game plays a copy; saves go to TEST_KEY and the real save (KEY) is never touched.
 let TESTING=false;const TEST_KEY='mp-test';
-/* A SAVE THAT FAILS SAYS SO (Jackie, Dec 2, after the phone review: "A, B and D"). When the phone would not take the save (its
+/* A SAVE THAT FAILS SAYS SO (Dec 2, after the phone review: "A, B and D"). When the phone would not take the save (its
    storage is full, or the browser is in a private window) the game played on and said nothing, and the progress was gone on the
    next visit. It now says so once each visit, and points to the backup page. */
 let saveFailed=false,saveLast=null; // saveLast: the words of the last save this page wrote, so it can tell when something else has written since (js/main.js)
@@ -397,11 +390,11 @@ try{const s=JSON.parse(localStorage.getItem('mp-nudges'));if(s){Object.assign(NU
 
 ;/* ======== js/names.js ======== */
 'use strict';
-/* NAMES (Jackie, Nov 4): every monster gets a silly, cute two-part name when its eyes open (when it becomes a kid).
+/* NAMES (Nov 4): every monster gets a silly, cute two-part name when its eyes open (when it becomes a kid).
    Edit these lists freely: short first names, silly last names, all easy to say out loud, nothing mean, no real brands or characters.
    The plant's nature flavors the sound (its strongest lean: good / evil / lawful / chaotic); an easygoing plant mixes them all.
    Two plants never share a first name. You can rename a plant by tapping its name in the journal. */
-/* WHERE A GROWN MONSTER MIGHT WANT TO GO (Jackie, Nov 8): edit freely. Each line: [how the ask reads after the monster's name, what its keepsake says on "Out in the world"].
+/* WHERE A GROWN MONSTER MIGHT WANT TO GO (Nov 8): edit freely. Each line: [how the ask reads after the monster's name, what its keepsake says on "Out in the world"].
    The monster picks from its own nature (both, if it's two things); an easygoing one uses neutral. */
 const GO_REASONS={
  good:[["wants to help out at a friend's garden down the road","Helping out at a friend's garden down the road"],["has heard the community garden needs a welcoming committee","Welcoming everyone at the community garden"],["has a friend by the pond who could use some company","Keeping a friend company by the pond"]],
@@ -409,7 +402,7 @@ const GO_REASONS={
  chaotic:[["wants to see the ocean","Off to see the ocean"],["has heard about a kite festival by the sea","Following a kite festival by the sea"],["has spotted a parade that could use one more","Marching with a parade"]],
  evil:[["has heard a big spooky conservatory needs a new resident","Living in a big spooky conservatory"],["has been invited to a very old, very drafty castle greenhouse","Lurking in a drafty castle greenhouse"]],
  neutral:[["is curious what's out there","Finding out what's out there"],["has been wondering what's over the next hill","Somewhere over the next hill"]]};
-// Sloth's letter asking to have a monster come stay (Jackie, Nov 8): placeholder wording, edit freely. n = the monster's name.
+// Sloth's letter asking to have a monster come stay (Nov 8): placeholder wording, edit freely. n = the monster's name.
 const slothLetter=n=>'Dear friend, I would love to have '+n+' come stay with me for a while. May '+n+' come?';
 const NAME_FIRST={
  good:['Pip','Mallow','Bun','Lulu','Honey','Posy','Tuffet','Mimi'],
@@ -441,7 +434,7 @@ function nameTagsDraw(){const el=document.getElementById('nameTags');if(!el)retu
   b.appendChild(tsGlyph(lk.sym,lk.name));b.appendChild(document.createTextNode(q.name));b.addEventListener('click',e=>{e.stopPropagation();openJournal('p'+q.id);});el.appendChild(b);}}
 function namesTick(){looksTick();nameTagsDraw();if(st.started)catName();eachPlant(()=>{if(st.stage>=4&&!st.name)st.name=makeName(st);});}
 
-/* THE CHOICES (Jackie, Nov 10): every two-way choice in the room, in one place to edit: [key, button word, one short line under it
+/* THE CHOICES (Nov 10): every two-way choice in the room, in one place to edit: [key, button word, one short line under it
    saying what happens, 'yes' (sage, check) or 'wait' (cream, hourglass), and a different icon when an hourglass doesn't fit] */
 const CHOICES={
  sloth:[['y','Yes, please','arrives in the morning','yes'],['n','Not yet','waits in the journal','wait']],
@@ -451,7 +444,7 @@ const CHOICES={
  night:[['y','Goodnight','sleep until morning','yes'],['n','Not yet','stay up a while','wait']],
  wake:[['y','Good morning','start a new day','yes'],['n','Let it sleep','stay in the night','wait','moon']]};
 const SLOTH_CHOICES=CHOICES.sloth;
-/* THE JOURNAL'S GROWTH LINE AND DAY (Jackie, Nov 10): edit freely; never a number. {name} = the monster's first name, {age} = its next age with "a"/"an".
+/* THE JOURNAL'S GROWTH LINE AND DAY (Nov 10): edit freely; never a number. {name} = the monster's first name, {age} = its next age with "a"/"an".
    The time words go by when it will really grow (at full speed): soon = within a quarter of an hour, today = later today, tomorrow = tomorrow, days = after that.
    A reason line shows instead while something is slowing its growing (the same reasons the debug drawer shows). */
 const GROW_WORDS={
@@ -470,8 +463,8 @@ const DAY_WORDS={line:'{weekday} {part} · {season}',parts:[[0,'night'],[5,'morn
 
 ;/* ======== js/stories.js ======== */
 'use strict';
-/* THE BOOKS (Jackie, Nov 15): each of the twelve books holds many reads, and all of them are real.
-   THE BAR (Jackie, Nov 17): for clever older kids through adults. No nursery material and nothing a Western reader already
+/* THE BOOKS (Nov 15): each of the twelve books holds many reads, and all of them are real.
+   THE BAR (Nov 17): for clever older kids through adults. No nursery material and nothing a Western reader already
    knows. Uncommon, real, and short: cut hard, but keep the voice and the heart of the thing. Words in another language appear
    only as the original text, copied from a named source, with English made from that original (never from another translation).
    Poems and old texts are word for word (spelling and punctuation as printed), free to use (published before 1931).
@@ -484,7 +477,7 @@ const DAY_WORDS={line:'{weekday} {part} · {season}',parts:[[0,'night'],[5,'morn
      t    the title, shown on the first page          by   the author and year, or where it's told (shown under the title)
      p    the pages, in order: about 12 words each so they fit on a phone; \n starts a new line (poems keep their lines)
      src  for facts and folklore: where to check it (never shown in the game)
-   A page can also be {o, l, e} (Jackie, Nov 16): o = the words in their original script, l = the language, e = the English.
+   A page can also be {o, l, e} (Nov 16): o = the words in their original script, l = the language, e = the English.
    The book shows these as facing pages, the original on the left and the English on the right (readPages below).
    Only where a real source text exists, copied exactly; the comment by the read says where it is from.
    A read can carry rec, a real record to play: see THE SONG BOOK below.
@@ -644,7 +637,7 @@ const STORIES={
    'So people said the root was alive, and that it screamed when it was pulled up.',
    'The scream was supposed to kill whoever heard it.',
    'Old books give the method. Stop your ears with wax, tie a hungry dog to the plant, and throw the dog some food from far away.']}],
- /* THE SONG BOOK (Jackie, Nov 17): the true story of a real song, told in plain words, and the song itself. Every one is a record
+ /* THE SONG BOOK (Nov 17): the true story of a real song, told in plain words, and the song itself. Every one is a record
     in the crates (the same library of old free 78s the radio and the sampler use), so the open book has a Play the record
     button that streams it (js/care.js). rec = {id: the record at archive.org, f: its sound file, by: who plays it and the year}.
     Only songs with a record there, published 101 or more years ago, go in this book. */
@@ -735,7 +728,7 @@ const STORIES={
    'People look at how bright each star is to guess how the year’s food will grow.',
    'In Japan, the cluster is Subaru. It is the six stars on the front of the cars.',
    'Most people can count six or seven stars there. Astronomers have counted more than a thousand.']}],
- /* CATS (Jackie, Nov 17: "replace riddles with something else entirely, maybe more nonfiction", "fun facts related to something
+ /* CATS (Nov 17: "replace riddles with something else entirely, maybe more nonfiction", "fun facts related to something
     specific -- a book", "cats but like all cat history and facts"). One subject, like a real nonfiction book. Every read is true,
     told in plain words, and src says where to check it. Old texts are in their original language, copied from the printed
     source named beside them. The book keeps the id 'riddles' so old saves and its place on the shelves still work. */
@@ -1027,7 +1020,7 @@ const STORIES={
    'A mother carries her eggs in a pouch on her belly, like a kangaroo.',
    'Once in a while you may find a bright blue one. It has caught a virus that forms tiny crystals under the shell.',
    'Turn over a stone or a log, and put it back the way you found it.']}],
- /* TWO MORE BOOKS, New poems and Small strange things. Five were made; three (The moderns, Detective stories, Odd novels) were taken out the same day: "forget most of the new books. they are formatted poorly and they don't read very well", "i like the old ones better". They were excerpts from longer works; these two hold whole short pieces. (Jackie, Nov 27: "i feel like our library is missing sooo much good stuff esp stuff that's recently public domain
+ /* TWO MORE BOOKS, New poems and Small strange things. Five were made; three (The moderns, Detective stories, Odd novels) were taken out the same day: "forget most of the new books. they are formatted poorly and they don't read very well", "i like the old ones better". They were excerpts from longer works; these two hold whole short pieces. (Nov 27: "i feel like our library is missing sooo much good stuff esp stuff that's recently public domain
     the modernists and detective stories virginia woolf and stuff i don't even know about"; shown a list of six, "All six").
     These are well-known writers, which the first twelve books avoid; she asked for them. Every quoted page is word for word from
     the edition named in src (a Project Gutenberg transcription of it, read on Nov 27, 2026), with the printer's italics dropped.
@@ -1102,7 +1095,7 @@ const STORIES={
    'It cannot really be translated. Read the left-hand page aloud: smey, smey, smey. It sounds like what it is about.']}]};
 
 // the pages of a read as the open book shows them: the title page first
-/* FACING PAGES (Jackie, Nov 27: "for books we read; have translations be like, the original language on the left page and the
+/* FACING PAGES (Nov 27: "for books we read; have translations be like, the original language on the left page and the
    translation on the right"). The open book shows two pages at a time, the title on the first left page. A page that carries
    its original words becomes two: the original alone on a left page, with the name of its language at the foot, and the English
    alone on the right page facing it. Where that would start on a right page, a printer's flower fills the right page first,
@@ -1124,24 +1117,24 @@ function prevRead(book,s){const all=STORIES[book]||[],h=((st.shelfHist||{})[book
 ;/* ======== js/room.js ======== */
 'use strict';
 /* Room: room pictures, seasons, curtains, lamps, light & time of day, spots, hotspots, and drawing each frame. */
-/* THE ROOM (Jackie, Nov 18): one picture of the room, drawn once in daylight with every lamp off (room2.png; its window panes are
+/* THE ROOM (Nov 18): one picture of the room, drawn once in daylight with every lamp off (room2.png; its window panes are
    see-through). Each thing you can touch is its own picture (obj_*.png), placed on top. Golden hour, night, the lamps and shut
    curtains are light worked out here from that one picture (RULES 1: light itself may blend), so every thing in the room is lit the
    same way whatever state it is in. tools/room_build.py makes the pictures from art_src/room2/. */
 const ROOM2=img('room2.png'),CURT2=img('curtains2.png');
 const OBJ={};'frame frame_tilt frame_blink frame_glow cup coin trunk_open ball1 ball2 ball3 ball4 ball5 moon1 moon2 moon3 moon4 moon5 moon3w moon4w nocrate bass bass_bed cup_open'.split(' ').forEach(n=>OBJ[n]=img('obj_'+n+'.png'));
-/* Almost everything is painted into the room (Jackie, Nov 18). These few are their own pictures, drawn on top: the cat's framed picture in the bookcase (the wind-up cat
+/* Almost everything is painted into the room (Nov 18). These few are their own pictures, drawn on top: the cat's framed picture in the bookcase (the wind-up cat
    painted into the room is taken out of its cubby, and the frame stands there), the cup you carry, and the faces that change: the moon dial's phase, the crystal
    ball's mist, the trunk's lifted lid. Each has its name, the picture it shows right now (none = nothing drawn), and where the
    middle of its bottom edge rests. */
-/* THE CRYSTAL BALL AND THE FRAMED CAT TRADED PLACES (Jackie, Nov 27: "i do want the crystal ball and framed cat to trade places"): the frame stands on the right-hand bookcase's top shelf and the ball in the left-hand bookcase's cubby. The ball used to be painted into the room's picture; tools/ball_swap.py lifted it out as obj_ball1.png */
-const THINGS=[{n:'frame',x:1561,y:300,pic:()=>typeof decorInCubby==='function'&&decorInCubby()?null:typeof framePic==='function'?framePic():'frame'},{n:'cup',x:982,y:620,pic:()=>null}, /* no cup stands under the taps: it appears in your hand when you tap the water cooler (Jackie, Nov 25) */
+/* THE CRYSTAL BALL AND THE FRAMED CAT TRADED PLACES (Nov 27: "i do want the crystal ball and framed cat to trade places"): the frame stands on the right-hand bookcase's top shelf and the ball in the left-hand bookcase's cubby. The ball used to be painted into the room's picture; tools/ball_swap.py lifted it out as obj_ball1.png */
+const THINGS=[{n:'frame',x:1561,y:300,pic:()=>typeof decorInCubby==='function'&&decorInCubby()?null:typeof framePic==='function'?framePic():'frame'},{n:'cup',x:982,y:620,pic:()=>null}, /* no cup stands under the taps: it appears in your hand when you tap the water cooler (Nov 25) */
  
  {n:'moon',x:1355,y:367,pic:()=>moonDialPic()},{n:'ball',x:97,y:438,pic:()=>ballPic()},{n:'trunk',x:1562,y:479,pic:()=>thingOpen('trunk')?'trunk_open':null},
  {n:'cupboard',x:1563,y:738,pic:()=>typeof cubIsOpen==='function'&&cubIsOpen()?'cup_open':null},
  {n:'nocrate',x:338,y:786,pic:()=>bassinetOut()?'nocrate':null},{n:'bass',x:338,y:778,pic:()=>bassinetOut()?(bassAsleep()?'bass_bed':'bass'):null}];
 const thingBy=n=>THINGS.find(t=>t.n===n);
-/* THE BASSINET (Jackie, Nov 23): while a monster is young (a seed, a sprout or a kid) the bassinet stands where the milk crate does, and
+/* THE BASSINET (Nov 23): while a monster is young (a seed, a sprout or a kid) the bassinet stands where the milk crate does, and
    the crate comes back when nobody is young any more. It is seen from the front, its hood at the back, so whoever sits in it is framed by the hood. A young one sits in it as it would on the crate; when the one in it is asleep
    its blanket is up. A teen or adult already sitting on the crate keeps the crate, and so does the cat asleep on it. */
 const isYoung=q=>q.stage>=0&&q.stage<6;
@@ -1150,12 +1143,12 @@ function bassinetOut(){if(typeof st==='undefined'||!st.started)return false;cons
 const bassIn=q=>isYoung(q)&&(q.stage<4?(q.place||{}).seed==='crate':q.perch==='crate')&&!(drag.on&&drag.id===q.id); // sitting in it right now
 function bassAsleep(){return allRaw().some(q=>bassIn(q)&&(q.nap>0||st.night));}
 const CAT_BED_FRONT=[1462,838,208,98],CAT_BED_HOLLOW=[1562,838,64,22]; // the cat bed's front rim: the lower half of the bed, outside the oval of its hollow
-const BASS_FRONT=[[236,619,206,159]],BASS_FRONT_BED=[[236,619,206,159]]; /* from the dark line along the top of the cream mattress down (Jackie: "the black line above the cream in the bassinet should be where the monster pops up from"; it was from the rail down): a monster in the bassinet is behind the mattress, under the hood, with just its face showing (Jackie, Nov 27: "deep behind the white part but below the lowest arch of the bassinet like just a little face poking up") */ // its front rail (and the blanket's top edge), drawn again over whoever sits in it
+const BASS_FRONT=[[236,619,206,159]]; /* from the dark line along the top of the cream mattress down (request: "the black line above the cream in the bassinet should be where the monster pops up from"; it was from the rail down): a monster in the bassinet is behind the mattress, under the hood, with just its face showing (Nov 27: "deep behind the white part but below the lowest arch of the bassinet like just a little face poking up") */ // its front rail (and the blanket's top edge), drawn again over whoever sits in it
 // a thing that opens (the jar's lid, the lockbox, the trunk, the viewer's lever) stays open for a moment after a tap
 const thingOpenT={};function thingOpen(n){return (thingOpenT[n]||0)>performance.now();}function openThing(n,ms=900){thingOpenT[n]=performance.now()+ms;}
 function thingMoving(n){const p=typeof FP!=='undefined'&&FP.find(q=>q.thing===n);return !!(p&&(Math.round(p.ox)||Math.round(p.oy)));} // bouncing: its own picture is drawn moved (js/fidgets.js)
 function moonDialPic(){const ahead=typeof moonDialAt==='function'?moonDialAt():null,f=typeof moonAge==='function'?moonAge(ahead??undefined)/MOON_MONTH:0; // tonight's moon, or the night the dial has been turned on to (js/fidgets.js) // the five drawn faces: waning crescent, full, gibbous, quarter, waxing crescent
- /* Jackie, Nov 26: "the moon in the window should match the moon in the spinning thing". The window's moon is the true one (lit on the
+ /* Nov 26: "the moon in the window should match the moon in the spinning thing". The window's moon is the true one (lit on the
     right while it grows, on the left while it shrinks). The dial's faces were handed out without regard to side, so a growing moon
     could show lit on the left. Now each face is used for the side it is drawn lit on: moon1 the young crescent (lit right), moon5
     the old crescent (lit left), moon4 and moon3 the last quarter and shrinking gibbous as drawn (lit left), and their mirror
@@ -1174,7 +1167,7 @@ function sceneDay(){if(!roomReady())return null;const key=THINGS.map(t=>thingMov
    warmer: strongest by the lamp and fading smoothly away, and a little over the whole room; its shade glows. Shut curtains dim the daytime enough that a lamp shows. */
 const GRADE={day:null,golden:'rgb(255,206,158)',night:'rgb(92,104,178)'},GRADE_SHUT={day:'rgb(200,194,190)',golden:'rgb(232,190,150)',night:'rgb(86,98,170)'};
 const LAMP_K={day:.0,golden:.55,night:1}; // how much a lamp's glow shows: nothing to add in daylight
-const LAMP_K_SHUT={day:.8,golden:.75,night:1}; // with the curtains shut the room is dimmer by day, so a lamp shows then too (Jackie, Nov 26: "When I turn on lights during the day and with blinds closed ... They turn on but don't change anything")
+const LAMP_K_SHUT={day:.8,golden:.75,night:1}; // with the curtains shut the room is dimmer by day, so a lamp shows then too (Nov 26: "When I turn on lights during the day and with blinds closed ... They turn on but don't change anything")
 const LAMP_ROOM=.2,LAMP_ROOM_MAX=.5,LAMP_REACH=2.1,LAMP_FALL=[[0,.95],[.18,.86],[.4,.56],[.65,.26],[.85,.08],[1,0]],LAMP_WARM='rgb(255,240,214)',lampCv=[]; // each lamp's lift to the whole room and its cap; how far its own light reaches (times its radius) and how it fades; the warmth of lamp light
 const GLOWS={lamp:{x:236,y:600,r:400,shade:[231,360,97,112],seed:[230,360]},desk:{x:1320,y:610,r:350,shade:[1318,446,50,44]},wall:{x:980,y:400,r:300,shade:[980,207,58,37],seed:[980,205]}}; // key = the lamp's on/off field in the save
 function lampsKey(){return LAMPS.map(p=>lampOn(p)?'1':'0').join('');}
@@ -1183,7 +1176,7 @@ const litCvs=new Map();
 function litLayer(name,src,srcKey){if(!src)return null;const tk=timeKey(),shut=st.curtain==='closed'&&curK>.5,key=srcKey+'|'+tk+'|'+lampsKey()+'|'+(shut?1:0);let e=litCvs.get(name);
  if(e&&e.key===key)return e.c;const c=e?e.c:mkCv(),x=c.getContext('2d');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,W,H);x.drawImage(src,0,0);
  const tint=(shut?GRADE_SHUT:GRADE)[tk];if(tint){x.globalCompositeOperation='multiply';x.fillStyle=tint;x.fillRect(0,0,W,H);}
- /* LAMP LIGHT (Jackie, Nov 25: "Lighting is not smooth and looks super weird. Entire room is not lit at night at all"). A lamp that is on
+ /* LAMP LIGHT (Nov 25: "Lighting is not smooth and looks super weird. Entire room is not lit at night at all"). A lamp that is on
     does two things. It lifts the whole room a little toward its daytime colours, and more with each lamp, so a room with its lamps on is a
     lit room. And around the lamp itself the light is strongest and fades away smoothly with distance (RULES 1: light itself may blend):
     no rings and no edge. The light is a mask (how lit each bit of the room is) and the warm daytime room is laid over the night room through it. */
@@ -1203,7 +1196,7 @@ function litLayer(name,src,srcKey){if(!src)return null;const tk=timeKey(),shut=s
 const shadeMasks={};
 function shadeMask(k,src){if(shadeMasks[k])return shadeMasks[k];const G=GLOWS[k],[sx,sy,sw,sh]=G.shade,w=sw*2,h=sh*2,mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
  const day=mk(),dx=day.getContext('2d');dx.drawImage(src,sx-sw,sy-sh,w,h,0,0,w,h);let d;try{d=dx.getImageData(0,0,w,h);}catch(e){return null;}const D=d.data;
- /* WHICH PIXELS ARE THE SHADE (Jackie, Nov 25: the floor lamp's glow ran onto the curtain beside it, and the wall lamp's lower corners stayed dim).
+ /* WHICH PIXELS ARE THE SHADE (Nov 25: the floor lamp's glow ran onto the curtain beside it, and the wall lamp's lower corners stayed dim).
     Where a lamp names a point inside its shade (seed), the shade is everything reached from there without crossing its dark outline, so it is
     the whole shade whatever its shape and never what is next to it. Without one (or if that spills out), it is the oval, as before. */
  let inside=null;if(G.seed){const open=o=>D[o+3]>0&&D[o]+D[o+1]+D[o+2]>300,m=new Uint8Array(w*h),q=[(G.seed[1]-(sy-sh))*w+(G.seed[0]-(sx-sw))];let n=0;
@@ -1219,7 +1212,7 @@ function shadePiece(k,src){const d=sceneDay(),sm=d&&shadeMask(k,d);if(!sm||!sm.w
  const x=c.getContext('2d');x.drawImage(sm.whole,0,0);x.globalCompositeOperation='source-in';x.drawImage(src,sx-sw,sy-sh,sw*2,sh*2,0,0,sw*2,sh*2);if(shadePieces.size>40)shadePieces.clear();p={c,x:sx-sw,y:sy-sh};shadePieces.set(key,p);return p;}
 function sceneLit(){const d=sceneDay();return d?litLayer('room',d,dayKey):null;}
 /* THE WINDOW: what is outside is drawn first, the room goes over it, and the view shows through the panes. One daytime picture per
-   season (view_*.png, Jackie's, Nov 18). At golden hour and at night the sky is a flat sunset or night colour and the tree is
+   season (view_*.png, the game's own art, Nov 18). At golden hour and at night the sky is a flat sunset or night colour and the tree is
    tinted to match; at night tonight's moon is drawn in the clear sky to the right of the tree (js/moon.js). */
 const PANES={x:316,y:170,w:256,h:334},SKY={day:'#8fc8ee',golden:'#f6a65c',night:'#0b1640'},VIEW_TINT={golden:'rgb(255,196,140)',night:'rgb(92,104,176)'};
 const VIEWS_OUT={},VIEWS_FG={};['spring','summer','autumn','winter'].forEach(n=>{VIEWS_OUT[n]=img('view_'+n+'.png');VIEWS_FG[n]=img('viewfg_'+n+'.png');}); // viewfg: the same view with its sky taken out (tools/room_build.py)
@@ -1237,20 +1230,20 @@ function seasonNow(){if(SEASON_OVERRIDE)return SEASON_OVERRIDE;const m=nowDate()
 const CURT_L=244,CURT_R=648,CURT_MID=446; // the closed curtains (curtains2.png, a whole-room layer): each side sweeps to the middle
 /* ---------- world ---------- */
 // spots in native room coordinates (base = where the pot bottom sits)
-// placement (Jackie): seedlings on the windowsill or desk; babies on the milk crate or book stack; grown plants on the floor. Drag the plant to move it.
+// placement (as requested): seedlings on the windowsill or desk; babies on the milk crate or book stack; grown plants on the floor. Drag the plant to move it.
 // SURFACE LINES (Nov 3, from the positioning audit): the row a pot's (or the cat's) lowest solid pixel rests on, read from the room art.
 // windowsill front edge, front of the desk top, front of the book on the milk crate, front of the top book's cover, the armchair seat, the cat bed's rim, the floor in front of the rug.
 // On the rug any y is floor (back 790 to front 918). Small per-species and per-frame fixes live in NUDGE (js/nudges.js).
 const SURFACE={sill:530/* the windowsill ledge (room art: the orange ledge, y 508-535) */,desk:550/* on the desktop, just behind its front edge (room art: top y 535-562) */,crate:660/* the crate's flat top (y 628-668) */,books:800/* on the floor in front of the mini fridge; the key is still 'books' from when a book stack stood by the desk, so old saves keep their place */,chair:640/* was 653, the seat's front edge */,bed:868/* down in the bed's hollow, on its cushion; the bed's front rim is drawn again over the cat (CAT_BED_FRONT) */,floor:925};
-const SPOT={sill:{x:400,y:SURFACE.sill}/* the open middle of the ledge; the armchair covers it right of x 478 */,desk:{x:1268,y:SURFACE.desk}/* between the radio and the desk lamp, in its pool of light */,crate:{x:336,get y(){return bassinetOut()?654:SURFACE.crate}}/* in the bassinet the pot sits a little way down behind the front rail, and further back: higher and smaller (Jackie, Nov 27: "it looks tucked behind the wicker front") */,books:{x:832,y:SURFACE.books,name:'by the fridge'},rugL:{x:300,y:918,name:'by the window'},rugC:{x:545,y:918,name:'by the armchair'},rugR:{x:1250,y:918,name:'by the desk'}}; // grown spots sit at the front edges so the carafe, books, snacks and curtains stay reachable
+const SPOT={sill:{x:400,y:SURFACE.sill}/* the open middle of the ledge; the armchair covers it right of x 478 */,desk:{x:1268,y:SURFACE.desk}/* between the radio and the desk lamp, in its pool of light */,crate:{x:336,get y(){return bassinetOut()?654:SURFACE.crate}}/* in the bassinet the pot sits a little way down behind the front rail, and further back: higher and smaller (Nov 27: "it looks tucked behind the wicker front") */,books:{x:832,y:SURFACE.books,name:'by the fridge'},rugL:{x:300,y:918,name:'by the window'},rugC:{x:545,y:918,name:'by the armchair'},rugR:{x:1250,y:918,name:'by the desk'}}; // grown spots sit at the front edges so the carafe, books, snacks and curtains stay reachable
 const GROUPS={get seed(){return bassinetOut()?['sill','desk','crate']:['sill','desk']}/* a seed or sprout may go in the bassinet too */,baby:['crate','books'],grown:['rugL','rugC','rugR']};
 SPOT.chair={x:628,y:SURFACE.chair,name:'in the armchair'};
-// WHERE EACH AGE FITS (Jackie, Nov 4): kids and teens can stand on the floor too, or sit on the crate or the book stack; adults are too big
+// WHERE EACH AGE FITS (Nov 4): kids and teens can stand on the floor too, or sit on the crate or the book stack; adults are too big
 // for those and stand on the floor. Teens and adults can also sit in the armchair awake (any age can nap there). st.perch = the furniture, or null = the floor.
 const PERCH={kid:['crate','books','chair'],teen:['crate','books','chair'],adult:['chair']}; // Nov 7: kids may sit in the armchair too
 /* ---------- light & time ---------- */
 function phase(t){return t<.25?'morning':t<.5?'midday':t<.7?'golden hour':t<.85?'dusk':'night';}
-/* THE REAL CLOCK (Jackie, Nov 10): the time of day is the device's own local time, read every frame, never saved as a game clock.
+/* THE REAL CLOCK (Nov 10): the time of day is the device's own local time, read every frame, never saved as a game clock.
    Sunrise and sunset follow the month (a cozy northern town, daylight saving included). Golden hour = the last hour and a half
    before sunset, dusk = the hour after it, night until sunrise. Debug (test mode) and the tests can hold the clock: st.mode 'actions'. */
 const SUN_TIMES=[[7.9,16.9],[7.3,17.6],[7.2,19.2],[6.4,19.9],[5.6,20.6],[5.2,21.1],[5.4,21],[6.1,20.3],[6.8,19.3],[7.5,18.3],[7.1,16.7],[7.8,16.3]]; // [sunrise, sunset] in clock hours, January to December
@@ -1273,7 +1266,7 @@ function clockTick(){if(!clockLive()||PAUSED)return; // debug's Pause time stops
  st.dayT=clockDayT();if(st.lastMorning==null){st.lastMorning=lastRise();return;}
  if(bubble||document.querySelector('.screen'))return;
  if(lastRise()>st.lastMorning){wake();return;}
- /* NIGHT NEVER OUTLASTS THE NIGHT (Jackie, Dec 2: "I just refreshed and it says it's night but rn it's actually daytime"). Saying goodnight
+ /* NIGHT NEVER OUTLASTS THE NIGHT (Dec 2: "I just refreshed and it says it's night but rn it's actually daytime"). Saying goodnight
     in the evening, after that day's morning had already been counted, left the room asleep through the next sunrise and all the
     next day, because that sunrise was taken as already used. Now a sunrise that has passed since goodnight was said always brings
     the morning. And a goodnight said in the daytime lasts NAP_NIGHT_MS at most: after that, in daylight, everyone simply wakes, with
@@ -1286,13 +1279,13 @@ const FLOOR_BACK=790,FLOOR_FRONT=918,FLOOR_X0=200,FLOOR_X1=1460;
 /* PERSPECTIVE (Nov 4): ONE scale curve for everything. A spot's depth is the row where its furniture touches the floor
    (the armchair's feet, the book stack's bottom...), not the surface the plant sits on; on the rug it's the plant's own row.
    Scale falls in a straight line toward the horizon: 100% at the front of the rug (918), smallest at the back wall (748).
-   HORIZON is set so the armchair (766) comes out at the 66% Jackie OK'd for plants asleep in it. Measured from room_day.png. */
+   HORIZON is set so the armchair (766) comes out at the 66% that was approved for plants asleep in it. Measured from room_day.png. */
 const HORIZON=464,DEPTH_FRONT=918,DEPTH_BACK=748;
-const DEPTH={sill:748/* the wall under the windowsill */,desk:766/* desk legs */,crate:777/* crate bottom */,books:766/* sized like the armchair and the desk beside it, as the book stack was */,chair:750/* a little behind the armchair's feet: whoever sits in it sits back in the seat (Jackie, Nov 27: "a little further back into the chair rn now it looks on the edge") */,bed:927/* cat bed bottom */,floor:925/* floor in front of the rug */};
+const DEPTH={sill:748/* the wall under the windowsill */,desk:766/* desk legs */,crate:777/* crate bottom */,books:766/* sized like the armchair and the desk beside it, as the book stack was */,chair:750/* a little behind the armchair's feet: whoever sits in it sits back in the seat (Nov 27: "a little further back into the chair rn now it looks on the edge") */,bed:927/* cat bed bottom */,floor:925/* floor in front of the rug */};
 function depthK(d){return clamp((d-HORIZON)/(DEPTH_FRONT-HORIZON),(DEPTH_BACK-HORIZON)/(DEPTH_FRONT-HORIZON),1);}
-const BASS_DEPTH=726,BASS_K=.6,BASS_TOP=589; // in the bassinet a monster is small enough to fit inside the hood, and the top of its head is BASS_TOP, just under the hood's arch; the rest of it is behind the mattress (594 at first; Jackie, Nov 27: "lift the baby up just a tiny tiny bit")
+const BASS_DEPTH=726,BASS_K=.6,BASS_TOP=589; // in the bassinet a monster is small enough to fit inside the hood, and the top of its head is BASS_TOP, just under the hood's arch; the rest of it is behind the mattress (594 at first; Nov 27: "lift the baby up just a tiny tiny bit")
 function spotDepth(k){if(k==='crate'&&bassinetOut())return BASS_DEPTH;return DEPTH[k]??(SPOT[k]?SPOT[k].y:DEPTH_FRONT);} // rug spots ('free', rugL/C/R): their own floor row
-/* NEVER SHARING A SPACE (Jackie, Nov 4): "I never want them sharing a space or on top of each other." A plant may only go where its sprite
+/* NEVER SHARING A SPACE (Nov 4): "I never want them sharing a space or on top of each other." A plant may only go where its sprite
    wouldn't overlap any other plant's (the side 15% of each box is mostly empty leaves, so it doesn't count). */
 function boxAt(perch,x,y){const p0=st.perch,f0=st.free;st.perch=perch;if(!perch)st.free={x,y};
  try{return plantBoxRaw();}finally{st.perch=p0;st.free=f0;if(f0)SPOT.free={x:f0.x,y:f0.y,name:''};}} // where this plant's sprite would be on that perch (null = the floor at x,y)
@@ -1316,28 +1309,17 @@ function spotKey(){const gp=stageGroup();st.place=st.place||{};
  const hid=k=>otherPos().some(q=>q.k==='free'&&Math.abs(q.x-SPOT[k].x)<260); // a plant standing on the floor in front would hide a new seed
  const def={seed:hid('sill')&&!hid('desk')?'desk':'sill',baby:'books'}[gp],taken=otherPos().filter(q=>q.g===gp).map(q=>q.k),pick=taken.includes(def)?(GROUPS[gp].find(x=>!taken.includes(x))||def):def;st.place[gp]=pick;return pick;}
 function kidDefault(){const k=st.place.baby;if(GROUPS.baby.includes(k)&&!perchTaken(k))return k;if(bassinetOut()&&!perchTaken('crate'))return 'crate'; /* a new kid goes in the bassinet if it is free */return GROUPS.baby.find(x=>!perchTaken(x))||null;} // the book stack or crate, whichever is free (else the floor)
-function spotLight(){return spotInfo(spotKey()).L;} // light zones live in light.js
 function nudgeSun(){if(st.night||clockLive())return;st.dayT=Math.min(.7,st.dayT+.055);}
 /* ---------- props (code placeholders) ---------- */
-// hotspots on the v2 room art: carafe on the stool = water; SNACKS box = all treats; gummies + peat moss on the shelf = those treats
-const CAN={x:940,y:530,w:86,h:96}/* the cup under the water cooler's taps: pick it up to water */,COOLER={x:922,y:375,w:124,h:392},JAR={x:760,y:556,w:146,h:210}/* the mini fridge: all the treats */,GUMMY={x:-99,y:-99,w:1,h:1},PEAT={x:-99,y:-99,w:1,h:1},
- BASS_NIGHT={x:236,y:590,w:206,h:190}/* the bassinet; goodnight used to be said here, and is only in the journal now */,LAMP={x:1268,y:400,w:176,h:148},FLOOR={x:138,y:255,w:186,h:198}/* the floor lamp's shade */,FLOOR_POLE={x:204,y:453,w:56,h:376},WALL_LAMP={x:926,y:156,w:108,h:168},SHELF={x:1480,y:314,w:160,h:80},CHAIR={x:445,y:470,w:312,h:296},WIN={x:250,y:100,w:400,h:410},
+// hotspots on the v2 room art: carafe on the stool = water; SNACKS box = all treats
+const CAN={x:940,y:530,w:86,h:96}/* the cup under the water cooler's taps: pick it up to water */,COOLER={x:922,y:375,w:124,h:392},JAR={x:760,y:556,w:146,h:210}/* the mini fridge: all the treats */,
+ LAMP={x:1268,y:400,w:176,h:148},FLOOR={x:138,y:255,w:186,h:198}/* the floor lamp's shade */,FLOOR_POLE={x:204,y:453,w:56,h:376},WALL_LAMP={x:926,y:156,w:108,h:168},SHELF={x:1480,y:314,w:160,h:80},CHAIR={x:445,y:470,w:312,h:296},WIN={x:250,y:100,w:400,h:410},
  CUPBOARD={x:1484,y:582,w:158,h:156}/* the star door at the bottom of the right bookcase: Tofu's cupboard */;
-function drawCarafe(x,y){ // carried glass carafe (code stand-in until the carried version is drawn)
- g.save();g.translate(x,y);g.rotate(-.5);g.scale(1.6,1.6);const o=C.out;
- g.fillStyle=o;g.fillRect(-16,-46,32,10);g.fillRect(-26,-36,52,62);g.fillRect(-10,-58,20,14);
- g.fillStyle='#e6f1f4';g.fillRect(-22,-32,44,54);g.fillRect(-6,-54,12,10);g.fillRect(-12,-44,24,10);
- g.fillStyle='#9fd0e0';g.fillRect(-22,-6,44,28);g.fillStyle='#fff';g.fillRect(-18,-28,6,18);g.restore();}
-function drawCan(x,y,rot){g.save();g.translate(x+45,y+70);g.rotate(rot);g.translate(-45,-70);
- g.fillStyle=C.out;g.fillRect(10,22,56,48);g.fillStyle=C.blue;g.fillRect(14,26,48,40);g.fillStyle='#81c290';g.fillRect(16,28,12,36);g.fillStyle='#225783';g.fillRect(52,28,8,38);
- g.fillStyle=C.out;g.fillRect(64,34,22,8);g.fillRect(80,24,8,14);g.fillRect(20,8,36,6);g.fillRect(20,8,6,18);g.fillRect(50,8,6,18);g.restore();}
-function drawJar(x,y,lid){g.fillStyle=C.out;g.fillRect(x,y+16,60,64);g.fillStyle='#c8e0e8';g.fillRect(x+4,y+20,52,56);g.fillStyle=C.wine;g.fillRect(x+8,y+44,44,30);g.fillStyle=C.brick;g.fillRect(x+12,y+48,10,10);g.fillRect(x+30,y+56,8,8);g.fillStyle='#fff';g.fillRect(x+8,y+24,6,14);
- g.fillStyle=C.out;g.fillRect(x-4,y+2+lid,68,16);g.fillStyle=C.fl2;g.fillRect(x,y+6+lid,60,8);}
 let curK=0; // 0 open .. 1 closed, eased
 function drawCurtains(k){if(k<.01||!ok(CURT2))return;const CURT=litLayer('curt',CURT2,'c');if(!CURT)return;const e=Math.round(k*12)/12; // eased; each side's leading edge sweeps to the middle like the fabric drawing shut
  const lw=(CURT_MID-CURT_L)*e,rw=(CURT_R-CURT_MID)*e;
  g.save();g.beginPath();g.rect(CURT_L-8,0,lw+8,H);g.rect(CURT_R-rw,0,rw+8,H);g.clip();g.drawImage(CURT,0,0);g.restore();}
-/* BEHIND THE CURTAINS (Jackie, Nov 8): a seedling on the windowsill is hidden when the curtains are closed. The closed curtains hang
+/* BEHIND THE CURTAINS (Nov 8): a seedling on the windowsill is hidden when the curtains are closed. The closed curtains hang
    down past the ledge, so the fabric sweeps over it as they close (whole curtain pixels, the same sweep as drawCurtains), and once
    they're shut it isn't drawn or tappable at all; tapping there works the curtains. Opening them shows it again. */
 function behindCurtain(){return st.stage>=0&&st.stage<4&&st.curtain==='closed'&&spotKey()==='sill'&&!(drag.on&&drag.id===st.id);}
@@ -1357,10 +1339,8 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
  if(typeof drawDecor==='function')drawDecor(); // holiday decorations (js/decor.js), in front of the curtains
  lightMapUpdate(tk+'|'+lk+'|'+Math.round(curK*8)+'|'+seasonNow()+'|'+dayKey); // what the room's light is now, for the monsters, the cat and the rest (js/light.js)
  
- const dl=daylight(st.dayT);
  if(lightMap&&st.started)drawLightMap(); // debug only: under the plants and cat
- // SIMPLE RULE (Jackie: web + DS friendly): frame swaps and whole-pixel moves only; no fades, rotation, gradients or smooth scaling
- let b=null;
+ // SIMPLE RULE (request: web + DS friendly): frame swaps and whole-pixel moves only; no fades, rotation, gradients or smooth scaling
  if(drag.on){const gp=stageGroup();for(const k of gp==='seed'?GROUPS.seed:PERCH[ageName()].filter(k=>!perchTaken(k))){const sp=SPOT[k],pulse=Math.floor(T*2)%2?.35:.22;g.fillStyle=`rgba(255,240,200,${pulse})`;g.beginPath();g.ellipse(sp.x,sp.y-4,k==='chair'?110:gp==='seed'?44:70,12,0,0,Math.PI*2);g.fill();}}
  drawSill(); // what Sloth's paw brought, and the paw itself, behind plants and the cat (js/paw.js)
  if(st.started){for(const q of parts)if(q.k==='drop')fx('drops',q.x,q.y,6);
@@ -1374,9 +1354,9 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
   if(st.puddleLv)fx('puddle',pb.x+pb.w/2,baseY()-12,1.5,0,FX_SCALE*clamp(pb.w/220,.5,1.7)*[0,.55,.8,1][st.puddleLv]); // too much water: a puddle under the pot that dries in 3 steps
   b=drawPlant();if(sill)curtainOver(b); // the fabric sweeping over it as the curtains close (or back as they open)
   if(inChair()&&rm)for(const[x,y,w,h]of CHAIR_FRONT)g.drawImage(rm,x,y,w,h,x,y,w,h);
-  if(rm&&bassinetOut()&&bassIn(st)&&!onChair())for(const[x,y,w,h]of bassAsleep()?BASS_FRONT_BED:BASS_FRONT)g.drawImage(rm,x,y,w,h,x,y,w,h);
+  if(rm&&bassinetOut()&&bassIn(st)&&!onChair())for(const[x,y,w,h]of BASS_FRONT)g.drawImage(rm,x,y,w,h,x,y,w,h);
   const cx=b.x+b.w/2,top=b.y;
-  // each reaction has its own slot around the plant, outside its outline (Jackie: no overlaps, more space)
+  // each reaction has its own slot around the plant, outside its outline (request: no overlaps, more space)
   const base=baseY(),M=34,vh=inChair()?b.h:Math.max(b.h,440),vt=base-vh; // small plants get a taller virtual box so slots never stack
   const sz=n=>{const f=FX[n][0];return ok(f)?[f.naturalWidth*FX_SCALE,f.naturalHeight*FX_SCALE]:[0,0];};
   const slot=(n,where,rate,ph=0,sc)=>{const[w,h]=sc?[sz(n)[0]/FX_SCALE*sc,sz(n)[1]/FX_SCALE*sc]:sz(n);let x,y;
@@ -1390,16 +1370,15 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
    fx(n,x,y,rate,ph,sc);};
   if(st.glare===2||(typeof tantrumMad==='function'&&tantrumMad(st.id))){fx('flames',cx,top-14-sz('flames')[1]/FX_SCALE*.27/2,5,0,.27);}
   if((st.nap>0||st.night)&&st.stage>=4){const[w,h]=[sz('zzz')[0]/FX_SCALE*.5,sz('zzz')[1]/FX_SCALE*.5];sleepZ('p'+st.id,b.x+b.w+w*.2,Math.min(top,vt+40)+h*1.4,.5);} // only plants whose eyes can close (elders' face kit); babies have their eyes drawn in // Zzz only when actually asleep (eyes closed); too dark = hunching smaller only
-  if(st.listen>0)slot('sparkles','side',3,0,SPARKLE_SC); // smaller and close in (Jackie): it was as big as a kid's face and drifted onto the next plant
+  if(st.listen>0)slot('sparkles','side',3,0,SPARKLE_SC); // smaller and close in (as requested): it was as big as a kid's face and drifted onto the next plant
   if(st.over>0&&st.overType!=='water'&&!(st.listen>0))slot('sweat','mr',2);
-  // thirst = fading to gray only (Jackie: no dust/crack marks)
+  // thirst = fading to gray only (request: no dust/crack marks)
  }
  if(typeof dbgFxDraw==='function')dbgFxDraw(); // debug: effect previews
  fidgetDrawTop();
  for(const q of parts){if(q.k==='heart')fx('hearts',q.x,q.y,3,0,.5);else if(q.k==='spark')fx('sparkles',q.x,q.y,3,0,SPARKLE_SC);else if(q.k==='drop'){}else{g.fillStyle=q.c;g.fillRect(q.x|0,q.y|0,6,6);}}
  if(lightMap&&st.started)drawLightTags(); // debug only: labels and legend on top
  if(typeof depthLines!=='undefined'&&depthLines&&st.started)drawDepthLines(); // debug only: each spot's depth and size
- const ph=phase(st.dayT);
  if(held.tool){const x=mx|0,y=my|0;
   if(held.tool==='can'){drawCarafeHeld(x,y);canHover(x,y);} // held over a plant, it pours by itself (js/care.js)
   else{const k=overK(x,y),R=(a,b,c,d)=>g.fillRect(Math.round(x+a*k),Math.round(y+b*k),Math.round(c*k),Math.round(d*k)); // a book, sized for the depth it's held at
@@ -1411,16 +1390,15 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
 
 ;/* ======== js/moon.js ======== */
 'use strict';
-/* THE MOON IN THE WINDOW (Jackie, Nov 16): at night the moon outside the window shows tonight's real phase, worked out from
+/* THE MOON IN THE WINDOW (Nov 16): at night the moon outside the window shows tonight's real phase, worked out from
    the phone's date (no internet, no new pictures, nothing extra to load). Each season's night window picture has its own
    painted moon (a crescent in spring, a full moon in summer and autumn, none in winter); at night that one is painted over
    with the sky around it and a pixel moon is drawn in its place, lit like the real one. Seen from the northern half of the
    world: a waxing moon is lit on the right. It's behind the glass, so the curtains close over it like the rest of the view.
    moonAge(), moonLit() and moonName() are here for anything else that wants tonight's moon (the astrology box, later). */
 const MOON_MONTH=29.530588853,MOON_NEW0=Date.UTC(2000,0,6,18,14); // the length of a lunar month (days) and a known new moon
-// where the moon sits in each season's night window (picture pixels; the picture is drawn at 318,88), its color, and how
-// much sky to paint over the painted moon first (enough to hide its whole shape)
-const MOON_AT=(()=>{const m=(lit)=>({x:212,y:146,r:12,cover:0,sky:'#0b1640',lit});return {spring:m([253,226,130]),summer:m([253,226,142]),autumn:m([254,211,86]),winter:m([236,236,214])};})(); // in the right-hand pane of the second row, clear of the tree in every season and above a monster asleep in the armchair (Nov 18: the new room's window)
+// where the moon sits in each season's night window (picture pixels; the picture is drawn at 318,88) and its color
+const MOON_AT=(()=>{const m=(lit)=>({x:212,y:146,r:12,lit});return {spring:m([253,226,130]),summer:m([253,226,142]),autumn:m([254,211,86]),winter:m([236,236,214])};})(); // in the right-hand pane of the second row, clear of the tree in every season and above a monster asleep in the armchair (Nov 18: the new room's window)
 const MOON_PX=2; // its pixels, in room units: chunky, like the rest of the room's pixel art
 let MOON_TEST=null; // the debug drawer and the tests can set a moon age (days) to see any phase
 function moonAge(t){if(MOON_TEST!=null)return MOON_TEST;const d=((t??Date.now())-MOON_NEW0)/864e5;return ((d%MOON_MONTH)+MOON_MONTH)%MOON_MONTH}
@@ -1441,12 +1419,11 @@ function moonPic(season,age){const M=MOON_AT[season],key=season+'|'+Math.round(a
     x.fillRect(i*MOON_PX,j*MOON_PX,MOON_PX,MOON_PX)}
   moonCache.set(key,c);return c}
 function drawMoon(tk,season){if(tk!=='night')return;const M=MOON_AT[season];if(!M)return;const ox=PANES.x,oy=PANES.y;
-  if(M.cover){g.fillStyle=M.sky;g.beginPath();g.arc(ox+M.x,oy+M.y,M.cover,0,Math.PI*2);g.fill()}
   const p=moonPic(season,moonAge());g.drawImage(p,Math.round(ox+M.x-p.width/2),Math.round(oy+M.y-p.height/2))}
 
 ;/* ======== js/sky.js ======== */
 'use strict';
-/* THE SKY (Jackie, Nov 16): where the sun, the moon and the five planets you can see by eye (Mercury, Venus, Mars, Jupiter,
+/* THE SKY (Nov 16): where the sun, the moon and the five planets you can see by eye (Mercury, Venus, Mars, Jupiter,
    Saturn) are in the zodiac at any moment, and the rising sign for a place, worked out on the phone with no internet.
    The method is Paul Schlyter's "How to compute planetary positions" (orbital elements of date, the moon's twelve biggest
    wobbles, Jupiter's and Saturn's pull on each other); good to well under a degree, plenty for signs and aspects.
@@ -1495,7 +1472,7 @@ function skyAspect(l1,l2,tight){const d=Math.abs(((l1-l2+540)%360)-180);for(cons
 ;/* ======== js/light.js ======== */
 'use strict';
 /* Light: the window's sun patch, lamp glows (every lamp is a grow light) and soft room light. One list of light sources for what the player sees and what plants feel. */
-/* ---------- light zones (Jackie, Nov 3) ----------
+/* ---------- light zones (Nov 3) ----------
    window: a sun patch on the rug + the windowsill, then window light fading across the room. Time of day and curtains set how strong (closed = soft and dim).
    lamps: every lamp that's on is a grow light with a soft circle around its pool, so sun-lovers can grow with the curtains closed or after dark.
           Add a lamp to LAMPS and it lights plants too (key = its on/off field in the save).
@@ -1517,18 +1494,12 @@ function lightInfo(x,y,onSill=false,t=st.dayT,open=st.curtain==='open'){const dl
 function spotInfo(k,t,open){const s=k==='free'?SPOT.free:SPOT[k];return lightInfo(s.x,s.y,k===WINDOW_LIGHT.sill,t,open);}
 // 'hi' only in midday sun or right under a lamp (not for sun-lovers); 'lo' when there's less than it needs
 function lightFeel(i,pref){if(pref!=='sun'&&(i.sun||i.core))return 'hi';return i.L<NEED[pref]?'lo':'ok';}
-// placement captions: what the spot is like in the daytime with the curtains open (lamps as they are now)
-function lightFitText(i,pref){const who=pref+'-lover';
- if(i.patch)return pref==='sun'?'In the window\'s sun patch: a sun-lover\'s favorite spot.':'In the window\'s sun patch: cozy most of the day, but midday sun with the curtains open gets too much for a '+who+' after a while.';
- if(i.under)return 'Under the '+i.under.name+': cozy grow light.'+(pref!=='sun'&&i.core?' Right under it can get too warm for a '+who+' after a while.':'');
- if(pref==='sun')return i.L>=NEED.sun?'Bright window light: good for a sun-lover.':'Soft room light: a bit dim for a sun-lover. The window\'s sun patch or a lamp would help.';
- return (i.fade>.55?'Gentle window light':'Soft room light')+': just right for a '+who+'.';}
 // the light sources as shapes to draw (the Light map now; the code lighting later)
 function lightSources(t=st.dayT,open=st.curtain==='open'){const dl=daylight(t),p=WINDOW_LIGHT.patch;
  return [{kind:'patch',id:'window',x:p.x,y:p.y,rx:p.rx,ry:p.ry,strength:dl*(open?1:.35),harsh:open&&phase(t)==='midday'}]
   .concat(LAMPS.filter(lampOn).map(q=>({kind:'glow',id:q.key,name:q.name,x:q.x,y:q.y,r:q.r,core:q.r*LAMP_CORE,strength:.35})));}
 
-/* ---------- things in the room are lit like the room (Jackie, Nov 16) ----------
+/* ---------- things in the room are lit like the room (Nov 16) ----------
    The monsters, the cat, Sloth's paw and what it brings, and the pumpkin or tree used to be drawn at full daylight
    all the time. Now each is tinted by the room picture where it stands: the room's colour just below its feet right
    now, against the daytime room. So they dim at golden hour and night, stay warm under a lamp, and darken a little with
@@ -1566,9 +1537,9 @@ function litOver(x,cw,ch,L){if(!L||!L.dim)return;const m=litMask;m.width=cw;m.he
 'use strict';
 /* Plants: ages, sprites, faces, charms, pots (paused), needs and light, scooting, personality, friends, titles, seeds and breeding. */
 const BABY0=[],ELDER0=[];for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');BABY0.push(imgLater('baby_'+n+'.png'));ELDER0.push(imgLater('elder_'+n+'.png'));}const BABY=lazyPics(BABY0),ELDER=lazyPics(ELDER0); // each kind's drawings are fetched when first wanted (js/core.js)
-// seedling pot (Jackie's sheet, 2 frames per stage): soil, first sprout, then the bigger sprout halfway through the sprout stage.
+// seedling pot (the art sheet, 2 frames per stage): soil, first sprout, then the bigger sprout halfway through the sprout stage.
 // Drawn at half size in code (never resized): the sheet's pot is 238 px across, baby_01's is 140, so it lands a bit smaller, and halving stays crisp.
-const SEEDLING={soil:[img('seedling_soil1.png'),img('seedling_soil2.png')],sprout:[img('seedling_sprout1.png'),img('seedling_sprout2.png')],bigsprout:[img('seedling_bigsprout1.png'),img('seedling_bigsprout2.png')]},SEED_K=.42,SEED_SIT={sill:-8,desk:-10,crate:-20}; /* the small pot sits back on its surface, not at the front edge: the middle of the window ledge, the back of the desk top (clear of the chair in front of the desk), up on the bassinet's mattress (Jackie, Nov 25) */ // at the front of the rug; depthK makes it ~.43 on the desk
+const SEEDLING={soil:[img('seedling_soil1.png'),img('seedling_soil2.png')],sprout:[img('seedling_sprout1.png'),img('seedling_sprout2.png')],bigsprout:[img('seedling_bigsprout1.png'),img('seedling_bigsprout2.png')]},SEED_K=.42,SEED_SIT={sill:-8,desk:-10,crate:-20}; /* the small pot sits back on its surface, not at the front edge: the middle of the window ledge, the back of the desk top (clear of the chair in front of the desk), up on the bassinet's mattress (Nov 25) */ // at the front of the rug; depthK makes it ~.43 on the desk
 function seedFrame(){const k=st.stage<1?'soil':st.timer<GROW_FOR[1]/2?'sprout':'bigsprout';return SEEDLING[k][Math.floor(T*.6)%2];} // slow 2-frame swap
 const BABY_SLEEP0=[];for(let i=1;i<=16;i++)BABY_SLEEP0.push(imgLater('baby_'+String(i).padStart(2,'0')+'_sleep.png'));const BABY_SLEEP=lazyPics(BABY_SLEEP0);
 const BABY_EAT0=[];for(let i=1;i<=16;i++)BABY_EAT0.push(imgLater('baby_'+String(i).padStart(2,'0')+'_eat.png'));const BABY_EAT=lazyPics(BABY_EAT0); // the same kid with its mouth open (tools/kid_eat.py)
@@ -1576,19 +1547,17 @@ const SLEEP_OFF=[[0, 0], [-4, -1], [-1, 3], [-4, 11], [-1, 3], [-2, 2], [-2, 3],
 const EYE_O=[],EYE_C=[],MOUTH=[];for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');EYE_O.push(img('eyes_'+n+'_open.png'));EYE_C.push(img('eyes_'+n+'_blink.png'));if(i<=12)MOUTH.push(img('mouthB_'+n+'.png'));}
 const EYE_NAMES=['big round','small dot','sparkle','sly cat','square','flower','tall oval','lashed','sleepy','swirl','sinister','slit','three-shine','pink lids','startled','blushing'];
 const NAMES=['curl-sprout bun','lobed bun','stacked cone','leafy mop','bulb','rounded crown','pineapple tuft','floppy ears','sprout-ears','spiral','tentacle star','willow mop','octopus','diamond','lobed cloud','cradle lobes'];
-function lightFit(k){return lightFitText(spotInfo(k,.37,true),st.pref);} // the spot by day, curtains open
 function stageGroup(){return st.stage<4?'seed':st.stage===4?'baby':'grown';}
 const STAGES=['seed','sprout','sprout','sprout','kid','teen','teen','adult','adult'];
-const TEACH={thirst:'Someone\'s thirsty -- try bringing over a cup of water from the cooler or enjoy your new living rock sculptures.',attention:'A little frown: it\'s lonely. Pet it or read to it.'};
+const TEACH={thirst:'Someone\'s thirsty -- try bringing over a cup of water from the cooler or enjoy your new living rock sculptures.'};
 /* ---------- plant sprite ---------- */
 // returns {img|null, x, y, w, h, scale} in room coords for the current stage
-// FEWER AGES (Jackie): seed -> sprout -> baby -> teen -> adult, each clearly bigger. Internal stage numbers kept: 0 seed, 1 sprout, 4 baby, 6 teen, 8 elder
+// FEWER AGES (as requested): seed -> sprout -> baby -> teen -> adult, each clearly bigger. Internal stage numbers kept: 0 seed, 1 sprout, 4 baby, 6 teen, 8 elder
 const NEXT={0:1,1:4,4:6,6:8},AGES=[0,1,4,6,8];
-const ELDER_SCALE={6:.62,7:.62,8:.82}; // shown smaller so elder pixels match the room's (Jackie OK'd); swap to 1 when finer-pixel redraws arrive
 const FACE=[[0.531, 0.511], [0.505, 0.403], [0.487, 0.493], [0.509, 0.409], [0.525, 0.47], [0.508, 0.377], [0.536, 0.435], [0.503, 0.364], [0.51, 0.461], [0.417, 0.516], [0.5, 0.488], [0.497, 0.375], [0.505, 0.376], [0.5, 0.413], [0.506, 0.406], [0.494, 0.456]]; // per-elder face point (fraction of sprite), from blank body area
 function plantBox(){const pb=plantBoxRaw();if(drag.on&&mx>-50&&st.id===drag.id){ /* only the plant you grabbed follows your finger */const dx=mx-(pb.x+pb.w/2),dy=my-(pb.y+pb.h*.85);return {...pb,x:pb.x+dx,y:pb.y+dy};}
  const q=quirkOff(),go=growOff();q[0]+=go[0];q[1]+=go[1];return q[0]||q[1]?{...pb,x:pb.x+q[0],y:pb.y+q[1]}:pb;} // growOff: the hop before it grows up (js/growup.js)
-/* SEEING ITS NATURE (Jackie, Nov 7): the quirks happen on screen, not just in a caption. All moves are whole steps of 5 (one art pixel).
+/* SEEING ITS NATURE (Nov 7): the quirks happen on screen, not just in a caption. All moves are whole steps of 5 (one art pixel).
    moon  : a really chaotic monster (lawful-chaotic at -0.6 or wilder) sometimes floats up and bounces slowly around the room in
            moon gravity, and keeps at it until you drag it back down to earth.
    bonk  : it hops over toward the thing it bonks, then back.   tidy: a quick, neat little shuffle in place.
@@ -1604,7 +1573,7 @@ function quirkMotion(dt){if(st.bonkT>0)st.bonkT-=dt;if(st.nodT>0)st.nodT-=dt;if(
   f.vh=rnd(250,330);sfx('boing');}
  st.free=st.free||{x:SPOT.rugC.x,y:SPOT.rugC.y};st.free.x+=f.vx*dt;
  if(st.free.x<FLOOR_X0+60){st.free.x=FLOOR_X0+60;f.vx=Math.abs(f.vx);}if(st.free.x>FLOOR_X1-60){st.free.x=FLOOR_X1-60;f.vx=-Math.abs(f.vx);}}
-// NEW teen/adult art per species (from Jackie), shown at target heights: teen 45%, adult 60% of the room
+// NEW teen/adult art per species (from the art sheets), shown at target heights: teen 45%, adult 60% of the room
 const NEWART0={1:{teen:imgLater('teen_01.png'),adult:imgLater('adult_01.png'),face:{teen:[0.494, 0.398],adult:[0.491, 0.511]}},2:{teen:imgLater('teen_02.png'),adult:imgLater('adult_02.png'),face:{teen:[0.499, 0.363],adult:[0.493, 0.375]}},3:{teen:imgLater('teen_03.png'),adult:imgLater('adult_03.png'),face:{teen:[0.493, 0.477],adult:[0.498, 0.532]}},4:{teen:imgLater('teen_04.png'),adult:imgLater('adult_04.png'),face:{teen:[0.5, 0.503],adult:[0.486, 0.523]}},5:{teen:imgLater('teen_05.png'),adult:imgLater('adult_05.png'),face:{teen:[0.494, 0.414],adult:[0.503, 0.497]}},6:{teen:imgLater('teen_06.png'),adult:imgLater('adult_06.png'),face:{teen:[0.492, 0.401],adult:[0.507, 0.364]}},7:{teen:imgLater('teen_07.png'),adult:imgLater('adult_07.png'),face:{teen:[0.501, 0.445],adult:[0.5, 0.491]}},8:{teen:imgLater('teen_08.png'),adult:imgLater('adult_08.png'),face:{teen:[0.497, 0.352],adult:[0.499, 0.414]}},9:{teen:imgLater('teen_09.png'),adult:imgLater('adult_09.png'),face:{teen:[0.495, 0.42],adult:[0.509, 0.465]}},10:{teen:imgLater('teen_10.png'),adult:imgLater('adult_10.png'),face:{teen:[0.542, 0.48],adult:[0.491, 0.532]}},11:{teen:imgLater('teen_11.png'),adult:imgLater('adult_11.png'),face:{teen:[0.491, 0.53],adult:[0.469, 0.528]}},12:{teen:imgLater('teen_12.png'),adult:imgLater('adult_12.png'),face:{teen:[0.503, 0.431],adult:[0.495, 0.385]}},13:{teen:imgLater('teen_13.png'),adult:imgLater('adult_13.png'),face:{teen:[0.499, 0.242],adult:[0.505, 0.267]}},14:{teen:imgLater('teen_14.png'),adult:imgLater('adult_14.png'),face:{teen:[0.499, 0.289],adult:[0.503, 0.318]}},15:{teen:imgLater('teen_15.png'),adult:imgLater('adult_15.png'),face:{teen:[0.499, 0.368],adult:[0.499, 0.419]}},16:{teen:imgLater('teen_16.png'),adult:imgLater('adult_16.png'),face:{teen:[0.5, 0.419],adult:[0.498, 0.422]}}};
 const NEWART=new Proxy(NEWART0,{get(t,k){const v=t[k];if(v&&v.teen&&(v.teen._src||v.adult._src)){imgWake(v.teen);imgWake(v.adult);}return v;}});
 // the drawings for the monsters in the save are fetched now, so they are in before the room shows; a kind that arrives later is fetched when it is first drawn
@@ -1615,10 +1584,10 @@ function artReady(sp){return sp==null||sp<0||sp>15||artPics(sp).every(i=>!i._src
 function artThen(sp,f){if(artReady(sp))return;artWake(sp);const P=artPics(sp).filter(i=>!i.complete);let n=P.length;if(!n){f();return;}const d=()=>{if(--n===0)f();};P.forEach(i=>{i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});});}
 if(/[?&]test\b/.test(location.search))for(let i=0;i<16;i++)artWake(i); // the tests change a monster's kind on the spot and look at once, so they have every kind ready
 else if(st.started)for(const q of [st].concat(st.others||[]))artWake(q.species);
-// AGE SIZES at the front of the rug (100%); depthK shrinks them farther back. A teen is 1.45x a kid, an adult 1.9x (adult = 60% of the room, as Jackie set).
+// AGE SIZES at the front of the rug (100%); depthK shrinks them farther back. A teen is 1.45x a kid, an adult 1.9x (adult = 60% of the room, as was set).
 // Every kid is the same height (they only ever sit around 2/3 depth, so none is drawn bigger than its PNG). A teen or adult drawing
-// shorter than AGE_REF isn't blown up to full height (squat ones stay squat, as Jackie decided), so those come out a little under 1.45x / 1.9x.
-const KID_DIV=2.9,TEEN_X=1.5; /* Jackie, later on Nov 25: "the kid is a little too big", then "Shrink the teen too". A tenth smaller again, and the teen is one and a half kids as before */ /* Jackie, Nov 25: "kids should be smaller, and teens relative to them". A kid was the adult's height over 1.9 and is now over 2.4 (about a fifth smaller); a teen is one and a half kids, so it shrank with them. Adults are unchanged. */
+// shorter than AGE_REF isn't blown up to full height (squat ones stay squat, as was decided), so those come out a little under 1.45x / 1.9x.
+const KID_DIV=2.9,TEEN_X=1.5; /* Later on Nov 25: "the kid is a little too big", then "Shrink the teen too". A tenth smaller again, and the teen is one and a half kids as before */ /* Nov 25: "kids should be smaller, and teens relative to them". A kid was the adult's height over 1.9 and is now over 2.4 (about a fifth smaller); a teen is one and a half kids, so it shrank with them. Adults are unchanged. */
 const AGE_H={kid:.60*942/KID_DIV,teen:.60*942*TEEN_X/KID_DIV,adult:.60*942},AGE_REF={kid:229,teen:460,adult:740},TARGET_H={teen:AGE_H.teen,adult:AGE_H.adult};
 function plantDepth(){return onChair()?DEPTH.chair:spotDepth(spotKey());}
 function ageArt(){const n=NEWART[st.species+1];if(!n||st.stage<6)return null;const k=st.stage>=8?'adult':'teen';return ok(n[k])?{im:n[k],k,face:n.face[k]}:null;}
@@ -1632,15 +1601,15 @@ function plantBoxRaw(){const sp=SPOT[spotKey()];
 function ageName(s=st.stage){return s<1?'seed':s<4?'sprout':s<6?'kid':s<8?'teen':'adult';}
 function plantSpotName(){if(onChair())return 'chair';const k=spotKey();return k==='free'?'rug':k;}
 function plantNudge(){return NUDGE.plant[(st.species+1)+'|'+ageName()+'|'+plantSpotName()]||[0,0];}
-// SLEEPING IN THE ARMCHAIR (Jackie): asleep plants sit on the seat, sized by the chair's depth like any spot
+// SLEEPING IN THE ARMCHAIR (as requested): asleep plants sit on the seat, sized by the chair's depth like any spot
 const CHAIR_SEAT={x:628,y:SURFACE.chair}; // on the clear part of the seat, right of the throw
 // the chair's arms and seat front are redrawn over the sleeping plant so it nestles INTO the seat
-const CHAIR_FRONT=[[440,598,84,160],[686,598,76,160],[520,650,170,104]]; /* the arms, and the seat from its front lip down: a pot sits back on the seat, so the lip hides its bottom edge (Jackie, Nov 25: "the kid should sit on the chair better") */
+const CHAIR_FRONT=[[440,598,84,160],[686,598,76,160],[520,650,170,104]]; /* the arms, and the seat from its front lip down: a pot sits back on the seat, so the lip hides its bottom edge (Nov 25: "the kid should sit on the chair better") */
 let chairId=null,ACT=null;function onChair(){return st.stage>=4&&(st.nap>0||st.night)&&!(drag.on&&st.id===drag.id)&&st.id===chairId;} // only the plant you're dragging leaves the chair
 function inChair(){return onChair()||(!(drag.on&&st.id===drag.id)&&st.stage>=4&&spotKey()==='chair');} // napping there, or sitting there awake
 function pickChair(){const p=allRaw().find(q=>q.perch==='chair'&&q.stage>=6&&q.stage>=0);if(p){chairId=p.id;return;} /* someone sits in it awake: it's theirs */const c=allRaw().filter(p=>p.stage>=4&&(p.nap>0||st.night)&&!(p.perch==='crate'&&bassinetOut()));/* a kid in the bassinet sleeps there */c.sort((a,b)=>(b.nap>0)-(a.nap>0)||a.id-b.id);chairId=c.length?c[0].id:null;}
 function baseY(){return onChair()?CHAIR_SEAT.y:SPOT[spotKey()].y;}
-// NEEDS SHOW ONLY ON THE PLANT (Jackie, Nov 3; RULES.md 10): never on tools, curtains or the room. Each in a few clear steps, and back in steps once the need is met.
+// NEEDS SHOW ONLY ON THE PLANT (Nov 3; RULES.md 10): never on tools, curtains or the room. Each in a few clear steps, and back in steps once the need is met.
 //  not enough water: fades to gray (dryLv 0-4, gradually: 16 tiny levels)            too much water: sits in a puddle, a bit soggy and droopy (puddleLv 0-3, dries over time)
 //  not enough light: withers (witherLv 0-3: droops, hunches, curls in, colors a little dull)
 //  too much light: burns (burnLv 0-3: squints, leans away, toasty scorched edges and tips; the tiny flame only in the extreme case)
@@ -1661,7 +1630,7 @@ function needLook(im,k,burn){if(k<=0&&burn<=0)return im;const key=im.src+'|'+k.t
  const W2=im.naturalWidth,H2=im.naturalHeight;c=document.createElement('canvas');c.width=W2;c.height=H2;const x=c.getContext('2d');x.drawImage(im,0,0);
  let d;try{d=x.getImageData(0,0,W2,H2);}catch(e){return im;}const a=d.data,tipY=H2*.45,R=Math.max(2,Math.round(H2*.008*burn)),Rt=Math.round(R*1.6),t=toastK(burn);
  let edge=null;if(burn>0){edge=new Uint8Array(W2*H2).fill(255);const q=[],N=W2*H2,dark=p=>a[p*4+3]>40&&a[p*4]+a[p*4+1]+a[p*4+2]<170;for(let p=0;p<N;p++)if(a[p*4+3]<=40){edge[p]=0;q.push(p);} // steps in from the outside and from the outline, so leaf edges toast inside the black line
-  // the outline is the dark line that touches the outside. Dark marks inside the body (a baby's eyes and mouth are part of its drawing) are not outline: they used to toast a brown ring round themselves (Jackie, Nov 27: the baby in the bassinet "looks weird")
+  // the outline is the dark line that touches the outside. Dark marks inside the body (a baby's eyes and mouth are part of its drawing) are not outline: they used to toast a brown ring round themselves (Nov 27: the baby in the bassinet "looks weird")
   for(let h=0;h<q.length;h++){const p=q[h],px=p%W2;for(const n of[px>0?p-1:-1,px<W2-1?p+1:-1,p-W2,p+W2])if(n>=0&&n<N&&edge[n]===255&&dark(n)){edge[n]=0;q.push(n);}}
   for(let h=0;h<q.length;h++){const p=q[h],dd=edge[p];if(dd>=Rt)continue;const px=p%W2;for(const n of[px>0?p-1:-1,px<W2-1?p+1:-1,p-W2,p+W2])if(n>=0&&n<W2*H2&&edge[n]>dd+1){edge[n]=dd+1;q.push(n);}}}
  for(let p=0,i=0;p<W2*H2;p++,i+=4){if(a[i+3]===0)continue;const r=a[i],g=a[i+1],b=a[i+2];if(r+g+b<170)continue; // black outlines stay black
@@ -1670,23 +1639,10 @@ function needLook(im,k,burn){if(k<=0&&burn<=0)return im;const key=im.src+'|'+k.t
   if(edge&&edge[p]<=(y<tipY?Rt:R)){R1+=(TOASTY[0]-R1)*t;G1+=(TOASTY[1]-G1)*t;B1+=(TOASTY[2]-B1)*t;}
   a[i]=Math.round(R1);a[i+1]=Math.round(G1);a[i+2]=Math.round(B1);}
  x.putImageData(d,0,0);if(lookCache.size>24)lookCache.clear();lookCache.set(key,c);return c;}
-function needHex(hex,k,burn){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const L=.3*r+.59*g+.11*b,t=toastK(burn);r+=(L-r)*k;g+=(L-g)*k;b+=(L-b)*k;
- r+=(TOASTY[0]-r)*t;g+=(TOASTY[1]-g)*t;b+=(TOASTY[2]-b)*t;return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;} // the same steps for the code-drawn sprouts
 function droopOff(){const n=Math.max(st.witherLv||0,Math.min(2,st.puddleLv||0));return (n?Math.round(plantBoxRaw().h*.04*n):0)+growDip();} // whole pixels: withering or soggy, the top sags; growDip: the crouch before it grows up
-// petrifying: stony grey creeps in and cracks spread across the body (not the pot). seeded per species so cracks stay put
-function drawCracks(b){const p=st.parch,W2=tintCv.width,H2=tintCv.height,body=H2*.72;
- tg.save();tg.globalCompositeOperation='source-atop';tg.beginPath();tg.rect(0,0,W2,body);tg.clip();
- tg.fillStyle=`rgba(150,140,130,${p*.45})`;tg.fillRect(0,0,W2,body);
- let seed=(st.species+1)*9301;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
- const n=Math.ceil(p*9),U=Math.max(3,Math.round(W2/75));
- for(let c=0;c<9;c++){let x=W2*(.2+R()*.6),y=body*(.15+R()*.75);const len=10+Math.floor(R()*14);let dx=R()<.5?-1:1;
-  if(c>=n){for(let i=0;i<len*3;i++)R();continue;}
-  for(let i=0;i<len*Math.min(1,p*3);i++){tg.fillStyle='rgba(52,24,57,.85)';tg.fillRect(Math.round(x),Math.round(y),U,U);tg.fillStyle='rgba(255,240,210,.35)';tg.fillRect(Math.round(x)+U,Math.round(y),Math.max(1,U/2),U);
-   const r=R();if(r<.45)y+=U;else if(r<.8)x+=dx*U;else{x+=dx*U;y+=U;}if(R()<.12)dx=-dx;}}
- tg.restore();}
 const tintCv=document.createElement('canvas'),tg=tintCv.getContext('2d');
-// TOPPERS = traits earned from treats (Jackie: cute, not scary). Worn on top of the head; journal lets you switch.
-const TOPPER_IMG={'Orbiting sun':img('charm_sun.png'),'Moss sprout':img('charm_moss.png'),'Sugar crystal':img('charm_crystal.png'),'Pizza bow':img('charm_pizza.png'),'Lily-of-the-valley':img('charm_lily.png'),'Dino-skull clip':img('charm_skull.png'),'Heart-charm bow':img('charm_heart.png')}; // treat charms (Jackie's sheet)
+// TOPPERS = traits earned from treats (request: cute, not scary). Worn on top of the head; journal lets you switch.
+const TOPPER_IMG={'Orbiting sun':img('charm_sun.png'),'Moss sprout':img('charm_moss.png'),'Sugar crystal':img('charm_crystal.png'),'Pizza bow':img('charm_pizza.png'),'Lily-of-the-valley':img('charm_lily.png'),'Dino-skull clip':img('charm_skull.png'),'Heart-charm bow':img('charm_heart.png')}; // treat charms (the art sheet)
 const headCache=new Map();
 // head top = climb straight up from the face until the body ends (so toppers sit on the head, not on leaf tips or curls)
 function headTop(im,fu,fv){const key=im.src+'|'+fu+'|'+fv;let h=headCache.get(key);if(h)return h;const W2=im.naturalWidth,H2=im.naturalHeight;
@@ -1695,7 +1651,7 @@ function headTop(im,fu,fv){const key=im.src+'|'+fu+'|'+fv;let h=headCache.get(ke
 function drawTopper(b,bob){const t=st.wear||((st.traits||[]).slice(-1)[0]);const ti=TOPPER_IMG[t];if(!ti||!ok(ti)||!b.img||st.stage<4)return;
  const aa=ageArt(),fp=st.stage>=6?(aa?aa.face:FACE[st.species]):[.5,.6],ht=headTop(b.img,fp[0],fp[1]),w=Math.round(b.w*(st.stage>=6?.26:.34)),h=Math.round(ti.naturalHeight*w/ti.naturalWidth);
  const x=Math.round(b.x+b.w*(ht.u+.14)-w/2),y=Math.round(b.y+b.h*ht.v-h*.45+bob);g.drawImage(ti,x,y,w,h);}
-// POTS (Jackie): earned by doing things; swap in the journal. A new pot replaces only the old pot's pixels, so leaves draped over the rim stay in front.
+// POTS (as requested): earned by doing things; swap in the journal. A new pot replaces only the old pot's pixels, so leaves draped over the rim stay in front.
 const POTS=[
  {id:'drip',name:'Sunny drip pot',how:'grow up to a teen'},
  {id:'speckle',name:'Speckled stoneware',how:'grow up to an adult'},
@@ -1709,7 +1665,7 @@ const POTS=[
  {id:'kintsugi',name:'Mended pot',how:'nurse it back after it got very thirsty'},
  {id:'basket',name:'Basket pot',how:'pet it 25 times'},
  {id:'lavender',name:'Lavender scallop pot',how:'give it 10 treats'}];
-const POTS_ON=false; // pots paused (Jackie, Nov 3): every plant keeps its own starter pot
+const POTS_ON=false; // pots paused (Nov 3): every plant keeps its own starter pot
 const POT_IMG={};POTS.forEach(p=>POT_IMG[p.id]=img('pot_'+p.id+'.png'));
 function earnPot(id){if(!POTS_ON)return;st.pots=st.pots||[];if(st.pots.includes(id))return;st.pots.push(id);st.potOn=id;const p=POTS.find(q=>q.id===id);setTimeout(()=>{sfx('chime');burst('heart',plantBox().x+plantBox().w/2,plantBox().y+plantBox().h-40,3);say('A new pot: '+p.name+'! It\'s in the journal.',5);},700);save();}
 function bump(k,n=1){st.cnt=st.cnt||{};st.cnt[k]=(st.cnt[k]||0)+n;return st.cnt[k];}
@@ -1723,7 +1679,7 @@ function potShape(D,W,H){const sb=lastRow(D,W,H);const [l0,r0]=rowSpan(D,W,Math.
   if(r-l+1>=best.w){best={w:r-l+1,y,l,r};}}
  return {sb,rimY:best.y,l:best.l,r:best.r};}
 function firstRow(D,W,H){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(D[(y*W+x)*4+3]>40)return y;return 0;}
-// POT AS ITS OWN PIECE (Jackie): split the sprite into plant (above the rim top), the old pot (dropped), and leaves draping below the rim top (kept in front).
+// POT AS ITS OWN PIECE (as requested): split the sprite into plant (above the rim top), the old pot (dropped), and leaves draping below the rim top (kept in front).
 // New pot: scaled evenly to the old rim width, its rim top on the old rim top; then everything shifts so the new pot's bottom sits on the floor.
 function rimTop(D,W,o){let best=o.rimY;for(const x0 of[o.l+3,o.l+8,o.r-3,o.r-8]){let y=o.rimY;while(y>0&&D[((y-1)*W+x0)*4+3]>40&&!isLeaf(D,((y-1)*W+x0)*4))y--;best=Math.min(best,y);}return best;}
 function potted(im,pim){const key=im.src+'|'+pim.src;let c=potCache.get(key);if(c)return c;
@@ -1739,14 +1695,11 @@ function potted(im,pim){const key=im.src+'|'+pim.src;let c=potCache.get(key);if(
  const pw=Math.round(pc.width*k),ph=Math.round(pc.height*k),ox=Math.round(o.l-n.l*k),oy=Math.round(rt-nTop*k);
  // where the plant's base sat on the OLD pot (rim top); fall back to the typical starter-pot proportion if leaves hide it
  const bw=br-bl+1;let oldRt=rimTop(D0,W2,o0);const rr=(o0.sb-oldRt)/bw;if(!(rr>.85&&rr<1.35))oldRt=Math.round(o0.sb-1.05*bw);
- const delta=0; // >0: new pot is taller, everything lifts
  const band=Math.round((o.r-o.l)*.12),sink0=-Math.round(band*.6),shiftP=rt-oldRt+sink0; // move the plant so its base meets the NEW rim top
  const up=Math.max(0,-shiftP),down=0,H3=H2+up;
  c=document.createElement('canvas');c.width=W2;c.height=H3;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
- const dark=i=>D0[i+3]>40&&D0[i]+D0[i+1]+D0[i+2]<230&&!(D0[i+2]>D0[i]+40); // not the old pot's blue checks // keep the plant's dark outlines: a dark pixel touching leaf green counts as plant
  const LM=new Uint8Array(W2*H2);for(let q=0;q<W2*H2;q++)if(isLeaf(D0,q*4))LM[q]=1; // leaf mask, grown by 3px once (fast)
  const NL=new Uint8Array(W2*H2);for(let y=0;y<H2;y++)for(let x0=0;x0<W2;x0++)if(LM[y*W2+x0])for(let dy=-8;dy<=8;dy++){const Y=y+dy;if(Y<0||Y>=H2)continue;for(let dx=-8;dx<=8;dx++){const X=x0+dx;if(X>=0&&X<W2)NL[Y*W2+X]=1;}}
- const nearLeaf=(xx,y)=>NL[y*W2+xx]===1;
  const pc0=i=>(D0[i]>190&&D0[i+1]>150&&D0[i+2]>90&&D0[i]>=D0[i+1]&&D0[i+1]>=D0[i+2]&&D0[i]-D0[i+2]>30)||(D0[i+2]>D0[i]+40&&D0[i+2]>90);
  const PM=new Uint8Array(W2*H2);for(let q=0;q<W2*H2;q++)if(D0[q*4+3]>40&&pc0(q*4)&&!LM[q])PM[q]=1;
  const NP=new Uint8Array(W2*H2);for(let y=0;y<H2;y++)for(let x0=0;x0<W2;x0++)if(PM[y*W2+x0])for(let dy=-5;dy<=5;dy++){const Y=y+dy;if(Y<0||Y>=H2)continue;for(let dx=-5;dx<=5;dx++){const X=x0+dx;if(X>=0&&X<W2)NP[Y*W2+X]=1;}}
@@ -1756,9 +1709,7 @@ function potted(im,pim){const key=im.src+'|'+pim.src;let c=potCache.get(key);if(
  for(let y=0;y<H2;y++)for(let xx=0;xx<W2;xx++){const i=(y*W2+xx)*4;if(D0[i+3]<=40)continue;const inMouth=y<rt&&y>=rt-band&&xx>=o.l&&xx<=o.r&&!isPlant(i,xx,y);if(inMouth)continue; // old pot's opening/back rim
  const tgt=y<rt?plant:(isPlant(i,xx,y)?drape:null);if(tgt){tgt[i]=D0[i];tgt[i+1]=D0[i+1];tgt[i+2]=D0[i+2];tgt[i+3]=D0[i+3];}}
  const lay=a=>{const t=document.createElement('canvas');t.width=W2;t.height=H2;t.getContext('2d').putImageData(new ImageData(a,W2,H2),0,0);return t;};
- const py=down; // plant/drape offset inside the canvas (shifted down if the new pot is shorter)
- const sink=sink0; // plant sits a bit higher, on top of the rim (Jackie) // settle the plant down into the new pot so no gap shows under its base
- // pot sits BEHIND the monster (Jackie): pot first, then the plant, then draping leaves
+ // pot sits BEHIND the monster (as requested): pot first, then the plant, then draping leaves
  // pot downscale: averaged (not nearest-neighbor) so stripes, wicker and cracks don't stair-step; edges hardened after
  const sp=document.createElement('canvas');sp.width=pw;sp.height=ph;const spx=sp.getContext('2d');spx.imageSmoothingEnabled=true;spx.imageSmoothingQuality='high';
  let tmp=pc,tw=pc.width,th=pc.height;while(tw/2>pw){const h2=document.createElement('canvas');h2.width=Math.round(tw/2);h2.height=Math.round(th/2);const hx=h2.getContext('2d');hx.imageSmoothingEnabled=true;hx.imageSmoothingQuality='high';hx.drawImage(tmp,0,0,h2.width,h2.height);tmp=h2;tw=h2.width;th=h2.height;}
@@ -1771,7 +1722,7 @@ function drawPlant(){let b=plantBox();const MO=moveOff();b={...b,x:b.x+(st.id===
  if(!ok(b.img)||b.w<1||b.h<1)return b; // still loading
  const asleep=st.nap>0||st.night;
  if(asleep&&st.stage>=4&&st.stage<=5&&ok(BABY_SLEEP[st.species])){const si=BABY_SLEEP[st.species],o=SLEEP_OFF[st.species];const k=b.scale||1,line=b.y+b.h-padPx(b.img,b.h),h2=si.naturalHeight*k;b={...b,img:si,x:b.x+o[0]*k,y:line-h2+padPx(si,h2),w:si.naturalWidth*k,h:h2};} // sleeping picture: same pot line, its own real bottom
- else if(kidEating())b={...b,img:BABY_EAT[st.species]}; /* a kid opens its mouth for food, as teens and adults do: while a treat or the mash is held over it, and on the bite (Jackie, Nov 25: "make the kid's mouth open when it eats ... then everyone") */
+ else if(kidEating())b={...b,img:BABY_EAT[st.species]}; /* a kid opens its mouth for food, as teens and adults do: while a treat or the mash is held over it, and on the bite (Nov 25: "make the kid's mouth open when it eats ... then everyone") */
  const nk=needK();
  const pim=POTS_ON&&st.potOn&&POT_IMG[st.potOn],src=(pim&&ok(pim))?potted(b.img,pim):b.img;
  const sY=b.h/b.img.naturalHeight,floorY=b.y+b.h,cH=Math.round(src.naturalHeight*sY),drawY=floorY-cH;
@@ -1781,7 +1732,7 @@ function drawPlant(){let b=plantBox();const MO=moveOff();b={...b,x:b.x+(st.id===
  const evil=clamp(-st.ge,0,1),good=clamp(st.ge,0,1);
  if(evil>.05||good>.05){tg.globalCompositeOperation='source-atop';const fadeK=1-nk;tg.fillStyle=evil>good?`rgba(108,97,164,${evil*.38*fadeK})`:`rgba(245,171,107,${good*.18*fadeK})`;tg.fillRect(0,0,tintCv.width,tintCv.height);tg.globalCompositeOperation='source-over';} // a parched plant is fully gray, personality tint too
  litOver(tg,tintCv.width,tintCv.height,lightAt(b.x+b.w/2,floorY)); // lit like the room where it stands (js/light.js)
- // petrifying cracks removed (Jackie: too scary); thirst = fading to gray only
+ // petrifying cracks removed (request: too scary); thirst = fading to gray only
  const lean=leanOff(),droop=droopOff();if(!lean&&!droop)g.drawImage(tintCv,Math.round(b.x),Math.round(drawY)+bob);
  else{const tw=tintCv.width,th=tintCv.height,cut=Math.round(th*.72),X=Math.round(b.x),Y=Math.round(drawY)+bob; // leaning or drooping: the pot stays, the body shifts in whole-pixel steps, most at the top
   g.drawImage(tintCv,0,cut,tw,th-cut,X,Y+cut,tw,th-cut);for(let s=2;s>=0;s--){const y0=Math.round(cut*s/3),y1=Math.round(cut*(s+1)/3),f=(3-s)/3;g.drawImage(tintCv,0,y0,tw,y1-y0,X+Math.round(lean*f),Y+y0+Math.round(droop*f),tw,y1-y0);}
@@ -1789,11 +1740,11 @@ function drawPlant(){let b=plantBox();const MO=moveOff();b={...b,x:b.x+(st.id===
  if(st.stage>=6)drawElderFace(b,bob);
  drawTopper(b,bob);
  return b;}
-// mouth set B (Jackie's second sheet): 1 w,2 big open+tongue,3 blep,4 sly fang smirk,5 blushing smile,6 small cat w,7 fang grin+tongue,8 flat line,9 blushing frown,10 w+fang,11 shark grin,12 heart tongue
+// mouth set B (the second art sheet): 1 w,2 big open+tongue,3 blep,4 sly fang smirk,5 blushing smile,6 small cat w,7 fang grin+tongue,8 flat line,9 blushing frown,10 w+fang,11 shark grin,12 heart tongue
 const MOUTH_BY={'Lawful Good':5,'Neutral Good':1,'Chaotic Good':12,'Lawful Neutral':8,'True Neutral':6,'Chaotic Neutral':3,'Lawful Evil':4,'Neutral Evil':10,'Chaotic Evil':11};
 function mouthNow(){const fm=feedMouth();if(fm)return fm;if(st.spookT>0)return 11; /* the spooky face */if(st.grump>0)return 9;if(grinning())return 10;const sad=st.lightState!=='ok'||st.needs.thirst>.8||st.needs.attention>.6;if(sad)return 9;return MOUTH_BY[align()]||6;}
 function drawElderFace(b,bob){ // face kit: eyes = gene, mouth = disposition/mood. drawn at the same scale as the body
- const aa=ageArt(),f=aa?aa.face:FACE[st.species],sc=TARGET_H[st.stage>=8?'adult':'teen']/601*.54*(b.dk||1); /* 10% smaller again (Jackie) *//* faces 40% smaller (Jackie) */const cx=b.x+b.w*f[0],cy=b.y+b.h*f[1]+bob;
+ const aa=ageArt(),f=aa?aa.face:FACE[st.species],sc=TARGET_H[st.stage>=8?'adult':'teen']/601*.54*(b.dk||1); /* 10% smaller again (as requested) *//* faces 40% smaller (as requested) */const cx=b.x+b.w*f[0],cy=b.y+b.h*f[1]+bob;
  const closed=st.nap>0||st.night||blink>0||st.listen>0||squinting();
  const e=(st.eye|0)%16,eo=EYE_O[e],ec=EYE_C[e],m=MOUTH[mouthNow()-1];
  if(!ok(eo)||!ok(ec)||!ok(m))return;
@@ -1801,8 +1752,8 @@ function drawElderFace(b,bob){ // face kit: eyes = gene, mouth = disposition/moo
  if(closed){const w=ec.naturalWidth*sc,h=ec.naturalHeight*sc;g.drawImage(ec,Math.round(cx-w/2),Math.round(ey+eh/2-h/2),Math.round(w),Math.round(h));}
  else g.drawImage(eo,Math.round(cx-ew/2),Math.round(ey),Math.round(ew),Math.round(eh));
  const mw=m.naturalWidth*sc,mh=m.naturalHeight*sc;g.drawImage(m,Math.round(cx-mw/2),Math.round(ey+eh+8*sc),Math.round(mw),Math.round(mh));}
-function drawSeedPot(b){ // Jackie's seedling frames; thirst grays and sun toasts them like any plant (needLook), and a leaning sprout shifts its top while the pot stays
- const im=litPic(needLook(b.seed,needK(),st.burnLv||0),lightAt(b.x+b.w/2,b.y+b.h)),X=Math.round(b.x), /* lit like the room where it stands, as every other plant is (Jackie, Nov 25) */Y=Math.round(b.y),w=Math.round(b.w),h=Math.round(b.h),lean=st.stage>=1?Math.round(leanOff()/2):0,dip=growDip();g.save();g.imageSmoothingEnabled=false;
+function drawSeedPot(b){ // the art sheet's seedling frames; thirst grays and sun toasts them like any plant (needLook), and a leaning sprout shifts its top while the pot stays
+ const im=litPic(needLook(b.seed,needK(),st.burnLv||0),lightAt(b.x+b.w/2,b.y+b.h)),X=Math.round(b.x), /* lit like the room where it stands, as every other plant is (Nov 25) */Y=Math.round(b.y),w=Math.round(b.w),h=Math.round(b.h),lean=st.stage>=1?Math.round(leanOff()/2):0,dip=growDip();g.save();g.imageSmoothingEnabled=false;
  if(!lean&&!dip)g.drawImage(im,X,Y,w,h);
  else if(dip){const nh=b.seed.naturalHeight,cut=nh-172,ch=Math.round(cut*b.seedK); // crouching before it grows up: the sprout sinks a few pixels into the pot, the pot stays
   g.drawImage(im,0,0,b.seed.naturalWidth,cut,X+lean,Y+dip,w,ch);g.drawImage(im,0,cut,b.seed.naturalWidth,nh-cut,X,Y+ch,w,h-ch);}
@@ -1837,11 +1788,11 @@ function plantUpdate(dt){const sp=gameSpeed();quirkMotion(dt);
  growTick(dt); // growing goes on while it sleeps
  if(st.night)return;
  if(!(grow&&grow.id===st.id)){scootTick(dt);quirkTick(dt);} /* mid grow-up it stays put */if(Math.random()<dt*.2)titleCheck();
- if(phase(st.dayT)==='golden hour'&&st.goldenSaid!==st.day){ /* only in golden hour itself: it used to say so at dusk, at night and before sunrise too (Jackie, Nov 17) */st.goldenSaid=st.day;tell('Get out your cameras, it\'s golden hour.',{kind:'teach',key:'golden'});}
+ if(phase(st.dayT)==='golden hour'&&st.goldenSaid!==st.day){ /* only in golden hour itself: it used to say so at dusk, at night and before sunrise too (Nov 17) */st.goldenSaid=st.day;tell('Get out your cameras, it\'s golden hour.',{kind:'teach',key:'golden'});}
  const k=dt*sp/60;
- st.needs.thirst=clamp(st.needs.thirst+k*.11/3*(st.glare===2?2:1),0,1); // a third as fast as the calm-down rate (Jackie, Nov 4): at normal speed, gray starts after ~6 min, thirsty ~8 min, fully gray ~12 min; only the little-flame case dries it twice as fast
+ st.needs.thirst=clamp(st.needs.thirst+k*.11/3*(st.glare===2?2:1),0,1); // a third as fast as the calm-down rate (Nov 4): at normal speed, gray starts after ~6 min, thirsty ~8 min, fully gray ~12 min; only the little-flame case dries it twice as fast
  if(st.needs.thirst>=.95)st.wasParched=1;if(st.wasParched&&st.needs.thirst<.1&&st.stage>=4){st.wasParched=0;earnPot('kintsugi');}
- if(st.stage>=4){st.parch=st.needs.thirst>=.95?clamp((st.parch||0)+k*.35,0,1):st.needs.thirst<.5?clamp((st.parch||0)-dt*.08,0,1):(st.parch||0);} // petrifying cracks (Jackie): slow to form, heal after watering
+ if(st.stage>=4){st.parch=st.needs.thirst>=.95?clamp((st.parch||0)+k*.35,0,1):st.needs.thirst<.5?clamp((st.parch||0)-dt*.08,0,1):(st.parch||0);} // petrifying cracks (as requested): slow to form, heal after watering
  if(st.stage>=4){st.full=clamp((st.full||0)-k*.25,0,1);st.needs.hunger=0;st.needs.attention=clamp(st.needs.attention+k*.26,0,1);}
  const li=spotInfo(spotKey());st.light=li.L;
  let ls=st.stage<1?'ok':lightFeel(li,st.pref);if(ls==='lo'&&!brightHours())ls='ok'; // evening and night are dim for everyone: nobody withers for it
@@ -1852,12 +1803,12 @@ function plantUpdate(dt){const sp=gameSpeed();quirkMotion(dt);
  st.glare=st.lightState!=='hi'?0:li.sun&&st.pref==='night'&&st.lightBad>HI_WAIT+HI_FLAME?2:1; // 1 = squint + lean away; 2 = the little flame, only a night-lover left in midday sun a long while
  if(st.glare===2&&Math.random()<dt*.25)sfx('fsss');
  for(const n of['thirst','attention'])if(want(n)){
-  if(Math.random()<dt*.06)sfx(n==='thirst'?'crinkle':n==='hunger'?'rumble':'hum');
-  if(!st.taught[n]){tell(n==='attention'?'A little frown: '+who()+' is lonely. Pet it or read to it.':TEACH[n],{kind:'teach',key:n,who:st.id});sfx(n==='thirst'?'crinkle':n==='hunger'?'rumble':'hum');}}
+  if(Math.random()<dt*.06)sfx(n==='thirst'?'crinkle':'hum');
+  if(!st.taught[n]){tell(n==='attention'?'A little frown: '+who()+' is lonely. Pet it or read to it.':TEACH[n],{kind:'teach',key:n,who:st.id});sfx(n==='thirst'?'crinkle':'hum');}}
  if(st.lightState!=='ok'){if(Math.random()<dt*.05)sfx('hmm');}
  // no hints on objects (RULES.md 10): no carafe wobble or sparkle, curtain sway, window wobble, bouncing book or jar
 }
-/* ---------- it moves itself (Jackie: "sit back in the room if it wants to") ----------
+/* ---------- it moves itself (request: "sit back in the room if it wants to") ----------
    A grown plant that's been in the wrong light for a while shuffles, in whole-pixel steps, to the nearest floor spot that suits it. */
 function squinting(){return st.lightState==='hi'&&Math.floor(T*1.5)%3!==0;} // eyes shut against the light, peeking now and then (frame swap)
 function leanOff(){if(st.lightState!=='hi')return 0;const s=SPOT[spotKey()],i=spotInfo(spotKey()),from=i.sun?WINDOW_LIGHT.x:i.under?i.under.x:WINDOW_LIGHT.x;const n=Math.max(4,Math.round(plantBoxRaw().h*.025));return s.x<from?-n:n;} // whole pixels, away from the light; bigger plants lean further
@@ -1869,12 +1820,12 @@ function scootTick(dt){if(st.float||stageGroup()==='seed'||spotKey()!=='free'||s
  for(let x=FLOOR_X0;x<=FLOOR_X1;x+=40)for(const y of [FLOOR_FRONT,860,FLOOR_BACK]){if(lightFeel(lightInfo(x,y),st.pref)!=='ok'||!freeClear(x,y))continue;const d=Math.abs(x-st.free.x)+Math.abs(y-st.free.y);if(d<bd){bd=d;best={x,y};}}
  if(best){st.walk={...best,why:st.lightState};st.lightBad=0;}}
 
-/* ---------- PERSONALITY that does things (Jackie: "make it more fun") ----------
+/* ---------- PERSONALITY that does things (request: "make it more fun") ----------
    Research notes: Animal Crossing personalities change what villagers say, do and how they treat others; Black & White creatures
    change with alignment; Cult of the Lamb traits flip reactions (what one hates, another loves); Petz used a fixed personality
    sheet + "constrained randomness", never punished the player, and aimed for every interaction to give you a story to tell. */
 function pers(){return {g:st.ge>.33?'good':st.ge<-.33?'evil':'',l:st.lc>.33?'lawful':st.lc<-.33?'chaotic':''};}
-/* NAMES IN CAPTIONS (Jackie, Nov 4): with the cat and often two monsters in the room, a caption never says a bare "it" about a monster:
+/* NAMES IN CAPTIONS (Nov 4): with the cat and often two monsters in the room, a caption never says a bare "it" about a monster:
    it names the monster first ("Pip's full. Maybe later.", "Pip loves it."). Seeds and sprouts have no name yet: "The seed", "The sprout". */
 function who(){return nameOf(st,true);} // the monster this caption is about
 function nameOf(q,cap){const n=firstName(q)||((q.stage<1?'the seed':q.stage<4?'the sprout':'the '+NAMES[q.species]));return cap?n.charAt(0).toUpperCase()+n.slice(1):n;}
@@ -1882,7 +1833,7 @@ function whose(){const w=who();return w+(w.endsWith('s')?'\'':'\'s');} // Pip's,
 // every monster in the room, named: "Pip", "Pip and Mortie"; plural = more than one
 function allNames(cap){const P=allRaw().filter(q=>q.stage>=0),n=P.map((q,i)=>nameOf(q,cap&&i===0));return {text:n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0]||'',plural:n.length>1};}
 function plantsWord(){const P=allRaw().filter(q=>q.stage>=4);return P.length===1&&firstName(P[0])?firstName(P[0]):P.length>1?'your plants':'your plant';}
-/* VOICE (Jackie, Nov 7): every line says something you can SEE right then. Each line is 'text|action': the action happens the moment
+/* VOICE (Nov 7): every line says something you can SEE right then. Each line is 'text|action': the action happens the moment
    the line is picked (nod, wiggle, grin, hop toward someone, hearts, drops on the floor...). Lines with nothing visible behind them were cut.
    Personality lines are unchanged in spirit: sweet, mischievous, tidy, wiggly, easygoing. */
 const VOICE={
@@ -1890,7 +1841,6 @@ const VOICE={
   lawful:['{W} gives a small, proper nod.|nod','{W} straightens up afterwards, very proper.|stretch'],chaotic:['{W} wiggles every leaf at once.|wiggle','{W} bounces right back for more.|bounce'],'':['{W} wiggles happily.|wiggle']},
  water:{good:['{W} sighs happily, eyes closed.|hum','{W} sends you a little heart.|hearts'],evil:['{W} slurps it down. Mwah-ha-hah.|grin','{W} drinks like a tiny villain.|grin'],
   lawful:['{W} drinks exactly half, then the other half.|sips'],chaotic:['{W} splashes some on the floor on purpose.|splash'],'':['{W} goes gulp gulp.|sips']},
- greet:{good:'{W} sends you a little heart.',evil:'{W} gives you a sly little grin.',lawful:'{W} gives you a small, proper nod.',chaotic:'{W} does a happy wiggle.','':'{W} perks up.'}, /* Nov 7: greetings are things the monster does right then (greetNow in start.js) */
  idle:{good:['{W} hums to itself, eyes closed.|hum','{W} leans over to watch '+'{C}'+' sleep.|watchcat'],evil:['{W} grins at nothing in particular.|grin','{W} is plotting something. Look at that grin.|grin'],
   lawful:['{W} tidies its leaves into neat rows.|tidy','{W} gives the room a proper nod.|nod'],chaotic:['{W} does a little dance for no reason.|dance','{W} hops in place, just because.|bounce'],'':['{W} bops along to nothing.|bounce']}};
 // the actions behind the lines (whole-pixel moves and the game's own marks), run on the monster the line is about
@@ -1910,8 +1860,8 @@ function voiceAct(a){const b=plantBox(),cx=b.x+b.w/2;
 function voiceOK(t){const a=t.split('|')[1];if(a==='watchcat')return cat.state==='sleep'&&cat.x>-500;return true;} // only true lines: no watching a cat that isn't asleep
 const LINE_HIST={};
 function line(ev){const p=pers(),keys=[p.g,p.l].filter(Boolean);if(!keys.length)keys.push('');const fmt=t=>t.replace('{W}',who()).replace('{C}',catName());
- const all=[...new Set(keys.flatMap(k=>[].concat(VOICE[ev][k]||[])).filter(voiceOK).map(fmt))],h=ev==='greet'?(st.greetSeen=st.greetSeen||[]):(LINE_HIST[ev]=LINE_HIST[ev]||[]),fresh=all.filter(t=>!h.includes(t)&&!capRecent(t)); // greetings are remembered in the save, so they don't repeat visit after visit
- if(!fresh.length){if(ev==='greet')h.splice(0,h.length-1);return '';}const t=fresh[Math.floor(Math.random()*fresh.length)];h.push(t);if(h.length>(ev==='greet'?5:15))h.shift();
+ const all=[...new Set(keys.flatMap(k=>[].concat(VOICE[ev][k]||[])).filter(voiceOK).map(fmt))],h=(LINE_HIST[ev]=LINE_HIST[ev]||[]),fresh=all.filter(t=>!h.includes(t)&&!capRecent(t));
+ if(!fresh.length)return '';const t=fresh[Math.floor(Math.random()*fresh.length)];h.push(t);if(h.length>15)h.shift();
  const [text,act]=t.split('|');if(act)voiceAct(act);return text;} // the action happens as the line is said
 function notice(q,desc){st.quirks=st.quirks||{};if(!st.quirks[q]){st.quirks[q]=desc;return true;}return false;}
 const QUIRK_TXT={moon:'Chaotic: sometimes bounces around in moon gravity until you bring it back down.',bonk:'Chaotic: bonks things around the room for fun.',wander:'Chaotic: wanders to a new spot when it gets bored.',tidy:'Lawful: tidies its leaves; loves being watered at its usual time.',
@@ -1926,7 +1876,7 @@ function quirkTick(dt){if(st.stage<4||st.nap>0||st.night||st.float)return;st.qui
  if(!opts.length){if(ambientOK()&&Math.random()<.35)tell(line('idle'),{kind:'ambient',who:st.id});return;}
  const q=opts[Math.floor(Math.random()*opts.length)];let t='';doMove();
  if(q==='bonk'){let best=null,bd=480;for(const f of FP){const d=Math.hypot(f.x+f.w/2-cx,f.y+f.h/2-(b.y+b.h*.4));if(d<bd){bd=d;best=f;}}
-  st.bonkT=.5;st.bonkDir=best&&best.x+best.w/2<cx?-1:1;if(best){const bb=best;setTimeout(()=>fidgetPoke(bb.x+bb.w/2,bb.y+bb.h/2),250);t=who()+' bonked the '+({ammonite:'fossil shell',moondial:'moon dial',viewer:'viewfinder',catpic:'cat picture',bigpic:'tree picture',drum:'drum machine',forks:'cup of forks',box1:'coin jar',lockbox:'little purple box',moonbox:'moon box',ball:'crystal ball',crate:bassinetOut()?'bassinet':'milk crate'/* the bassinet stands over the crate while a young one is about (Jackie, Nov 27: "it should refer to bassinet not crate") */,deskchair:'desk chair',petbed:'cat bed',pillow:'pillow',radio:'radio',shelfplant:'shelf plant',frame:'cat’s picture'}[best.n]||'something')+'. Just because.';}else t=line('idle');}
+  st.bonkT=.5;st.bonkDir=best&&best.x+best.w/2<cx?-1:1;if(best){const bb=best;setTimeout(()=>fidgetPoke(bb.x+bb.w/2,bb.y+bb.h/2),250);t=who()+' bonked the '+({ammonite:'fossil shell',moondial:'moon dial',viewer:'viewfinder',catpic:'cat picture',bigpic:'tree picture',drum:'drum machine',forks:'cup of forks',box1:'coin jar',lockbox:'little purple box',moonbox:'moon box',ball:'crystal ball',crate:bassinetOut()?'bassinet':'milk crate'/* the bassinet stands over the crate while a young one is about (Nov 27: "it should refer to bassinet not crate") */,deskchair:'desk chair',petbed:'cat bed',pillow:'pillow',radio:'radio',shelfplant:'shelf plant',frame:'cat’s picture'}[best.n]||'something')+'. Just because.';}else t=line('idle');}
  else if(q==='wander'){const c=[];for(let x=FLOOR_X0;x<=FLOOR_X1;x+=60)for(const y of [FLOOR_FRONT,850,FLOOR_BACK]){if(lightFeel(lightInfo(x,y),st.pref)==='ok'&&freeClear(x,y)&&Math.abs(x-st.free.x)>150)c.push({x,y});}
   if(c.length){st.walk={...c[Math.floor(Math.random()*c.length)],why:'bored'};t=who()+' got bored and wandered off somewhere new.';}else{plantBoing(cx);t=line('idle');}}
  else if(q==='tidy'){st.listen=1.6;st.tidyT=1.2;t=who()+' tidies its leaves into neat rows.';}
@@ -1934,7 +1884,7 @@ function quirkTick(dt){if(st.stage<4||st.nap>0||st.night||st.float)return;st.qui
  else if(q==='share'){const o=allRaw().find(q2=>q2.id!==st.id&&q2.stage>=4&&q2.needs.attention>.3);o.needs.attention=Math.max(0,o.needs.attention-.2);msSet(st,'share:'+o.id);if(o._pos)for(let i=0;i<3;i++)setTimeout(()=>burst('heart',cx+(o._pos.x-cx)*(i+1)/4,b.y,1),i*200);t=who()+' is'+' cheering up '+nameOf(o)+'.';}
  else if(q==='boo'){st.spookT=1.8;st.bonkT=.5;st.bonkDir=cat.x<cx?-1:1;sfx('hmm');catFeel(st.id,'hmph');patHit(.4);cat.state='wake';cat.t=1.2;t=who()+' made a spooky face at '+catName()+'. '+catName()+' is unimpressed and leaves.';}
  else if(q==='moon'){st.walk=null;st.float={h:0,vh:rnd(260,320),vx:(Math.random()<.5?-1:1)*rnd(40,70)};sfx('boing');t=who()+' is feeling extra bouncy. Drag '+who()+' back down to earth.';}
- const first=notice(q,QUIRK_TXT[q]);if(t)tell(t,q==='moon'?{kind:'important',key:'quirk:moon:'+st.id,who:st.id}:first?{kind:'teach',key:'quirk_'+q,who:st.id}:{kind:'ambient',key:'quirk:'+q+':'+st.id,who:st.id});} /* the moon bounce is said every time it starts (Jackie, Dec 2), since it goes on until the monster is dragged down; before, only the first one was sure to be said */ // a new quirk is explained once ever; after that it's chatter
+ const first=notice(q,QUIRK_TXT[q]);if(t)tell(t,q==='moon'?{kind:'important',key:'quirk:moon:'+st.id,who:st.id}:first?{kind:'teach',key:'quirk_'+q,who:st.id}:{kind:'ambient',key:'quirk:'+q+':'+st.id,who:st.id});} /* the moon bounce is said every time it starts (Dec 2), since it goes on until the monster is dragged down; before, only the first one was sure to be said */ // a new quirk is explained once ever; after that it's chatter
 
 /* ---------- born with a nature; visible moves; friends and bickering; titles (Nov 3, no new art) ---------- */
 function temperament(){const g=st.nge||0,l=st.nlc||0,a=[];if(g>.15)a.push('sweet');if(g<-.15)a.push('a little mischievous');if(l>.15)a.push('tidy');if(l<-.15)a.push('wiggly');return a.length?'It seems '+a.join(' and ')+'.':'It seems easygoing.';}
@@ -1946,7 +1896,6 @@ function moveOff(){const m=st.mv;if(!m)return [0,0];const f=Math.floor(m.t/.07),
 function grinning(){return st.mv&&st.mv.k==='grin';}
 // friends and bickering: same side on an axis = friends; opposite sides = they bicker (then always make up: grace)
 function rel(a,b){const s=v=>v>.33?1:v<-.33?-1:0;let f=0,x=0;for(const k of['ge','lc']){const p=s(a[k]),q=s(b[k]);if(p&&q){if(p===q)f++;else x++;}}return x>f?'bicker':f>0?'friends':'fine';}
-function relWord(a,b){const r=rel(a,b);return r};
 let socialT=rnd(40,70);
 function socialTick(dt){if(st.night)return;const P=allRaw().filter(q=>q.stage>=4&&q.nap<=0&&q._pos);if(P.length<2){socialT=rnd(40,70);return;}socialT-=dt;if(socialT>0)return;socialT=rnd(60,110);
  const a=P[Math.floor(Math.random()*P.length)],others=P.filter(q=>q!==a),b=others[Math.floor(Math.random()*others.length)],r=rel(a,b),n=q=>nameOf(q),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -1956,9 +1905,7 @@ function socialTick(dt){if(st.night)return;const P=allRaw().filter(q=>q.stage>=4
   msSet(a,'bicker:'+b.id);msSet(b,'bicker:'+a.id);setTimeout(()=>{msSet(a,'madeup:'+b.id);msSet(b,'madeup:'+a.id);},6500);
   const said=tell(cap(n(a))+' and '+n(b)+' are bickering. Grumpy faces all around.',{kind:'ambient',key:'bicker'});
   setTimeout(()=>{hearts();sfx('chime');if(said)tell('…and they made up. They always do.',{kind:'info',key:'madeup'});},6500);bumpRel(a,b,-1);}
- else if(r==='friends'){const p=pers.call(null);both(()=>doMove());hearts();sfx('giggle');
-  const both2=(k,v)=>a[k]*v>0.33&&b[k]*v>0.33;
-  const t=both2('lc',-1)?'egging each other on':both2('lc',1)?'bowing politely to each other':both2('ge',1)?'swaying together':both2('ge',-1)?'scheming together':'getting along';
+ else if(r==='friends'){both(()=>doMove());hearts();sfx('giggle');
   msSet(a,'friends:'+b.id);msSet(b,'friends:'+a.id);tell(cap(n(a))+' and '+n(b)+' are friends!',{kind:'ambient',key:'friends'});bumpRel(a,b,1);}
  else{both(()=>doMove('bob'));}}
 function msSet(q,k){q.ms=q.ms||{};q.ms[k]=q.ms[k]||(st.day||1);} // a milestone, remembered with the day it happened
@@ -1969,7 +1916,7 @@ function titleCheck(){const out=[];if(st.ge>.85)out.push('good');if(st.ge<-.85)o
  st.titles=st.titles||[];const id=st.id;for(const t of out)if(!st.titles.includes(t)){st.titles.push(t);setTimeout(()=>withPlant(id,()=>{const b=plantBox();doMove();burst('heart',b.x+b.w/2,b.y-30,4);sfx('chime');tell(who()+' is officially a '+TITLES[t]+'!',{kind:'important',who:id});}),2500);}}
 /* ---------- a second seed, and breeding ---------- */
 function addPlant(p){st.others=st.others||[];st.others.push(p);swapIn(st.others.length-1);ACT=st.id;} // the new one becomes the one you're tending
-/* A SEED FROM TWO ADULTS (Jackie, Nov 8): nothing appears out of nowhere. The bubble names both parents and asks where the seed goes:
+/* A SEED FROM TWO ADULTS (Nov 8): nothing appears out of nowhere. The bubble names both parents and asks where the seed goes:
      Send it to Sloth, PhD: the seed packet goes on the windowsill, the paw comes for it (js/paw.js), and both parents stay.
      Keep it here: both parents head off the next morning (moveOut) and the seed is planted on the windowsill.
    Tapping away doesn't decide anything: the bubble comes back a little later. Waiting offers live in the save (st.seedOffer). */
@@ -1978,7 +1925,7 @@ function offerTick(){const o=st.seedOffer;if(!o||bubble||T<offerAt||capBusy()||s
  const [a,b]=o.ids.map(id=>allRaw().find(q=>q.id===id));if(!a||!b){st.seedOffer=null;return;} // a parent is gone (debug): nothing to decide
  offerAt=T+SEED_REASK;sfx('chime');openBubble(SPOT.sill.x-150,SPOT.sill.y-250,esc(nameOf(a,true))+' and '+esc(nameOf(b,true))+' made a seed together!'+tsChoices(CHOICES.seed),
   {s:()=>{closeBubble();seedSend();},k:()=>{closeBubble();seedKeep();}});}
-// PAYMENT ISN'T DECIDED (Jackie): whatever Sloth, PhD gives for a seed goes here
+// PAYMENT ISN'T DECIDED (not yet chosen): whatever Sloth, PhD gives for a seed goes here
 function seedSentHook(seed){st.seedsSent=(st.seedsSent||0)+1;}
 function seedSend(){const o=st.seedOffer;st.seedOffer=null;st.sendSeed=o.seed;st.sillItem='send';st.pawWait='take';sfx('paper');save();} // the packet waits on the sill for the paw; seedSentHook when it's taken
 const KEEP_DEST='Out living their own lives';
@@ -1986,13 +1933,13 @@ function seedKeep(){const o=st.seedOffer;st.seedOffer=null;st.seedKeep=o.seed;co
  sfx('chime');tell(nameOf(P[0],true)+' and '+nameOf(P[1],true)+' will head off in the morning to live their own lives.',{kind:'important'});save();}
 // the morning after "Keep it here": the seed takes over the windowsill, with its own name and the usual hello
 function seedKeptArrives(){const c=st.seedKeep;st.seedKeep=null;if(plantCount()===0)Object.assign(st,c);else addPlant(c);ACT=st.id;pickChair();st.curtain='open';sfx('soil');tell(seedHello(st.name),{kind:'important',who:st.id});}
-/* SLOTH'S NOTE (Jackie, Nov 4; renamed Nov 7): Sloth, PhD is a cute sloth who only reaches in by paw (js/paw.js) and
+/* SLOTH'S NOTE (Nov 4; renamed Nov 7): Sloth, PhD is a cute sloth who only reaches in by paw (js/paw.js) and
    helps monsters become good members of society (named Sloth, PhD on Nov 10; the old names are in DECISIONS.md).  the second plant is opt-in. When your only plant is a late teen (at least one night as a teen,
    or already grown), the paw sets an envelope from Sloth, PhD on the windowsill once and it sits there (nothing loops or blinks).
    Tap it: "I have a seedling in need of a home. May I send it over?"
      Yes, please -> the next morning the paw brings a seed packet; tap it to plant it in the little pot (wakeRoom in start.js, js/paw.js).
      Not yet     -> the note goes into the journal (accept it there anytime); Sloth, PhD asks again in a few days.
-   Never with two plants. This is the only way a second plant comes (Jackie, Nov 7: no "Plant another seed" on the start screen). */
+   Never with two plants. This is the only way a second plant comes (Nov 7: no "Plant another seed" on the start screen). */
 const SLOTH_ASK='I have a seedling in need of a home. May I send it over?';
 function slothReady(){if(plantCount()!==1||st.giftSeed||st.slothSend||st.sillItem==='seed'||st.sillItem==='send'||st.pawWait==='seed'||st.pawWait==='take'||allRaw().some(q=>q.goDest))return false;const q=allRaw().find(p=>p.stage>=0);return !!q&&(q.stage>=8||(q.stage===6&&(q.timer||0)>=GROW_FOR[6]/2));}
 function slothOnSill(){return st.slothNote==='sill'&&slothReady();}
@@ -2002,7 +1949,7 @@ function slothYes(){st.slothSend=st.day+1;st.slothNote=null;st.slothJournal=0;sf
 function slothNotYet(){st.slothNote=null;st.slothJournal=1;st.giftAskDay=st.day+3;sfx('paper');save();}
 function slothArrive(){ // the next morning: the paw brings the seed packet (js/paw.js); tapping it plants the seed (plantGift)
  if(!st.slothSend||st.day<st.slothSend)return;st.slothSend=0;if(plantCount()>=MAX_PLANTS)return;st.pawWait='seed';save();}
-/* ASKING TO GO (Jackie, Nov 8): a content adult may ask, now and then, to go somewhere that fits its nature (GO_REASONS in names.js).
+/* ASKING TO GO (Nov 8): a content adult may ask, now and then, to go somewhere that fits its nature (GO_REASONS in names.js).
    At most one roll a day, after things have been calm for a little while; never while another ask, note or seed is waiting; never a kid or teen.
    Yes: it sets off the next morning (moveOut). Not yet: it has a tantrum (js/tantrum.js) and asks again in 3 days. Tapping away costs nothing. */
 const GO_CHANCE=.2,GO_CALM=20,GO_AGAIN=3,GO_SETTLED=3;let goCalm=0; // chance per day; seconds of calm first; days until it asks again; days an adult settles in before it can ask
@@ -2013,7 +1960,7 @@ function goTick(dt){if(!quiet())return; // a caption only pauses the calm
  if(st.night||T<8||goWaiting()||(st.goNext||0)>st.day||st.goRolled===st.day||drag.down||held.tool||storyEl||trayEl||btrayEl||document.querySelector('.screen')){goCalm=0;return;}
  const ids=[];eachPlant(()=>{if(goContent())ids.push(st.id);});if(!ids.length){goCalm=0;return;}goCalm+=dt;if(goCalm<GO_CALM)return;goCalm=0;st.goRolled=st.day;
  const due=ids.filter(id=>allRaw().find(q=>q.id===id).goAgain);if(due.length){goAsk(due[0]);return;} // it said it would ask again
- const adults=allRaw().filter(q=>q.stage>=8).length; /* with two adults in the room one of them asks the same day, no dice (Jackie, Nov 27: "i think after you have two adults one should ask to move out") */
+ const adults=allRaw().filter(q=>q.stage>=8).length; /* with two adults in the room one of them asks the same day, no dice (Nov 27: "i think after you have two adults one should ask to move out") */
  if(adults>=2||Math.random()<GO_CHANCE)goAsk(ids[Math.floor(Math.random()*ids.length)]);else save();}
 function goAsk(id){withPlant(id,()=>{const p=pers(),R=[p.g,p.l].filter(Boolean).flatMap(k=>GO_REASONS[k]),L=R.length?R:GO_REASONS.neutral,r=L[Math.floor(Math.random()*L.length)],b=plantBox(),N=esc(who());
   st.goAgain=st.day+GO_AGAIN;st.goNext=st.day+GO_AGAIN;sfx('paper');const right=b.x+b.w+390<W;
@@ -2026,11 +1973,11 @@ function goMorning(){const L=allRaw().filter(q=>q.goDest&&st.day>=q.goDay),go=L.
  if(st.seedKeep)seedKeptArrives();
  if(plantCount()===0)setTimeout(()=>{if(plantCount()===0&&!document.querySelector('.screen'))startFlow();},GO_EMPTY_MS);}
 const GO_EMPTY_MS=10000;
-/* A LETTER FROM SLOTH, PhD (Jackie, Nov 8): now and then Sloth's paw sets an envelope on the windowsill asking to have an adult come stay.
+/* A LETTER FROM SLOTH, PhD (Nov 8): now and then Sloth's paw sets an envelope on the windowsill asking to have an adult come stay.
    A little more often for one with an evil lean. One roll a day, after things have been calm; never while another note, ask or seed choice is waiting.
    Tap it for the letter (the words are in names.js). Yes: it sets off the next morning (moveOut). Not yet: the letter waits in the journal,
    where you can accept it anytime, and lands again in 3 days, exactly like the seedling note. No penalty. Tapping away leaves it on the sill.
-   In the corner: a paw-print stamp (Jackie, Nov 10). Signed "— Sloth, PhD". */
+   In the corner: a paw-print stamp (Nov 10). Signed "— Sloth, PhD". */
 const LETTER_CHANCE=.08,LETTER_EVIL=.2,LETTER_CALM=20,LETTER_DEST='Staying with Sloth, PhD';let letterCalm=0,letterEl=null,letterFrom=false;
 function letterQ(){const q=allRaw().find(x=>x.id===st.letterFor);return q&&q.stage>=8&&!q.goDest?q:null;}
 function letterOnSill(){return st.letterNote==='sill'&&!!letterQ();}
@@ -2062,7 +2009,7 @@ function seedTick(dt){
  if((st.giftAskDay||0)>st.day)return; // you said not yet: ask again in a few days
  st.slothNote='sill';st.pawWait='envelope';save();} // the paw brings it (js/paw.js)
 const BREED_CHANCE=.25,BREED_FRIENDS=.4; // two content adults may make a seed: rolled once a day at most, and never in the 3 days after any ask
-function breedTick(dt){ // MAX_PLANTS is 2, so the room being full of two adults is the one case that's allowed (Jackie, Nov 8)
+function breedTick(dt){ // MAX_PLANTS is 2, so the room being full of two adults is the one case that's allowed (Nov 8)
  if(st.night||st.breedDay===st.day||goWaiting()||(st.goNext||0)>st.day||st.seedKeep){st.bloomT=0;return;}const A=allRaw().filter(q=>q.stage>=8&&q.nap<=0&&q.needs.thirst<.5&&q.needs.attention<.5&&q.lightState==='ok'&&(q.adultDay==null||st.day>=q.adultDay+GO_SETTLED));
  if(A.length<2){st.bloomT=0;return;}const R=rel(A[0],A[1]);st.bloomT=(st.bloomT||0)+dt*gameSpeed();if(st.bloomT<(R==='friends'?25:R==='bicker'?70:40))return; // friends pollinate sooner
  st.bloomT=0;st.breedDay=st.day;if(Math.random()<(R==='friends'?BREED_FRIENDS:BREED_CHANCE)){const [a,b]=A;crossPollinate(a,b);}else save();}
@@ -2076,15 +2023,15 @@ function align(){const a=st.lc>.33?'Lawful':st.lc<-.33?'Chaotic':'Neutral',b=st.
 
 ;/* ======== js/paw.js ======== */
 'use strict';
-/* SLOTH'S PAW (Jackie, Nov 10): Sloth, PhD delivers by paw, not paper airplane. A very slow paw reaches in through the window, sets
-   what it brought on the windowsill and slides back out. Art: Jackie's sheet (sloth_paw_sheet.png), cut into sloth_paw_envelope.png,
+/* SLOTH'S PAW (Nov 10): Sloth, PhD delivers by paw, not paper airplane. A very slow paw reaches in through the window, sets
+   what it brought on the windowsill and slides back out. Art: the art sheet (sloth_paw_sheet.png), cut into sloth_paw_envelope.png,
    sloth_paw_seed.png, sloth_paw_empty.png, envelope.png and seed_packet.png, with only the magenta removed. Drawn at one third size,
    nearest-neighbor (PAW_K): the envelope paw is then as tall as the window's lower row of panes.
    What it brings, each its own piece on the sill that you tap:
      the envelope  (the seedling note, Sloth's letters)  -> the question or the letter, as before
      the seed packet (a seedling you said yes to)         -> planted in the little pot the usual way
    When you send a seed to Sloth, PhD the packet goes on the sill and the empty paw comes for it.
-   The window opens for it (Jackie, Nov 14): the lower sash slides up one row of panes over 1 s first and back down after the paw
+   The window opens for it (Nov 14): the lower sash slides up one row of panes over 1 s first and back down after the paw
    has gone, so the paw never passes through the glass (drawSash below; it moves the window's own pixels, nothing new drawn).
    Movement: whole pixels, no easing, no rotation, never a wave or a loop: slides in over 3 s, pauses, settles the item one step onto the
    sill, pauses, slides out over 3 s (taking: in, pause, one step down, picks it up, one step up, pause, out).
@@ -2151,7 +2098,7 @@ function plantGift(){st.sillItem=null;if(plantCount()>=MAX_PLANTS){save();return
 function dbgPaw(){if(!st.pawWait){const A=allRaw().find(q=>q.stage>=8&&!q.goDest);if(A)letterLand(A.id);else if(slothReady()){st.slothNote='sill';st.pawWait='envelope';}else st.pawWait='seed';}
  st.curtain='open';curK=0;st.night=false;paw=null;pawStart();}
 
-/* THE WINDOW OPENS FOR THE PAW (Jackie, Nov 14). The bottom row of panes is the lower sash: it slides up in front of the row above
+/* THE WINDOW OPENS FOR THE PAW (Nov 14). The bottom row of panes is the lower sash: it slides up in front of the row above
    (whole pixels, straight line, 1 s), the paw reaches in through the gap, and it slides back down once the paw has gone.
    The sash is the bottom row's bars (SASH, room coordinates); it rises SASH.rise, one row of panes. Through the open gap you see
    outside with no bars. Behind the armchair and the curtains nothing changes. The bars are taken from the lit room, so day,
@@ -2173,7 +2120,7 @@ function drawSash(key,rm){const up=sashUp();if(!up||!rm||!ok(SASH_PIC)||!sashGap
 
 ;/* ======== js/growup.js ======== */
 'use strict';
-/* GROWING UP IS A MOMENT (Jackie, Nov 10): sprout -> kid, kid -> teen and teen -> adult no longer just happen. No new art.
+/* GROWING UP IS A MOMENT (Nov 10): sprout -> kid, kid -> teen and teen -> adult no longer just happen. No new art.
    It waits for you. When a monster's time is up (growReady) it stays as it is, however long: while the game is closed, while you're
    dragging, carrying, feeding, reading a story, in the journal or a menu, while a card is open or the paw is reaching in, while the
    monster naps, floats, reads or is hidden behind the curtains, and all night. It grows when you tap it, or by itself GROW_CALM seconds
@@ -2275,10 +2222,10 @@ function drawCarried(im,x,y,sc=CARRY_SC,flip){if(!ok(im))return;y+=(Math.floor(T
 const CARRY_OFF={x:-60,y:-75},SPOUT={x:69,y:35}; // spout = where the stream ends on carafe_pour.png (336,230 of 365x303), scaled by CARRY_SC, from its centre
 function rightHand(){return !st.leftHand;}
 function carafeAt(x,y){const r=rightHand();return {x:x+(r?CARRY_OFF.x:-CARRY_OFF.x),y:y+CARRY_OFF.y};}
-/* FACING (Jackie, Nov 4): the carafe faces the way it's moving: right = as drawn (spout on the right), left = mirrored. An instant flip, no
+/* FACING (Nov 4): the carafe faces the way it's moving: right = as drawn (spout on the right), left = mirrored. An instant flip, no
    turning (DS rule). It only turns after moving FACE_TURN px the new way, so a jiggling or resting finger doesn't flicker it, and it keeps
    its last facing while held still. Picked up, it starts facing away from your thumb (right-handed: left). */
-/* LESS JUMPY (Jackie, Dec 2: "make the left right drink thing less sensitive so its easier to pour"). The cup turned after 12 px of movement the
+/* LESS JUMPY (Dec 2: "make the left right drink thing less sensitive so its easier to pour"). The cup turned after 12 px of movement the
    other way, and each turn throws the spout to the cup's other side, about 140 px away, so a small wobble over a plant swung the water off it and
    the pour started over. Now it takes 48 px to turn it, it does not turn at all while its spout is over a plant and it is settling to pour, and a plant lost for
    less than CAN_GRACE ms keeps the pour it had coming. */
@@ -2294,7 +2241,7 @@ function pourOver(x,y,k){if(st.stage<0||behindCurtain())return false;const p=pou
 // Never call these inside eachPlant (they loop over the plants themselves).
 function holdK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(st.stage>=0&&pourOver(x,y,depthK(plantDepth())))d=plantDepth();});return depthK(d);}
 function overK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(onPlant(x,y))d=plantDepth();});return depthK(d);}
-/* WATERING WITHOUT AIMING (Jackie, Nov 28: her friends "find watering the plants really hard, like they don't always end up watering
+/* WATERING WITHOUT AIMING (Nov 28: friends who tried the game "find watering the plants really hard, like they don't always end up watering
    in it. I kind of do too ... it's hard to tell what you're doing. I almost feel like you should just like drag it over and then
    it'll water itself without having to tap anything"). Three changes:
    - The cup comes into your hand the moment you touch the water cooler, so one drag from the cooler to a plant does it.
@@ -2310,7 +2257,7 @@ function canPour(id,x,y){const i=(st.others||[]).findIndex(q=>q.id===id);if(st.i
 function canHover(x,y){if(held.tool!=='can')return;const now=performance.now();if(now-canSince>CAN_KEEP){held.tool=null;return;}if(canFrom){if(Math.hypot(x-canFrom.x,y-canFrom.y)<CAN_AWAY)return;canFrom=null;}const id=canTarget(x,y);if(id==null){if(canOn.id!=null){if(!canOn.lost)canOn.lost=now;else if(now-canOn.lost>CAN_GRACE)canOn={id:null,t:0};}return;}
  if(canOn.id!==id){canOn={id,t:now};return;}canOn.lost=0;if(now-canOn.t>=CAN_DWELL)canPour(id,x,y);}
 function drawCarafeHeld(x,y){faceAt(x);const c=carafeAt(x,y),k=holdK(x,y);let over=false;eachPlant(()=>{if(pourOver(x,y,k)||onPlant(x,y))over=true;}); /* tips to pour as soon as it is over a plant either way */drawCarried(over?CARRY.pour:CARRY.tilt,c.x,c.y,CARRY_SC*k,carryFace.dir<0);}
-const SNACKS=[ // Jackie's treats, good -> evil. Treats are optional; regular servings grow a cultivated trait (names are placeholders)
+const SNACKS=[ // the chosen treats, good -> evil. Treats are optional; regular servings grow a cultivated trait (names are placeholders)
  {id:'solar',name:'Solar gummies',ge:.10,s:'slurp',trait:'Orbiting sun'},
  {id:'peat',name:'Peat moss',ge:.06,s:'crunch',trait:'Moss sprout'},
  {id:'cotton',name:'Cotton candy',ge:.03,s:'slurp',trait:'Sugar crystal'},
@@ -2319,11 +2266,11 @@ const SNACKS=[ // Jackie's treats, good -> evil. Treats are optional; regular se
  {id:'fossil',name:'Dinosaur fossils',ge:-.08,s:'crunch',trait:'Dino-skull clip'},
  {id:'blood',name:'Blood',ge:-.14,s:'slurp',trait:'Heart-charm bow'}];
 const TRAIT_AT=5; // servings to grow a trait
-/* MASH (Jackie, Nov 23): food only for the young. A jar of green mash in the mini fridge, first on the tray, fed by dragging like a
+/* MASH (Nov 23): food only for the young. A jar of green mash in the mini fridge, first on the tray, fed by dragging like a
    treat. Only a kid eats it (a seed or sprout has no mouth yet; teens and adults are too big for it). It is plain food: it fills the
    kid up and pleases it, and changes nothing about who the kid grows into. A full kid dozes off, as a full monster does. */
 const MASH={id:'mash',name:'Mash',s:'slurp',young:true},MASH_FULL=.4;
-/* THE BOOKS (Jackie, Nov 15): twelve, each nudging a monster a little (ge: sweet + / spooky -, lc: tidy + / wiggly -). What's inside is in
+/* THE BOOKS (Nov 15): twelve, each nudging a monster a little (ge: sweet + / spooky -, lc: tidy + / wiggly -). What's inside is in
    js/stories.js; where each can be found is BOOK_ZONES below (four at a time, by where you tap). */
 const BOOKS=[{id:'fairy',name:'Fairy tales',ge:.08,lc:0},{id:'almanac',name:'Sloth’s Almanac',ge:0,lc:.08},{id:'nonsense',name:'Nonsense poems',ge:0,lc:-.08},{id:'grimoire',name:'Forbidden grimoire',ge:-.1,lc:-.02},
  {id:'songs',name:'Song book',ge:.06,lc:.02},{id:'stars',name:'The star book',ge:0,lc:-.03},{id:'riddles',name:'Cats',ge:0,lc:-.06},{id:'proverbs',name:'Proverbs',ge:.02,lc:.06},
@@ -2335,7 +2282,7 @@ const BOOK_SAY={fairy:'listens to the fairy tale, very still.',almanac:'nods alo
  songs:'sways along to the song.',stars:'gazes up, dreamy, at the star book.',riddles:'listens closely to the book about cats.',proverbs:'nods slowly at the old sayings.',
  letters:'listens to the old letter, cozy.',recipes:'smacks its lips at the recipe.',ghost:'shivers happily at the ghost story.',field:'peers closely at the field guide.',
  poems:'goes quiet for the poem.',small:'holds very still so as not to miss it.'};
-const READ_POT={fairy:'candy',almanac:'plaid',nonsense:'rainbow',grimoire:'eye'},READ_AT=10; // a pot after 10 reads of one of the first four books (Jackie, Nov 15); the new books count their reads from zero, no reward yet
+const READ_POT={fairy:'candy',almanac:'plaid',nonsense:'rainbow',grimoire:'eye'},READ_AT=10; // a pot after 10 reads of one of the first four books (Nov 15); the new books count their reads from zero, no reward yet
 function pet(){const b=plantBox();plantBoing(mx);if(bump('pets')>=25)earnPot('basket');if(st.stage<4){sfx('purr');burst('heart',b.x+b.w*.1,b.y-20,1);return;}
  st.pets=(st.pets||[]).filter(t=>T-t<1.3);st.pets.push(T);
  if(st.pets.length>=3){sfx('giggle');st.lc=clamp(st.lc-.04,-1,1);st.pets=[];logEv('tickles');tell('Tickle attack!',{kind:'teach',key:'tickle'});burst('heart',b.x+b.w*.15,b.y-20,2);}
@@ -2357,17 +2304,18 @@ function useTool(tx=mx,ty=my){const b=plantBox();const base=SPOT[spotKey()].y;
   else tell(W+' eats a spoonful of mash.',{kind:'info',who:st.id});
   save();return;}
  if(st.stage<4){tell(held.tool==='snack'?'This tyke\'s not eating whole food yet.':'Too little for that yet.',{kind:'info',who:st.id});held.tool=null;return;}
- if(held.tool==='snack'&&(st.full||0)>.6){ // full (Jackie): it won't eat; a little head-shake, treat stays in your hand
+ if(held.tool==='snack'&&(st.full||0)>.6){ // full (as requested): it won't eat; a little head-shake, treat stays in your hand
   BOING.vx+=6;sfx('hmm');tell(who()+' is full. Maybe later.',{kind:'info',who:st.id});return;}
- if(held.tool==='snack'&&((st.full||0)>.6||st.nap>0)){held.tool=null;sfx('hmm');plantBoing(b.x+b.w/2);tell(st.nap>0?'Shh... '+who()+' is sleeping off a snack.':who()+' is full. Maybe later.',{kind:'info',who:st.id});return;} // full: won't eat (Jackie)
+ if(held.tool==='snack'&&st.nap>0){held.tool=null;sfx('hmm');plantBoing(b.x+b.w/2);tell('Shh... '+who()+' is sleeping off a snack.',{kind:'info',who:st.id});return;} // napping off a snack: won't eat
  if(held.tool==='snack'){const s=held.item;sfx(s.s);burst('crumb',b.x+b.w/2,b.y+b.h*.5,8,s.ge<0?C.vio:C.coral);
   const P=pers(),love=(P.g==='good'&&s.ge>.05)||(P.g==='evil'&&s.ge<-.05)||(P.l==='lawful'&&st.lastTreat===s.id)||(P.l==='chaotic'&&st.lastTreat&&st.lastTreat!==s.id),
    meh=!love&&((P.g==='good'&&s.ge<-.05)||(P.g==='evil'&&s.ge>.05));
   const why=love?(P.g==='good'&&s.ge>.05?'sweet':P.g==='evil'&&s.ge<-.05?'dark':P.l==='lawful'?'usual':'novel'):meh?(P.g==='good'?'sweet':'dark'):'';
   const W=who(),tn=s.name.toLowerCase(),rx=love?({sweet:W+' loves the '+tn+'!',dark:'Ooh, '+whose()+' favorite. Mwah-ha-hah!',usual:whose()+' usual!',novel:'Something new! '+W+' loves it.'})[why]:meh?W+' eats it… politely.':'Nom.';
-  const qf=why?notice(why,QUIRK_TXT[why]):false;st.lastTreat=s.id;if(love)st.fav=s.id; // the journal draws the last treat it lovedif(love)st.needs.attention=Math.max(0,st.needs.attention-.1);
+  const qf=why?notice(why,QUIRK_TXT[why]):false;st.lastTreat=s.id;if(love)st.fav=s.id; // the journal draws the last treat it loved
+  if(love)st.needs.attention=Math.max(0,st.needs.attention-.1);
   setTimeout(()=>{plantBoing(b.x+b.w/2);sfx('pop');burst('heart',b.x+b.w*.15,b.y-20,love?4:meh?1:2);if(love)setTimeout(()=>doMove(),300);},350); // the happy 'pop' after it eats
-  if((st.full||0)+.35>.6){setTimeout(()=>{sfx('burp');st.nap=60;},900);tell('Burp! '+who()+' is so full it\'s dozing off.',{kind:'info',who:st.id});} // full = a full-minute nap (Jackie)
+  if((st.full||0)+.35>.6){setTimeout(()=>{sfx('burp');st.nap=60;},900);tell('Burp! '+who()+' is so full it\'s dozing off.',{kind:'info',who:st.id});} // full = a full-minute nap (as requested)
   else tell('Treats aren\'t food. They help monsters grow into themselves.',{kind:'teach',key:'snack'});
   st.full=clamp((st.full||0)+.35,0,1);st.ge=clamp(st.ge+s.ge,-1,1);
   st.treats=st.treats||{};st.traits=st.traits||[];st.treats[s.id]=(st.treats[s.id]||0)+1;st.tLast=st.tLast||{};st.tLast[s.id]=st.day;
@@ -2377,7 +2325,7 @@ function useTool(tx=mx,ty=my){const b=plantBox();const base=SPOT[spotKey()].y;
  if(held.tool==='book'){const bk=held.item;sfx('paper');st.listen=4;const was=st.needs.attention;st.needs.attention=Math.max(0,was-.6);if(was>.6)met('attention');
   st.ge=clamp(st.ge+bk.ge,-1,1);st.lc=clamp(st.lc+bk.lc,-1,1);held.tool=null;logEv(bk.name);if(bump('read_'+bk.id)>=READ_AT&&READ_POT[bk.id])earnPot(READ_POT[bk.id]);
   tell(who()+' '+BOOK_SAY[bk.id],{kind:'info',who:st.id});}}
-/* FEEDING (Jackie, Nov 4): simple and satisfying with a finger or a mouse.
+/* FEEDING (Nov 4): simple and satisfying with a finger or a mouse.
    Tap the SNACKS cabinet: a small cream tray beside it holds the seven treats in a row (thumb-sized, no words).
    Press a treat and drag: it follows the finger, drawn a little above and to the side so the thumb doesn't hide it.
    Over a monster that can eat (teen or adult, awake, not full) that monster opens its mouth (mouthB_02); the drop area is its
@@ -2391,7 +2339,7 @@ function openSnacks(){sfx('tick');if(!trayEl){trayEl=document.createElement('div
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();grabTreat(s,e);});trayEl.appendChild(b);}
   trayEl.addEventListener('pointerdown',e=>e.stopPropagation());trayEl.addEventListener('click',e=>e.stopPropagation());ui.appendChild(trayEl);}
  placeTray();trayKeep();}
-// trays sit well clear of the bottom edge: on a phone, a drag that starts near the bottom can swipe the whole app away (Jackie, Nov 10)
+// trays sit well clear of the bottom edge: on a phone, a drag that starts near the bottom can swipe the whole app away (Nov 10)
 function trayTop(h){return H*S-h-Math.max(48,H*S*.14);}
 function placeTray(){if(!trayEl)return;const w=trayEl.offsetWidth,h=trayEl.offsetHeight; // along the bottom, ending under the cabinet: over the rug and pots, never a face
  trayEl.style.left=Math.round(clamp((JAR.x+JAR.w)*S-w,4,W*S-w-4))+'px';trayEl.style.top=Math.round(trayTop(h))+'px';}
@@ -2422,13 +2370,13 @@ function chompDip(){const t=CHOMP.get(st.id);if(t==null)return 0;const f=Math.fl
 function drawFeed(){if(trayEl&&!feed.item&&performance.now()-feed.trayT>TRAY_HIDE)closeTray();if(!feed.item)return;const im=TREAT_IMG[feed.item.id];if(!ok(im))return;
  const k=.4*overK(feed.x,feed.y),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);g.drawImage(im,Math.round(feed.x-w/2),Math.round(feed.y-h/2),w,h);}
 addEventListener('resize',()=>setTimeout(placeTray,50));
-/* READING (Jackie, Nov 7): touch any book on either bookshelf and a small cream tray slides out with four of the twelve books (which four depends on where you touched; BOOK_ZONES)
+/* READING (Nov 7): touch any book on either bookshelf and a small cream tray slides out with four of the twelve books (which four depends on where you touched; BOOK_ZONES)
    (pixel covers drawn here, each its own color and little emblem). Press one and drag it to a monster that's awake and has its
    eyes open (kid, teen or adult); let go there and it reads in the room: an open book in front of it, a page flipping every
    moment (a 2-frame swap), a few tiny symbols from that book rising on whole pixels, for about 8 s. Then the book closes and
    hops back to the shelf. Let go anywhere else and the book just goes back to the tray. Same feel as the treat tray. */
 // tap areas: the rows of books on both bookcases, kept clear of the cat's framed picture, the jar, the lockbox, the floor lamp, the crystal ball and the moon trunk
-// Each place holds its own four books (Jackie, Nov 15: only four at a time, depending on where you tap): every book can be found in three or four places.
+// Each place holds its own four books (Nov 15: only four at a time, depending on where you tap): every book can be found in three or four places.
 const BOOK_ZONES=[ /* fourteen books, still four to a place: the wide rows are each two places, left half and right half (Nov 27) */
  {x:4,y:140,w:104,h:86,books:['fairy','almanac','nonsense','grimoire']}/* left bookcase, top row, left half */,{x:108,y:140,w:104,h:86,books:['poems','small','songs','stars']}/* and right half */,
  {x:4,y:246,w:67,h:86,books:['songs','stars','letters','field']},{x:71,y:246,w:67,h:86,books:['poems','small','letters','proverbs']},
@@ -2446,7 +2394,7 @@ const BOOK_LOOK={fairy:{c:C.coral,d:C.brick,e:['.y.','yyy','.y.']},almanac:{c:C.
  ghost:{c:'#6b7888',d:'#3c4652',e:['.i.','iii','i.i']}/* a little ghost */,field:{c:C.g2,d:C.g1,e:['..i','.ii','i..']}/* a leaf */,
  poems:{c:'#c9566b',d:'#7f2f43',e:['i..','ii.','i..','ii.']}/* short lines */,small:{c:'#e0a23c',d:'#9a6417',e:['...','.i.','...']}/* one dot */};
 const BPAL={y:C.fl3,v:C.vio,w:C.lav,i:C.ivory,s:C.sand,o:C.out};
-/* THE COVERS (Jackie, Nov 17): each book has its own illustrated cover, cut from Jackie's sheet (books/, 42 x 60). The tray, the
+/* THE COVERS (Nov 17): each book has its own illustrated cover, cut from the art sheet (books/, 42 x 60). The tray, the
    journal's favorite story and the book hopping home show it at its own size; the book in your hand is twice that. Whole pixels,
    a dark outline. Until a cover's picture has loaded, the old drawn book stands in. */
 const BOOK_COVER={};for(const b of BOOKS)BOOK_COVER[b.id]=img('books/'+b.id+'.png');
@@ -2465,7 +2413,7 @@ const READ=new Map(),BOOK_HOP=.6; // id -> {bk,from,page}; flights: closed books
 const bookHops=[];
 function openBooks(ids=BOOK_ZONES[0].books){sfx('paper');if(btrayEl&&btrayEl.dataset.ids!==ids.join())closeBookTray();if(!btrayEl){btrayEl=document.createElement('div');btrayEl.className='ttray btray tsb';btrayEl.dataset.ids=ids.join();
   for(const bk of ids.map(BOOK_BY)){const b=document.createElement('button');b.type='button';b.className='ttreat tbook';b.dataset.id=bk.id;b.setAttribute('aria-label',bk.name);
-   const c=bookPix(bk.id,3);c.className='jpix';b.appendChild(c);const nm=document.createElement('span');nm.className='tbname';nm.textContent=bk.name;b.appendChild(nm); // what kind of book it is, under its cover (Jackie, Nov 17)
+   const c=bookPix(bk.id,3);c.className='jpix';b.appendChild(c);const nm=document.createElement('span');nm.className='tbname';nm.textContent=bk.name;b.appendChild(nm); // what kind of book it is, under its cover (Nov 17)
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();grabBook(bk,e);});btrayEl.appendChild(b);}
   btrayEl.addEventListener('pointerdown',e=>e.stopPropagation());btrayEl.addEventListener('click',e=>e.stopPropagation());ui.appendChild(btrayEl);}
  placeBookTray();bookDrag.trayT=performance.now();}
@@ -2485,11 +2433,11 @@ function bookOver(){let best=null,by=-1;const x=bookDrag.x,y=bookDrag.y;eachPlan
   if(x>=b.x-m&&x<=b.x+b.w+m&&y>=b.y-m&&y<=baseY()+m*.5&&baseY()>by){by=baseY();best=canRead()?st.id:null;}});bookDrag.over=best;}
 function bookUp(){removeEventListener('pointermove',bookMove);removeEventListener('pointerup',bookUp);removeEventListener('pointercancel',bookUp);
  const bk=bookDrag.item,id=bookDrag.over,tap=!bookDrag.moved,from=bookDrag.btn;bookDrag.item=null;bookDrag.over=null;bookDrag.trayT=performance.now();if(!bk)return;
- if(tap){const L=listener();if(L==null){closeBookTray();startReading(0,bk,from);tell('Nobody is awake to listen, so you read it to yourself.',{kind:'info',now:true});return;} /* you can read whenever you want (Jackie, Nov 25): with no listener the book just opens for you, and nothing is counted for any monster */const i=(st.others||[]).findIndex(q=>q.id===L);if(i>=0){swapIn(i);ACT=st.id;}closeBookTray();startReading(L,bk,from);return;} // a tap: you read it to the monster you're tending
+ if(tap){const L=listener();if(L==null){closeBookTray();startReading(0,bk,from);tell('Nobody is awake to listen, so you read it to yourself.',{kind:'info',now:true});return;} /* you can read whenever you want (Nov 25): with no listener the book just opens for you, and nothing is counted for any monster */const i=(st.others||[]).findIndex(q=>q.id===L);if(i>=0){swapIn(i);ACT=st.id;}closeBookTray();startReading(L,bk,from);return;} // a tap: you read it to the monster you're tending
  if(id==null){sfx('tick');return;} // back to the tray
  const i=(st.others||[]).findIndex(q=>q.id===id);if(i>=0){swapIn(i);ACT=st.id;} // the one you read to becomes the one you're tending
  closeBookTray();startReading(id,bk);}
-/* THE STORY (Jackie, Nov 7): the monster hops cozy into the armchair (if nobody's there; otherwise it reads where it is), and a
+/* THE STORY (Nov 7): the monster hops cozy into the armchair (if nobody's there; otherwise it reads where it is), and a
    small open book faces us with the story (js/stories.js), two pages at a time, small enough to still see the monster in the chair.
    Tap the book to turn the page (a 2-frame flip); after the last page the book closes, hops back to the shelf, and the monster
    goes back to where it was. Tap the room to close it early. */
@@ -2515,17 +2463,17 @@ addEventListener('resize',()=>setTimeout(placeStory,50));
 function showStory(){if(!storyEl)return;const r=READ.get(+storyEl.dataset.id);if(!r)return;const P=readPages(r.s);songButton(r);
  storyPage(storyEl.querySelector('.sl'),P[r.page],r.page);storyPage(storyEl.querySelector('.sr'),P[r.page+1],r.page+1);}
 // one page: words (poems keep their lines), or the title page: the title with who wrote it, or where it's told, underneath
-/* A page can carry the words in their original script (Jackie, Nov 16): {o: the original, l: its language code, e: the English}.
+/* A page can carry the words in their original script (Nov 16): {o: the original, l: its language code, e: the English}.
    The original has the left page to itself, in its own script, with its language named under it, and the English faces it on the
-   right (Jackie, Nov 27; readPages in js/stories.js lays the pages out). Only where a real source text exists. */
-/* LINES THAT RUN OVER (Jackie, Nov 27: "review how all the books are set when you open them some are bad"). A page is narrow, so a
+   right (Nov 27; readPages in js/stories.js lays the pages out). Only where a real source text exists. */
+/* LINES THAT RUN OVER (Nov 27: "review how all the books are set when you open them some are bad"). A page is narrow, so a
    line of a poem often runs over, and the run-over used to start at the margin like a new line: nobody could tell where a
    line really ended. Now every written line is set as its own line with its run-over indented, as a printed book of poems does.
    A page that begins with a heading in capitals (A DOG. / LE PAPILLON) has that heading set bold, with its text under it as an
    ordinary paragraph. The words in another language are set the same way, at the left, when they have more than one line. */
-/* EVERY PAGE SET CLEANLY (Jackie, Nov 27: "reformat all of the books so they are clean and readable and wonderful"). Four things, in
+/* EVERY PAGE SET CLEANLY (Nov 27: "reformat all of the books so they are clean and readable and wonderful"). Four things, in
    every book: (1) lines on a page come out near the same length, with no single word left alone on the last line (the browser's
-   own line balancing); (2) the words stay left-aligned, as she chose on Nov 15, but the block of words is measured and set in
+   own line balancing); (2) the words stay left-aligned, as chosen on Nov 15, but the block of words is measured and set in
    the middle of the page, so the margins match; (3) a page of the read carries its page number at the foot; (4) a closing line
    that says where something is from ("— Japan") is set smaller, to the right. Title pages get a small rule under the title. */
 function storyBlock(box,text){const s=document.createElement('span');s.className='stext';s.textContent=text;box.appendChild(s);storyTight(s);return s;}
@@ -2538,14 +2486,14 @@ el.classList.toggle('sleft',!!(pg&&pg.o));el.classList.toggle('sornp',!!(pg&&pg.
  if(pg.orn){const o=document.createElement('span');o.className='sorn';o.textContent='❦';o.setAttribute('aria-hidden','true');el.appendChild(o);return;} // a printer's flower on a page left open before a facing pair
  if(!pg.t){const box=document.createElement('span');box.className='sbi';if(pg.o){const o=document.createElement('span');o.className='sorig';o.lang=pg.l||'';o.dir='auto';if(storyLines(o,pg.o))el.classList.add('spoem');box.appendChild(o);const n=typeof LANG_NAMES!=='undefined'&&LANG_NAMES[pg.l];if(n){const f=document.createElement('span');f.className='slang';f.textContent=n;box.appendChild(f);}}if(pg.e){const e=document.createElement('span');storyLines(e,pg.e);box.appendChild(e);}el.appendChild(box);return;}
  const t=document.createElement('b');t.textContent=pg.t;el.appendChild(t);if(pg.by){const by=document.createElement('span');by.className='sby';by.textContent=pg.by;el.appendChild(by);}}
-/* THE SONG BOOK (Jackie, Nov 17): a read about a real song carries its record from the crates (rec, js/stories.js). The open
+/* THE SONG BOOK (Nov 17): a read about a real song carries its record from the crates (rec, js/stories.js). The open
    book then has a Play the record button: it streams the old record, and a caption says who is playing. Tap it again or close
    the book to stop; it keeps playing while you turn the pages. The radio pauses while it plays and comes back after.
-   (Tried first and dropped, Jackie: "that looks bad": chords over the words and a tune played by the game.) */
+   (Tried first and dropped, comment: "that looks bad": chords over the words and a tune played by the game.) */
 let song=null; // the record that's playing: {el, s}
 function isSong(s){return !!(s&&s.rec);}
 /* A record that is playing keeps playing when the pages move on to another song: it stops when it ends, when you stop it, when
-   you play another, or when the book is closed (Jackie, Dec 2: "the song goes away"). The button always belongs to the song on the page. */
+   you play another, or when the book is closed (Dec 2: "the song goes away"). The button always belongs to the song on the page. */
 function songButton(r){let b=storyEl.querySelector('.splay');if(!isSong(r.s)){if(b)b.remove();return;}
  if(!b){b=document.createElement('button');b.type='button';b.className='splay tsb';storyEl.appendChild(b);
   b.addEventListener('click',e=>{e.stopPropagation();const q=READ.get(+storyEl.dataset.id),mine=song&&q&&song.s===q.s;if(song)songStop();if(!mine)songPlay();});}
@@ -2558,7 +2506,7 @@ function songPlay(){if(!storyEl)return;const r=READ.get(+storyEl.dataset.id);if(
  a.onended=()=>{if(song===me)songStop();};a.onerror=fail;const p=a.play();if(p&&p.catch)p.catch(fail);
  tell('Playing “'+r.s.t+'”, '+rec.by+'.',{kind:'info'});songButton(r);}
 function turnStory(){if(!storyEl||storyEl.dataset.turning)return;const id=+storyEl.dataset.id,r=READ.get(id);if(!r)return closeStory();
- /* THE BOOK DOES NOT SHUT AFTER THE LAST PAGE (Jackie, Dec 2: "I don't like that the songbook books just abriptly close when you click forward bcs the
+ /* THE BOOK DOES NOT SHUT AFTER THE LAST PAGE (Dec 2: "I don't like that the songbook books just abriptly close when you click forward bcs the
     song goes away - I don't like that for any of the ooks actually"). Turning on from the last page opens the next read in the same book at its
     title, the way turning back from a title opens the one before. The book closes when you tap the room. */
  let to=null;if(r.page+2>=readPages(r.s).length){const s=nextRead(r.bk.id);if(!s||s===r.s){sfx('tick');return;}to={page:0,s};save();}else to={page:r.page+2};
@@ -2567,7 +2515,7 @@ function turnStory(){if(!storyEl||storyEl.dataset.turning)return;const id=+story
  const f=document.createElement('div');f.className='sturn sturn1 jstep';storyEl.querySelector('.scover').appendChild(f); // the right page lifts
  setTimeout(()=>{f.className='sturn sturn2 jstep';},90); // and lands on the left
  setTimeout(()=>{f.remove();Object.assign(r,to);delete storyEl.dataset.turning;showStory();},180);}
-/* Flipping back (Jackie, Nov 15): tap the left page. It turns back two pages (the same 2-frame flip, the other way); from the title
+/* Flipping back (Nov 15): tap the left page. It turns back two pages (the same 2-frame flip, the other way); from the title
    page it goes back to the read before this one in the same book, opened at its title. At the very first read there's nothing
    before, so nothing happens. */
 function backStory(){if(!storyEl||storyEl.dataset.turning)return;const id=+storyEl.dataset.id,r=READ.get(id);if(!r)return closeStory();
@@ -2591,20 +2539,20 @@ function drawReading(){const now=performance.now();
 ;/* ======== js/cat.js ======== */
 'use strict';
 /* Cat: naps, walks, trust, petting. */
-/* ---------- CAT (Jackie): naps all over the room, wanders now and then, can be petted. Frame swaps + whole-pixel moves only. ---------- */
+/* ---------- CAT (as requested): naps all over the room, wanders now and then, can be petted. Frame swaps + whole-pixel moves only. ---------- */
 // New cat (Nov 3 redesign; old frames in old_cat/). Extras wait for the jump, play and "had enough" moments: leaps, play bow, crouches, grooming, stand, annoyed, back turned.
 const CATF={};['curl1','curl2','loaf1','loaf2','side1','side2','sit1','sit2','pet1','pet2','walk1','walk2','walkL1','walkL2','yawn','belly','scratcher1','scratcher2',
  'leap_r','leap_l','playbow','pounce','stalk','groom1','groom2','stand_side','stand_front','annoyed','back'].forEach(n=>{CATF[n]=img('cat_'+n+'.png');CATF[n].catName=n;});
-// OLD CAT (Jackie, Nov 4: "I miss the old cat for now"): true draws the pre-redesign frames from old_cat/ at their own size (they were drawn at room scale).
-// The new cat's PNGs stay as they are; set OLD_CAT=false to bring him back. Since Nov 18 the old cat has his own drawing for every pose
+// OLD CAT (Nov 4: "I miss the old cat for now"): true draws the pre-redesign frames from old_cat/ at their own size (they were drawn at room scale).
+// The new cat's PNGs stay as they are; set OLD_CAT=false to bring that cat back. Since Nov 18 the old cat has his own drawing for every pose
 // the new cat had except the back-scratcher; walking left mirrors his walk (as the old cat always did).
 const OLD_CAT=true;
-/* THE WHITE CAT (Jackie, Nov 26: "now lets make the cat from house"): a white long-haired cat after the one in the film House, cut from
-   Jackie's sheet (tools/house_cat_cut.py) pose for pose at the old cat's size, so it uses the old cat's code. CAT_DIR='old_cat' brings the
+/* THE WHITE CAT (Nov 26: "now lets make the cat from house"): a white long-haired cat after the one in the film House, cut from
+   the art sheet (tools/house_cat_cut.py) pose for pose at the old cat's size, so it uses the old cat's code. CAT_DIR='old_cat' brings the
    orange cat back. The white cat's petted frames have no back-scratcher drawn in, and there is a frame with glowing green eyes for the crystal ball's spell. */
 const CAT_DIR='house_cat';
 if(OLD_CAT){const OLD=['curl1','curl2','loaf1','loaf2','side1','side2','sit1','sit2','pet1','pet2','walk1','walk2','yawn',
-  'stand_side','stalk','pounce','playbow','leap_r','leap_l','groom1','groom2','annoyed','back','belly','eat']; // the second row: Jackie's extra poses in the old cat's style (Nov 18; tools/tofu_cut.py)
+  'stand_side','stalk','pounce','playbow','leap_r','leap_l','groom1','groom2','annoyed','back','belly','eat']; // the second row: the extra poses in the old cat's style (Nov 18; tools/tofu_cut.py)
  for(const n of OLD){CATF[n]=img(CAT_DIR+'/cat_'+n+'.png');CATF[n].catName=n;CATF[n].old=true;}
  if(CAT_DIR==='house_cat'){CATF.glow=img(CAT_DIR+'/cat_glow.png');CATF.glow.catName='glow';CATF.glow.old=true;}
  Object.assign(CATF,{walkL1:CATF.walk1,walkL2:CATF.walk2,stand_front:CATF.sit1});} // walking left mirrors his walk; standing to face you is his sit
@@ -2620,7 +2568,7 @@ const CAT_BASE=.62,catSc=d=>CAT_BASE*depthK(d);
 const CAT_SPOTS={bed:{x:1562,y:SURFACE.bed,sc:catSc(DEPTH.bed),poses:['curl','loaf']},rug:{x:760,y:SURFACE.floor,sc:catSc(DEPTH.floor),poses:['side','loaf','curl']},
  chair:{x:620,y:SURFACE.chair,sc:catSc(DEPTH.chair),poses:['curl','loaf']},sill:{x:405,y:SURFACE.sill,sc:catSc(DEPTH.sill),poses:['loaf','curl']},crate:{x:336,y:SURFACE.crate,sc:catSc(DEPTH.crate),poses:['loaf','curl']},books:{x:832,y:SURFACE.books,sc:catSc(DEPTH.books),poses:['loaf','curl']}};
 const cat={spot:'bed',x:1562,y:SURFACE.bed,sc:CAT_SPOTS.bed.sc,state:'sleep',pose:'curl',t:0,nap:rnd(50,110),dir:1,path:null,pets:0,pat:1,touchT:99};
-/* PATIENCE (Jackie, Nov 10): a real cat's short-term patience, hidden and separate from trust. It lives only on this in-memory cat (never saved,
+/* PATIENCE (Nov 10): a real cat's short-term patience, hidden and separate from trust. It lives only on this in-memory cat (never saved,
    never shown, never changes trust). Full each morning and after every nap. It goes down when you pet past what the cat likes right now, touch
    it while it's walking and didn't want to stop, touch it while it's winding down, or a monster spooks it or bounces near it. Left alone it
    comes back slowly (faster while it naps). How many pets in a row it enjoys depends on trust: shy none (it only sniffs your hand while awake),
@@ -2636,7 +2584,7 @@ function patTick(dt){cat.touchT=(cat.touchT||0)+dt;
  if(cat.touchT>PAT.quiet)cat.pat=Math.min(1,(cat.pat??1)+dt*(cat.state==='sleep'?PAT.napRefill:PAT.refill)); // left alone: it comes back slowly
  if(cat.touchT>PAT.alone)cat.pets=0;
  if(allRaw().some(q=>q.float&&q.free&&Math.abs(q.free.x-cat.x)<PAT.bounce))cat.pat=Math.max(0,(cat.pat??1)-dt*.08);} // a monster bouncing about nearby
-// NEVER HIDDEN BEHIND A PLANT (Jackie): how much of his picture a spot would leave covered by the plants drawn in front of him, in real pixels (0..1).
+// NEVER HIDDEN BEHIND A PLANT (as requested): how much of his picture a spot would leave covered by the plants drawn in front of him, in real pixels (0..1).
 // A plant is in front when the room draws it after him: its base line is lower on screen than his (room.js draw()).
 const COVER_MAX=.2,coverCv=document.createElement('canvas'),coverG=coverCv.getContext('2d',{willReadFrequently:true});
 function plantsInFront(y){const L=[];if(!st.started)return L;eachPlant(i=>{if(st.stage<0||baseY()<=y)return;const b=plantBox(),im=b.img||b.seed;if(ok(im))L.push({im,x:b.x,y:b.y,w:b.w,h:b.h});});return L;}
@@ -2696,7 +2644,7 @@ function catUpdate(dt){if(cat.hold)return; // held still by the debug Nudge tool
  if(cat.state==='sleep'&&st.started&&st.stage>=4&&!st.night){const b=plantBox();if(Math.abs(cat.x-(b.x+b.w/2))<b.w*.9+120&&Math.abs(cat.y-SPOT[spotKey()].y)<160)st.needs.attention=Math.max(0,st.needs.attention-dt*.002);}}
 function catFrame(){if(cat.state==='mad'&&!cat.force)return CATF.glow||CATF.sit1;const f=catFrame0();return CATF.glow&&typeof eyesOn==='function'&&eyesOn()&&!cat.force&&cat.state!=='away'?CATF.glow:f;} // the crystal ball: the cat sits up with glowing green eyes while the vision lasts, whatever it was doing (js/fidgets.js)
 function catFrame0(){if(cat.force&&CATF[cat.force])return CATF[cat.force]; // debug: hold any frame
- if(cat.state==='sleep')return CATF[{curl:'curl1',loaf:'loaf2',side:'side1'}[cat.pose]]; // asleep: ONE frame per pose (Jackie, calm-down); the breathing is done in code (catBreath)
+ if(cat.state==='sleep')return CATF[{curl:'curl1',loaf:'loaf2',side:'side1'}[cat.pose]]; // asleep: ONE frame per pose (as requested, calm-down); the breathing is done in code (catBreath)
  if(cat.state==='wake')return cat.t<1.2?CATF.yawn:CATF[T%2.4<.18?'sit2':'sit1']; // sit2 = a slow blink now and then
  if(cat.state==='sniff')return CATF.sit1;if(cat.state==='look')return CATF[T%3.4<.3?'sit2':'sit1'];
  if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return CATF[cat.state==='present'&&T%3.4<.3?'sit2':'sit1']; // only the existing frames: sit, never an expression
@@ -2708,7 +2656,7 @@ function catFrame0(){if(cat.force&&CATF[cat.force])return CATF[cat.force]; // de
  if(cat.state==='walk'&&(cat.stutter||0)>0)return CATF[(cat.dir<0?'walkL':'walk')+(cat.stF||1)]; // mid-stride, held a moment
  if(cat.state==='walk')return CATF[(cat.dir<0?'walkL':'walk')+(Math.floor(T*6)%2+1)];return CATF.sit1;}
 const catPetF=()=>Math.floor(T*4)%2; // petted frame; the back-scratcher rocks with it
-// BREATHING (Jackie, calm-down): almost completely still. Once every ~4.6 s the body (not the paws) rises 1 px for about 1.8 s, then settles back.
+// BREATHING (as requested, calm-down): almost completely still. Once every ~4.6 s the body (not the paws) rises 1 px for about 1.8 s, then settles back.
 // Whole pixels only; never more than 1 px. Drawn by repeating one row low in the body, so he stays on his surface.
 const BREATH=4.6;const catBreath=()=>{const u=(T%BREATH)/BREATH;return u>.3&&u<.7?1:0;};
 function catBox(){const f=catFrame();if(!ok(f))return null;const k=cat.sc*catK(f),w=Math.round(f.naturalWidth*k),h=Math.round(f.naturalHeight*k);const [nx,ny]=catNudge(),s1=CATF.sit1,shift=f.old&&CAT_DIR==='old_cat'&&cat.state==='pet'&&ok(s1)?Math.round((f.naturalWidth-s1.naturalWidth)/2*k):0; /* the old petted frames line up with his sitting body */return {f,k,x:Math.round(cat.x-w/2+shift)+nx,y:Math.round(cat.y-h+bottomPad(f)*k)+ny,w,h};} // paws/body on the surface line
@@ -2733,7 +2681,7 @@ function drawCat(){const b=catBox();if(!b)return;catLit=lightAt(b.x+b.w/2,b.y+b.
  g.restore();
  if(cat.state==='sleep')sleepZ('cat',b.x+b.w*.15,b.y-6,.3);if(cat.state==='play')drawCubToy(b);}
 function catHit(x,y){const b=catBox();return b&&x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;}
-// Trust (Jackie: earn the cat's affection). 0..1, saved, never goes down (grace); a little per day so it takes a few days.
+// Trust (request: earn the cat's affection). 0..1, saved, never goes down (grace); a little per day so it takes a few days.
 const TRUST_SHY=.3,TRUST_FOND=.65,TRUST_BFF=.9;
 function catTrust(){return st.catTrust||0;}
 // the cat's quirks, for his journal page: each stamp fills in the first time you see it
@@ -2747,7 +2695,7 @@ function trustGain(v){if(st.catDayN!==st.day){st.catDayN=st.day;st.catGain=0;}co
  if(before<TRUST_SHY&&a>=TRUST_SHY&&!st.taught.trust1){st.taught.trust1=1;tell(catName()+' lets you give pets now.',{kind:'important',who:'cat'});}
  else if(before<TRUST_FOND&&a>=TRUST_FOND&&!st.taught.trust2){st.taught.trust2=1;tell(catName()+' might nap by '+plantsWord()+' now.',{kind:'important',who:'cat'});}
  else if(before<TRUST_BFF&&a>=TRUST_BFF&&!st.taught.trust3){st.taught.trust3=1;tell(catName()+' adores you.',{kind:'important',who:'cat'});}}
-// HAD ENOUGH (Jackie; patience, Nov 10): when it isn't into being touched it leaves like a real cat, calmly, never swatting or hissing, never
+// HAD ENOUGH (as requested; patience, Nov 10): when it isn't into being touched it leaves like a real cat, calmly, never swatting or hissing, never
 // out of the room, never costing trust. It gets up and walks off at its normal pace to a spot away from where you touched it, preferring a spot
 // it likes (where it naps most), not next to a monster. There it winds down: sits awake facing a little away, "grooming" (a slow 1 px head bob),
 // then loafs with its eyes open, then curls up and naps; patience refills during the nap. Touch it while it winds down and it simply moves
@@ -2761,7 +2709,7 @@ function huffSpot(){const from=cat.huffFrom??cat.x,pl=[];if(st.started)eachPlant
  const naps=st.catNaps||{},bag=ks.flatMap(k=>Array(1+Math.min(3,naps[k]||0)).fill(k)); // a spot it likes is likelier
  if(bag.length)return bag[Math.floor(Math.random()*bag.length)];
  const r=CAT_SPOTS.rug,fx=from<835?FLOOR_X1:FLOOR_X0,x=floorX({...r,x:fx}); r.x=x??fx; return 'rug';} // nowhere else: the far end of the rug
-/* OUT OF THE ROOM (Jackie, Nov 25: "the cat never leaves when you boop him a billion times, I mean leave the scene entirely"). Bothered into
+/* OUT OF THE ROOM (Nov 25: "the cat never leaves when you boop him a billion times, I mean leave the scene entirely"). Bothered into
    getting up and moving a third time in a row, the cat does not look for another spot: it walks off the nearer side of the room and is gone
    for a minute or two. Then it walks back in, patience full again, and settles somewhere. It still never scolds, and trust is not touched. */
 const CAT_OUT_AT=3,CAT_OUT_X=170,CAT_AWAY=[60,120];
@@ -2801,16 +2749,16 @@ sfx('purr');fplay('cat_purr');if(b)burst('heart',b.x+b.w/2,b.y,1);trustGain(tr>=
 
 ;/* ======== js/visions.js ======== */
 'use strict';
-/* THE CRYSTAL BALL'S VISIONS (Jackie, Nov 25: the ball should "offer famous predictions yet to come on specific dates with attributions
+/* THE CRYSTAL BALL'S VISIONS (Nov 25: the ball should "offer famous predictions yet to come on specific dates with attributions
    almost like it's possessed with visions from the other side"; asked whether they should replace its yes and no answers: "Replace
    them"). Every one is a REAL PREDICTION: something a named person, or a named tradition, foretold, wagered or dreamed for a stated
    year that is still to come. A first version also had things astronomers have calculated and things people have scheduled;
-   Jackie: "For the crystal ball I want REAL predictions though", so those are out.
+   Request: "For the crystal ball I want REAL predictions though", so those are out.
    Each is given the way a quotation is: t is the prediction, said plainly in the game's own words, and by is who foretold it, where
-   and when (Jackie, Nov 25: "In the predictions, I prefer a more classic approach to attribution"). The ball shows the prediction
+   and when (Nov 25: "In the predictions, I prefer a more classic approach to attribution"). The ball shows the prediction
    and then a dash and the attribution. A first version had every one begin "I predict!" with the name worked into the sentence.
    Sources are in research_notes/visions/ (prophets.md, set_in_motion.md for the bets, and more_predictions.md for the 35 added when
-   Jackie asked for "a lot more predictions"). Some are dates named in a story, like the Verne and Mercier ones. Left out on purpose: anything credited to Baba Vanga, Mother Shipton or Saint Malachy
+   the request was for "a lot more predictions"). Some are dates named in a story, like the Verne and Mercier ones. Left out on purpose: anything credited to Baba Vanga, Mother Shipton or Saint Malachy
    (forged or never said), and predictions of particular disasters.
    A vision whose date has passed should be taken out: the earliest here is in 2029. */
 const BALL_VISIONS=[
@@ -2883,7 +2831,7 @@ const ballSay=v=>v.t+' \u2014 '+v.by+'.'; // the prediction, a dash, and who for
 
 ;/* ======== js/tantrum.js ======== */
 'use strict';
-/* TANTRUMS (Jackie, Nov 27: "i think after you have two adults one should ask to move out", "and when you say no they should get mad
+/* TANTRUMS (Nov 27: "i think after you have two adults one should ask to move out", "and when you say no they should get mad
    and things should disappear and move and everything should be disrupted when monsters are mad", "like decorations bounce
    around or go crazy whatever", "remember we also have old image files like a fire and stuff", "same thing with the cat -- when
    it gets mad, things go nuts and its eyes go green then it leaves"; asked how long, "Ends by itself").
@@ -2897,7 +2845,7 @@ const ballSay=v=>v.t+' \u2014 '+v.by+'.'; // the prediction, a dash, and who for
      - now and then the small things lift and bob, as they do for the crystal ball;
      - half the string lights go dark and change every instant;
      - a few seconds in, the mess is made, and it stays made: the decorations go back in the cupboard, and the string lights
-       and every lamp go off. Jackie: "i think we have to put things back". Nothing comes back by itself: you take the
+       and every lamp go off. Request: "i think we have to put things back". Nothing comes back by itself: you take the
        decorations out of the cupboard again and tap the lights and lamps on.
    When it is over a line says who has calmed down and what needs putting back. With reduced motion (tsCalm) nothing is thrown
    about, but the mess is still made. Everything here is a kick to something that already moves or a switch you can already
@@ -2909,7 +2857,7 @@ function tantrumMad(id){return tantrumOn()&&tantrum.who===id;} // is this monste
 function tantrumMess(){const was={decor:st.decor||null,dark:!!st.lightsDark,lamp:!!st.lamp,desk:st.desk,wall:st.wall},had=!!st.decor,lit=!st.lightsDark&&!st.noLights||st.lamp||st.desk!==false||st.wall!==false;
  st.decor=null;st.lightsDark=true;st.lamp=false;st.desk=false;st.wall=false;if(typeof save==='function')save();tantrum.was=was;
  return [had?'The decorations are back in the cupboard':'',lit?'the lights are off':''].filter(Boolean);}
-/* WHO PUTS IT BACK (Jackie, Nov 27: "i think we have to put things back", then "or if you have a tidy monster nearby it can do it or if
+/* WHO PUTS IT BACK (Nov 27: "i think we have to put things back", then "or if you have a tidy monster nearby it can do it or if
    your monster cools off and feels bad lol"). You can always do it yourself. If another monster in the room is the tidy kind
    (lawful, js/plants.js pers), it puts everything back about a quarter of a minute after the tantrum. Otherwise the monster
    that had the tantrum may cool off and feel bad, one time in two, and put it back itself after about a minute. Only what you
@@ -2935,9 +2883,8 @@ function tantrumStep(){if(tantrumAfter&&!tantrum&&performance.now()>=tantrumAfte
 ;/* ======== js/fidgets.js ======== */
 'use strict';
 /* Fidgets: springy room props, snow globe, vines, book spines, bouncing treats, plant boing, and one small thing of its own for each doodad (fidgetDo). */
-/* ---------- FIDGETS (Jackie: squishy, bouncy, endlessly repeatable; visual only, sound slots for Garry later) ---------- */
+/* ---------- FIDGETS (request: squishy, bouncy, endlessly repeatable; visual only, sound slots for Garry later) ---------- */
 // Springy props cut from the current room picture. Fixed 60fps physics; drawn on whole pixels (DS rule).
-// 'thing' = the room thing (js/room.js THINGS) this box belongs to: while it bounces, its own picture is drawn moved, never a copy over it
 const FP=[
  {n:'ammonite',x:1094,y:146,w:108,h:84,k:.18,d:.12,kick:{vy:-4},puff:true},
  {n:'frame',x:1519,y:212,w:84,h:90,k:.10,d:.10},
@@ -2960,14 +2907,14 @@ const FP=[
 FP.forEach(p=>{p.ox=0;p.oy=0;p.vx=0;p.vy=0;p.hops=0;p.dust=10;});
 const FSPINE_ROWS=[[140,86,4,212],[246,86,4,212],[354,84,4,50],[456,90,4,92],[558,88,4,212],[664,76,138,212]];
 let fSpines=[],fBits=[];
-const FVINES=[];const VT=16; // finer leaf grid (Jackie): small tiles, and only leaf pixels move
+const FVINES=[];const VT=16; // finer leaf grid (as requested): small tiles, and only leaf pixels move
 for(let x=0;x<300;x+=VT)for(let y=10;y<290;y+=VT)FVINES.push({x,y,w:VT,h:VT,ox:0,vx:0});
 for(let x=1414;x<1665;x+=VT)for(let y=60;y<366;y+=VT)FVINES.push({x,y,w:VT,h:VT,ox:0,vx:0});
-// the plant on the trinket shelf rustles like the vines (Jackie, Nov 4): its leaves are small tiles too, instead of the whole plant bouncing
+// the plant on the trinket shelf rustles like the vines (Nov 4): its leaves are small tiles too, instead of the whole plant bouncing
 const SHELF_PLANT={x:1166,y:268,w:132,h:214};
 const SHELF_POT={x:1214,y:318,w:60,h:50}; // its pot's green diamonds look like leaves: the pot stays still
 for(let x=SHELF_PLANT.x;x<SHELF_PLANT.x+SHELF_PLANT.w;x+=VT)for(let y=SHELF_PLANT.y;y<SHELF_PLANT.y+SHELF_PLANT.h;y+=VT)if(x+VT<=SHELF_POT.x||x>=SHELF_POT.x+SHELF_POT.w||y+VT<=SHELF_POT.y||y>=SHELF_POT.y+SHELF_POT.h)FVINES.push({x,y,w:VT,h:VT,ox:0,vx:0,shelf:true});
-const BOING={oy:0,vy:0,ox:0,vx:0};const FFLOOR=900;
+const BOING={oy:0,vy:0,ox:0,vx:0};
 function fplay(name){/* sound slot for Garry: ammonite_puff, toy_wind, book_slide, pillow_squish, globe_shake, treat_drop, treat_bounce, plant_boing, vine_rustle, glass_clink, drum_tap */}
 const fhit=(p,x,y)=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h;
 function fidgetPoke(x,y){
@@ -2983,7 +2930,7 @@ function fidgetPoke(x,y){
   fplay(p.n);return true;}
  for(const s of FSPINE_ROWS)if(y>=s[0]&&y<s[0]+s[1]&&x>=s[2]&&x<s[3]){fSpines.push({x:Math.max(s[2],Math.round(x)-12),y:s[0],w:24,h:s[1],oy:0,vy:-6});if(fSpines.length>30)fSpines.shift();fplay('book_slide');return true;}
  return false;}
-/* EVERYTHING YOU CAN TOUCH DOES SOMETHING OF ITS OWN (Jackie, Nov 17 and 18). Beyond its bounce, each of these has one small
+/* EVERYTHING YOU CAN TOUCH DOES SOMETHING OF ITS OWN (Nov 17 and 18). Beyond its bounce, each of these has one small
    thing that is its own:
      the lidded jar on the left bookcase   its lid lifts and gold coins spill out along the shelf
      the lockbox                           opens, and the journal opens at Keep it safe
@@ -2998,20 +2945,20 @@ function fidgetPoke(x,y){
      the big picture                       a few gold stars
      the framed cat in the bookcase        it tips for a moment; left alone, the cat in it blinks once in a long while
    The shell puffs dust; the pillow, the cat bed and the desk chair wobble like the other furniture. */
-/* THE FRAMED CAT (Jackie, Nov 25: "i kind of want to replace the wind up toy with a framed image of the cat", then "I would like it to
+/* THE FRAMED CAT (Nov 25: "i kind of want to replace the wind up toy with a framed image of the cat", then "I would like it to
    blink every once in awhile", "like very infrequently"). It stands in the bookcase where the wind-up cat was. A tap tips it for a
    moment. Left alone, the cat in the picture blinks once every one to three minutes. Frame swaps only. */
-const FRAME_TIP=350,FRAME_BLINK=180,FRAME_GLOW=700,FRAME_GLOW_ODDS=.25,FRAME_GAP=[60000,180000]; // one time in four the eyes glow green for a moment instead of blinking (Jackie, Nov 25: "with glowing eyes sometime")
+const FRAME_TIP=350,FRAME_BLINK=180,FRAME_GLOW=700,FRAME_GLOW_ODDS=.25,FRAME_GAP=[60000,180000]; // one time in four the eyes glow green for a moment instead of blinking (Nov 25: "with glowing eyes sometime")
 let frameTipT=-1e9,frameBlinkAt=0,frameGlow=false;
 function frameTap(){frameTipT=performance.now();sfx('tick');}
 function framePic(){const now=performance.now();if(now-frameTipT<FRAME_TIP)return 'frame_tilt';
  const next=()=>{frameBlinkAt=now+rnd(FRAME_GAP[0],FRAME_GAP[1]);frameGlow=Math.random()<FRAME_GLOW_ODDS;};if(!frameBlinkAt)next();
  if(now>=frameBlinkAt){if(now<frameBlinkAt+(frameGlow?FRAME_GLOW:FRAME_BLINK))return frameGlow?'frame_glow':'frame_blink';next();}
  return 'frame';}
-const COIN_COLORS=['#ffd23f','#ffdf6b','#f7c21e']; // gold coins (Jackie, Nov 17: "I think lidded jar should be coins")
+const COIN_COLORS=['#ffd23f','#ffdf6b','#f7c21e']; // gold coins (Nov 17: "I think lidded jar should be coins")
 /* THE CRYSTAL BALL. Tap it and it fills with mist that cuts from colour to colour, and then it delivers one of its visions
    (js/visions.js): a real thing with a real date that is yet to come. Now and then a pair of green cat's eyes looks out of the mist.
-   It used to give yes and no answers by the colour of the mist, after John Melville's 1910 book on crystal gazing; Jackie had those
+   It used to give yes and no answers by the colour of the mist, after John Melville's 1910 book on crystal gazing; those were
    replaced (Nov 25). What it says is kept with the day's other readings (the moon box's Today page, js/tarot.js). */
 const BALL_TINT={white:[236,236,242],dark:[74,72,92],green:[70,186,112],blue:[66,140,232],red:[226,70,74],yellow:[242,206,62]},BALL_KEY='mp-ball2',BALL_BAG='mp-ball-bag';
 const BALL_MS=4400,BALL_EYES=.25; /* eight clouds of 550 ms each */let ballT=-1e9,ballCur=null; /* what the ball is doing now: {i: which vision, tints: the mist's colour in each of its eight steps (a hard cut from one to the next), eyes: whether a pair of cat's eyes shows in the middle of it} */
@@ -3019,7 +2966,7 @@ function ballStep(){const d=performance.now()-ballT;return d<0||d>=BALL_MS?-1:Ma
 function ballFrame(){const k=ballStep();return k<0?1:[2,3,4,5,5,4,3,2][k]||1;}
 function ballTint(){const k=ballStep();return k<0||!ballCur?null:ballCur.tints[k];} // the colour of the mist at this step (js/room.js ballPic)
 function ballEyesOn(){const k=ballStep();return !!ballCur&&ballCur.eyes&&(k===3||k===4);} // the two fullest steps
-// the ball full of dark mist with a pair of green cat's eyes in it (Jackie, Nov 25: "with glowing eyes sometime"): made once from the dark mist picture
+// the ball full of dark mist with a pair of green cat's eyes in it (Nov 25: "with glowing eyes sometime"): made once from the dark mist picture
 function ballEyesPic(){const base=OBJ[ballTinted(5,'dark')];if(OBJ.ball_eyes)return 'ball_eyes';if(!base||!(base.naturalWidth||base.width))return ballTinted(5,'dark');
  const c=document.createElement('canvas');c.width=base.naturalWidth||base.width;c.height=base.naturalHeight||base.height;const x=c.getContext('2d');x.drawImage(base,0,0);
  const cx=Math.round(c.width/2),cy=Math.round(c.height*.36);for(const dx of[-12,5]){x.fillStyle='#96ff46';x.fillRect(cx+dx,cy,8,5);x.fillRect(cx+dx+1,cy-1,6,7);x.fillStyle='#14091c';x.fillRect(cx+dx+3,cy-1,2,7);}
@@ -3034,15 +2981,15 @@ function ballToday(){return ballLog().looks.filter(l=>BALL_VISIONS[l[1]]).map(l=
 // which vision comes next: each is said once before any comes round again (the ones still to come are kept, shuffled, in localStorage)
 function ballNext(){let bag=[];try{bag=JSON.parse(localStorage.getItem(BALL_BAG)||'[]')}catch(e){}bag=Array.isArray(bag)?bag.filter(i=>Number.isInteger(i)&&i>=0&&i<BALL_VISIONS.length):[];
  if(!bag.length)bag=BALL_VISIONS.map((_,i)=>i);const k=Math.floor(Math.random()*bag.length),i=bag.splice(k,1)[0];try{localStorage.setItem(BALL_BAG,JSON.stringify(bag))}catch(e){}return i;}
-/* THE SPELL (Jackie, Nov 26: "maybe whenever we use the crystal ball, his eyes turn green and things float, but only once every like
+/* THE SPELL (Nov 26: "maybe whenever we use the crystal ball, his eyes turn green and things float, but only once every like
    minute"). Every time the ball is used, for as long as its vision lasts, the cat sits up with its eyes glowing green, whatever it was
    doing (its glowing pose, js/cat.js). At most once a minute the things in the room also lift a few pixels and bob (whole pixels), and a few green
    motes drift up. Then everything settles back on its own spring. */
-/* THE ORDER OF IT (Jackie, Nov 27: "i want the crystal ball to cloud then after a couple clouds the cat's eyes to glow then after a
+/* THE ORDER OF IT (Nov 27: "i want the crystal ball to cloud then after a couple clouds the cat's eyes to glow then after a
    couple beats the stuff to bounce and THEN the prophecy and after its all done his eyes will go back to normal").
    The tap starts the clouds: eight of them, one every 550 ms. After two clouds (BALL_EYES_AT) the cat's eyes light. A couple of
    beats later (BALL_FLOAT_AT) the things in the room lift and bob, when it is their turn: at most once a minute. The things settle and the
-   clouds clear, and only then (BALL_SAY_AT; Jackie, later the same day: "the prediction ... should come after everything") is the prophecy spoken. The eyes stay lit until the prophecy has
+   clouds clear, and only then (BALL_SAY_AT; later the same day: "the prediction ... should come after everything") is the prophecy spoken. The eyes stay lit until the prophecy has
    been read and its words have gone, and only then go back to normal. */
 const SPELL_GAP=60000,SPELL_LIFT=5,BALL_EYES_AT=1100,BALL_FLOAT_AT=2000,BALL_SAY_AT=5700,BALL_FLOAT_END=4200,BALL_EYES_MAX=25000;let spellT=-1e9,eyesT=-1e9;
 function spellOn(){const d=performance.now()-spellT;return d>=0&&d<BALL_FLOAT_END-BALL_FLOAT_AT;}
@@ -3061,11 +3008,11 @@ function ballGaze(){const now=performance.now();if(now-ballT<BALL_MS||typeof BAL
 /* THE MOON DIAL: its face shows tonight's moon, and a tap opens the moon page (js/moonpage.js), one card about tonight's moon. */
 function moonDialAt(){return null;} // the dial always shows tonight
 function moonDialTap(){sfx('chime');if(st.started&&typeof openMoonPage==='function')setTimeout(()=>{if(!document.querySelector('.screen'))openMoonPage();},160);}
-/* WHERE A SPILLED COIN LANDS (Jackie, Nov 25: "Gold coins don't bounce on regular surfaces", then "all the coins should hit the floor"). The coins
+/* WHERE A SPILLED COIN LANDS (Nov 25: "Gold coins don't bounce on regular surfaces", then "all the coins should hit the floor"). The coins
    used to bounce on one line at the height of the jar's shelf, right across the room, so they bounced in mid-air. Now every coin falls out of
    the jar, past the shelves, and lands on the floor, where it bounces and comes to rest. Each coin has its own bit of floor, a little nearer
    or further, so they do not all stop on one line. */
-const COIN_FLOOR=[902,930]; /* Jackie, Nov 25: "the coins bounce around the pumpkin weird", "they will do that with any object". Coins are drawn over everything, so one that landed further back than a thing on the floor looked as if it bounced on that thing. They now land on the front strip of floor, nearer than anything that stands on it, and are thrown to the right, clear of the name tag */
+const COIN_FLOOR=[902,930]; /* Nov 25: "the coins bounce around the pumpkin weird", "they will do that with any object". Coins are drawn over everything, so one that landed further back than a thing on the floor looked as if it bounced on that thing. They now land on the front strip of floor, nearer than anything that stands on it, and are thrown to the right, clear of the name tag */
 function coinFloor(b){return b.fz;}
 function fidgetDo(p,x,y){const cx=p.x+p.w/2,add=o=>{fBits.push(o);if(fBits.length>160)fBits.shift();};
  if(p.does==='coins'){openThing('jar',900);for(let i=0;i<6;i++)add({x:cx+rnd(-14,14),y:p.y+6,vx:rnd(.6,4.6),vy:rnd(-4.2,-2),life:rnd(420,500),c:COIN_COLORS[Math.floor(Math.random()*COIN_COLORS.length)],big:true,coin:true,fz:rnd(COIN_FLOOR[0],COIN_FLOOR[1])});sfx('pop');}
@@ -3091,7 +3038,7 @@ function fidgetStep(){
   if(!spell)fspring(p);if(p.puff&&p.lastPoke&&performance.now()-p.lastPoke>8000)p.dust=Math.min(10,p.dust+.02);}
  for(const s of fSpines){s.vy+=-.14*s.oy;s.vy*=.9;s.oy+=s.vy;}fSpines=fSpines.filter(s=>Math.abs(s.oy)>.3||Math.abs(s.vy)>.2);
  for(const v of FVINES){v.vx+=-.1*v.ox;v.vx*=.9;v.ox=clamp(v.ox+v.vx,-3,3);}
- for(const b of fBits){b.vy+=b.g!=null?b.g:.12;b.vx*=.98;if(b.sway)b.vx+=Math.sin(b.life/9)*.06;b.x+=b.vx;b.y+=b.vy;const fl=b.coin?coinFloor(b):b.fl;if(fl!=null&&b.y>=fl&&b.vy>0){b.y=fl;b.vy=b.vy>1?-b.vy*.45:0;b.vx*=.7;}b.life--;}fBits=fBits.filter(b=>b.life>0);
+ for(const b of fBits){b.vy+=b.g!=null?b.g:.12;b.vx*=.98;if(b.sway)b.vx+=Math.sin(b.life/9)*.06;b.x+=b.vx;b.y+=b.vy;const fl=b.coin?coinFloor(b):null;if(fl!=null&&b.y>=fl&&b.vy>0){b.y=fl;b.vy=b.vy>1?-b.vy*.45:0;b.vx*=.7;}b.life--;}fBits=fBits.filter(b=>b.life>0);
  if(BOING.oy<0||BOING.vy!==0){BOING.vy+=.6;BOING.oy+=BOING.vy;if(BOING.oy>=0){BOING.oy=0;if(BOING.vy>2.5)BOING.vy=-BOING.vy*.42;else BOING.vy=0;}}
  BOING.vx+=-.2*BOING.ox;BOING.vx*=.85;BOING.ox+=BOING.vx;
 }
@@ -3103,7 +3050,7 @@ const leafPx=(r,g2,b)=>(g2>r+8&&g2>b+20)||(g2>110&&b<g2-70&&r<g2+70&&r>g2-10); /
 let vineChecked=null;function vineFilter(src){src=fgDay(src);if(vineChecked===src.src)return;vineChecked=src.src;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(src,0,0);let D;try{D=x.getImageData(0,0,W,H).data;}catch(e){return;}
  for(const v of FVINES){let n=0,t=0;for(let y=v.y;y<v.y+v.h;y+=2)for(let xx=v.x;xx<v.x+v.w;xx+=2){const i=(y*W+xx)*4;t++;if(leafPx(D[i],D[i+1],D[i+2]))n++;}v.on=n/t>.5;}}
 const fgCache=new Map();
-/* WHICH PIXELS ARE THE THING (Jackie, Nov 25: "at night with lights off some of the imagery is offset"). A thing that bounces or wiggles is cut
+/* WHICH PIXELS ARE THE THING (Nov 25: "at night with lights off some of the imagery is offset"). A thing that bounces or wiggles is cut
    out of the room by colour: what matches the wall around it is left behind. That was judged on the room as lit right now, and in a dark
    room every colour is nearly the same dark blue, so bits of wall moved with the thing and bits of the thing stayed. The shape is now always
    judged on the room in daylight, and only the colours come from the room as it is lit. */
@@ -3120,25 +3067,22 @@ function fidgetDrawProps(src){const now=performance.now();fAcc+=Math.min(100,now
  const pf=(x,y,w,h,ox,oy,kind)=>{const c=fgPiece(src,x,y,w,h,kind);if(c)g.drawImage(c,x+Math.round(ox),y+Math.round(oy));};
  vineFilter(src);for(const v of FVINES)if(v.on&&Math.round(v.ox))pf(v.x,v.y,v.w,v.h,v.ox,0,'leaf');
  for(const p of FP){if(!(Math.round(p.ox)||Math.round(p.oy)))continue;
-  if(p.thing){const t=thingBy(p.thing),b=t&&thingBox(t);if(b){g.save();if(p.clip){g.beginPath();g.rect(...p.clip);g.clip();}g.drawImage(litPic(b.im,lightAt(t.x,t.y-20)),b.x+Math.round(p.ox),b.y+Math.round(p.oy));g.restore();}}
-  else pf(p.x,p.y,p.w,p.h,p.ox,p.oy,'obj');}
+  pf(p.x,p.y,p.w,p.h,p.ox,p.oy,'obj');}
  for(const s of fSpines)if(Math.round(s.oy))pc(s.x,s.y,s.w,s.h,0,s.oy);
  idleTick(now);const io=idleOffset(now);if(io&&idleOn.it.k!=='sprite'){const r=idleOn.it;if(r.k==='plain')pc(r.x,r.y,r.w,r.h,io,0);else if(r.k==='shade'){const p=shadePiece(r.key,src);if(p)g.drawImage(p.c,p.x+io,p.y);}else pf(r.x,r.y,r.w,r.h,io,0,r.k);}} // 'shade' = a lamp's whole shade, by its own outline (the floor lamp's shade is wider than any box that misses the curtain)
 function fidgetDrawTop(){const U=ART_PX;for(const b of fBits){const x=Math.round(b.x/U)*U,y=Math.round(b.y/U)*U;g.fillStyle=b.c; // the new little things are drawn on the room art's own pixel grid (5 units), so they read at phone size
-  if(b.fly){const up=Math.floor(b.life/7)%2;g.fillRect(x-2*U,y+(up?-U:0),2*U,2*U);g.fillRect(x+U,y+(up?-U:0),2*U,2*U);g.fillStyle='#4a2a4f';g.fillRect(x,y-U,U,3*U);continue;} // a butterfly: two wings that flap by a frame swap
-  if(b.note){g.fillRect(x,y,2*U,2*U);g.fillRect(x+U,y-3*U,U,4*U);g.fillRect(x+U,y-3*U,3*U,U);continue;} // a music note
   if(b.heart){g.fillRect(x,y,U,U);g.fillRect(x+2*U,y,U,U);g.fillRect(x-U,y+U,5*U,U);g.fillRect(x,y+2*U,3*U,U);g.fillRect(x+U,y+3*U,U,U);continue;}
   if(b.coin){g.fillStyle='#341839';g.fillRect(x,y-2*U,3*U,5*U);g.fillRect(x-U,y-U,5*U,3*U);g.fillStyle=b.c;g.fillRect(x,y-U,3*U,3*U);g.fillStyle='#ffffff';g.fillRect(x,y-U,U,U);g.fillStyle='#c9952f';g.fillRect(x+2*U,y+U,U,U);continue;} // a coin: a gold square with a dark rim and one bright pixel
-  if(b.petal||b.drop){g.fillRect(x,y,2*U,2*U);continue;}
+  if(b.petal){g.fillRect(x,y,2*U,2*U);continue;}
   const s2=b.big?6:3;g.fillRect(Math.round(b.x),Math.round(b.y),s2,s2);}}
 
-/* ---------- IDLE WIGGLE (Jackie, Nov 3; RULES.md 10) ----------
+/* ---------- IDLE WIGGLE (Nov 3; RULES.md 10) ----------
    Now and then ONE thing you can use gives a tiny wiggle: one art pixel, a couple of frames, one item every 10 s,
    never two at once, never while you're touching something (or while anything else is moving). It's not a hint about needs.
    Only usable things: the carafe, the SNACKS cabinet, both lamps, the desk drawers (journal), the armchair, the doodad fidgets
    and seasonal items. Books: ONLY the four special readable books (not placed in the room yet), never any other books
    (the shelves, the book stack, the crate book). 'obj' = only the item's own pixels move; 'plain' = a part inside the item (the lamp shade, the chair's back cushion, the cabinet door, the drawers). */
-/* Jackie, Nov 4: for now ONLY these wiggle, one item every 10 s, one at a time, under half a second each (4 frames x 110 ms):
+/* Nov 4: for now ONLY these wiggle, one item every 10 s, one at a time, under half a second each (4 frames x 110 ms):
    both lamps, the snow globe, the journal drawers, the SNACKS cupboard, the carafe and the readable books (the shelf the book menu opens from).
    Nov 16: the sampler on the top shelf joined them when its app was built. */
 const IDLE_ITEMS=[{n:'mini fridge',x:772,y:580,w:124,h:176,k:'plain'},
@@ -3148,7 +3092,7 @@ const IDLE_ITEMS=[{n:'mini fridge',x:772,y:580,w:124,h:176,k:'plain'},
  {n:'crystal ball',x:59,y:353,w:76,h:86,k:'obj'},
  {n:'pumpkin',k:'sprite',when:()=>seasonItem()==='pumpkin'},{n:'tree',k:'sprite',when:()=>seasonItem()==='tree'}]; // seasonal items (js/seasonal.js) nudge their own sprite, only while they're out
 const IDLE_GAP=[10,10],IDLE_FRAMES=[1,0,1,0],IDLE_MS=110,ART_PX=5; // seconds between tries; ONE ART PIXEL on two frames.
-// ART_PX: the room art's own pixels are ~5 room units wide, so a 1-unit nudge was invisible (on a phone, under half a screen dot). Jackie: "the little items still don't wiggle".
+// ART_PX: the room art's own pixels are ~5 room units wide, so a 1-unit nudge was invisible (on a phone, under half a screen dot). Comment: "the little items still don't wiggle".
 let idleNext=0,idleOn=null,pointerHeld=false;const idleLog=[];
 cv.addEventListener('pointerdown',()=>{pointerHeld=true;});addEventListener('pointerup',()=>{pointerHeld=false;});addEventListener('pointercancel',()=>{pointerHeld=false;});
 function touching(){return pointerHeld||drag.down||drag.on||!!held.tool||!!feed.item||!!bookDrag.item||!!bubble||!!document.querySelector('.screen');}
@@ -3161,10 +3105,10 @@ function idleOffset(now){return idleOn?(IDLE_FRAMES[Math.floor((now-idleOn.t0)/I
 
 ;/* ======== js/seasonal.js ======== */
 'use strict';
-/* Seasonal items (Jackie, Nov 15), cut from her season sheets (magenta keyed out only; tools/season_cut.py).
+/* Seasonal items (Nov 15), cut from the season art sheets (magenta keyed out only; tools/season_cut.py).
    Autumn: now and then a single leaf drifts down outside the window, seen only through the glass (window_glass.png, tools/window_glass.py),
    in the daytime and at golden hour. The pumpkin sits on the milk crate: tap it and it rocks. It wears the same face day and night
-   (closed eyes, black mouth: Jackie, Nov 16; tools/pumpkin_eyes.py).
+   (closed eyes, black mouth: requested Nov 16; tools/pumpkin_eyes.py).
    Winter: the potted tree with its six ornaments sits there instead: tap it and it sways and the ornaments swing.
    The leaf pile waits for an outdoor space. While a plant sits on the crate the seasonal item makes room (it isn't drawn); the cat naps elsewhere while it's out. */
 const LEAVES=['maple','redmaple','ginkgo','oak','twig','round'].map(n=>img('leaf_'+n+'.png'));
@@ -3175,16 +3119,15 @@ const TREE=[img('tree1.png'),img('tree2.png')];
 const ORNAMENTS=[['star',70,55,60],['ball',128,57,56],['heart',40,112,56],['mushroom',152,112,57],['bell',65,180,56],['pot',135,182,54]]
  .map(([n,x,y,hx])=>({f:[img('ornament_'+n+'1.png'),img('ornament_'+n+'2.png')],x,y,hx,swing:0}));
 const LEAF_SC=.2,PUMPKIN_SC=.3,TREE_SC=.56,ORN_SC=.15; // sizes set here, never by resizing the art
-const STACK_TOP={x:336,y:660}; // the middle of the milk crate's top (room art), where the item's bottom row rests (Jackie, Nov 18: the book stack is gone, so they sit on the crate)
-/* While the bassinet stands in the crate's place (Jackie, Nov 23: "Find them a spot") the item stands on the floor in the front left
+/* While the bassinet stands in the crate's place (Nov 23: "Find them a spot") the item stands on the floor in the front left
    corner, in front of the bookcase. That is the front of the room, so it is drawn larger there, by the same rule as everything else. */
 const SEASON_FLOOR={x:100,y:886,k:1.4}; // clear of the name tag in the bottom left corner
-function seasonAt(){return SEASON_FLOOR;} /* always on the floor, in the front left corner (Jackie, Nov 26: "i'm curious why the big decoration that's supposed to be on the floor is on the crate every time. which won't work if there's a baby there"). It used to stand on the milk crate and only move to the floor while the bassinet stood in the crate's place */
+function seasonAt(){return SEASON_FLOOR;} /* always on the floor, in the front left corner (Nov 26: "i'm curious why the big decoration that's supposed to be on the floor is on the crate every time. which won't work if there's a baby there"). It used to stand on the milk crate and only move to the floor while the bassinet stood in the crate's place */
 const SWAP_MS=150; // one frame of a rock, sway or swing
 let sLeaves=[],sLeafNext=0,sRock=0,sSway=0;const leafCv=document.createElement('canvas');leafCv.width=GLASS_W;leafCv.height=GLASS_H;const leafG=leafCv.getContext('2d');leafG.imageSmoothingEnabled=false;
 
 /* ---------- autumn: leaves drifting past the window ---------- */
-// one leaf at a time (two at most), every 5-12 s; it drifts slowly down in whole pixels (13-20 px a second, slowed for Jackie, Nov 17) and sways gently side to side
+// one leaf at a time (two at most), every 5-12 s; it drifts slowly down in whole pixels (13-20 px a second, slowed on request, Nov 17) and sways gently side to side
 function drawFallingLeaves(tk){const now=performance.now();
  if(seasonNow()!=='autumn'||tk==='night'||st.curtain==='closed'&&curK>.98||tsCalm()){sLeaves=[];sLeafNext=0;return;}
  if(!sLeafNext)sLeafNext=now+rnd(1,4)*1000;
@@ -3205,7 +3148,7 @@ function stackOff(){return {x:0,y:0};} // it no longer rides on the crate
 function seasonIdle(n){return idleOn&&idleOn.it.n===n?idleOffset(performance.now()):0;}
 function seasonBox(){const k=seasonItem();if(!k)return null;const f=k==='pumpkin'?PUMPKIN[0]:k==='tree'?TREE[0]:DECOR_IMG[k];if(!ok(f))return null;const at=seasonAt(),sc=(k==='pumpkin'?PUMPKIN_SC:k==='tree'?TREE_SC:1)*at.k,w=Math.round(f.naturalWidth*sc),h=Math.round(f.naturalHeight*sc);
  return {k,sc,osc:ORN_SC*at.k,x:at.x-Math.round(w/2),y:at.y-h,w,h};}
-/* its light is read from the floor just to its right. Under the piece itself the room's picture is nearly black by day (the corner by the lamp's foot), which made the reading useless and left the piece at full brightness in a dark room (Jackie, Nov 27: "The lighting is a little off") */
+/* its light is read from the floor just to its right. Under the piece itself the room's picture is nearly black by day (the corner by the lamp's foot), which made the reading useless and left the piece at full brightness in a dark room (Nov 27: "The lighting is a little off") */
 function drawSeasonItem(){const b=seasonBox();if(!b)return;const now=performance.now(),o=stackOff(),x0=b.x+o.x+seasonIdle(b.k),y0=b.y+o.y;
  const L=lightAt(b.x+b.w+60,b.y+b.h-20),put=(im,x,y,sc)=>{if(ok(im))g.drawImage(litPic(im,L),Math.round(x),Math.round(y),Math.round(im.naturalWidth*sc),Math.round(im.naturalHeight*sc));};
  if(b.k==='pumpkin'){const rock=now<sRock?1+Math.floor((sRock-now)/SWAP_MS)%2:0;put(PUMPKIN[rock],x0,y0,b.sc);return;}
@@ -3222,7 +3165,7 @@ function seasonPoke(x,y){const b=seasonBox();if(!b||x<b.x||x>=b.x+b.w||y<b.y||y>
 
 ;/* ======== js/journal.js ======== */
 'use strict';
-/* JOURNAL (Jackie, Nov 4): a cozy keepsake book opened from the name tags (the desk drawers hold the files now), not a status screen.
+/* JOURNAL (Nov 4): a cozy keepsake book opened from the name tags (the desk drawers hold the files now), not a status screen.
    Calm and almost wordless: short labels only, no numbers, no meters or bars, no settings screens. No new art: the plants' own
    sprites, the treat and charm pictures and the cat's frames, plus tiny icons drawn here in the room's palette.
    One open book (cream pages, dark stepped pixel outline), fitted to the screen with no scrolling. Ribbons along the top pick the
@@ -3236,7 +3179,6 @@ const QUIRK_SHORT={moon:'Moon bouncer',bonk:'Bonks things',wander:'Wanders',tidy
  catfriend:'Cat buddy',share:'Shares joy',boo:'Spooky',dark:'Dark tastes',sweet:'Sweet tooth'};
 const NAP_NAME={bed:'The bed',rug:'The rug',chair:'The armchair',sill:'The windowsill',crate:'The milk crate',books:'The books',byplant:'Beside a plant'}; // said beside the sign, so the sign never has to be guessed
 const NAP_SPOTS=['bed','rug','chair','sill','crate','books','byplant'];
-const RIB_COLORS=[C.coral,C.lav,C.blue,C.g2];
 let jPage=null,jEl=null,jSub=0; // jSub: which spread of that animal (0 = its main pages, then one per relationship)
 // pages that only show up once they have something in them (later: freed plants, postcards, Sloth's notes)
 function worldItems(){return [];}
@@ -3261,10 +3203,10 @@ const ICONS={
  byplant:['..g..g.','.ggg.gg','..ggg..','...g...','.ppppp.','..ppp..'],
  left:['...k','..kk','.kkk','kkkk','.kkk','..kk','...k'],right:['k...','kk..','kkk.','kkkk','kkk.','kk..','k...'],
  sloth:['bbbbbbbbbbbbbbbb','...b........b...','...b........b...','...bb......bb...','....bbbbbbbb....','...bbbbbbbbbb...','..bbbbbbbbbbbb..','..bb...bb...bb..','..bb...bb...bb..','..bbbbbbbbbbbb..','...bbbb..bbbb...','....bbbbbbbb....','.....bbbbbb.....']}; // (the paper airplane icon is gone: Sloth's notes show the envelope art, Nov 10)
-/* EMOJIS WHERE THE LITTLE PIXEL ICONS WERE ROUGH (Jackie, Dec 2: "There are a lot of icons in the journal that could be emojis and look
+/* EMOJIS WHERE THE LITTLE PIXEL ICONS WERE ROUGH (Dec 2: "There are a lot of icons in the journal that could be emojis and look
    rough rn. Like Idk what one of the weird grey blobs is as a like"). The grey blob was the icon for liking shade. Each of these is
    now an emoji at the size the icon had; the page arrows, the sloth and the rug (which has no emoji) are still drawn. */
-const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴',rug:'🟫',left:'⬅️',right:'➡️'}; /* the rug and the page arrows too (Jackie, Dec 2: "all the icons shold be rea lemojis"); there is no rug emoji, so the rug is a brown square */
+const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴',rug:'🟫',left:'⬅️',right:'➡️'}; /* the rug and the page arrows too (Dec 2: "all the icons shold be rea lemojis"); there is no rug emoji, so the rug is a brown square */
 function pix(name,px=4,flip=false){if(JEMO[name]){const e=document.createElement('span');e.className='jemo';e.dataset.e=JEMO[name];e.dataset.n=name;e.setAttribute('aria-hidden','true');e.style.fontSize=Math.round((ICONS[name].length+2)*px*.82)+'px';if(flip)e.style.transform='scaleX(-1)';return e;}
  const m=ICONS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=(w+2)*px;c.height=(h+2)*px;c.className='jpix';
  const x=c.getContext('2d'),cell=(i,j)=>{const ch=m[j]&&m[j][i];return ch&&ch!=='.';},at=i=>flip?w-1-i:i;
@@ -3308,15 +3250,15 @@ function bornLine(){return temperament().replace('It seems ','Born ').replace(/\
 
 /* ---------- the book ---------- */
 function jdiv(cls,kids=[],txt){const e=document.createElement('div');e.className=cls;if(txt!=null)e.textContent=txt;for(const k of kids)if(k)e.appendChild(k);return e;}
-const LAB_ICON={}; // the section labels are words alone: Likes, Friends and Quirks had small signs beside them, which the words did not need (Jackie, Dec 2: "Likes and Quirks don't need emojis next to them bexause they have text")
-function jlabel(t){const l=jdiv('jlab',[],null);if(LAB_ICON[t])l.appendChild(tsEmo(LAB_ICON[t],'tslabicon tsemo'));l.appendChild(document.createTextNode(t));return l;}
+// the section labels are words alone: Likes, Friends and Quirks had small signs beside them, which the words did not need (Dec 2: "Likes and Quirks don't need emojis next to them bexause they have text")
+function jlabel(t){const l=jdiv('jlab',[],null);l.appendChild(document.createTextNode(t));return l;}
 function fitBook(){if(!jEl)return;const noRib=jEl.classList.contains('archive'),r=wrap.getBoundingClientRect(),k=Math.min(r.width*.96/JB.w,r.height*.95/(JB.h+(noRib?0:JB.rib))),dy=noRib?-Math.round(JB.rib/2*k):0; // the Files have no ribbons: their room goes to the pages
  jEl.bookK=k;const bk=jEl.querySelector('.jbook');bk.style.setProperty('--jk',k);bk.style.transform=`translate(-50%,calc(-50% + ${dy}px)) scale(${k})`;} // --jk keeps small print at 14px or more on screen (css/textstyle.css)
 function closeJournal(){if(jEl){jEl.remove();jEl=null;}jKeep=null;if(jPage==='archive'||jPage==='keep'){jPage=null;jSub=0;}}
 function jPages(){const P=allRaw().filter(q=>q.stage>=0).slice(0,MAX_PLANTS).map(q=>'p'+q.id);P.push('cat');if(worldItems().length)P.push('world');P.push('safe');return P;} // 'safe': Keep it safe (js/keepsafe.js), always last
 function openJournal(page){sfx('paper');closeJournal();
  const P=jPages();jPage=page&&P.includes(page)?page:P.includes('p'+st.id)?'p'+st.id:P[0];
- jEl=document.createElement('div');jEl.className='screen journal';jEl.innerHTML='<div class="jbook"><div class="jribs"></div><div class="jcover jstep"><div class="jpage jstep jl"></div><div class="jpage jstep jr"></div></div><button type="button" class="jclose tsb" aria-label="Close">×</button>'+(st.night?'':'<button type="button" class="jnight tsb">🌙 Goodnight</button>')+'</div>'; /* closing the day from the journal (Jackie, Nov 27: "make clicking the journal a goodnight potential too") */
+ jEl=document.createElement('div');jEl.className='screen journal';jEl.innerHTML='<div class="jbook"><div class="jribs"></div><div class="jcover jstep"><div class="jpage jstep jl"></div><div class="jpage jstep jr"></div></div><button type="button" class="jclose tsb" aria-label="Close">×</button>'+(st.night?'':'<button type="button" class="jnight tsb">🌙 Goodnight</button>')+'</div>'; /* closing the day from the journal (Nov 27: "make clicking the journal a goodnight potential too") */
  {const gn=jEl.querySelector('.jnight');if(gn)gn.addEventListener('click',e=>{e.stopPropagation();closeJournal();tuckIn();});}
  jEl.addEventListener('click',e=>{if(e.target===jEl)closeJournal();}); // tap outside the book
  jEl.querySelector('.jclose').addEventListener('click',e=>{e.stopPropagation();closeJournal();});
@@ -3343,11 +3285,9 @@ function renderJournal(){if(!jEl)return;if(jPage==='archive'){renderArchive();re
  else if(sp.k==='more')morePages(L,R,main,jPage);
  else relPages(L,R,sp);
  // little pixel arrows: flip through this animal's spreads (its main pages, then one per relationship)
- const arrow=(side,to)=>{const a=document.createElement('button');a.type='button';a.className='jarrow '+side;a.setAttribute('aria-label',side==='jprev'?'Back':'Next');a.appendChild(pix(side==='jprev'?'left':'right',3));
-  a.addEventListener('click',e=>{e.stopPropagation();jTurn(jPage,to);});(side==='jprev'?L:R).appendChild(a);};
- if(jSub>0)arrow('jprev',jSub-1);if(jSub<subs.length-1)arrow('jnext',jSub+1);
+ if(jSub>0)jFlip('jprev',jSub-1);if(jSub<subs.length-1)jFlip('jnext',jSub+1);
  // inside the back cover (the last page, Keep it safe): which hand carries the carafe (tap to flip). Only there, and that page keeps
- // its bottom strip clear for it (.jback), so the hand never sits on a page's words (Jackie, Nov 17)
+ // its bottom strip clear for it (.jback), so the hand never sits on a page's words (Nov 17)
  R.classList.toggle('jback',jPage==='safe');
  if(jPage==='safe'){const hand=document.createElement('button');hand.type='button';hand.className='jhand';hand.setAttribute('aria-label',st.leftHand?'Left-handed':'Right-handed');hand.appendChild(pix('hand',3,!!st.leftHand));
  hand.addEventListener('click',e=>{e.stopPropagation();st.leftHand=!st.leftHand;sfx('tick');save();renderJournal();});R.appendChild(hand);}
@@ -3355,7 +3295,7 @@ function renderJournal(){if(!jEl)return;if(jPage==='archive'){renderArchive();re
  if(st.slothJournal&&slothReady()){const n=document.createElement('button');n.type='button';n.className='jslothnote';n.setAttribute('aria-label','A note from Sloth, PhD');n.appendChild(imgPic(ITEM_ART.envelope,46,31));
   n.addEventListener('click',e=>{e.stopPropagation();slothCard();});R.appendChild(n);}
  if(letterInJournal())letterJournalNote(R);}
-/* ON A PHONE (Jackie, Nov 10): the print never shrinks below 14px, so a full page (an adult with titles, charms and every quirk) can be
+/* ON A PHONE (Nov 10): the print never shrinks below 14px, so a full page (an adult with titles, charms and every quirk) can be
    too tall. Whatever doesn't fit on the right page moves, whole, to a next spread behind the page arrow, under the same name. */
 function spill(R,key){let n=0;const kids=()=>[...R.children].filter(c=>c.classList.contains('jgroup')||c.classList.contains('jrow'));
  while(R.scrollHeight>R.clientHeight+1&&kids().length>1){kids().pop().remove();n++;}jEl.more=jEl.more||{};const changed=(jEl.more[key]||0)!==n;jEl.more[key]=n;return changed;}
@@ -3369,7 +3309,7 @@ function slothCard(){const old=jEl.querySelector('.jslothask');if(old){old.remov
  c.querySelector('[data-k=y]').addEventListener('click',e=>{e.stopPropagation();slothYes();renderJournal();c.remove();});
  c.querySelector('[data-k=n]').addEventListener('click',e=>{e.stopPropagation();c.remove();});jEl.querySelector('.jcover').appendChild(c);}
 
-/* ---------- THE FILES (Jackie, Nov 8; called the Archive in code): the desk drawers hold the journals of monsters who have moved out ----------
+/* ---------- THE FILES (Nov 8; called the Archive in code): the desk drawers hold the journals of monsters who have moved out ----------
    The current journals open from the name tags, bottom left. Tapping the drawers opens this over the room in 3 stepped frames: one
    closed, code-drawn book per monster that has moved out. Tap a book for its journal as a read-only keepsake, frozen as of the
    day it left, with a last page "Out in the world". moveOut() is the one way out of the room, whatever ends up sending a monster off. */
@@ -3448,7 +3388,7 @@ function plantPages(L,R){
  const gw=grewLine();if(gw)L.appendChild(jdiv('jstamp jgrew',[],gw)); // its latest grow-up, in words (js/growup.js)
  L.appendChild(jdiv('jborn',[],bornLine()));
  // likes: its light, and the last treat it loved (blank until then)
- // in words, not small pictures: one picture alone did not say what it stood for (Jackie, Dec 2: "the things under 'Likes' etc and areas where emojis are too vague as singular signifiers should be text instead")
+ // in words, not small pictures: one picture alone did not say what it stood for (Dec 2: "the things under 'Likes' etc and areas where emojis are too vague as singular signifiers should be text instead")
  const favT=st.fav&&SNACKS.concat(MASH).find(t=>t.id===st.fav),LIKE_LIGHT={sun:'Sunshine',shade:'Shade',night:'The dark'};
  const likes=jdiv('jrow',[jdiv('jgroup',[jlabel('Likes'),jdiv('jstamps jlikes',[jdiv('jstamp',[],LIKE_LIGHT[st.pref]||LIKE_LIGHT.night)].concat(favT?[jdiv('jstamp',[],favT.name)]:[]))])]);
  // friends: a tiny portrait of the other plant with a heart or a squiggle, or nothing
@@ -3467,17 +3407,17 @@ function plantPages(L,R){
 // tap the name to type a new one (16 letters at most); cleared = it keeps its old name
 function nameTag(id){if(jKeep)return tsNamify(jdiv('jname',[],st.name||NAMES[st.species])); // a keepsake is read-only
  const b=document.createElement('button');b.type='button';b.className='jname jrename';b.textContent=st.name||NAMES[st.species];b.setAttribute('aria-label',st.name?'Rename '+st.name:'Name it'); // no name yet (a seed or sprout): it shows the species, and a tap names it
- b.addEventListener('click',e=>{e.stopPropagation();const old=st.name,inp=document.createElement('input');inp.className='jname jnameinput';inp.maxLength=16;inp.value=old||'';inp.setAttribute('aria-label','Name');
+ b.addEventListener('click',e=>{e.stopPropagation();const old=(raw(id)||{}).name,inp=document.createElement('input');inp.className='jname jnameinput';inp.maxLength=16;inp.value=old||'';inp.setAttribute('aria-label','Name');
   let done=false;const finish=()=>{if(done)return;done=true;const v=inp.value.replace(/\s+/g,' ').trim().slice(0,16);
    withPlant(id,()=>{if(v)st.name=v;else if(old)tell('Back to '+old+'.',{kind:'info'});});sfx('tick');save();renderJournal();};
-  inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter')finish();if(ev.key==='Escape'){inp.value=old;finish();}});
+  inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter')finish();if(ev.key==='Escape'){inp.value=old||'';finish();}});
   inp.addEventListener('blur',finish);inp.addEventListener('click',ev=>ev.stopPropagation());b.replaceWith(inp);inp.focus();inp.select();});
  return tsNamify(b);}
 
 function catNameTag(){const b=document.createElement('button');b.type='button';b.className='jname jrename';b.textContent=catName();b.setAttribute('aria-label','Rename '+catName());
  b.addEventListener('click',e=>{e.stopPropagation();const old=catName(),inp=document.createElement('input');inp.className='jname jnameinput';inp.maxLength=16;inp.value=old;inp.setAttribute('aria-label','Name');
   let done=false;const finish=()=>{if(done)return;done=true;const v=inp.value.replace(/\s+/g,' ').trim().slice(0,16);if(v)st.catName=v;else tell('Back to '+old+'.',{kind:'info'});sfx('tick');save();renderJournal();};
-  inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter')finish();if(ev.key==='Escape'){inp.value=old;finish();}});
+  inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter')finish();if(ev.key==='Escape'){inp.value=old||'';finish();}});
   inp.addEventListener('blur',finish);inp.addEventListener('click',ev=>ev.stopPropagation());b.replaceWith(inp);inp.focus();inp.select();});
  return tsNamify(b);}
 
@@ -3487,18 +3427,18 @@ function catPages(L,R){
  L.appendChild(catNameTag()); // his name (tap to rename)
  const f=CATF.loaf1&&ok(CATF.loaf1)?CATF.loaf1:CATF.sit1;
  L.appendChild(jdiv('jportrait',[imgPic(f,220,170)]));
- /* the rating says what it is (Jackie, Dec 2: "the rating under the cat should be more clear idk that it is"): a line of words over it, four paws with the ones not yet earned shown faint, and the level in words under it. It was a hand and a few paws with no words. */
+ /* the rating says what it is (Dec 2: "the rating under the cat should be more clear idk that it is"): a line of words over it, four paws with the ones not yet earned shown faint, and the level in words under it. It was a hand and a few paws with no words. */
  L.appendChild(jdiv('jdetail jtrusthead',[],'How much '+catName()+' trusts you'));
  L.appendChild(jdiv('jpaws',Array.from({length:4},(_,i)=>{const e=pix('paw',5);if(i>=paws)e.classList.add('jpawoff');return e;})));
  L.appendChild(jdiv('jdetail',[],['Still shy','Lets you pet','Fond of you','Adores you'][paws-1]));
  const pals=allRaw().filter(q=>q.stage>=0).map(q=>({q,m:catMark(q.id)})).filter(o=>o.m); // each monster: a heart if he naps by it, a squiggle if it spooks him
  if(pals.length)R.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),jdiv('jstamp',[],o.m==='heart'?'Naps close by':'Wary of each other')]))]));
- const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,1); /* one favourite, the spot napped in most (Jackie, Dec 2: "the cat should only have one favorite spot to nap"); it showed the top three */
+ const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,1); /* one favourite, the spot napped in most (Dec 2: "the cat should only have one favorite spot to nap"); it showed the top three */
  if(naps.length)R.appendChild(jdiv('jgroup',[jlabel('Favorite nap'),jdiv('jicons',naps.flatMap(([k])=>[pix(k,5),jdiv('jnapname',[],NAP_NAME[k])]))]));
  const seen=st.catSeen||{};
  R.appendChild(jdiv('jgroup',[jlabel('Quirks'),jdiv('jstamps jquirks',Object.keys(CAT_QUIRKS).map(k=>seen[k]?jdiv('jstamp',[],CAT_QUIRKS[k]):jdiv('jstamp jfaint',[],'not seen yet')))]));}
 
-/* ---------- RELATIONSHIPS (Jackie, Nov 7): each one gets its own spread ----------
+/* ---------- RELATIONSHIPS (Nov 7): each one gets its own spread ----------
    A monster: it & you, it & the other monster, it & the cat.  The cat: the cat & you, the cat & each monster.
    Left page: the two of them side by side (a heart, a squiggle or a little hand between) and a fun detail or two.
    Right page: milestones as stamps that fill in when they happen (faint until then). No numbers. */
@@ -3535,7 +3475,7 @@ function relPages(L,R,sp){const q=raw(sp.q),o=raw(sp.o),cb=q?((st.catBond||{})[q
 /* ---------- out in the world (hidden until it has something) ---------- */
 function worldPages(L,R){L.appendChild(jdiv('jname',[],'Out in the world'));for(const it of worldItems())R.appendChild(jdiv('jgroup',[jlabel(it.label||'')]));}
 
-/* FILES SIGN (Jackie, Nov 8; replaces the Nov 4 JOURNAL plate, which was too small to notice; the word was ARCHIVE until Nov 10,
+/* FILES SIGN (Nov 8; replaces the Nov 4 JOURNAL plate, which was too small to notice; the word was ARCHIVE until Nov 10,
    now FILES so the letters can be bigger): a sign in the SNACKS sign's shape (clipped corners) in the text style's brass
    (brass face, dark brass letters, toffee rim, cocoa outline; Nov 10) set over the top drawer's knob. Drawn in code from the room palette on whole pixels (2 room units each); the five
    letters are 8 pixels tall with 2-pixel stems, as big as the plate allows with the plate filling most of the drawer face. It never
@@ -3550,7 +3490,7 @@ const PLATE=(()=>{const t='FILES',tw=[...t].reduce((n,ch)=>n+PFONT[ch][0].length
   const ink=new Set();let cx=3;for(const ch of t){PFONT[ch].forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='#')ink.add((cx+i)+','+(3+j));}));cx+=PFONT[ch][0].length+1;}
   for(let j=0;j<h;j++){let r='';for(let i=0;i<w;i++){const dx=Math.min(i,w-1-i),dy=Math.min(j,h-1-j),d=dx+dy;
     r+=d<2?'.':(d===2||dx===0||dy===0)?'o':(d===3||dx===1||dy===1)?'h':ink.has(i+','+j)?'t':'b';}rows.push(r);}return rows;})();
-const PCOL={o:TS.ink,h:TS.toffee,b:TS.brass,t:TS.brassInk}; // the text style's brass plate (Jackie, Nov 10): cocoa outline, toffee rim, brass face, dark brass letters
+const PCOL={o:TS.ink,h:TS.toffee,b:TS.brass,t:TS.brassInk}; // the text style's brass plate (Nov 10): cocoa outline, toffee rim, brass face, dark brass letters
 let placardCv=null,placardKey='',placardRef=null;
 function panelAvg(src,sx,sy){const c=document.createElement('canvas');c.width=60;c.height=12;const x=c.getContext('2d');x.drawImage(src,sx,sy,60,12,0,0,60,12);const d=x.getImageData(0,0,60,12).data;let r=0,gg=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2];}const n=d.length/4;return [r/n,gg/n,b/n];}
 function drawPlacard(key){const dayNow=sceneDay();if(!dayNow)return;
@@ -3567,7 +3507,7 @@ function met(n){st.met[n]=1;st.hint[n]=(st.hint[n]||0)+1;nudgeSun();}
 
 ;/* ======== js/cratesdb.js ======== */
 'use strict';
-/* What the sampler keeps on purpose (Jackie, Nov 16), shared by sampler.html and the radio (js/radio.js).
+/* What the sampler keeps on purpose (Nov 16), shared by sampler.html and the radio (js/radio.js).
    It lives in this site's own storage on the phone (IndexedDB 'mp-crates'), never in the game's save. Stores:
    work    - the one work in progress, key 'wip': the pads (sound, title, pitch), tempo, bars, LOCK and the loop
    songs   - finished songs: {id, n, name, made, bpm, bars, secs, radio}; radio = sent to the radio
@@ -3590,11 +3530,11 @@ function cratesI16(f,gain=1){const o=new Int16Array(f.length);for(let k=0;k<f.le
 
 ;/* ======== js/radio.js ======== */
 'use strict';
-/* The radio on the desk (Jackie, Nov 16). Tap it: it switches on and its dial opens. Two bands:
+/* The radio on the desk (Nov 16). Tap it: it switches on and its dial opens. Two bands:
    CRATES: old records that are free for everyone (the same library as the sampler: digitized 78s published 101 or more
      years ago), and now and then one of the songs you finished in the sampler and sent to the radio. Your song gets a
      caption, and the monsters bop along. The songs come from js/cratesdb.js.
-   WORLD: 71 live stations Jackie asked for (cool, weird, arty, underground or just fun, Art Bell reruns and UFO talk, a lot
+   WORLD: 71 live stations that were asked for (cool, weird, arty, underground or just fun, Art Bell reruns and UFO talk, a lot
      from Asia, Africa, the Middle East and Central Asia, plus jazz, folk, tango, fado, classical and lo-fi), hand-picked and checked, laid along the dial west to east, Seattle to
      New Caledonia, then the ones that live only online. Drag the dial or
      tap the arrows; between stations you hear a real recording of a radio being tuned (sounds/tune.m4a). Live radio is
@@ -3604,7 +3544,7 @@ function cratesI16(f,gain=1){const o=new Int16Array(f.length);for(let k=0;k<f.le
 const RADIO={x:1073,y:478,w:124,h:64}; // the same box as the 'radio' fidget in js/fidgets.js
 const RADIO_VOL=.55,RADIO_MINE=.35; // how loud; the chance one of your songs is next (it comes after two records at the latest)
 const radio={on:false,el:null,src:null,gain:null,tok:0,since:0,last:null,fails:0,hold:false,band:'world',wi:0,panel:null,hiss:null,pre:[null,null,null,null,null]};
-try{const r=JSON.parse(localStorage.getItem('mp-radio')||'{}');radio.chose=r.chose?1:0;if(r.chose&&r.band==='crates')radio.band='crates'; /* the real radio is what you get first (Jackie, Nov 27: "i want the radio to be the default (as radio not world)"); the Crates only if you have chosen them since */if(r.wi>=0)radio.wi=r.wi;if(Array.isArray(r.pre))radio.pre=[0,1,2,3,4].map(k=>r.pre[k]||null)}catch(e){}
+try{const r=JSON.parse(localStorage.getItem('mp-radio')||'{}');radio.chose=r.chose?1:0;if(r.chose&&r.band==='crates')radio.band='crates'; /* the real radio is what you get first (Nov 27: "i want the radio to be the default (as radio not world)"); the Crates only if you have chosen them since */if(r.wi>=0)radio.wi=r.wi;if(Array.isArray(r.pre))radio.pre=[0,1,2,3,4].map(k=>r.pre[k]||null)}catch(e){}
 function radioKeep(){try{localStorage.setItem('mp-radio',JSON.stringify({band:radio.band,wi:radio.wi,pre:radio.pre,chose:radio.chose||0}))}catch(e){}}
 function radioTap(){if(radio.panel){radioPanelClose();return}if(!radio.on)radioOn(true);radioPanel()}
 function radioOn(quiet){if(!AC)audioInit();radio.on=true;radio.fails=0;wakeOn();if(!quiet)tell('The radio is on.',{kind:'info',key:'radioOn'});if(radio.band==='world')worldPlay(radio.wi);else radioNext();radioPanelShow()}
@@ -3655,7 +3595,7 @@ async function radioRecord(tok){
 // quiet while the sampler is open, and while the game is in the background
 function radioHold(on){if(on){radioPanelClose();radio.hold=radio.on;if(radio.on)radioOff(false)}else if(radio.hold){radio.hold=false;radioOn(true)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&radio.on)wakeOn();if(radio.el&&radio.on&&!radio.src){if(document.hidden)radio.el.pause();else radio.el.play().catch(()=>{})}});
-// the screen stays awake while the radio is on (Jackie, Nov 16: Garry's phone went to sleep and the music stopped). Uses the
+// the screen stays awake while the radio is on (Nov 16: Garry's phone went to sleep and the music stopped). Uses the
 // browser's Screen Wake Lock where it has one (iPhone Safari 16.4 and up, Chrome on Android); elsewhere nothing changes.
 // The phone lets go of it by itself whenever the game is in the background, so it is asked for again on coming back.
 let WAKE=null;
@@ -3664,12 +3604,12 @@ function wakeOff(){const w=WAKE;WAKE=null;if(w)w.release().catch(()=>{})}
 
 /* ---------- WORLD: live stations ----------
    n name, k what it plays, p where, u the stream (https, plain MP3 or AAC so it plays everywhere), g its type, c its country.
-   The dial runs by type and then by country, A to Z (Jackie, Nov 25: "radio station order by type (talk, misc, and music) and
+   The dial runs by type and then by country, A to Z (Nov 25: "radio station order by type (talk, misc, and music) and
    country"): talk first, then stations that play a bit of everything, then music; the ones that live only online come last in
    their type. Until then it ran west to east round the world. All checked Nov 16, in a browser too
    (SomaFM was left out: it refuses to stream to web pages). The two Art Bell reruns come from an unofficial relay that
-   may vanish (Jackie: keep it, just skip it if it disappears; a dead station already skips to the next).
-   One station for each city, and one for each kind of music from a place (Jackie, Nov 25: "only one per city to kind of narrow things
+   may vanish (request: keep it, just skip it if it disappears; a dead station already skips to the next).
+   One station for each city, and one for each kind of music from a place (Nov 25: "only one per city to kind of narrow things
    down and maybe only one classical and like one argentinian music"): where two shared a city, or a country and a kind, one was dropped.
    Freeform and DJ stations talk between records now and then, and anything can come on: that's the fun of them. */
 const WORLD=[
@@ -3758,7 +3698,7 @@ function worldPlay(i){if(!(radio.wi<WORLD.length))radio.wi=0;
   const s=WORLD[i];hiss(.9);radioPanelShow();
   if(!radio.el){radio.el=new Audio();radio.el.setAttribute('playsinline','');radio.el.preload='none'}
   const a=radio.el;a.volume=RADIO_VOL;a.onended=null;
-  a.onerror=()=>{if(tok!==radio.tok)return;radioPanelShow('No signal. Trying the next one…');if(++radio.fails<4)setTimeout(()=>{if(tok===radio.tok)worldPlay(i+1)},1500);else{radioOff(false);tell('No signal on the radio. The radio needs the internet.',{kind:'info',key:'worldNone'})}};
+  let failed=false;a.onerror=()=>{if(failed||tok!==radio.tok)return;failed=true;radioPanelShow('No signal. Trying the next one…');if(++radio.fails<4)setTimeout(()=>{if(tok===radio.tok)worldPlay(i+1)},1500);else{radioOff(false);tell('No signal on the radio. The radio needs the internet.',{kind:'info',key:'worldNone'})}};
   a.onplaying=()=>{if(tok!==radio.tok)return;radio.fails=0;hissStop(.35);radioPanelShow()};
   a.src=s.u;a.play().catch(e=>{if(tok===radio.tok&&e.name!=='AbortError')a.onerror()});
   if(!radio.panel)tell('On the radio: '+s.n+', '+s.p+'.',{kind:'ambient'})}
@@ -3813,14 +3753,14 @@ function radioPanelShow(msg){const el=radio.panel;if(!el)return;
   if(msg==='…')return radioPanelName(null);
   if(!radio.on)return radioPanelName(null,'Off. Tap ON, or pick a band.');
   if(radio.band==='world')return radioPanelName(WORLD[radio.wi],msg);
-  /* what you are about to hear, in plain words (Jackie, Nov 26: "I don't like that it says sent from the sampler ... it should have a slightly
+  /* what you are about to hear, in plain words (Nov 26: "I don't like that it says sent from the sampler ... it should have a slightly
      better description, just telling people like what they're about to listen to"). With nothing named yet: what the band plays. With a
      record or a song of yours playing: its name, and under it which of the two it is. */
   const mine=!!msg&&/, by you!$/.test(msg),rec=!!msg&&msg.startsWith('“');
   el.querySelector('.rname b').textContent='The Crates';el.querySelector('.rname span').textContent=msg||'Old records from '+RADIO_CUT+' and earlier';
   el.querySelector('.rname em').textContent=mine?'A song you made':rec?'An old 78 record':msg?'':'And now and then a song you made'}
 
-/* ---------- five presets, like an old car radio (Jackie, Nov 16) ----------
+/* ---------- five presets, like an old car radio (Nov 16) ----------
    Tap a number to jump to the station kept on it; hold it (half a second or more) to keep the station you're on there.
    A preset remembers the station by name, so it still works when the dial gains or loses stations; CRATES can be kept too. */
 const PRESET_HOLD=500;
@@ -3835,7 +3775,7 @@ function presetGo(k){const q=radio.pre[k];
 
 ;/* ======== js/keepsafe.js ======== */
 'use strict';
-/* KEEP IT SAFE (Jackie, Nov 16): four ways the game guards your progress, which lives only in this phone's browser.
+/* KEEP IT SAFE (Nov 16): four ways the game guards your progress, which lives only in this phone's browser.
    1. It asks the browser to keep the game's storage (navigator.storage.persist), so it isn't cleared to free up space.
    2. Copies on the phone: every 10 minutes of play, and before Start over or loading a backup, a copy of the save goes into a
       second store (IndexedDB 'mp-keep'); only the last 3 are kept, each new one replacing the oldest. The start screen offers the newest one back if the save itself is gone.
@@ -3843,7 +3783,7 @@ function presetGo(k){const q=radio.pre[k];
       songs) as one small file to keep in Files, iCloud or an email, and loads one back, on this phone or a new one. The file always has
       the same name, so a new backup saved in the same place replaces the last one.
    4. How to put the game on the Home Screen, for this device (iPhone and iPad, Android, a computer's browser), as one small
-      line on the loading screen and the start screen (Jackie: "a little reminder during a load screen", smooth on every
+      line on the loading screen and the start screen (request: "a little reminder during a load screen", smooth on every
       device; nothing pops up during play). Where the browser can do it in one tap (Chrome and Edge), a button does it.
       Safari clears a site's storage after 7 days of Safari use without a visit, but not for a game played from its icon.
       Not shown when the game is already playing from its icon. The Keep it safe page says it too.
@@ -3872,12 +3812,12 @@ function ksMaybeCopy(){const now=Date.now();if(now-ksLast<KS_EVERY)return;ksLast
 function ksB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 function ksU8(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 const ksOut=(k,v)=>ArrayBuffer.isView(v)?{__ta:v.constructor.name,b64:ksB64(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))}:v;
-const ksIn=(k,v)=>v&&v.__ta&&typeof window[v.__ta]==='function'?new window[v.__ta](ksU8(v.b64).buffer):v;
+const ksIn=(k,v)=>v&&/^(Int|Uint|Float|BigInt|BigUint)\d+(Clamped)?Array$/.test(v.__ta)&&typeof window[v.__ta]==='function'?new window[v.__ta](ksU8(v.b64).buffer):v;
 function ksDump(n){return cratesTx([n],'readonly',(tx,put)=>{const out=[],c=tx.objectStore(n).openCursor();c.onsuccess=()=>{const q=c.result;if(q){out.push([q.primaryKey,q.value]);q.continue()}else put(out)}})}
 async function ksBundle(){if(!TESTING)save();const b={app:'monster-plant',v:1,made:Date.now(),day:st.day,game:localStorage.getItem(KEY),radio:localStorage.getItem('mp-radio'),crates:{}};
   for(const n of KS_STORES){try{b.crates[n]=await ksDump(n)}catch(e){}}
   return JSON.stringify(b,ksOut)}
-// one name, always (Jackie: backups should replace each other, not pile up): saving it to the same place again replaces the old one;
+// one name, always (request: backups should replace each other, not pile up): saving it to the same place again replaces the old one;
 // the date it was made is inside the file, and loading it says which day it is
 function ksName(){return 'monster-plant-backup.json'}
 async function ksSaveFile(){
@@ -3943,9 +3883,9 @@ function ksOffer(el){ksCopies().then(cs=>{const c=cs.find(x=>{try{return JSON.pa
 
 ;/* ======== js/tarotdata.js ======== */
 'use strict';
-/* The tarot deck (js/tarot.js): the 78 cards of the Rider-Waite-Smith deck (published 1909; the pictures in the game are Jackie's deck of Nov 25, 2026, adapted from Pamela Colman Smith's),
+/* The tarot deck (js/tarot.js): the 78 cards of the Rider-Waite-Smith deck (published 1909; the pictures in the game are the game's own deck of Nov 25, 2026, adapted from Pamela Colman Smith's),
    both public domain. id: the picture in tarot/; n: its name; u, r: what it means upright and reversed, in plain words written
-   for the game from Waite's meanings (plain phrases, no clipped colon-and-semicolon style: Jackie, Nov 16; and nothing that accuses anyone of lying, betrayal or cruelty: Jackie, Nov 17, so the harshest of Waite's meanings are given as mixed messages, harshness, plans that fall through); wu, wr: Waite's own words, from The Pictorial Key to the Tarot (1910, public domain),
+   for the game from Waite's meanings (plain phrases, no clipped colon-and-semicolon style: requested Nov 16; and nothing that accuses anyone of lying, betrayal or cruelty: requested Nov 17, so the harshest of Waite's meanings are given as mixed messages, harshness, plans that fall through); wu, wr: Waite's own words, from The Pictorial Key to the Tarot (1910, public domain),
    kept as the record of where each meaning comes from, not shown in the game (wr is null where Waite gives no reversed meaning). Waite's Major Arcana numbers: Strength 8, Justice 11. */
 const TAROT=[
 {
@@ -4576,7 +4516,7 @@ const TAROT=[
 
 ;/* ======== js/tarotlore.js ======== */
 'use strict';
-/* Details for the tarot zoom (js/tarot.js): for each of the 78 cards, what is in the card's picture (p: Jackie's deck of Nov 25, animals in place of the people of Pamela Colman Smith's 1909 pictures), its sign,
+/* Details for the tarot zoom (js/tarot.js): for each of the 78 cards, what is in the card's picture (p: the game's own deck of Nov 25, animals in place of the people of Pamela Colman Smith's 1909 pictures), its sign,
    planet or element in the Golden Dawn's system (s), which Waite and Smith both knew as members of that order, and for
    some cards a note on how it was made or how it differs from older decks (n). Written for the game as plain sentences.
    The astrology: each Major Arcana card has a sign, a planet or an element; the suits are fire (Wands), water (Cups), air
@@ -4684,7 +4624,7 @@ function tarotLore(c,now){const L=TAROT_LORE[c.id]||{},out=[],maj=c.id[0]==='M',
 
 ;/* ======== js/tarotread.js ======== */
 'use strict';
-/* How the tarot is read in the game (js/tarot.js). Jackie, Nov 17: "the overall reading should lean toward modern
+/* How the tarot is read in the game (js/tarot.js). Nov 17: "the overall reading should lean toward modern
    interpretation", with Waite's wording included as the source underneath.
    TAROT_M: how most readers read each card today, upright. TAROT_MR: the same card reversed, read the modern way (the
    upright meaning blocked, turned inward, overdone or just ending), kept gentle: nothing accuses anyone of lying,
@@ -4968,7 +4908,7 @@ const TAROT_MR={
 
 ;/* ======== js/tarot.js ======== */
 'use strict';
-/* THE MOON BOX: A TAROT READING (Jackie, Nov 16). Tap the little box with the moon on the right-hand bookcase and it opens
+/* THE MOON BOX: A TAROT READING (Nov 16). Tap the little box with the moon on the right-hand bookcase and it opens
    over the room on a menu of what is inside (tarot, charts, the I Ching in js/iching.js; Nov 17). The tarot: a velvet cloth and a real deck, the Rider-Waite-Smith tarot (Pamela Colman Smith's pictures, 1909, made into
    the room's pixel style), with meanings in plain words written from A. E. Waite's own (1910; js/tarotdata.js).
    Three spreads, picked on the cloth:
@@ -4978,16 +4918,16 @@ const TAROT_MR={
                        what crosses you, crowns you, is beneath you, behind you, before you) and four in a column beside it
                        (yourself, your house, your hopes or fears, what will come). Waite's "him" is "you" here; his
                        Significator (a card picked to stand for the one asking) is left out, as most readers do today.
-   A reading (no question is asked; Jackie, Nov 17: "I don't want them to be question related"): tap the deck to shuffle, cut it into three piles and pick one, then turn the cards over one
+   A reading (no question is asked; Nov 17: "I don't want them to be question related"): tap the deck to shuffle, cut it into three piles and pick one, then turn the cards over one
    by one. About one in three comes up reversed (upside down), which changes its meaning, as in Waite's book. Once a card is
    turned, its name, its place in the spread in parentheses and its meaning are written under it ("The Star (the past)"); the
    Celtic Cross shows a small map of the cross and one card at a time beside it. Tap a turned card for the zoom: the card big,
-   with the details for the curious (js/tarotlore.js). Once all are turned, the reading is summed up under the spread (Jackie, Nov 17): each card's short meaning in its
+   with the details for the curious (js/tarotlore.js). Once all are turned, the reading is summed up under the spread (Nov 17): each card's short meaning in its
    place, then the traditional count (how many Major Arcana, which suit leads, whether several are reversed). It shows three
-   lines at most; "Read all of it" opens the whole summary with every card listed. The card's page (Jackie, Nov 17) has, in order: how readers read the card today (the main meaning everywhere); Waite's own 1910
+   lines at most; "Read all of it" opens the whole summary with every card listed. The card's page (Nov 17) has, in order: how readers read the card today (the main meaning everywhere); Waite's own 1910
    words for it and the same in plain words; what it would mean the other way up; for court cards and Aces, how that kind of
    card is read; anything special to that one card; then the picture, the deck, the astrology and the artist.
-   ONCE A DAY (Jackie: "you should not be able to re-do it in the same calendar day", by the phone's clock): each spread can be
+   ONCE A DAY (request: "you should not be able to re-do it in the same calendar day", by the phone's clock): each spread can be
    read once per calendar day. The cards are kept (localStorage 'mp-tarot', today's date and today's cards per spread), so
    opening the box again that day shows the same cards face up to read again; a new one comes tomorrow.
    The pictures load only when the box is opened (the back) and when cards are dealt, so the game starts no slower. */
@@ -5008,7 +4948,7 @@ const SPREADS={
     {t:'Your hopes or fears',in:'Your hopes or fears'},
     {t:'What will come',in:'What will come, how it all turns out'}]}};
 const SUIT={W:{n:'Wands',m:'energy, work and new ventures'},C:{n:'Cups',m:'feelings, love and friendship'},S:{n:'Swords',m:'thoughts, troubles and hard choices'},P:{n:'Pentacles',m:'money, home and everyday things'}};
-// WHAT THE READING IS ABOUT (Jackie, Nov 17: a focal point, "just 1 per category and maybe no love"). No question is asked;
+// WHAT THE READING IS ABOUT (Nov 17: a focal point, "just 1 per category and maybe no love"). No question is asked;
 // before shuffling you may pick one part of life. There are four, one for each suit of the deck, since each suit already
 // speaks for one part of life: Wands for work (what you make and do), Cups for people (the ones in your life), Swords for
 // the mind (thoughts, worries, decisions), Pentacles for home (the place, money and everyday things). "Everything" is no
@@ -5021,7 +4961,7 @@ function tarotImg(id){const i=new Image();i.src='tarot/'+id+'.png';i.alt='';i.dr
 function tarotRand(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 // today, by the phone's own calendar
 function tarotToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-/* TODAY'S READINGS (Jackie, Nov 25: "you should be able to get readings on everything and go back and view them for that day in the tarot
+/* TODAY'S READINGS (Nov 25: "you should be able to get readings on everything and go back and view them for that day in the tarot
    and iching etc"). A reading is kept for each spread and each thing it can be about (Everything, Work, People, Mind, Home), so in one day
    you can have all of them, and each can be opened again until midnight. Before this there was one reading a day for each spread, whatever
    it was about; a save from then is read as that. */
@@ -5036,11 +4976,11 @@ function openTarot(){if(tarotEl)return;sfx('tick');
   tarotEl.innerHTML='<div class="tbox tsb tspop"><button type="button" class="tsb tx" aria-label="Close">×</button><button type="button" class="tsb tbk" aria-label="Back">‹</button><div class="tpick"></div><div class="tstage"></div><div class="tsay"></div></div>';
   tarotEl.addEventListener('click',e=>{if(e.target===tarotEl)closeTarot()});
   tarotEl.querySelector('.tx').addEventListener('click',e=>{e.stopPropagation();closeTarot()});
-  // BACK (Jackie, Nov 17: "a back button more similar to the x button not like a bubble menu"): a square button beside the close
+  // BACK (Nov 17: "a back button more similar to the x button not like a bubble menu"): a square button beside the close
   // button. It closes a card's or hexagram's page if one is open; otherwise it goes back to the box's menu. Hidden on the menu.
   tarotEl.querySelector('.tbk').addEventListener('click',e=>{e.stopPropagation();const pg=tarotEl.querySelector('.tread');if(pg){sfx('tick');pg.remove();return}if(!tr||tr.step==='shuffling'||tr.k==='menu')return;sfx('tick');if(SPREADS[tr.k]){if(tr.step==='deck')tarotChoose();else tarotDeck(tr.k)} /* from a reading, back to what this spread can be about; from there, back to the spreads */else if(tr.k==='iching'&&typeof ichingBack==='function'&&ichingBack())return;else tarotMenu()});
   ui.appendChild(tarotEl);tarotMenu()}
-// THE BOX'S MENU (Jackie, Nov 17: "when you open the box you can select from tarot, charts, or I Ching"): the box opens on its
+// THE BOX'S MENU (Nov 17: "when you open the box you can select from tarot, charts, or I Ching"): the box opens on its
 // choices, each a big button with a picture, its name and one line. The back button beside the close button comes back here.
 const BOX_MENU=[{k:'tarot',n:'Tarot',d:'A card reading with the deck of 1909.'},{k:'charts',n:'Charts',d:'Birth charts and today’s sky.'},{k:'iching',n:'I Ching',d:'Toss three coins for one of 64 hexagrams.'}];
 function tarotMenuIcon(k){const d=document.createElement('div');d.className='tmicon';
@@ -5058,15 +4998,15 @@ function tarotMenu(){tr={k:'menu',step:'menu',cards:[],open:[]};tarotEl.querySel
 function closeTarot(){if(tarotEl){tarotEl.remove();tarotEl=null;tr=null}}
 function tStage(){return tarotEl&&tarotEl.querySelector('.tstage')}
 function tSay(t){const s=tarotEl&&tarotEl.querySelector('.tsay');if(s)s.textContent=t}
-// a line of words with a smaller note under it (the one place the tarot's artist and the I Ching's age are told: Jackie, Nov 17)
+// a line of words with a smaller note under it (the one place the tarot's artist and the I Ching's age are told: requested Nov 17)
 function tSayNote(t,note){const s=tarotEl&&tarotEl.querySelector('.tsay');if(!s)return;s.innerHTML='';if(t){const m=document.createElement('span');m.className='tsaymain';m.textContent=t;s.appendChild(m)}
   const n=document.createElement('div');n.className='tnote';n.textContent=note;s.appendChild(n)}
 function tBack(cls){const b=tarotImg('back');b.className='tcard '+(cls||'');return b}
-// which layout the box is in (Jackie, Nov 17: no big empty gaps): the card of the day sits large beside its words ('tone1');
+// which layout the box is in (Nov 17: no big empty gaps): the card of the day sits large beside its words ('tone1');
 // the Celtic Cross and the charts fill the whole height ('tfull'); everything else is one group in the middle of the box
 function tBoxMode(){if(!tarotEl||!tr)return;const b=tarotEl.querySelector('.tbox'),st=tStage();tarotEl.querySelector('.tbk').hidden=tr.k==='menu';b.classList.toggle('tone1',tr.k==='one'&&tr.cards.length>0);
   st.classList.toggle('tfull',tr.k==='charts'||(tr.k==='cross'&&tr.cards.length>0))}
-// CHOOSE A SPREAD (Jackie, Nov 17: "there should be no other tarot spreads in that menu since ppl can go back"): Tarot on the
+// CHOOSE A SPREAD (Nov 17: "there should be no other tarot spreads in that menu since ppl can go back"): Tarot on the
 // box's menu opens this screen of three big buttons, one for each spread, ticked if it's been read today. The back button
 // comes back here from a spread, and goes from here to the box's menu.
 const SPREAD_SAY={one:'One card for today.',three:'The past, the present and the future.',cross:'Ten cards, the full reading.'};
@@ -5085,7 +5025,7 @@ function tarotTabs(){const p=tarotEl.querySelector('.tpick');p.innerHTML='';tBox
   if(next>=0)mk('Turn card '+(next+1),()=>{const btn=tarotEl.querySelectorAll('.tcross .tflip')[next];if(btn&&!tr.open[next])tarotFlip(next,btn)});
   else for(const [d,label] of [[-1,'‹ Previous card'],[1,'Next card ›']])mk(label,()=>{sfx('tick');tarotFocus(((tr.focus<0?0:tr.focus)+d+10)%10)})}
 function tarotStart(k){if(k==='charts'){chartsShow();return}tarotPick=k;tarotDeck(k)}
-// 1. the deck, waiting (no question is asked: Jackie, Nov 17)
+// 1. the deck, waiting (no question is asked: requested Nov 17)
 function tarotDeck(k){const S=SPREADS[k];tr={k,step:'deck',deck:null,cards:[],open:S.pos.map(()=>false)};tarotTabs();const st0=tStage();st0.innerHTML='';
   const d=document.createElement('button');d.type='button';d.className='tdeck';d.setAttribute('aria-label','Shuffle the deck');
   for(let i=0;i<4;i++){const b=tBack();b.style.setProperty('--i',i);d.appendChild(b)}
@@ -5103,7 +5043,7 @@ function tarotShuffle(d){if(tr.step!=='deck'||(tr.k&&(!tr.topic||tarotDone(tr.k,
   const ids=TAROT.map((c,i)=>i);for(let i=ids.length-1;i>0;i--){const j=tarotRand(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}
   tr.deck=ids.map(i=>({c:TAROT[i],rev:tarotRand(1000)<TAROT_REV*1000}));
   d.classList.add('tshuf');tSay('Shuffling…');setTimeout(()=>{if(!tarotEl||tr.step!=='shuffling')return;tarotCut()},tsCalm()?60:900)}
-/* THE CUT, AS AT A TABLE (Jackie, Dec 2: "the deck tapping for single card and celtic etc shoud all represent how you would cut the
+/* THE CUT, AS AT A TABLE (Dec 2: "the deck tapping for single card and celtic etc shoud all represent how you would cut the
    deck for each irl"). Each spread is cut the way a reader would cut for it. Card of the day: the deck is cut once, and the card
    cut to is the card. Three cards: the deck is cut into three piles, and the top card of each pile is the past, the present and
    the future, left to right. The Celtic Cross: the deck is cut into three piles, the one you pick goes on top, and ten cards are
@@ -5131,16 +5071,16 @@ function tarotDeal(p){if(tr.step!=='cut')return;tr.step='dealt';sfx('paper');con
   for(let q=0;q<2;q++){const d=document.createElement('div');d.className='tpile';for(let i=0;i<(q?3:2);i++){const c=tBack();c.style.setProperty('--i',i);d.appendChild(c)}row.appendChild(d)}
   st0.appendChild(row);tSay('');const cards=tr.cards;setTimeout(()=>{if(tarotEl&&tr&&tr.step==='dealt'&&tr.cards===cards)lay()},650)}
 // what's written under a card: its name, then its place in the spread in parentheses ("The Star (the past)"); the card of
-// the day has no place to name (Jackie, Nov 16)
+// the day has no place to name (Nov 16)
 function tarotRole(i){if(tr.k==='one')return '';const t=SPREADS[tr.k].pos[i].t;return t[0].toLowerCase()+t.slice(1)}
 function tarotTitle(i){const x=tr.cards[i],r=tarotRole(i);return x.c.n+(x.rev?', reversed':'')+(r?' ('+r+')':'')}
-function tarotMean(i){const x=tr.cards[i];return (x.rev?TAROT_MR[x.c.id]:TAROT_M[x.c.id])||(x.rev?x.c.r:x.c.u)} // the modern reading leads (Jackie, Nov 17)
+function tarotMean(i){const x=tr.cards[i];return (x.rev?TAROT_MR[x.c.id]:TAROT_M[x.c.id])||(x.rev?x.c.r:x.c.u)} // the modern reading leads (Nov 17)
 // lay the spread out: face down (a new reading) or face up (today's, opened again). One card and three cards: each card
 // with its name, place and meaning written beneath it once it's turned. The Celtic Cross: the ten cards as a small map of
 // the cross on the left, and on the right the card you're on, larger, with its name, place and meaning (ten cards with
 // their readings don't fit side by side on a phone, and a reader goes through them one at a time anyway). The three
-// parts are the same height and sit in three columns (Jackie, Nov 17: "beautifully balanced"): the map, the card, the words;
-// once all ten are turned the reading's summary is at the foot of the words column. FEWER BUTTONS (Jackie, Nov 17: "Some pages have
+// parts are the same height and sit in three columns (Nov 17: "beautifully balanced"): the map, the card, the words;
+// once all ten are turned the reading's summary is at the foot of the words column. FEWER BUTTONS (Nov 17: "Some pages have
 // too many buttons like the Celtic cross"): Previous card and Next card are the top row (tarotTabs), and tapping a card on the map shows it too; "Read all of it"
 // is a plain underlined link everywhere; the five things a reading can be about are plain words, with the picked one filled in.
 function tarotLay(up){const k=tr.k,S=SPREADS[k],st0=tStage();st0.innerHTML='';tBoxMode();const row=document.createElement('div');row.className='tspread t'+k;tr.focus=-1;
@@ -5175,9 +5115,9 @@ function tarotFocus(i){tr.focus=i;const f=tarotEl.querySelector('.tfocus');if(!f
 function tarotFlip(i,btn){const x=tr.cards[i];tr.open[i]=true;sfx('page');
   const show=()=>{tarotFace(i,btn,true);if(tr.k==='cross')tarotFocus(i);if(tr.open.every(Boolean))tarotSum();else tSay(tr.k==='cross'?'':'Turn the next card.')};
   if(tsCalm()){show();return}
-  btn.classList.add('tturn');setTimeout(()=>{show();btn.classList.remove('tturn');btn.classList.add('tturn2');setTimeout(()=>btn.classList.remove('tturn2'),120)},120)} // a stepped turn: narrow, then the face
+  btn.classList.add('tturn');setTimeout(()=>{if(!tarotEl||!tr)return;show();btn.classList.remove('tturn');btn.classList.add('tturn2');setTimeout(()=>btn.classList.remove('tturn2'),120)},120)} // a stepped turn: narrow, then the face
 // today's reading, opened again: the same cards, face up
-function tarotShow(k,cards,topic,from){tr={k,step:'shown',cards,open:cards.map(()=>true),topic:TOPICS[topic]?topic:'all',from};tarotTabs();tarotLay(true);tarotSum(true)}
+function tarotShow(k,cards,topic){tr={k,step:'shown',cards,open:cards.map(()=>true),topic:TOPICS[topic]?topic:'all'};tarotTabs();tarotLay(true);tarotSum(true)}
 // the spread as a whole, the traditional way: big cards and the leading suit
 function tarotSum(again){const C=tr.cards,n=C.length,maj=C.filter(x=>x.c.id[0]==='M').length,cnt={};
   for(const x of C)if(x.c.id[0]!=='M')cnt[x.c.id[0]]=(cnt[x.c.id[0]]||0)+1;
@@ -5198,7 +5138,7 @@ function tarotStory(){const k=tr.cards.map(x=>(TAROT_K[x.c.id]||['',''])[x.rev?1
   if(tr.k==='three')return 'This reading moves from '+k[0]+' in the past, through '+k[1]+' now, toward '+k[2]+'.';
   return 'You are surrounded by '+k[0]+', with '+k[1]+' standing in the way. At its best this brings '+k[2]+', and all of it rests on '+k[3]+'. You are leaving behind '+k[4]+' and heading toward '+k[5]+'. You meet this with '+k[6]+', and the people and places around you bring '+k[7]+'. Your hopes or fears are about '+k[8]+'. It leads toward '+k[9]+'.'}
 // under the spread: the summary (three lines at most; "Read all of it" opens the whole thing when it doesn't fit), then a small note
-function tarotSumShow(again){tr.again=!!again;if(tr.k==='cross'){tSay('');tarotFocus(tr.focus>=0?tr.focus:0);return}const s=tarotEl.querySelector('.tsay');s.innerHTML='';const sp=document.createElement('span');sp.className='tsumtx';sp.textContent=tr.sum;
+function tarotSumShow(again){if(tr.k==='cross'){tSay('');tarotFocus(tr.focus>=0?tr.focus:0);return}const s=tarotEl.querySelector('.tsay');s.innerHTML='';const sp=document.createElement('span');sp.className='tsumtx';sp.textContent=tr.sum;
   const note=document.createElement('div');note.className='tnote';note.appendChild(document.createTextNode((again?'This is today’s reading'+(tr.topic&&tr.topic!=='all'?' about '+TOPICS[tr.topic].of:'')+'. ':'')+(tr.cards.length===1?'Tap the card for more about it. '+SPREADS.one.next:'Tap a card for more about it.')));
   s.append(sp,note);
   if(tr.k==='one'){const h=document.createElement('div');h.className='tlab';h.textContent=tarotTitle(0);const m=document.createElement('div');m.className='tmn';m.textContent=tarotMean(0);sp.textContent=tr.pat;s.prepend(h,m)}
@@ -5218,7 +5158,7 @@ function tarotRead(i){const x=tr.cards[i],s=SPREADS[tr.k].pos[i],old=tarotEl.que
   const h=document.createElement('div');h.className='tname';h.textContent=tarotTitle(i);
   const m=document.createElement('div');m.className='tmean';m.textContent=tarotMean(i);txt.append(h,m);
   if(tr.k!=='one'){const w=document.createElement('div');w.className='tlore';w.textContent=s.in.replace(/^[^,]*, /,'This place in the spread shows ')+(s.in.includes(',')?'.':'');if(s.in.includes(','))txt.appendChild(w)}
-  // Waite's own words (1910), how readers read it today, and what it would mean the other way up (Jackie, Nov 17)
+  // Waite's own words (1910), how readers read it today, and what it would mean the other way up (Nov 17)
   const say=(k,v,cls)=>{const d=document.createElement('div');d.className='tlore'+(cls?' '+cls:'');const b=document.createElement('b');b.textContent=k+' ';d.append(b,document.createTextNode(v));txt.appendChild(d)};
   const w=x.rev?x.c.wr:x.c.wu;
   if(w)say('A. E. Waite, 1910.','“'+w+'”','twaite');else say('A. E. Waite, 1910.','Waite gives no reversed meaning for this card. Upright he writes “'+x.c.wu+'”','twaite');
@@ -5232,23 +5172,23 @@ function tarotRead(i){const x=tr.cards[i],s=SPREADS[tr.k].pos[i],old=tarotEl.que
   r.append(big,txt);r.addEventListener('click',e=>e.stopPropagation());
   tarotEl.querySelector('.tbox').appendChild(r)}
 
-/* There was a Today page here for one afternoon (Nov 25), listing the day's readings. Jackie: "remove the 'today' part of the tarot box and
+/* There was a Today page here for one afternoon (Nov 25), listing the day's readings. Request: "remove the 'today' part of the tarot box and
    instead just make it easy to get a reading for all your options (everything, work etc) and go back and look at them for the day".
    That is what the deck screen does: each thing a reading can be about has its own reading every day, and one you have had is ticked
    and opens again at a tap. The I Ching works the same way. */
 
 ;/* ======== js/charts.js ======== */
 'use strict';
-/* BIRTH CHARTS AND HOROSCOPES (Jackie, Nov 16): a real birth chart for everyone in the room (you, the cat, each monster),
+/* BIRTH CHARTS AND HOROSCOPES (Nov 16): a real birth chart for everyone in the room (you, the cat, each monster),
    a horoscope for each of them every day, and how each pair gets along, today and always. The CHARTS button in the moon box.
    - Birth moments: a monster's is the minute it sprouted (st.bornAt, kept from Nov 16; older monsters get an estimate from
-     their age, marked "about"); the cat is about 1.34 years old when the game starts (Jackie, Nov 16), so its birth is 1.34
+     their age, marked "about"); the cat is about 1.34 years old when the game starts (Nov 16), so its birth is 1.34
      years before the moment the game began (st.catBornAt, the moment you met; for older games, an estimate
      from the first monster's); yours is the birthday you enter (st.you: date, and if you know them a birth time and the city
      you were born in, picked from a list of the world's cities, data/cities.json).
    - Places: your rising sign needs your birth city and time. The cat and the monsters were born where you play, worked out
      from the phone's time zone (its biggest city), so they have rising signs too.
-   - The sky is real (js/sky.js). The meanings are the traditional ones, written as plain sentences (Jackie, Nov 16: no
+   - The sky is real (js/sky.js). The meanings are the traditional ones, written as plain sentences (Nov 16: no
      clever paired lines, just straightforward prose): each body is about one part of a personality and each sign has a
      character, for example "The moon is about feelings, and Leo is a warm, confident sign."
    - Today's horoscope: the strongest one or two angles today's sky makes to someone's sun, moon or rising sign, each as
@@ -5258,7 +5198,6 @@ const SIGN_IS=['a bold, impatient sign','a steady, comfort-loving sign','a curio
 const BODY_ABOUT={sun:'who someone is at heart',moon:'feelings',asc:'how someone comes across to others',mercury:'thinking and talking',venus:'love and what someone enjoys',mars:'energy and drive',jupiter:'luck and growth',saturn:'discipline and hard lessons'};
 const BODY_THE={sun:'The sun',moon:'The moon',asc:'The rising sign',mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'};
 const BODY_NAME={sun:'Sun',moon:'Moon',asc:'Rising',mercury:'Mercury',venus:'Venus',mars:'Mars',jupiter:'Jupiter',saturn:'Saturn'};
-const BODY_GLYPH={sun:'☉',moon:'☽',asc:'AC',mercury:'☿',venus:'♀',mars:'♂',jupiter:'♃',saturn:'♄'};
 // today's sky on someone: by the moving body, an easy aspect and a hard one
 // today's sky on someone, by the moving body: what an easy angle, a tense angle and a meeting usually bring
 const TRANSIT={moon:{easy:'so the mood should be relaxed',hard:'so moods may swing a little',big:'so feelings will be strong'},
@@ -5321,7 +5260,7 @@ function together(p1,p2,now){const c1=chartOf(p1),c2=chartOf(p2);if(!c1||!c2)ret
   const always=P(p1,1)+' sun and '+P(p2)+' sun are '+(sf==='same'?'both in '+c1.sun.element+' signs, which usually makes for an easy friendship.':'in '+c1.sun.element+' and '+c2.sun.element+' signs, which '+(sf==='pair'?'usually get along well.':'are quite different, so '+two+' may see things differently.'))
     +' The two moons are in '+(mf==='diff'?'different kinds of signs, so '+two+' may react to things differently.':'compatible signs, so '+two+' tend to feel things in similar ways.');
   return {today,always}}
-/* THE LITTLE ROUND ICONS (Jackie, Nov 25: the sign icons should be "cuter and more even in size in relation to each other, and spacing
+/* THE LITTLE ROUND ICONS (Nov 25: the sign icons should be "cuter and more even in size in relation to each other, and spacing
    in relation with the text"). The signs used to be the font's own zodiac characters, which every phone draws at a different size and
    weight. Each sign and each body is now a small drawing made here, all on the same 24 by 24 grid with the same round line, set in a
    round chip the height of the text beside it. A sign's chip is coloured by its element: fire pink, earth green, air lilac, water blue. */
@@ -5339,7 +5278,7 @@ function bodyChip(b){return chip(BODY_ART[b],'zbody',BODY_NAME[b])}
 /* ---------- the CHARTS page in the moon box ---------- */
 let chartSel='cat';
 function chartsShow(){tr={k:'charts',step:'charts',cards:[],open:[]};tarotTabs();const st0=tStage();st0.innerHTML='<div class="chwrap"><div class="chcard"></div></div>';tSay('');
-  // FEWER BOXES (Jackie, Nov 17: "too many buttons ... the charts page (with the sun moon boxes plus the selection menu)"): the people
+  // FEWER BOXES (Nov 17: "too many buttons ... the charts page (with the sun moon boxes plus the selection menu)"): the people
   // are plain names along the top row, the picked one filled in; sun, moon and rising are one plain row with no boxes; the
   // note about where the charts come from is the last line of the chart, not a strip along the bottom
   const pk=tarotEl.querySelector('.tpick');pk.innerHTML='<div class="chpeople"></div>';tStage().querySelector('.chcard').textContent='Loading the sky…';
@@ -5360,7 +5299,7 @@ function chartsDraw(){const P=chartPeople(),pe=tarotEl.querySelector('.chpeople'
   if(p.noTime){const m0=skySign(skyLon('moon',p.t-12*36e5)),m1=skySign(skyLon('moon',p.t+12*36e5));if(m0.i!==m1.i)add('chnote','Without a birth time, the moon could be in '+m0.name+' or '+m1.name+' (it changed signs that day).')}
   if(!c.asc)add('chnote',p.k==='you'?'Add your birth time and city to see your rising sign.':'');
   add('chh','Today');add('chtoday',horoscope(p,now));
-  // your own tab is about you and nobody else (Jackie, Nov 25: "i don't want my horoscope page to say anything about the other guys on my individual tab only theirs"): how you get on with the cat or a monster is on their tab
+  // your own tab is about you and nobody else (Nov 25: "i don't want my horoscope page to say anything about the other guys on my individual tab only theirs"): how you get on with the cat or a monster is on their tab
   const others=p.k==='you'?[]:chartPeople().filter(q=>q.k!==p.k&&q.t);if(others.length){add('chh','Together');for(const q of others){const tg=together(p,q,now);if(!tg)continue;const d=add('chtog','');
     const h=document.createElement('b');h.textContent=(p.k==='you'?'You':p.name)+' & '+(q.k==='you'?'you':q.name)+'. ';d.append(h,document.createTextNode(tg.today+' '+tg.always))}}
   add('chh','The whole chart');
@@ -5388,7 +5327,7 @@ function chartForm(card){card.innerHTML='';const y=st.you||{};let city=y.place||
 
 ;/* ======== js/iching.js ======== */
 'use strict';
-/* THE MOON BOX: THE I CHING (Jackie, Nov 17: "then let's work on I Ching"). The third thing in the box (js/tarot.js has the
+/* THE MOON BOX: THE I CHING (Nov 17: "then let's work on I Ching"). The third thing in the box (js/tarot.js has the
    box and its menu). The I Ching, or Book of Changes (易經), is a Chinese book of 64 six-line figures called hexagrams, each
    with a short text, put together about 3,000 years ago.
    THE COIN METHOD, as it has been done in China for over a thousand years: toss three coins six times. The side with writing
@@ -5411,13 +5350,13 @@ function chartForm(card){card.innerHTML='';const y=st.you||{};let city=y.place||
 const ICHING_KEY='mp-iching';
 const TRIGRAM={'111':'heaven','000':'earth','100':'thunder','010':'water','001':'mountain','011':'wind','101':'fire','110':'lake'};
 // Legge's words are left off a page where they are rough (noses cut off, concubines, blood, prisoners, "a female who is bold"):
-// Jackie, Nov 17. The original Chinese still shows. His "there will be evil" stays; it is how he says bad luck (凶).
+// requested Nov 17. The original Chinese still shows. His "there will be evil" stays; it is how he says bad luck (凶).
 const ICH_HARSH=/\b(nose|noses|buttocks|concubine|blood|bloody|kill\w*|slay\w*|slain|death|die|dies|dying|dead|corpse\w*|robbers?|criminal|culprit\w*|punish\w*|branded|cut off|cutting off|shaving|wounded|wounds|captive\w*|prison\w*|fetter\w*|cangue|ghosts|pregnant|female|widow\w*|perish\w*|destroy\w*)\b/i;
 const ICH_ORD=['first','second','third','fourth','fifth','top'];
 let ICH=null,ichP=null,ich=null;
 function ichingLoad(){return ichP||(ichP=fetch('data/iching.json').then(r=>r.json()).then(j=>{ICH=j;return j}).catch(e=>{ichP=null;throw e}))}
 function ichingHex(bits){return ICH.find(h=>h.b===bits)}
-// today's hexagrams, one for each thing a reading can be about (Jackie, Nov 25; the tarot's topics, js/tarot.js). A save from when there was
+// today's hexagrams, one for each thing a reading can be about (Nov 25; the tarot's topics, js/tarot.js). A save from when there was
 // one hexagram a day is read as the one about everything.
 function ichingLog(){let s=null;try{s=JSON.parse(localStorage.getItem(ICHING_KEY)||'{}')}catch(e){}if(!s||s.day!==tarotToday())return {};
   const okL=l=>Array.isArray(l)&&l.length===6&&l.every(v=>v>=6&&v<=9),c={};if(okL(s.lines))c.all=s.lines;for(const t in (s.casts||{}))if(TOPICS[t]&&okL(s.casts[t]))c[t]=s.casts[t];return c}
@@ -5435,9 +5374,9 @@ function ichingFig(vals,cls,plain){const d=document.createElement('div');d.class
   return d}
 function ichingIcon(){return ichingFig([7,8,8,8,7,8],'iicon')}
 function ichingName(h){return h.k+'. '+h.zh+' '+h.py}
-function ichingShow(topic,from){tr={k:'iching',step:'iching',cards:[],open:[]};tarotTabs();tStage().innerHTML='';tSay('Opening the book…');
+function ichingShow(topic){tr={k:'iching',step:'iching',cards:[],open:[]};tarotTabs();tStage().innerHTML='';tSay('Opening the book…');
   ichingLoad().then(()=>{if(!tarotEl||!tr||tr.k!=='iching')return;const c=ichingLog(),left=Object.keys(TOPICS).filter(t=>!c[t]);
-    if(topic&&c[topic]){ich={lines:c[topic].slice(),again:true,busy:false,topic,from};ichingResult();return} // one you have had today: straight to it
+    if(topic&&c[topic]){ich={lines:c[topic].slice(),again:true,busy:false,topic};ichingResult();return} // one you have had today: straight to it
     ich={lines:[],again:false,busy:false,topic:left.includes(tarotTopic)?tarotTopic:(left[0]||null)};ichingDraw()}).catch(()=>{if(tarotEl&&tr&&tr.k==='iching')tSay('The book wouldn’t open. It needs the internet the first time.')})}
 // a coin: the side with writing (開元通寶, the Tang dynasty coin) or the plain side
 function ichingCoin(face){const c=document.createElement('div');c.className='icoin'+(face===2?' iw':face===3?' ip':'');
@@ -5498,7 +5437,7 @@ function ichingRead(w){const P=ichingPair(ich.lines),old=tarotEl.querySelector('
 
 ;/* ======== js/sampler.js ======== */
 'use strict';
-/* The sampler on the top shelf (Jackie, Nov 16): tap it and its own app, sampler.html, opens over the room.
+/* The sampler on the top shelf (Nov 16): tap it and its own app, sampler.html, opens over the room.
    The app is a separate page in a frame, so nothing of it loads until it is opened, and closing it throws
    the whole thing away (the record that was playing, the pads, its audio). The game keeps none of it. */
 const SAMPLER={x:1220,y:140,w:186,h:88}; // the same box as the 'drum' fidget in js/fidgets.js
@@ -5515,7 +5454,7 @@ addEventListener('message',e=>{if(e.data==='mp-sampler-close'&&samplerEl&&e.sour
 
 ;/* ======== js/scores.js ======== */
 'use strict';
-/* YOUR SOUNDTRACKS (Jackie, Nov 27: the Kalimbasizer "has the option to track old public domain silents and shorts", "and maybe it has
+/* YOUR SOUNDTRACKS (Nov 27: the Kalimbasizer "has the option to track old public domain silents and shorts", "and maybe it has
    the option to upload somewhere accessible that could be saved for the movie room"). A recording made on the Kalimbasizer while a
    film plays is kept on this device, under that film, and the movie room can play it with the film. Nothing leaves the device.
    Kept in the browser's own database (IndexedDB), which holds sound files; used by kalimba.html and js/movieroom.js. */
@@ -5523,7 +5462,7 @@ const SCORES_DB='mp-scores',SCORES_STORE='s';
 function scoresOpen(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open(SCORES_DB,1);}catch(e){rej(e);return;}r.onupgradeneeded=()=>{r.result.createObjectStore(SCORES_STORE);};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 function scoresDo(mode,fn){return scoresOpen().then(db=>new Promise((res,rej)=>{const tx=db.transaction(SCORES_STORE,mode),q=fn(tx.objectStore(SCORES_STORE));tx.oncomplete=()=>{db.close();res(q&&q.result);};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error);};}));}
 const scoreKey=f=>f.id+(f.f?'/'+f.f:''); // one soundtrack a film
-/* A SOUNDTRACK IS MADE OF PARTS (Jackie, Nov 27: "you should be able to record in parts and record the parts easily that will
+/* A SOUNDTRACK IS MADE OF PARTS (Nov 27: "you should be able to record in parts and record the parts easily that will
    assemble into a single recording you can save into a finished movie"; "or multi track lol"). Each part is a short recording with
    the moment of the film it starts at. Together they are one soundtrack: one entry in Your films, one file to share. Where parts
    cover the same moment they are all heard, one over the other, so a second pass adds to the first. A soundtrack kept before parts
@@ -5533,7 +5472,7 @@ const scoreKey=f=>f.id+(f.f?'/'+f.f:''); // one soundtrack a film
 function scoreParts(r){if(!r)return [];if(r.parts&&r.parts.length)return r.parts;return r.blob?[{t:0,dur:r.dur||0,blob:r.blob,mime:r.mime||r.blob.type||''}]:[];}
 const scoreBytes=r=>scoreParts(r).reduce((n,p)=>n+((p.blob&&p.blob.size)||0),0),scoreEnd=r=>scoreParts(r).reduce((n,p)=>Math.max(n,p.t+p.dur),0);
 function scoreCover(P){const S=P.map(p=>[p.t,p.t+p.dur]).sort((a,b)=>a[0]-b[0]);let n=0,e=-1;for(const[a,b]of S){if(b<=e)continue;n+=b-Math.max(a,e);e=b;}return n;} // seconds of film with sound, counting overlaps once
-/* A part may be a song from the sampler laid under the film (Jackie, Nov 27: "yes we should build a way to work a sampler piece into a
+/* A part may be a song from the sampler laid under the film (Nov 27: "yes we should build a way to work a sampler piece into a
    film score", "maybe you can like layer into kalimba", "i think for the sampler you can crop it or loop it but that's it"). Such a
    part carries the song's name, and loop when it is to go round and round for the whole of its stretch: its sound is one pass
    only, however long it runs, so a loop under a whole film costs no more room than the song itself. */
@@ -5543,7 +5482,7 @@ function scorePut(f,take){const parts=scoreParts(take).map(scorePart);return sco
 function scorePlayer(rec){const P=scoreParts(rec).map(p=>{const a=new Audio(URL.createObjectURL(p.blob));a.loop=!!p.loop;return {t:p.t,dur:p.dur,loop:!!p.loop,a};});
  return {n:P.length,sync(t,playing){for(const p of P){const on=playing&&t>=p.t&&t<p.t+p.dur;if(!on){if(!p.a.paused)try{p.a.pause();}catch(e){}continue;}const L=p.loop&&isFinite(p.a.duration)&&p.a.duration>0?p.a.duration:0,want=L?(t-p.t)%L:t-p.t,off=Math.abs(p.a.currentTime-want);if(off>.35&&!(L&&L-off<.35))try{p.a.currentTime=want;}catch(e){}if(p.a.paused){const q=p.a.play();if(q&&q.catch)q.catch(()=>{});}}},
   vol(x){for(const p of P)try{p.a.volume=x;p.a.muted=!x;}catch(e){}},stop(){for(const p of P)try{p.a.pause();}catch(e){}},free(){this.stop();for(const p of P)URL.revokeObjectURL(p.a.src);}};}
-/* SO IT NEVER FILLS A PHONE (Jackie, Nov 27: "how do we make sure this doesn't kill anyones phone cumulatively overtime"). A
+/* SO IT NEVER FILLS A PHONE (Nov 27: "how do we make sure this doesn't kill anyones phone cumulatively overtime"). A
    soundtrack is recorded small (about a quarter of a megabyte a minute), there is one a film, and all of them together may take
    no more than SCORES_MAX; past that, one has to be removed before another is kept. scoreList gives each one's size so the
    movie room can show it. The films themselves are never stored: they stream. */
@@ -5551,7 +5490,7 @@ const SCORES_MAX=40*1048576;
 function scoreList(){return Promise.all([scoresDo('readonly',s=>s.getAllKeys()),scoresDo('readonly',s=>s.getAll())]).then(([K,V])=>K.map((k,i)=>({key:k,title:V[i].title||'',by:V[i].by||'',film:V[i].film||'',dur:scoreEnd(V[i])||V[i].dur||0,size:scoreBytes(V[i]),parts:scoreParts(V[i]).length,created:V[i].created||0,card:V[i].card||0,from:V[i].from||0})).sort((a,b)=>b.created-a.created)).catch(()=>[]);}
 function scoreDropKey(k){return scoresDo('readwrite',s=>s.delete(k));}
 function scoreGetKey(k){return scoresDo('readonly',s=>s.get(k)).catch(()=>null);}
-/* PASSING ONE ON (Jackie, Nov 27: "we need to be able to share them via whatever with other people and then for them to be able to
+/* PASSING ONE ON (Nov 27: "we need to be able to share them via whatever with other people and then for them to be able to
    like load it into their own things so that they can like watch the movie with other people's scores"). A soundtrack goes out as
    one small file: the letters MPS1, the length of a short description (which film, who scored it, the card colour, and where each
    part starts and how big it is), the description, then the parts' sound one after another. Someone else adds the file in their movie room and it is kept beside their own, under
@@ -5574,7 +5513,7 @@ function scoreKeys(){return scoresDo('readonly',s=>s.getAllKeys()).catch(()=>[])
 
 ;/* ======== js/moviebooks.js ======== */
 'use strict';
-/* THE BOX SET'S THREE BOOKS (Jackie, Nov 26: the box set is "maybe just full of lord of the rings and tolkien knowledge", "can we
+/* THE BOX SET'S THREE BOOKS (Nov 26: the box set is "maybe just full of lord of the rings and tolkien knowledge", "can we
    have like an elvish language book"). Written for the game in plain words: facts about the books, the languages and the films.
    Nothing is quoted from J. R. R. Tolkien's own writing or from the films, which are still under copyright; single Elvish words
    are given with their meanings. The old poems and sagas named in the first book are all centuries old. */
@@ -5603,14 +5542,14 @@ const MV_BOXSET=[
 
 ;/* ======== js/movieroom.js ======== */
 'use strict';
-/* THE MOVIE ROOM (Jackie, Nov 26: "a movie room where you can actually watch public domain films - like a home theater with a big
+/* THE MOVIE ROOM (Nov 26: "a movie room where you can actually watch public domain films - like a home theater with a big
    screen you're facing"). A first version to try the screen: the room's picture (movieroom/room.png, tools/movieroom_build.py) lies
    over a film that plays behind its see-through screen. The curtains are closed until a film starts ("closed by default until you
    start watching"), draw open like the study room's, and close again when it ends. Everything you touch here is about watching.
    The film streams from the Internet Archive, so it needs a connection; it plays muted (the copy's music is not known to be free).
    You get here from the Leave button (below). */
-const MV={W:1670,H:941,screen:{x:424,y:118,w:824,h:468},curtain:{x:366,y:98,w:940,h:504},step:260};
-/* THE COLLECTION (Jackie, Nov 26: "a movie collection with reels, vhs, and bluray"). Shelves of films, each opened by tapping its things on the left-hand shelving; a shelf can hold more than one
+const MV={W:1670,H:941,screen:{x:424,y:118,w:824,h:468},curtain:{x:366,y:98,w:940,h:504}};
+/* THE COLLECTION (Nov 26: "a movie collection with reels, vhs, and bluray"). Shelves of films, each opened by tapping its things on the left-hand shelving; a shelf can hold more than one
    collection, shown as buttons at the top of its list. Every film is public domain in the United States (published before 1931) and its Internet
    Archive copy was confirmed to exist (research_notes/movieroom/channels.md). They are silent films and play muted. None has been
    watched all the way through yet, so this list is a first shelf, to be checked. id = the Archive's item, f = its file. */
@@ -5655,31 +5594,31 @@ const MV_SHELVES=[
   {t:'Venice, Queen of the Adriatic',by:'Gaumont, France, 1912, in early colour',len:'8 min',id:'1912-chronochrome-gaumont-venice',f:'1912 Chronochrome Gaumont Venice.ia.mp4'}]}];
 const MV_REMOTE={x:1326,y:380,w:54,h:96};
 const mvSrc=f=>f.src?(f.loop&&/noaa\.gov/.test(f.src)?f.src+'?t='+Math.floor(Date.now()/12e5):f.src)/* only the satellite loops are asked for afresh; the Internet Archive refuses a file's address with anything added to it, which is why the television channels said they could not start */:'https://archive.org/download/'+encodeURIComponent(f.id)+'/'+f.f.split('/').map(encodeURIComponent).join('/'); /* a file in a folder of its item keeps its slash */// a live loop is asked for afresh every twenty minutes
-let mvFilm=null; /* nothing is on until you choose (Jackie, Nov 27: "when the screen opens by tapping IT shouldn't automatically play anything it should be black until you select") */
-let mvEl=null,mvState='closed',mvTimer=0;
+let mvFilm=null; /* nothing is on until you choose (Nov 27: "when the screen opens by tapping IT shouldn't automatically play anything it should be black until you select") */
+let mvEl=null,mvState='closed';
 function movieRoomOpen(){return !!(mvEl&&mvEl.isConnected);}
 function mvPct(b){return 'left:'+(b.x/MV.W*100)+'%;top:'+(b.y/MV.H*100)+'%;width:'+(b.w/MV.W*100)+'%;height:'+(b.h/MV.H*100)+'%';}
-/* The curtains draw like the study room's (Jackie, Nov 27: "Should we have the curtains animated like in the plant room?"): the picture of
+/* The curtains draw like the study room's (Nov 27: "Should we have the curtains animated like in the plant room?"): the picture of
    the closed curtains is uncovered from each side toward the middle in twelve whole steps, and covered again the same way to
    open. k is how far shut they are, 0 to 1. While they move the state is 'half'. */
 const MV_SWEEP=12,MV_SWEEP_MS=36;
 function mvCurtainK(k){if(!mvEl)return;const p=100-k*50,L=mvEl.querySelectorAll('.mvcurtL'),R=mvEl.querySelectorAll('.mvcurtR');L.forEach(e=>{e.style.clipPath='inset(0 '+p+'% 0 0)';e.hidden=k<=0;});R.forEach(e=>{e.style.clipPath='inset(0 0 0 '+p+'%)';e.hidden=k<=0;}); /* each half is two pictures: the curtain, and over it the cloth alone, which is what a chosen colour is laid on */mvEl.dataset.k=k;}
 function mvSet(s){mvState=s;if(!mvEl)return;mvEl.dataset.state=s;if(s==='closed')mvCurtainK(1);else if(s==='open')mvCurtainK(0);
  const w=mvEl.querySelector('.mvseats');if(w&&w.hidden){mvSeats();w.hidden=false;}mvLightApply();} // the monsters sit down as soon as you come in
-let mvSweepT=[];function mvCurtains(open,then){mvSweepT.forEach(clearTimeout);mvSweepT=[];clearTimeout(mvTimer);mvSet('half');for(let i=1;i<=MV_SWEEP;i++)mvSweepT.push(setTimeout(()=>{mvCurtainK(open?1-i/MV_SWEEP:i/MV_SWEEP);if(i===MV_SWEEP){mvSet(open?'open':'closed');if(then)then();}},i*MV_SWEEP_MS));} // every step is set at once, so they keep their order however time is stepped
+let mvSweepT=[];function mvCurtains(open,then){mvSweepT.forEach(clearTimeout);mvSweepT=[];mvSet('half');for(let i=1;i<=MV_SWEEP;i++)mvSweepT.push(setTimeout(()=>{mvCurtainK(open?1-i/MV_SWEEP:i/MV_SWEEP);if(i===MV_SWEEP){mvSet(open?'open':'closed');if(then)then();}},i*MV_SWEEP_MS));} // every step is set at once, so they keep their order however time is stepped
 /* word of trouble goes away by itself after eight seconds, and at once when a picture starts playing; it never stays up */
 let mvTroubleOn=false;function mvTrouble(t){mvNote(t,true);mvTroubleOn=true;clearTimeout(mvNoteT);mvNoteT=setTimeout(mvTroubleOver,8000);}function mvTroubleOver(){if(!mvTroubleOn)return;mvTroubleOn=false;mvNote('');}
-let mvNoteT=0;function mvNote(t,stay){const n=mvEl&&mvEl.querySelector('.mvnote');if(!n)return;clearTimeout(mvNoteT);mvTroubleOn=false;n.textContent=t||'';n.hidden=!t;if(t){const b=mvEl.querySelector('.mvchb');if(b)b.hidden=true;} /* a note and the channel's words share the bottom of the screen, so one makes way for the other (Jackie, Nov 27: "make sure that no buttons or text things cover each other") */if(t&&!stay)mvNoteT=setTimeout(()=>{n.hidden=true;},5000);} // a film's name shows for a few seconds; trouble stays
-/* Jackie, Nov 27: "you can open the curtains but I think you should be able to close them too by clicking the screen and only
+let mvNoteT=0;function mvNote(t,stay){const n=mvEl&&mvEl.querySelector('.mvnote');if(!n)return;clearTimeout(mvNoteT);mvTroubleOn=false;n.textContent=t||'';n.hidden=!t;if(t){const b=mvEl.querySelector('.mvchb');if(b)b.hidden=true;} /* a note and the channel's words share the bottom of the screen, so one makes way for the other (Nov 27: "make sure that no buttons or text things cover each other") */if(t&&!stay)mvNoteT=setTimeout(()=>{n.hidden=true;},5000);} // a film's name shows for a few seconds; trouble stays
+/* Nov 27: "you can open the curtains but I think you should be able to close them too by clicking the screen and only
    control playback with the remote". A tap on the curtains or the screen opens or closes the curtains and nothing else; closing
    them pauses the film where it is. The remote starts and pauses the film, and opens the curtains first if they are closed. */
 function mvLoad(){const v=mvEl.querySelector('video'),f=mvFilm,src=mvSrc(f);if(v.dataset.film!==src){v.src=src;v.dataset.film=src;}
- if(mvSeekTo>0){const t=mvSeekTo,go=()=>{try{v.currentTime=Math.min(t,Math.max(0,(v.duration||t)-3));}catch(e){}};mvSeekTo=0;if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});
-  /* some phones drop a jump made before the picture has started, so the programme began at its very start (Jackie, Dec 2: "not all content pops up 20 seconds into it"): when it first plays, a picture still at the start is moved again */
+ if(mvSeekTo>0){const t=mvSeekTo,go=()=>{if(v.dataset.film!==src)return;try{v.currentTime=Math.min(t,Math.max(0,(v.duration||t)-3));}catch(e){}};mvSeekTo=0;if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});
+  /* some phones drop a jump made before the picture has started, so the programme began at its very start (Dec 2: "not all content pops up 20 seconds into it"): when it first plays, a picture still at the start is moved again */
   v.addEventListener('playing',()=>{if(v.dataset.film===src&&v.currentTime<t-2)go();},{once:true});} // a channel is joined part-way through
  v.loop=!!f.loop;if(mvMode==='mine'&&!mvHasScore(f))mvMode='film';v.muted=!mvVol||mvMode!=='film'||!!f.mute;return v;}
 let mvBegun=null; // the film or channel item that has been started since the room was opened
-/* A LITTLE TICKET WHEN A FILM THAT CAN EARN ONE BEGINS (Jackie, Nov 27: "maybe show a little movie ticket and notify someone when they
+/* A LITTLE TICKET WHEN A FILM THAT CAN EARN ONE BEGINS (Nov 27: "maybe show a little movie ticket and notify someone when they
    start a movie that's eligible for a ticket"). A film from the library that has not been watched to its end yet earns a ticket
    when it is; a channel does not, and neither does a film whose ticket is already in the drawer. When such a film starts, a small
    yellow ticket shows at the top of the screen for a few seconds and says so, once for that film each time you come in. When the
@@ -5688,9 +5627,9 @@ let mvTixFor=null,mvTixT=0;
 function mvTicketDue(f){return !!(f&&f.f&&!f.loop&&f.chan==null&&!mvSeen().includes(f.id));}
 function mvTicketHint(){const f=mvFilm,e=mvEl&&mvEl.querySelector('.mvtix');if(!e)return;if(!mvTicketDue(f)||mvTixFor===f)return;mvTixFor=f;e.hidden=false;clearTimeout(mvTixT);mvTixT=setTimeout(()=>{e.hidden=true;},7000);}
 function mvTicketOff(){const e=mvEl&&mvEl.querySelector('.mvtix');if(e)e.hidden=true;clearTimeout(mvTixT);}
-function mvStart(){const v=mvLoad(),p=v.play();mvBegun=mvFilm;mvTicketHint();mvCardShow();mvEl.dataset.paused='';mvLightApply();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;mvTrouble('The film could not start. It needs a connection.');});} /* starting something else before the last thing had begun also ends up here, as an AbortError, which is no trouble at all: it used to put the message up and leave it there (Jackie, Nov 27: "sometimes a 'the film could not start it needs a connection' gets stuck on screen i hate it") */
+function mvStart(){const v=mvLoad(),p=v.play();mvBegun=mvFilm;mvTicketHint();mvCardShow();mvEl.dataset.paused='';mvLightApply();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;mvTrouble('The film could not start. It needs a connection.');});} /* starting something else before the last thing had begun also ends up here, as an AbortError, which is no trouble at all: it used to put the message up and leave it there (Nov 27: "sometimes a 'the film could not start it needs a connection' gets stuck on screen i hate it") */
 function mvScreen(){if(!mvEl||mvState==='half')return;if(mvInterEnd())return;if(mvState==='closed'&&mvStillGo())return;const v=mvEl.querySelector('video');sfx('paper');
- if(mvState==='closed'){if(mvFilm&&mvBegun===mvFilm){mvLoad();mvCurtains(true,mvStart);}else{mvEl.dataset.paused=v.paused?'1':'';mvCurtains(true);}} /* opening the curtains on something already chosen starts it playing again from where it stopped (Jackie, Nov 27: "make the video automatically start playing again when you reopen the curtain in a single session without having to press play again"); only something that has already been playing since you came in does this; otherwise the curtains open on a still or black screen, as before */
+ if(mvState==='closed'){if(mvFilm&&mvBegun===mvFilm){mvLoad();mvCurtains(true,mvStart);}else{mvEl.dataset.paused=v.paused?'1':'';mvCurtains(true);}} /* opening the curtains on something already chosen starts it playing again from where it stopped (Nov 27: "make the video automatically start playing again when you reopen the curtain in a single session without having to press play again"); only something that has already been playing since you came in does this; otherwise the curtains open on a still or black screen, as before */
  else{v.pause();mvEl.dataset.paused='1';mvCurtains(false);}}
 function mvPlay(){if(!mvEl||mvState==='half')return;if(mvInterEnd())return;if(mvState==='closed'&&mvStillGo())return;const v=mvEl.querySelector('video'),f=mvFilm;
  if(!f){mvPick();mvNote('Choose something to watch.');return;}
@@ -5707,11 +5646,11 @@ function mvStillGo(){const ch=mvStillCh;if(!ch||!mvEl)return false;mvStillCh=nul
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||!mvEl)return;const v=mvEl.querySelector('video');if(v&&!v.paused&&mvState==='open'){v.pause();mvEl.dataset.paused='1';mvLightApply();}});
 function mvEnd(){if(!mvEl||mvState==='closed'||!mvFilm)return;if(mvChan&&!mvChan.live){if(Date.now()-mvTouchAt>MV_STILL_MS)mvStill();else mvTune(mvChan,true);return;} /* on a channel something else simply begins, from its start */const won=mvTicketDue(mvFilm),wt=mvFilm.t;if(!mvFilm.loop&&mvFilm.f)mvSeenAdd(mvFilm);mvTicketOff();
  const v=mvEl.querySelector('video');v.pause();mvEl.dataset.paused='';mvCurtains(false,()=>{try{v.currentTime=0;}catch(e){}mvNote(won?'🎟️ Your ticket for '+wt+' is in the ticket drawer.':'');});}
-/* THE WATCHERS (Jackie, Nov 26: "when they sit down to watch, you see them from the backside a little bit kind of like MST3K").
+/* THE WATCHERS (Nov 26: "when they sit down to watch, you see them from the backside a little bit kind of like MST3K").
    While the curtains are open, the monsters sit on the couch as dark shapes against the screen, their lower halves
-   hidden behind the couch back (Jackie, later the same day: "Maybe it's just your monster(s)"; the cat has its own places, below). A dark shape from behind is the same as from the front, so each monster's own picture is used,
+   hidden behind the couch back (later the same day: "Maybe it's just your monster(s)"; the cat has its own places, below). A dark shape from behind is the same as from the front, so each monster's own picture is used,
    filled in dark. They are drawn once when the film starts. */
-const MV_SEAT={top:697,dark:'#0a060d',xs:[835,535,1135],show:.66,box:{teen:[125,170],adult:[170,230]}}; /* seats well apart, and each monster at its own size: a teenager is smaller than a grown one. Kids and younger stay in the study room (Jackie, Nov 27: "the monsters should be seated a bit further apart and should be relative to their actual sizes, although babies can't go") */ // small enough that only the tops of their heads reach the screen (Jackie, Nov 27: "the plant needs to be smaller so the screen is less obscured")
+const MV_SEAT={top:697,dark:'#0a060d',xs:[835,535,1135],show:.66,box:{teen:[125,170],adult:[170,230]}}; /* seats well apart, and each monster at its own size: a teenager is smaller than a grown one. Kids and younger stay in the study room (Nov 27: "the monsters should be seated a bit further apart and should be relative to their actual sizes, although babies can't go") */ // small enough that only the tops of their heads reach the screen (Nov 27: "the plant needs to be smaller so the screen is less obscured")
 function mvShadow(src,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(src,0,0,w,h);x.globalCompositeOperation='source-in';x.fillStyle=MV_SEAT.dark;x.fillRect(0,0,w,h);return c;}
 let mvWho=[]; // who is on the couch: {id, name, x (seat), pic (dark shape), hop (pixels up, for a moment)}
 function mvSeats(){const c=mvEl&&mvEl.querySelector('.mvseats');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
@@ -5720,47 +5659,47 @@ function mvSeats(){const c=mvEl&&mvEl.querySelector('.mvseats');if(!c)return;con
  for(const w of mvWho)x.drawImage(w.pic,Math.round(w.x-w.pic.width/2),Math.round(MV_SEAT.top-w.pic.height*MV_SEAT.show)-w.hop);
  c.dataset.n=mvWho.length;}
 function mvHop(w,n=2){let k=0;const up=()=>{w.hop=6;mvSeats();setTimeout(()=>{w.hop=0;mvSeats();if(++k<n)setTimeout(up,130);},130);};up();} // a happy hop: six pixels up and down again, whole pixels
-/* THE CAT IN THE MOVIE ROOM (Jackie, Nov 26: "The cat can come in that room and sleep and interact on the floor or in the back of
+/* THE CAT IN THE MOVIE ROOM (Nov 26: "The cat can come in that room and sleep and interact on the floor or in the back of
    the couch", "On the back"). Each time you come in, the cat is asleep in one of three places: along the top of the couch back, or
    on the floor at either end of the rug. A tap wakes it and it sits up; a tap while it sits is a pet (its two petted poses, swapped);
    left alone for a while it goes back to sleep. Its own pictures, swapped whole; it is not a dark shape. */
 const MV_CAT_SPOTS=[{x:1000,y:702,k:.44,sleep:['loaf2','curl1']},{x:205,y:912,k:.62,sleep:['curl1','side1']},{x:1475,y:912,k:.62,sleep:['curl1','loaf2']}],MV_CAT_NAP=12000;
 let mvCat=null,mvCatT=0;
 function mvCatShow(name,flip){const im=mvEl&&mvEl.querySelector('.mvcat'),f=typeof CATF!=='undefined'&&CATF[name];if(!im||!f||!mvCat)return;
- const put=()=>{const w=f.naturalWidth*mvCat.k,h=f.naturalHeight*mvCat.k;im.src=f.src;im.dataset.pose=name;im.style.cssText='left:'+((mvCat.x-w/2)/MV.W*100)+'%;top:'+((mvCat.y-h)/MV.H*100)+'%;width:'+(w/MV.W*100)+'%;height:'+(h/MV.H*100)+'%'+(flip?';transform:scaleX(-1)':'');im.hidden=false;};
+ const put=()=>{if(!mvCat)return;const w=f.naturalWidth*mvCat.k,h=f.naturalHeight*mvCat.k;im.src=f.src;im.dataset.pose=name;im.style.cssText='left:'+((mvCat.x-w/2)/MV.W*100)+'%;top:'+((mvCat.y-h)/MV.H*100)+'%;width:'+(w/MV.W*100)+'%;height:'+(h/MV.H*100)+'%'+(flip?';transform:scaleX(-1)':'');im.hidden=false;};
  if(ok(f))put();else f.addEventListener('load',put,{once:true});}
 function mvCatSleep(){if(!mvCat)return;if(mvCat.guest){mvCatLeave();return;}mvCat.awake=false;mvCatShow(mvCat.nap);}
-/* THE CAT ONLY VISITS FOR POPCORN (Jackie, Nov 28: "I think the cat should only be in the movie room for popcorn when it arrives and then it leaves once it's done").
+/* THE CAT ONLY VISITS FOR POPCORN (Nov 28: "I think the cat should only be in the movie room for popcorn when it arrives and then it leaves once it's done").
    The cat no longer lives in this room. When the machine starts popping it walks in from the left, plays in the popcorn, washes, and walks out again.
    The one other time it is here is when it has stormed off from the study (js/tantrum.js) and is waiting to be found. */
 function mvCatSulking(){return typeof cat!=='undefined'&&cat.sulk&&cat.state==='away';}
-function mvCatWalk(to,then){if(!mvCat||!mvEl)return;const d=to-mvCat.x;if(Math.abs(d)<8){then();return;}mvCat.x=Math.round(mvCat.x+Math.max(-70,Math.min(70,d)));mvCat.wf=mvCat.wf===1?2:1;{const nm=(d<0?'walkL':'walk')+mvCat.wf;mvCatShow(nm,d<0&&CATF[nm]===CATF['walk'+mvCat.wf]);} /* this cat has no picture of its own for walking left: it is the walk to the right, which must be turned round, or the cat leaves the room walking backward (Jackie, Dec 2: "sometimes the cat walks backward int he movie room") */mvCatT=setTimeout(()=>mvCatWalk(to,then),150);}
+function mvCatWalk(to,then){if(!mvCat||!mvEl)return;const d=to-mvCat.x;if(Math.abs(d)<8){then();return;}mvCat.x=Math.round(mvCat.x+Math.max(-70,Math.min(70,d)));mvCat.wf=mvCat.wf===1?2:1;{const nm=(d<0?'walkL':'walk')+mvCat.wf;mvCatShow(nm,d<0&&CATF[nm]===CATF['walk'+mvCat.wf]);} /* this cat has no picture of its own for walking left: it is the walk to the right, which must be turned round, or the cat leaves the room walking backward (Dec 2: "sometimes the cat walks backward int he movie room") */mvCatT=setTimeout(()=>mvCatWalk(to,then),150);}
 function mvCatArrive(){if(mvCat||!mvEl||!st.started)return;const C=MV_CATPLAY,sp=MV_CAT_SPOTS[1];mvCat={x:-90,y:C.y,k:C.k,sleep:sp.sleep,nap:sp.sleep[0],awake:true,guest:true,walking:true};mvCatWalk(C.x0+60,()=>{mvCat.walking=false;mvCatPlayGo();});}
 function mvCatLeave(){if(!mvCat||!mvEl)return;clearTimeout(mvCatT);mvCat.playing=false;mvCat.walking=true;mvCatWalk(-140,()=>{const im=mvEl.querySelector('.mvcat');if(im)im.hidden=true;mvCat=null;});}
 function mvCatResume(){if(!mvCat)return;mvCat.playing=true;mvCatPlayStep();}
-function mvCatTap(){if(!mvCat||mvCat.walking)return;clearTimeout(mvCatT);sfx('tick');if(mvCatSulking()){if(mvCat.playing){mvCatT=setTimeout(mvCatPlayStep,400);return;}mvCat.awake=true;mvCatShow('sit1',true);mvNote(catName()+' is still cross and turns away. Some popcorn might help.');mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);return;} /* found sulking here after a tantrum in the study (js/tantrum.js). Jackie, Nov 28: "He might also be in there if he's mad at you and then you have to do something to coax him back": a pet is not enough now, popcorn is what wins it round (mvCatPlayStep) */
+function mvCatTap(){if(!mvCat||mvCat.walking)return;clearTimeout(mvCatT);sfx('tick');if(mvCatSulking()){if(mvCat.playing){mvCatT=setTimeout(mvCatPlayStep,400);return;}mvCat.awake=true;mvCatShow('sit1',true);mvNote(catName()+' is still cross and turns away. Some popcorn might help.');mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);return;} /* found sulking here after a tantrum in the study (js/tantrum.js). Nov 28: "He might also be in there if he's mad at you and then you have to do something to coax him back": a pet is not enough now, popcorn is what wins it round (mvCatPlayStep) */
  mvCat.playing=false;
  if(!mvCat.awake){mvCat.awake=true;mvCatShow('sit1');}
  else{mvCatShow('pet1');setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow('pet2');},260);setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow('sit2');},700);}
  mvCatT=mvCat.guest?setTimeout(mvCatResume,2200):setTimeout(mvCatSleep,MV_CAT_NAP);}
 function mvCatEnter(){if(!st.started||!mvCatSulking()){mvCat=null;return;}const sp=MV_CAT_SPOTS[Math.floor(Math.random()*MV_CAT_SPOTS.length)];mvCat={...sp,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)],awake:false};mvCatSleep();}
-/* SOUND AND LIGHTS (Jackie, Nov 27: "Maybe the far right gold knob can control lighting (I'd like to be able to turn the room way down
+/* SOUND AND LIGHTS (Nov 27: "Maybe the far right gold knob can control lighting (I'd like to be able to turn the room way down
    during a movie) and the receiver can do audio"). The receiver on the right-hand shelf turns the film's sound off and on; sound
    starts on ("I want sound on movies etc if available"). The music on these copies was added by whoever uploaded them and is not
-   known to be free to use; she chose sound knowing that.
+   known to be free to use; sound was chosen knowing that.
    The gold knob on the wall steps the room's light down: up, low, lower, nearly out, and round to up again. While a film is
    playing the room is never brighter than low, as before. Everything but the screen dims: the room, the curtains, the cat and
    what is on the couch. Light may blend (RULES), so this is a plain darkening. */
-/* The knob is the room's own picture at every setting (Jackie, Nov 27: "the lights on and lights off switches are dif tho": with the lights up it had been covered by a differently drawn knob from the accessories sheet). A small dark mark on its dial shows the setting: at the top for up, then round to the right, the bottom and the left as the lights go down. */
+/* The knob is the room's own picture at every setting (Nov 27: "the lights on and lights off switches are dif tho": with the lights up it had been covered by a differently drawn knob from the accessories sheet). A small dark mark on its dial shows the setting: at the top for up, then round to the right, the bottom and the left as the lights go down. */
 const MV_KNOB_C={x:1624,y:323},MV_KNOB_AT=[[0,-13],[13,0],[0,13],[-13,0]];
-const MV_KNOB={x:1592,y:290,w:64,h:68},MV_KNOB_TAP={x:1566,y:272,w:104,h:108},MV_LAMPS=[{x:0,y:112,w:100,h:170},{x:1570,y:112,w:100,h:158}], /* the knob's picture is small, and on a phone it was about a quarter of an inch across: too small to hit reliably (Jackie, Nov 27: "the light switch still isnt working"). Its tap area is now well over twice the size, and a tap on either wall lamp does the same thing. */MV_LIGHTS=[1,.62,.34,.14],MV_LIGHT_SAY=['Lights up.','Lights low.','Lights lower.','Lights nearly out.'];let mvSound=true,mvLight=0;
+const MV_KNOB_TAP={x:1566,y:272,w:104,h:108},MV_LAMPS=[{x:0,y:112,w:100,h:170},{x:1570,y:112,w:100,h:158}], /* the knob's picture is small, and on a phone it was about a quarter of an inch across: too small to hit reliably (Nov 27: "the light switch still isnt working"). Its tap area is now well over twice the size, and a tap on either wall lamp does the same thing. */MV_LIGHTS=[1,.62,.34,.14],MV_LIGHT_SAY=['Lights up.','Lights low.','Lights lower.','Lights nearly out.'];let mvLight=0;
 function mvSoundSet(on){mvVol=on?(mvVol||MV_VOL_MAX):0;mvSoundApply();}
 function mvLightApply(){if(!mvEl)return;const v=mvEl.querySelector('video'),playing=mvState==='open'&&mvEl.dataset.paused!=='1'&&v&&v.getAttribute('src');
  const lv=playing?Math.max(mvLight,1):mvLight;mvEl.style.setProperty('--mvb',MV_LIGHTS[lv]);mvEl.dataset.light=lv;{const t=mvEl.querySelector('.mvknobtick'),p=MV_KNOB_AT[mvLight];t.style.cssText=mvPct({x:MV_KNOB_C.x+p[0]-4,y:MV_KNOB_C.y+p[1]-4,w:8,h:8});}mvEl.querySelectorAll('.mvsconce').forEach(e=>{e.hidden=lv!==0;});} // the wall lamps are lit only while the lights are right up; in the base picture they are off
 function mvLightStep(){mvLight=(mvLight+1)%MV_LIGHTS.length;sfx('tick');mvLightApply();mvNote(MV_LIGHT_SAY[mvLight]);}
-/* THE KALIMBASIZER (Jackie, Nov 27: "I think I'd like to replace the books with the kalimbasizer, where it has the option to track old
+/* THE KALIMBASIZER (Nov 27: "I think I'd like to replace the books with the kalimbasizer, where it has the option to track old
    public domain silents and shorts", "i mean the lotr boxset not the books", "I do like a monster-plant custom version of
-   kalimbasizer"). Her kalimba instrument, in the game's own copy (kalimba.html), opens from the box set's place on the bottom right
+   kalimbasizer"). The kalimba instrument, in the game's own copy (kalimba.html), opens from the box set's place on the bottom right
    shelf, over the room, as the sampler does in the study room. In it you choose a film and SCORE IT: the film and the recorder
    start together, and what you play is kept on this device as that film's soundtrack (js/scores.js).
    The receiver then has three settings where a film has one: the film's own sound, your soundtrack, and off. Your soundtrack
@@ -5774,11 +5713,11 @@ function mvScoreStop(){if(mvScoreP)mvScoreP.stop();}
 /* A soundtrack is a set of parts on the film's timeline (js/scores.js); the player sounds whichever belong to the moment. It is
    asked again each time the film reports its place, so parts start and stop as the film reaches them. */
 function mvScoreTick(){if(!mvEl||!mvScoreP||mvMode!=='mine')return;const v=mvEl.querySelector('video');mvScoreP.sync(v.currentTime,!v.paused&&mvState==='open');}
-function mvSoundApply(){if(!mvEl)return;const v=mvEl.querySelector('video'),mine=mvMode==='mine'&&mvHasScore(mvFilm);v.muted=!mvVol||mvMode!=='film'||!!(mvFilm&&mvFilm.mute);try{v.volume=mvVol/MV_VOL_MAX;}catch(e){}mvSound=mvVol>0;
+function mvSoundApply(){if(!mvEl)return;const v=mvEl.querySelector('video'),mine=mvMode==='mine'&&mvHasScore(mvFilm);v.muted=!mvVol||mvMode!=='film'||!!(mvFilm&&mvFilm.mute);try{v.volume=mvVol/MV_VOL_MAX;}catch(e){}
  if(!mine){mvScoreStop();return;}
  const k=mvScoreFor(mvFilm);if(mvScoreKey===k&&mvScoreP){mvScoreP.vol(mvVol/MV_VOL_MAX);mvScoreTick();return;}
  mvScoreStop();scoreGetKey(k).then(t=>{if(!t||!mvEl||mvScoreFor(mvFilm)!==k)return;if(mvScoreP)mvScoreP.free();mvScoreP=scorePlayer(t);mvScoreP.vol(mvVol/MV_VOL_MAX);mvScoreKey=k;mvScoreTick();});}
-/* THE RECEIVER SWITCHES THE SOUND OFF AND ON (Jackie, Nov 27: it had been made to step the volume down and up, then "Sound knob
+/* THE RECEIVER SWITCHES THE SOUND OFF AND ON (Nov 27: it had been made to step the volume down and up, then "Sound knob
    doesn't work well", "turn it back to on off"). A tap turns the sound off; the next turns it on again, at full. Whether a film
    plays its own sound or your soundtrack is not chosen here: a film picked from Your films plays your soundtrack, and the same
    film picked from its shelf plays its own. */
@@ -5788,7 +5727,7 @@ function mvKalimbaFilms(){return MV_SHELVES.filter(q=>!q.talk).concat(MV_MORE);}
 function kalimbaOpen(){return !!(kalEl&&kalEl.isConnected);}
 function openKalimba(){if(kalEl||!mvEl)return;mvTrayClose();const v=mvEl.querySelector('video');if(!v.paused){v.pause();mvEl.dataset.paused='1';mvLightApply();}mvScoreStop();
  if(typeof radioHold==='function')radioHold(true);kalEl=document.createElement('div');kalEl.className='screen sampler kalimba';
- const f=document.createElement('iframe');f.src='kalimba.html?v='+encodeURIComponent(window.MP_VERSION||'')+'&film='+encodeURIComponent(mvFilm&&mvFilm.f?mvFilm.id:''); /* the version is in the address so a phone fetches the instrument afresh after every update (Jackie, Nov 27: "kalimba score is still the same": its page was the one thing not tied to the version, so phones kept an old copy) */f.title='Kalimba-Score';f.setAttribute('allow','autoplay');kalEl.appendChild(document.createElement('i'));kalEl.appendChild(document.createElement('i'));kalEl.appendChild(f);document.body.appendChild(kalEl);document.documentElement.classList.add('kal-open');kalFit();} /* it covers the whole screen, whichever way the phone is held, and while it is open the "turn your phone sideways" screen stays away: it is played upright, for the thumbs (Jackie, Nov 27: "I think we need to switch kalimba-score to a vertical for thumb comfort") */
+ const f=document.createElement('iframe');f.src='kalimba.html?v='+encodeURIComponent(window.MP_VERSION||'')+'&film='+encodeURIComponent(mvFilm&&mvFilm.f?mvFilm.id:''); /* the version is in the address so a phone fetches the instrument afresh after every update (Nov 27: "kalimba score is still the same": its page was the one thing not tied to the version, so phones kept an old copy) */f.title='Kalimba-Score';f.setAttribute('allow','autoplay');kalEl.appendChild(document.createElement('i'));kalEl.appendChild(document.createElement('i'));kalEl.appendChild(f);document.body.appendChild(kalEl);document.documentElement.classList.add('kal-open');kalFit();} /* it covers the whole screen, whichever way the phone is held, and while it is open the "turn your phone sideways" screen stays away: it is played upright, for the thumbs (Nov 27: "I think we need to switch kalimba-score to a vertical for thumb comfort") */
 /* A phone turned from sideways to upright while the game is on its home screen can go on reporting the old, shorter height, which
    left a dark strip under the instrument. So the instrument's ground is sized from the screen itself there, and again whenever
    the phone turns. In a browser tab, where the screen is taller than the page, the page's own height is used. */
@@ -5799,7 +5738,7 @@ function kalFit(){if(!kalEl)return;const alone=navigator.standalone===true||(win
 ['resize','orientationchange'].forEach(ev=>addEventListener(ev,()=>{kalFit();setTimeout(kalFit,350);}));
 function closeKalimba(){if(!kalEl)return;kalEl.remove();kalEl=null;document.documentElement.classList.remove('kal-open');if(typeof radioHold==='function')radioHold(false);mvScoresLoad();}
 addEventListener('message',e=>{if(!kalEl||e.source!==kalEl.querySelector('iframe').contentWindow)return;if(e.data==='mp-kalimba-close')closeKalimba();else if(e.data==='mp-kalimba-score'){mvScoreStop();mvScoreKey='';mvScoresLoad();}});
-/* THE REMOTE (Jackie, Nov 27: "the remote can maybe change to a streaming live tv that you find", then "Let's build the remote"). It
+/* THE REMOTE (Nov 27: "the remote can maybe change to a streaming live tv that you find", then "Let's build the remote"). It
    opens a small panel: start or pause what is on the screen, and Live, a short list of live pictures from public bodies.
    Two kinds (research_notes/movieroom/live_streams.md):
    - the weather satellites' pictures, which are plain public-domain video files that NOAA renews every few minutes. They play on
@@ -5809,32 +5748,12 @@ addEventListener('message',e=>{if(!kalEl||e.source!==kalEl.querySelector('iframe
      screen: the player alone, large, with nothing of the room in front of it. Their addresses change whenever the owner restarts
      a stream, so they are kept together here to be corrected. */
 const MV_LIVE=[
- {id:'goes-wide',t:'The Earth from space',by:'NOAA weather satellite, the last few hours',src:'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/taw/GEOCOLOR/GOES19-TAW-GEOCOLOR-900x540.mp4',loop:true}, /* the widest view the satellite gives as a film: the Americas, the Atlantic and the west of Africa and Europe, in place of one corner of one country (Jackie, Dec 2: "Swap the content in the weather channel for something more universal"); it was the Pacific Northwest */
- /* only one weather satellite (Jackie, Nov 28: "I only want one of those weather channels"); North America from space was taken off.
+ {id:'goes-wide',t:'The Earth from space',by:'NOAA weather satellite, the last few hours',src:'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/taw/GEOCOLOR/GOES19-TAW-GEOCOLOR-900x540.mp4',loop:true}, /* the widest view the satellite gives as a film: the Americas, the Atlantic and the west of Africa and Europe, in place of one corner of one country (Dec 2: "Swap the content in the weather channel for something more universal"); it was the Pacific Northwest */
+ /* only one weather satellite (Nov 28: "I only want one of those weather channels"); North America from space was taken off.
     The test card is a file on the Internet Archive under a Creative Commons attribution licence. The old television shows that
     were listed here are now in movieroom/channels.json with the rest (tools/tv_lineup.py). */
  {id:'tv-test',t:'Test card',by:'Television test patterns, 1950s · Internet Archive',src:'https://archive.org/download/IMB_SF_R30_C9/IMB_SF_R30_C9_512kb.mp4',loop:true}];
-/* The live cameras that were here (NASA's and the Geological Survey's) are only given out through YouTube's player, which had to
-   open as a close-up; they were taken off. What follows is how that close-up worked, kept in case a camera comes back. */
-/* A live camera on the room's own screen (Jackie, Nov 27: "Can you not figure out a way to kind of incorporate the youtube ones into
-   the screen w/o a popup?"). YouTube's rules stand: its player may not be smaller than 200 pixels either way, and nothing may be
-   drawn over it. On a phone the room's screen is smaller than that. So the room leans in: the curtains open, the whole room is
-   enlarged about the middle of its screen until the screen nearly fills the view, and the player is set exactly in the screen at
-   its real size, with nothing over it (the monsters' heads fall just below it). Back steps the room out again. */
-const MV_TV={x:500,y:164,w:670,h:377}; // the largest 16:9 that is clear of the curtains, in the room's own pixels
-let mvTvEl=null;
-function mvTvClose(){if(!mvTvEl)return;mvTvEl.remove();mvTvEl=null;const st2=mvEl&&mvEl.querySelector('.mvstage');if(st2){st2.style.transform='translateY(-50%)';st2.style.transformOrigin='';}if(mvEl)delete mvEl.dataset.tv;}
-function mvTvPlace(){if(!mvTvEl||!mvEl)return;const st2=mvEl.querySelector('.mvstage'),H=mvEl.getBoundingClientRect(),k=H.width/MV.W,sh=MV.H*k; // k: screen pixels to one room pixel before leaning in
- const f=Math.max(1,Math.min(H.width*.94/(MV_TV.w*k),H.height*.86/(MV_TV.h*k))),cx=(MV_TV.x+MV_TV.w/2)*k,cy=(MV_TV.y+MV_TV.h/2)*k,top0=H.height/2-sh/2;
- st2.style.transformOrigin=cx+'px '+cy+'px';st2.style.transform='translate('+(H.width/2-cx)+'px,'+(H.height/2-(top0+cy))+'px) translateY(-50%) scale('+f+')';
- const w=Math.max(200,MV_TV.w*k*f),h=Math.max(200,MV_TV.h*k*f);mvTvEl.style.cssText='left:'+(H.width/2-w/2)+'px;top:'+(H.height/2-h/2)+'px;width:'+w+'px;height:'+h+'px';}
-function mvTv(ch){mvTrayClose();mvTvClose();const v=mvEl.querySelector('video');if(!v.paused){v.pause();mvEl.dataset.paused='1';mvLightApply();}mvScoreStop();
- const show=()=>{if(!mvEl)return;mvTvEl=document.createElement('div');mvTvEl.className='mvtv';mvTvEl.innerHTML='<iframe title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="mvrbtn mvtvx">Back</button>';
-  const f=mvTvEl.querySelector('iframe');f.title=ch.t;f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ch.yt)+'?autoplay=1&playsinline=1&rel=0';mvTvEl.querySelector('.mvtvx').onclick=mvTvClose;mvEl.appendChild(mvTvEl);mvEl.dataset.tv='1';mvTvPlace();mvNote('');sfx('tick');};
- if(mvState==='closed')mvCurtains(true,show);else show();}
-addEventListener('resize',()=>mvTvPlace());
-function mvLiveOn(ch){if(ch.yt){mvTv(ch);return;}mvChoose(ch);} // a satellite loop is shown like a film
-/* THE REMOTE AND THE CHANNELS (Jackie, Nov 27: "i'd like it to be more like a real one ... pull a lot more random videos to turn into
+/* THE REMOTE AND THE CHANNELS (Nov 27: "i'd like it to be more like a real one ... pull a lot more random videos to turn into
    playlists for channels as well as actual channels that we can do an up down button to randomly tune into and maybe an onscreen
    tv guide ... and then we could have the film library button as well ... play pause forward rewind etc would be for the active
    title so it would have to be on the side i guess so most of the screen is visible"; "maybe there's an onscreen tv guide and
@@ -5846,97 +5765,97 @@ function mvLiveOn(ch){if(ch.yt){mvTv(ch);return;}mvChoose(ch);} // a satellite l
    number), channel up and down, back ten seconds, play or pause, on ten seconds, GUIDE and the film library.
    THE GUIDE is drawn on the screen itself: every channel with its number, its name and what kind of thing it shows. A tap on a
    row tunes to it, or its number can be typed on the remote. */
-let MV_MORE=[]; /* shelves of the film library made from the channels (Jackie, Nov 27: "don't forget to include titles there and in the film library", "as well as super super short films", "in both"): the very short first films, each to be watched from its start or scored */
+let MV_MORE=[]; /* shelves of the film library made from the channels (Nov 27: "don't forget to include titles there and in the film library", "as well as super super short films", "in both"): the very short first films, each to be watched from its start or scored */
 let MV_CH=[],mvChan=null,mvSeekTo=0,mvRemEl=null,mvDigits='',mvDigitT=0,mvGuideT=0;
-/* the lineup (Jackie, Nov 28, "Great" to the proposed channels and names): 2 Cartoons, 3 Comedy, 4 Mystery, 5 Spooky, 6 Space,
+/* the lineup (Nov 28, "Great" to the proposed channels and names): 2 Cartoons, 3 Comedy, 4 Mystery, 5 Spooky, 6 Space,
    7 Westerns, 8 Kids, 9 Music, 10 Nature, 11 How-to, 12 Weather, 13 One-Minute Films, 14 Test Card. Each has its own subject, and
    none shows what is in the film library except the one-minute films ("none of the content on the channels crosses over the film
    library, except very, very rarely"). */
-/* THE DIAL IS LAID OUT LIKE CABLE (Jackie, Dec 2: "Let's reorder the channels", "Let's mimic actual cable order style"). The low
+/* THE DIAL IS LAID OUT LIKE CABLE (Dec 2: "Let's reorder the channels", "Let's mimic actual cable order style"). The low
    numbers are the broadcast stations, with gaps between them as on a real dial: old television, cartoons, the arts station, the
-   odd independent one, the weather and the news. Music was folded into Culture, the public-television kind of station (Jackie, Dec 2: "Fold Music into Culture or make it like PBS or something"). Then the cable tier in its usual blocks: music in the twenties, home and food,
+   odd independent one, the weather and the news. Music was folded into Culture, the public-television kind of station (Dec 2: "Fold Music into Culture or make it like PBS or something"). Then the cable tier in its usual blocks: music in the twenties, home and food,
    then science and the outdoors, then history. The test card is far up at 99. The numbers in movieroom/channels.json are the
    channels' own, which the tools that build the lineup go by; MV_DIAL gives each the number shown on the remote. */
-const MV_DIAL={3:2/* Rerun TV */,2:4/* Cartoons */,17:5/* Performances, the one performance channel: Music Videos (was 22) and Variety Acts (was 6) are folded into it (Jackie, Dec 2: "Let's have one perforamnce channel") */,23:6/* Variety Shows: whole hosted shows with many acts, from Performances and Rerun TV (Jackie, Dec 2: "start a new variety show channel with those kinds of shows with many different acts and a host") */,19:7/* Blind Box, was Odd Films */,20:11/* News */,15:22/* Music Videos, back as a channel of single songs of five minutes or less with short pieces about music between runs of them (Jackie, Dec 2) */,16:24/* Video Art */,18:27/* Food */,11:28/* How-to */,22:30/* Industry (first called The Works): the factory and how-it-works films that were on Nexterday (Jackie, Dec 2: "New channel") */,7:31/* Science Films */,6:32/* Space */,10:33/* Nature */,5:34/* Travelogue */,4:36/* Nexterday */};
+const MV_DIAL={3:2/* Rerun TV */,2:4/* Cartoons */,17:5/* Performances, the one performance channel: Music Videos (was 22) and Variety Acts (was 6) are folded into it (Dec 2: "Let's have one perforamnce channel") */,23:6/* Variety Shows: whole hosted shows with many acts, from Performances and Rerun TV (Dec 2: "start a new variety show channel with those kinds of shows with many different acts and a host") */,19:7/* Blind Box, was Odd Films */,20:11/* News */,15:22/* Music Videos, back as a channel of single songs of five minutes or less with short pieces about music between runs of them (Dec 2) */,16:24/* Video Art */,18:27/* Food */,11:28/* How-to */,22:30/* Industry (first called The Works): the factory and how-it-works films that were on Nexterday (Dec 2: "New channel") */,7:31/* Science Films */,6:32/* Space */,10:33/* Nature */,5:34/* Travelogue */,4:36/* Nexterday */};
 const MV_SHORT_N=13,
  MV_CH_LIVE=[{n:9,name:'Weather',about:'The Earth from space, the last few hours',live:MV_LIVE[0]},{n:99,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
-function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice(),ads:c.ads})); /* a channel may bring its own commercials (Jackie, Nov 28: Culture gets "news reels and related ads") */
+function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice(),ads:c.ads})); /* a channel may bring its own commercials (Nov 28: Culture gets "news reels and related ads") */
  {const lenOf=d=>d<90?Math.round(d)+' sec':Math.round(d/60)+' min',mk=(c,it)=>({id:it.id||('tv:'+it.t),f:it.f,src:it.src,t:it.t,by:c.name+(it.y?', '+it.y:''),len:lenOf(it.d),d:it.d}),sh=L.find(c=>c.n===MV_SHORT_N);MV_MORE=[];
   if(sh&&sh.list.length)MV_MORE.push({id:'short',name:'One-minute films',pic:'movieroom/acc_reel.png',about:'The very first films, a minute or less each.',films:sh.list.map(it=>mk(sh,it)).sort((a,b)=>a.d-b.d)});
-  /* what the channels show stays on the channels (Jackie, Nov 27: "the channels should not be in the film archive tho"); only the one-minute films are also a shelf */}
- const ads=(L.find(c=>c.n===0)||{list:[]}).list; /* old commercials are programmed in between the films, two at a time, as a station would (Jackie, Nov 27: "old commercials programmed in") */
- for(const c of L){const A=c.ads&&c.ads.length?c.ads:ads;if(c.n===0||c.n===MV_SHORT_N||!A.length)continue; /* none on the one-minute films: a commercial is as long as the film (Jackie, Nov 28: "the one minute films channel doesn't have any commercials because they're too long for that format") */const out=[];c.list.forEach((it,k)=>{out.push(it);for(let j=0;j<2;j++)out.push(Object.assign({ad:1},A[(k*2+j+c.n*5)%A.length]));});c.list=out;}
- MV_CH=L.filter(c=>c.n>0&&c.n!==MV_SHORT_N&&c.list.length).map(c=>Object.assign(c,{n:MV_DIAL[c.n]||c.n})).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);} /* the one-minute films are not a channel any more: they are kept for the film library, where they are a shelf of their own (Jackie, Dec 2: "Get rid of one minute movies and reserve them for the film catalogue") */
-/* THE LIBRARY'S SECOND HELPING (Jackie, Nov 27: "I want a much bigger film library", "including film and tv that have fallen into
+  /* what the channels show stays on the channels (Nov 27: "the channels should not be in the film archive tho"); only the one-minute films are also a shelf */}
+ const ads=(L.find(c=>c.n===0)||{list:[]}).list; /* old commercials are programmed in between the films, two at a time, as a station would (Nov 27: "old commercials programmed in") */
+ for(const c of L){const A=c.ads&&c.ads.length?c.ads:ads;if(c.n===0||c.n===MV_SHORT_N||!A.length)continue; /* none on the one-minute films: a commercial is as long as the film (Nov 28: "the one minute films channel doesn't have any commercials because they're too long for that format") */const out=[];c.list.forEach((it,k)=>{out.push(it);for(let j=0;j<2;j++)out.push(Object.assign({ad:1},A[(k*2+j+c.n*5)%A.length]));});c.list=out;}
+ MV_CH=L.filter(c=>c.n>0&&c.n!==MV_SHORT_N&&c.list.length).map(c=>Object.assign(c,{n:MV_DIAL[c.n]||c.n})).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);} /* the one-minute films are not a channel any more: they are kept for the film library, where they are a shelf of their own (Dec 2: "Get rid of one minute movies and reserve them for the film catalogue") */
+/* THE LIBRARY'S SECOND HELPING (Nov 27: "I want a much bigger film library", "including film and tv that have fallen into
    public domain before their time and other ephemera as good as what you've already found", "a larger quantity of viewing
    options"). movieroom/library.json, made and checked by tools/library_build.py, holds more collections: abstract films, Dada,
    city films, puppets and silhouettes, early records of far places, industrial films, odd sponsored films, colour cartoons,
    features and 1950s science fiction whose copyrights lapsed, and two long silents. They join the six collections above in the
    library's list. A film marked mute plays without its copy's sound (a modern score, or a record with its own term). Tonight's
-   film is still drawn from the first six only, and Scorimba (the film scorer, called Kalimba-Score until Jackie renamed it on Nov 27) is offered only the silent ones. */
+   film is still drawn from the first six only, and Scorimba (the film scorer, called Kalimba-Score until it was renamed on Nov 27) is offered only the silent ones. */
 function mvLibrarySet(j){if(!j||!Array.isArray(j.shelves))return;for(const sh of j.shelves){if(MV_SHELVES.some(q=>q.id===sh.id))continue;MV_SHELVES.push({id:sh.id,name:sh.name,about:sh.about,pic:'movieroom/acc_reel.png',extra:1,talk:sh.films.some(f=>!f.mute),films:sh.films});}}
 fetch('movieroom/library.json?v='+encodeURIComponent(window.MP_VERSION||'')).then(r=>r.ok?r.json():null).then(mvLibrarySet).catch(()=>{});
-mvChannelsSet(null);fetch('movieroom/channels.json?v='+encodeURIComponent(window.MP_VERSION||'')) /* the version is in the address so a phone never keeps an old channel list (Jackie, Dec 2: "it's still not called performances") */.then(r=>r.ok?r.json():null).then(j=>{if(j)mvChannelsSet(j);}).catch(()=>{});
+mvChannelsSet(null);fetch('movieroom/channels.json?v='+encodeURIComponent(window.MP_VERSION||'')) /* the version is in the address so a phone never keeps an old channel list (Dec 2: "it's still not called performances") */.then(r=>r.ok?r.json():null).then(j=>{if(j)mvChannelsSet(j);}).catch(()=>{});
 /* what a channel is showing at a moment: {it, i, off (seconds in), left (seconds to go), next} */
 function mvOnAir(ch,at){if(ch.live)return {it:{t:ch.about,d:0},off:0,left:0,next:null,live:true};const L=ch.list,tot=L.reduce((a,b)=>a+b.d,0);let p=((at===undefined?Date.now()/1000:at)+ch.n*977)%tot,i=0;while(p>=L[i].d){p-=L[i].d;i++;}return {it:L[i],i,off:p,left:L[i].d-p,next:L[(i+1)%L.length]};}
-function mvChanFilm(ch,it){return ch.live?Object.assign({},ch.live,{chan:ch.n}):{id:it.id,f:it.f,src:it.src,t:(it.ad?'Commercial Break: ':'')+it.t /* Jackie, Dec 2: "Note in the info when something is a commercial., Maybe with Commercial Break:" */,by:'Channel '+ch.n+' · '+ch.name+(it.y?' · '+it.y:'')+(it.by&&!it.ad?' · '+it.by:''),len:mvClock(it.d),chan:ch.n};}
+function mvChanFilm(ch,it){return ch.live?Object.assign({},ch.live,{chan:ch.n}):{id:it.id,f:it.f,src:it.src,t:(it.ad?'Commercial Break: ':'')+it.t /* Dec 2: "Note in the info when something is a commercial., Maybe with Commercial Break:" */,by:'Channel '+ch.n+' · '+ch.name+(it.y?' · '+it.y:'')+(it.by&&!it.ad?' · '+it.by:''),len:mvClock(it.d),chan:ch.n};}
 function mvBanner(ch,title){const b=mvEl&&mvEl.querySelector('.mvchb');if(!b)return;if(mvEl.querySelector('.mvguide')){b.hidden=true;return;}{const n=mvEl.querySelector('.mvnote');if(n)n.hidden=true;}b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent=ch.n+'  '+ch.name;b.querySelector('span').textContent=title||'';b.hidden=false;clearTimeout(mvBanner.t);mvBanner.t=setTimeout(()=>{b.hidden=true;},4000);}
-/* A channel lands on something different each time (Jackie, Nov 27: "i wish ... the channels started on random things when you
+/* A channel lands on something different each time (Nov 27: "i wish ... the channels started on random things when you
    switched back to them from the playlist of possibilities ... including commercials"). Tuning in picks any item of the channel's
    playlist, commercials among them, never the one just seen; a long one is joined part-way through, a short one or a commercial
    from its start. When it ends another is picked. (At first each channel followed the clock, so going back found the same film.)
    Where you come in is the channel's doing, not yours ("the viewer shouldn't be able to control where they catch it"): back and
-   on do nothing on a channel. But a channel you have left is still showing the same thing for MV_CH_HOLD seconds, moved along by
+   on do nothing on a channel. But a channel you have left is still showing the same thing for a while, moved along by
    the time you were away, so you can go back and catch it ("if they leave the channel after watching, they should be able to
-   catch it again for like 5 minutes"). She thought a further rule about having watched ten seconds "may be too convoluted", so
-   there is only that rule, and one more she added: "if you watched for more than 5 minutes you should be allowed to pick up where
+   catch it again for like 5 minutes"). A further rule about having watched ten seconds was dropped because it "may be too convoluted", so
+   there is only that rule, and one more that was added: "if you watched for more than 5 minutes you should be allowed to pick up where
    you left off". So a channel watched for MV_CH_KEEP seconds or more keeps your exact place in what was on, however long you
    are away. */
-const MV_CH_HOLD=300,MV_CH_KEEP=300,MV_CH_IN=20;
+const MV_CH_KEEP=300,MV_CH_IN=20;
 function mvChanLeave(){const ch=mvChan;if(!ch||ch.live||!mvEl)return;const now=Date.now()/1000,v=mvEl.querySelector('video');ch.leftAt=now;if(ch.on&&ch.since&&now-ch.since>=MV_CH_KEEP)ch.resume={it:ch.on.it,pos:v.currentTime||0};}
 function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};const now=Date.now()/1000;
  if(!fromStart&&ch.resume){const r=ch.resume;ch.resume=null;if(r.pos<r.it.d-3){ch.on={it:r.it,t0:now-r.pos};return {it:r.it,off:r.pos};}} // watched five minutes or more before leaving: it picks up exactly where you left it
- /* Going back finds what was on, further along by the time you were away, for as long as it would really still be running (Jackie,
+ /* Going back finds what was on, further along by the time you were away, for as long as it would really still be running (request,
     Dec 2: "when switching channels you should be able to go back to what was playing before", "in a normal feeling way time wise -
     like a french thing was playing on space channel that i flipped past then when i went back it was something else"). It was
     meant to for five minutes, but never did (see mvTune); now it does, and until the programme's own end, not a fixed five minutes. */
  if(!fromStart&&ch.on&&ch.leftAt){const pos=now-ch.on.t0;if(pos<ch.on.it.d-3)return {it:ch.on.it,off:pos};}
- /* Fewer commercials, and tuning in lands in the middle of whatever is on (Jackie, Nov 28: "it should randomly start, like in the
+ /* Fewer commercials, and tuning in lands in the middle of whatever is on (Nov 28: "it should randomly start, like in the
     middle of something", then "It's OK if [it] lands in the middle of an ad. It's just that I think you might have to reduce the
     frequency of ads if it's constantly landing on them"). A break of one or two commercials comes after about eight minutes of
     programmes, not after every one. Tuning in finds a commercial about one time in eight, as often as one is on; otherwise a
     programme, a short one likelier. Either way it starts from its beginning: joining part-way through made the
-    picture wait while the file was fetched from the middle (Jackie, Nov 28: "starting in the middle of programs causes a lag, so let's
-    not do that"). Going back to a channel you just left still finds the same thing further along, as she asked on Nov 27. */
+    picture wait while the file was fetched from the middle (Nov 28: "starting in the middle of programs causes a lag, so let's
+    not do that"). Going back to a channel you just left still finds the same thing further along, as asked on Nov 27. */
  const L=ch.list,segs=L.filter(x=>x.seg&&!x.ad),shows=L.filter(x=>!x.ad&&!x.seg),ads=L.filter(x=>x.ad),last=ch.on&&ch.on.it,BREAK=480;
  const any=(P,w)=>{let t=0;for(const x of P)t+=w(x);let r=Math.random()*t;for(const x of P){r-=w(x);if(r<=0)return x;}return P[P.length-1];},fresh=P=>P.length>1?P.filter(x=>x!==last):P;
  let it,off=0;
  if(fromStart&&ads.length&&last&&(last.ad?(ch.brk||0)<(ch.brkN||1):(ch.prog||0)>=BREAK)){if(!last.ad){ch.brk=0;ch.brkN=1+(Math.random()<.5?1:0);ch.prog=0;}it=any(fresh(ads),()=>1);ch.brk=(ch.brk||0)+1;}
  else if(!fromStart&&ads.length&&Math.random()<.125){it=any(ads,()=>1);ch.brk=1;ch.brkN=1;ch.prog=0;}
- /* A SHORT PIECE ABOUT MUSIC AFTER A RUN OF MUSIC VIDEOS (Jackie, Dec 2: "let's also have a music video channel with short segments on music and stuff after 5-10 music videos"). A channel whose list has pieces marked seg plays one of them after every five to ten of its ordinary programmes, then counts again. */
+ /* A SHORT PIECE ABOUT MUSIC AFTER A RUN OF MUSIC VIDEOS (Dec 2: "let's also have a music video channel with short segments on music and stuff after 5-10 music videos"). A channel whose list has pieces marked seg plays one of them after every five to ten of its ordinary programmes, then counts again. */
  else if(segs.length&&shows.length&&(ch.run||0)>=(ch.runN||(ch.runN=5+Math.floor(Math.random()*6)))){it=any(fresh(segs),()=>1);ch.run=0;ch.runN=5+Math.floor(Math.random()*6);}
- else{if(segs.length)ch.run=(ch.run||0)+1;it=any(fresh(shows.length?shows:L),x=>(x.d||0)<=900?2:1); /* short pieces come up twice as often as long episodes, so flipping keeps finding something strange (Jackie, Nov 28: "it was just like getting enraptured by the channels before, and now it just feels like [MeTV] or [Nick at Nite]") */ch.prog=(fromStart?ch.prog||0:Math.random()*BREAK)+(it.d||0);}
- /* Tuning in lands a little way into the programme (Jackie, Dec 2: "start channels like 20 seconds into the thing its playing"), past
+ else{if(segs.length)ch.run=(ch.run||0)+1;it=any(fresh(shows.length?shows:L),x=>(x.d||0)<=900?2:1); /* short pieces come up twice as often as long episodes, so flipping keeps finding something strange (Nov 28: "it was just like getting enraptured by the channels before, and now it just feels like [MeTV] or [Nick at Nite]") */ch.prog=(fromStart?ch.prog||0:Math.random()*BREAK)+(it.d||0);}
+ /* Tuning in lands a little way into the programme (Dec 2: "start channels like 20 seconds into the thing its playing"), past
     the titles and close enough to the start that the picture does not wait. A commercial, or anything under a minute and a half,
     still starts from its beginning, and so does whatever follows when a programme ends. */
  if(!fromStart&&!it.ad&&(it.d||0)>=90)off=MV_CH_IN;
  ch.on={it,t0:now-off};return {it,off};}
-function mvTune(ch,fromStart){if(!mvEl||!ch)return;mvTicketOff();if(mvChan&&mvChan!==ch)mvChanLeave();if(mvChan!==ch||!ch.since)ch.since=Date.now()/1000;mvChan=ch;const a=mvChanPick(ch,fromStart),f=mvChanFilm(ch,a.it);ch.leftAt=0; /* leftAt is cleared only after the pick: cleared before it, as it was, the pick could never tell you had been away, so going back always found something new */mvSeekTo=a.off;mvRemShow();mvGuideClose();if(!fromStart)sfx('tick'); /* no click when one thing follows another on a channel, only when you change it yourself (Jackie, Nov 27: "no click between segments in channels") */
+function mvTune(ch,fromStart){if(!mvEl||!ch)return;mvTicketOff();if(mvChan&&mvChan!==ch)mvChanLeave();if(mvChan!==ch||!ch.since)ch.since=Date.now()/1000;mvChan=ch;const a=mvChanPick(ch,fromStart),f=mvChanFilm(ch,a.it);ch.leftAt=0; /* leftAt is cleared only after the pick: cleared before it, as it was, the pick could never tell you had been away, so going back always found something new */mvSeekTo=a.off;mvRemShow();mvGuideClose();if(!fromStart)sfx('tick'); /* no click when one thing follows another on a channel, only when you change it yourself (Nov 27: "no click between segments in channels") */
  if(mvState==='open'&&!mvInter){mvFilm=f;mvEl.dataset.paused='';mvMode='film';mvStart();mvBanner(ch,ch.live?ch.about:f.t);mvNote('');}
  else{mvChoose(f);mvChan=ch;setTimeout(()=>mvBanner(ch,ch.live?ch.about:f.t),900);}}
-/* STAY TUNED (Jackie, Dec 2: "Maybe there should be an old school stay tuned type image while the video loads on channels"). While a
+/* STAY TUNED (Dec 2: "Maybe there should be an old school stay tuned type image while the video loads on channels"). While a
    channel's picture is being fetched the screen shows a card of colour bars with STAY TUNED and the channel's name, in place of a
    black screen. It goes the moment the picture plays. Drawn by the style sheet; only on channels, not on films from the library. */
 function mvStand(ev){const c=mvEl&&mvEl.querySelector('.mvstand');if(!c)return;const v=mvEl.querySelector('video');
  const wait=ev==='loadstart'||ev==='waiting'||ev==='stalled',show=wait&&!!mvChan&&!!v.getAttribute('src')&&(ev==='loadstart'||!v.paused)&&v.readyState<3;
  if(wait&&!show)return;
- /* it comes only after four seconds of waiting (it was one, then two), and once up it stays at least one second (Jackie, Dec 2: "anytime the stay tuned card comes up it should last for a minimum of one second. And it should appear after one second not two"): a picture that comes quickly never shows the card, and the card never flashes by */
+ /* it comes only after four seconds of waiting (it was one, then two), and once up it stays at least one second (Dec 2: "anytime the stay tuned card comes up it should last for a minimum of one second. And it should appear after one second not two"): a picture that comes quickly never shows the card, and the card never flashes by */
  if(!show){clearTimeout(mvStandT);mvStandT=0;if(c.hidden)return;if(mvStandHoldT){mvStandGo=true;return;}c.hidden=true;return;}
  mvStandGo=false;if(!c.hidden||mvStandT)return;mvStandT=setTimeout(()=>{mvStandT=0;const c2=mvEl&&mvEl.querySelector('.mvstand'),v2=mvEl&&mvEl.querySelector('video');if(!c2||!mvChan||!v2.getAttribute('src')||v2.readyState>=3)return;c2.querySelector('span').textContent='Channel '+mvChan.n+' · '+mvChan.name;c2.hidden=false;mvStandGo=false;clearTimeout(mvStandHoldT);mvStandHoldT=setTimeout(()=>{mvStandHoldT=0;if(mvStandGo){mvStandGo=false;const c3=mvEl&&mvEl.querySelector('.mvstand');if(c3)c3.hidden=true;}},MV_STAND_MIN);},MV_STAND_MS);}
-let mvStandT=0,mvStandHoldT=0,mvStandGo=false;const MV_STAND_MS=4000 /* four seconds: the archive usually takes two to five to bring a picture, so two showed the card nearly every time (Jackie, Dec 2: "Wait four seconds") */,MV_STAND_MIN=1000; /* two seconds again, with the one-second minimum kept (Jackie, Dec 2: "now I want it to only come on and for AT LEAST one whole second after two seconds of no or partial/limited signal") */
+let mvStandT=0,mvStandHoldT=0,mvStandGo=false;const MV_STAND_MS=4000 /* four seconds: the archive usually takes two to five to bring a picture, so two showed the card nearly every time (Dec 2: "Wait four seconds") */,MV_STAND_MIN=1000; /* two seconds again, with the one-second minimum kept (Dec 2: "now I want it to only come on and for AT LEAST one whole second after two seconds of no or partial/limited signal") */
 function mvTuneBy(d){if(!MV_CH.length)return;const i=mvChan?MV_CH.indexOf(mvChan):(d>0?-1:0);mvTune(MV_CH[((i+d)%MV_CH.length+MV_CH.length)%MV_CH.length]);}
 function mvDigit(k){mvDigits=(mvDigits+k).slice(-2);mvRemShow();sfx('tick');clearTimeout(mvDigitT);mvDigitT=setTimeout(()=>{const n=+mvDigits;mvDigits='';const ch=MV_CH.find(c=>c.n===n);if(ch)mvTune(ch);else{mvNote('Nothing is on channel '+n+'.');mvRemShow();}},mvDigits.length>=2?350:1300);}
-/* REWIND AND FAST FORWARD (Jackie, Nov 27: "change the >> button and << button to fast forward and rewind not next", "but only for
+/* REWIND AND FAST FORWARD (Nov 27: "change the >> button and << button to fast forward and rewind not next", "but only for
    films not tv"). The two keys used to jump ten seconds. Now a press starts the film running back or on at about eight times
    its speed, in steps, with the picture showing as it goes; the same key again, or play, watches from there. It stops by itself
    at either end. A channel cannot be wound, as before. */
@@ -5948,27 +5867,27 @@ function mvScan(dir){if(!mvEl||!mvFilm||mvState!=='open')return;if(mvChan){mvNot
 function mvSkip(d){if(!mvEl||!mvFilm||mvState!=='open')return;if(mvChan){mvNote('A channel can’t be wound back or on.');sfx('tick');return;}const v=mvEl.querySelector('video');try{v.currentTime=Math.max(0,Math.min((v.duration||1e9)-1,v.currentTime+d));}catch(e){}sfx('tick');}
 function mvRemShow(){if(!mvRemEl)return;{const bk=mvRemEl.querySelector('[data-a=back]'),fw=mvRemEl.querySelector('[data-a=fwd]');if(bk)bk.classList.toggle('on',mvScanDir<0);if(fw)fw.classList.toggle('on',mvScanDir>0);}{const on=mvState!=='closed'&&mvFilm,tv=mvRemEl.querySelector('[data-a=tv]'),fm=mvRemEl.querySelector('[data-a=film]');if(tv)tv.classList.toggle('on',!!(on&&mvChan));if(fm)fm.classList.toggle('on',!!(on&&!mvChan));}const v=mvEl.querySelector('video'),on=mvState==='open'&&!v.paused,d=mvRemEl.querySelector('.mvremd');
  d.textContent=mvDigits?'CH '+mvDigits+'_':mvChan?'CH '+mvChan.n+' · '+mvChan.name:mvFilm?mvFilm.t:'Nothing on';mvRemEl.querySelector('.mvrplay').textContent=on?'⏸':'▶';}
-/* THE POWER KEY (Jackie, Nov 27: "and also a power button for the screen so someone knows what to do to start"). The first key on the
+/* THE POWER KEY (Nov 27: "and also a power button for the screen so someone knows what to do to start"). The first key on the
    remote. With the screen dark it tunes to the channel last watched, or the first one; with something on, it stops it and the
    curtains close. */
 function mvPower(){if(!mvEl)return;mvScanStop(false);mvTicketOff();const v=mvEl.querySelector('video');if(mvState!=='closed'&&mvFilm){mvChanLeave();v.pause();mvEl.dataset.paused='';mvGuideClose();sfx('tick');mvCurtains(false,()=>{mvNote('The screen is off.');mvRemShow();});return;}
  if(MV_CH.length)mvTune(mvChan||MV_CH[0]);else if(mvFilm)mvPlay();else mvNote('The channels are still warming up. Try again in a moment.');}
-/* THE INFORMATION KEY, a circled i where the film library's key was (Jackie, Nov 27: "maybe an information button instead of the
+/* THE INFORMATION KEY, a circled i where the film library's key was (Nov 27: "maybe an information button instead of the
    library", "circled i"). It says what is on at the bottom of the screen, where the channel's words go: the title, who made it or
    which channel it is on, and how long it runs. With the screen dark it says how to start. */
 function mvInfo(){const b=mvEl&&mvEl.querySelector('.mvchb');if(!b)return;sfx('tick');mvGuideClose();{const n=mvEl.querySelector('.mvnote');if(n)n.hidden=true;}b.innerHTML='<b></b><span></span>';const on=mvState!=='closed'&&mvFilm;
  b.querySelector('b').textContent=on?mvFilm.t:'Nothing is on';b.querySelector('span').textContent=on?[mvFilm.by,mvFilm.len].filter(Boolean).join(' · '):'Press POWER to turn the screen on.';b.hidden=false;clearTimeout(mvBanner.t);mvBanner.t=setTimeout(()=>{b.hidden=true;},6000);}
 function mvRemote(){if(!mvEl)return;if(mvRemEl){mvRemClose();return;}mvTrayClose();sfx('tick');mvRemEl=document.createElement('div');mvRemEl.className='mvrem';
  mvRemEl.innerHTML='<button type="button" class="mvremx" aria-label="Put the remote down">×</button><div class="mvremd"></div>'+
-  '<div class="mvremrow one two"><button type="button" class="mvrk mvrpower" data-a="power" aria-label="Turn the screen on or off">POWER</button><button type="button" class="mvrk mvrcast" data-a="cast" aria-label="Send the film to a TV">CAST</button></div>'+ /* a key that sends what is on to a real television (Jackie, Dec 2: "I would like to screencast the movie room to a tv", then "Yes, add it"); it is always there, and in a browser that cannot do it the key says so (Jackie, Dec 2: "I still can't cast", "It's not on the remote.") */
+  '<div class="mvremrow one two"><button type="button" class="mvrk mvrpower" data-a="power" aria-label="Turn the screen on or off">POWER</button><button type="button" class="mvrk mvrcast" data-a="cast" aria-label="Send the film to a TV">CAST</button></div>'+ /* a key that sends what is on to a real television (Dec 2: "I would like to screencast the movie room to a tv", then "Yes, add it"); it is always there, and in a browser that cannot do it the key says so (Dec 2: "I still can't cast", "It's not on the remote.") */
   '<div class="mvremrow chrow"><button type="button" class="mvrk" data-a="up" aria-label="Channel up">CH ▲</button><button type="button" class="mvrk" data-a="down" aria-label="Channel down">CH ▼</button></div>'+
   '<div class="mvrempad">'+[1,2,3,4,5,6,7,8,9].map(k=>'<button type="button" class="mvrk" data-k="'+k+'">'+k+'</button>').join('')+'<button type="button" class="mvrk mvrguide" data-a="guide" aria-label="Guide">≡</button><button type="button" class="mvrk" data-k="0">0</button><button type="button" class="mvrk mvrinfo" data-a="info" aria-label="What is on">ⓘ</button></div>'+
-  '<div class="mvremrow modes"><button type="button" class="mvrk" data-a="tv" aria-label="Television channels">TV</button><button type="button" class="mvrk" data-a="film" aria-label="Film library">FILM</button></div>'+ /* two wide keys under the numbers to go between the channels and the films in the library (Jackie, Nov 27: "maybe have a wide tv and a wide film button below the numbers to switch between tv and the films we have in the film catalogue") */ /* smaller number keys, and no key for the film library: the films are on the shelf (Jackie, Nov 27: "on the remote, the numbers can be a little smaller, and maybe no link to the dvds and stuff") */
+  '<div class="mvremrow modes"><button type="button" class="mvrk" data-a="tv" aria-label="Television channels">TV</button><button type="button" class="mvrk" data-a="film" aria-label="Film library">FILM</button></div>'+ /* two wide keys under the numbers to go between the channels and the films in the library (Nov 27: "maybe have a wide tv and a wide film button below the numbers to switch between tv and the films we have in the film catalogue") */ /* smaller number keys, and no key for the film library: the films are on the shelf (Nov 27: "on the remote, the numbers can be a little smaller, and maybe no link to the dvds and stuff") */
   '<div class="mvremrow three"><button type="button" class="mvrk" data-a="back" aria-label="Rewind">⏪</button><button type="button" class="mvrk mvrplay" data-a="play" aria-label="Play or pause">▶</button><button type="button" class="mvrk" data-a="fwd" aria-label="Fast forward">⏩</button></div>';
  mvRemEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.classList.contains('mvremx')){mvRemClose();return;}if(b.dataset.k!==undefined){mvDigit(b.dataset.k);return;}const a=b.dataset.a;
   if(a==='power')mvPower();else if(a==='cast')mvCast();else if(a==='tv'){if(MV_CH.length)mvTune(mvChan||MV_CH[0]);}else if(a==='film'){mvGuideClose();mvPick();}else if(a==='info')mvInfo();else if(a==='up')mvTuneBy(1);else if(a==='down')mvTuneBy(-1);else if(a==='guide')mvGuide();else if(a==='back')mvScan(-1);else if(a==='fwd')mvScan(1);else if(a==='play'){if(mvScanStop())return;if(!mvFilm&&MV_CH.length)mvTune(MV_CH[0]);else mvPlay();setTimeout(mvRemShow,60);}});
  mvEl.querySelector('.mvstage').appendChild(mvRemEl);mvRemShow();mvCastWatch();}
-/* SENDING THE FILM TO A TELEVISION (Jackie, Dec 2: "I would like to screencast the movie room to a tv"). The CAST key asks the browser
+/* SENDING THE FILM TO A TELEVISION (Dec 2: "I would like to screencast the movie room to a tv"). The CAST key asks the browser
    for its own list of televisions: AirPlay in Safari, Cast in Chrome. Only the film goes to the television, where it fills the screen;
    the room, the channel's name and the cards stay on the phone, which goes on working as the remote. The key is lit while a
    television has the film. */
@@ -5981,19 +5900,19 @@ function mvCast(){const v=mvEl&&mvEl.querySelector('video');if(!v)return;sfx('ti
 function mvRemClose(){if(mvRemEl){mvRemEl.remove();mvRemEl=null;}mvGuideClose();}
 function mvGuideClose(){clearInterval(mvGuideT);const g=mvEl&&mvEl.querySelector('.mvguide');if(g)g.remove();}
 function mvGuide(){if(!mvEl)return;if(mvEl.querySelector('.mvguide')){mvGuideClose();return;}mvTicketOff();{const b=mvEl.querySelector('.mvchb');if(b)b.hidden=true;}const g=document.createElement('div');g.className='mvguide';g.style.cssText=mvPct(MV.screen);
- const draw=()=>{const now=new Date(),a=null,hm=x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');g.innerHTML='<div class="mvgh"><b>TV GUIDE</b><span>'+hm(now)+'</span></div>'+MV_CH.map((c,i)=>'<button type="button" class="mvgrow'+(c===mvChan?' on':'')+'" data-i="'+i+'"><i></i><b></b><span></span><em></em></button>').join('');
-  g.querySelectorAll('.mvgrow').forEach(b=>{const c=MV_CH[+b.dataset.i];b.querySelector('i').textContent=c.n;b.querySelector('b').textContent=c.name;b.querySelector('span').textContent=c.about;b.querySelector('em').textContent=''; /* the guide is of channels, not of what is on (Jackie, Nov 27: "the tv guide can be for channels not shows") */b.onclick=e=>{e.stopPropagation();mvTune(c);};});};
+ const draw=()=>{const now=new Date(),hm=x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');g.innerHTML='<div class="mvgh"><b>TV GUIDE</b><span>'+hm(now)+'</span></div>'+MV_CH.map((c,i)=>'<button type="button" class="mvgrow'+(c===mvChan?' on':'')+'" data-i="'+i+'"><i></i><b></b><span></span><em></em></button>').join('');
+  g.querySelectorAll('.mvgrow').forEach(b=>{const c=MV_CH[+b.dataset.i];b.querySelector('i').textContent=c.n;b.querySelector('b').textContent=c.name;b.querySelector('span').textContent=c.about;b.querySelector('em').textContent=''; /* the guide is of channels, not of what is on (Nov 27: "the tv guide can be for channels not shows") */b.onclick=e=>{e.stopPropagation();mvTune(c);};});};
  draw();g.addEventListener('click',mvGuideClose);mvEl.querySelector('.mvstage').appendChild(g);clearInterval(mvGuideT);mvGuideT=setInterval(()=>{if(mvEl&&mvEl.querySelector('.mvguide'))draw();else clearInterval(mvGuideT);},5000);if(mvState==='closed')mvScreen();}
-/* THE THINGS ON THE SHELVES (Jackie, Nov 27: "I want to work on all the stuff in the shelves they should work"). Each does one thing:
+/* THE THINGS ON THE SHELVES (Nov 27: "I want to work on all the stuff in the shelves they should work"). Each does one thing:
    the popcorn machine and the stack of buckets offer five kinds of popcorn; the machine pops for a moment, a bucket lands on the couch,
      and every monster in the room that is old enough to eat is a little fuller;
    the soda fountain and the cups offer four drinks; the tap pours, a cup lands on the couch, and nobody in the room is thirsty;
    the 3D glasses turn the film amber, blue or rose, as silent films were often tinted, and then plain again;
    the row of books opens the books about film, and the box set opens its three books, each read a page at a time. */
-const MV_CORN=[['butter','Butter popcorn'],['caramel','Caramel popcorn'],['cheese','Cheese popcorn'],['seaweed','Trash popcorn'],['charcoal','Gravel popcorn']]/* the flavours are butter, caramel, cheese, trash and gravel (Jackie, Nov 27); the last two were seaweed and charcoal and keep those pictures and inner names */,
- MV_SODA=[['yellow','Honeysuckle tea'],['red','Cherry soda'],['blue','Beetle brew'],['swamp','Swamp fizz']], /* Jackie's names (Nov 27): "they'll be honeysuckle tea, cherry soda, beetle brew, and swamp fizz" */MV_TINTS=['','amber','blue','rose'],MV_TINT_NAME={'':'No tint.',amber:'Amber tint.',blue:'Blue tint.',rose:'Rose tint.'},
+const MV_CORN=[['butter','Butter popcorn'],['caramel','Caramel popcorn'],['cheese','Cheese popcorn'],['seaweed','Trash popcorn'],['charcoal','Gravel popcorn']]/* the flavours are butter, caramel, cheese, trash and gravel (Nov 27); the last two were seaweed and charcoal and keep those pictures and inner names */,
+ MV_SODA=[['yellow','Honeysuckle tea'],['red','Cherry soda'],['blue','Beetle brew'],['swamp','Swamp fizz']], /* the chosen names (Nov 27): "they'll be honeysuckle tea, cherry soda, beetle brew, and swamp fizz" */MV_TINTS=['','amber','blue','rose'],MV_TINT_NAME={'':'No tint.',amber:'Amber tint.',blue:'Blue tint.',rose:'Rose tint.'},
  MV_SPOTS={machine:{x:126,y:162,w:148,h:186},buckets:{x:1316,y:504,w:66,h:88},fountain:{x:1326,y:178,w:150,h:170},cups:{x:1480,y:176,w:78,h:172},glasses:{x:1384,y:540,w:80,h:52},boxset:{x:1470,y:496,w:82,h:96},books:{x:110,y:500,w:260,h:92}},
- MV_ON={corn:{x:560,y:697,k:.42},cup:{x:1262,y:697,k:.4},pop:{x:124,y:160,w:152,h:192},popPic:{x:156,y:208,w:92,h:94},pour:{x:1322,y:174,w:158,h:176}};
+ MV_ON={pop:{x:124,y:160,w:152,h:192},popPic:{x:156,y:208,w:92,h:94}};
 let mvTrayEl=null,mvPopT=0,mvBooks=null,mvTint=0;
 function mvTrayClose(){if(mvTrayEl){mvTrayEl.remove();mvTrayEl=null;}}
 function mvPanel(cls,html){mvTrayClose();mvPickClose();const el=document.createElement('div');el.className='screen mvpick '+cls;el.innerHTML='<div class="mvpbox">'+html+'<button type="button" class="mvpx" aria-label="Close">×</button></div>';
@@ -6001,7 +5920,7 @@ function mvPanel(cls,html){mvTrayClose();mvPickClose();const el=document.createE
 function mvOver(cls,src,box,ms,under){if(!mvEl)return null;const one=cls.split(' ').pop();let im=mvEl.querySelector('.'+one);if(!im){im=document.createElement('img');im.className='mvover '+cls;im.alt='';im.draggable=false;mvEl.querySelector('.mvstage').insertBefore(im,mvEl.querySelector(under?'.mvseats':'.mvcat'));} // under: behind the monsters on the couch
  im.src=src;im.style.cssText=mvPct(box);im.hidden=false;if(ms)setTimeout(()=>{im.hidden=true;},ms);return im;}
 function mvOnCouch(cls,src,at,under){const im=mvOver(cls,src,{x:at.x,y:at.y,w:0,h:0},0,under);if(!im)return null;const fit=()=>{const w=im.naturalWidth*at.k,h=im.naturalHeight*at.k;im.style.cssText=mvPct({x:at.x-w/2,y:at.y-h,w,h})+(at.sink?';clip-path:inset(0 0 '+(at.sink/h*100).toFixed(1)+'% 0)':'')+(im.onclick?';pointer-events:auto;cursor:pointer':'');};if(im.complete&&im.naturalWidth)fit();else im.addEventListener('load',fit,{once:true});return im;} // it is there at once and takes its size when its picture arrives
-/* POPCORN AND SODA, SECOND VERSION (Jackie, Nov 27: "I don't like this 'popcorn for the couch' and 'cherry soda for the couch' and then
+/* POPCORN AND SODA, SECOND VERSION (Nov 27: "I don't like this 'popcorn for the couch' and 'cherry soda for the couch' and then
    they're placed randomly -- let's think of a more fun use for these", then of five ideas, "I like all of the popcorn and soda
    options").
    - Pop it yourself: hold the machine and kernels pop while you hold. Hold too long and it overflows: kernels spill to the floor
@@ -6026,7 +5945,7 @@ function mvFxLoop(){const c=mvEl&&mvEl.querySelector('.mvfx');if(!c){mvFxOn=fals
  mvFx=mvFx.filter(p=>p.life>0&&p.y<p.end);
  const now=performance.now();if(now>mvBurpT){mvBurpT=now+rnd(5000,10000);const L=mvWho.filter(w=>w.soda);if(L.length){const w=L[Math.floor(Math.random()*L.length)];mvFx.push({x:w.x+rnd(-10,10),y:MV_SEAT.top-w.pic.height*MV_SEAT.show-6,vx:0,vy:-1.1,g:0,sway:true,life:230,end:1e9,b:true,c:MV_SODA_COL[w.soda]});}}
  if(mvFx.length||mvWho.some(w=>w.soda)||mvPopping||mvPopFly)requestAnimationFrame(mvFxLoop);else mvFxOn=false;}
-/* POPCORN THAT FLIES (Jackie, Nov 27: "when popcorn is popping i want it to fly out of the machine and bounce off the floor lightly
+/* POPCORN THAT FLIES (Nov 27: "when popcorn is popping i want it to fly out of the machine and bounce off the floor lightly
    with real popcorn physics and i want it to be for a hot minute"). Starting the machine sets it popping for MV_POP_FOR: slowly at
    first, then a rush, then stragglers, as a real pan does. Each piece leaves the top of the machine at its own speed and angle,
    falls under gravity with a little drag, and bounces on the floor a few times. A popped kernel is light and lumpy, so each bounce
@@ -6048,7 +5967,7 @@ function mvPopFlyGo(){const now=performance.now();setTimeout(mvCatPlayGo,1200);i
   const gap=k<.15?420-k/.15*340:k<.7?80:80+(k-.7)/.3*620;mvPopFlyT=setTimeout(tick,gap*rnd(.6,1.4));};tick();}
 function mvFxGo(){if(!mvFxOn){mvFxOn=true;requestAnimationFrame(mvFxLoop);}}
 function mvKernel(x,y,vx,vy,o){mvFx.push(Object.assign({x,y,vx,vy,g:.5,life:400,end:MV_SEAT.top-2,c:'#f6e3a1'},o||{}));if(mvFx.length>220)mvFx.shift();mvFxGo();}
-/* THE CAT PLAYS IN THE POPCORN (Jackie, Nov 27: "i want the cat to play in the popcorn more too", "like so cute a lot"). It used to
+/* THE CAT PLAYS IN THE POPCORN (Nov 27: "i want the cat to play in the popcorn more too", "like so cute a lot"). It used to
    pounce once, now and then. Now, a moment after the machine starts, the cat wakes, comes down to the floor by the machine and
    plays for as long as popcorn is flying or lying there: it stalks a piece, pounces on it, leaps at one in the air, bows, and
    eats the ones it catches, which are then gone. It follows the pieces left and right, facing the way it goes. When the floor
@@ -6059,39 +5978,39 @@ function mvCatPlayGo(){if(!mvEl)return;if(!mvCat){mvCatArrive();return;}if(mvCat
 function mvCatPlayStep(){if(!mvEl||!mvCat||!mvCat.playing)return;const C=MV_CATPLAY,P=mvFx.filter(p=>p.pop&&p.x>C.x0-40&&p.x<C.x1+40&&p.y>730&&!(p.rest&&p.life<=40)),rest=P.filter(p=>p.rest);
  if(!mvPopFly&&!rest.length){mvCat.playing=false;mvCatShow('groom1');setTimeout(()=>{if(mvCat&&!mvCat.playing&&mvCat.awake)mvCatShow('groom2');},700);setTimeout(()=>{if(mvCat&&!mvCat.playing&&mvCat.awake)mvCatShow('sit1');},1500);if(mvCatSulking()){cat.sulk=false;cat.awayT=0;mvNote(catName()+' has cheered up and will come back to the study with you.');}else if(mvCat.ate&&mvEl.querySelector('.mvnote').hidden&&!mvInter)mvNote((typeof catName==='function'?catName():'The cat')+' ate '+mvCat.ate+' piece'+(mvCat.ate===1?'':'s')+' of popcorn.');mvCatT=setTimeout(mvCatSleep,mvCat.guest?2600:MV_CAT_NAP);return;}
  const L=rest.length&&Math.random()<.65?rest:P,t=L.length?L[Math.floor(Math.random()*L.length)]:null;let pose='playbow',flip=mvCat.left,wait=rnd(420,760);
- if(t){const dx=t.x-mvCat.x;flip=dx<0;if(t.rest&&Math.abs(dx)<C.reach){pose='playbow'; /* head down over the piece; the eating picture shows a tin of food, which is wrong here (Jackie, Nov 27) */t.life=1;mvCat.ate++;wait=720;if(Math.random()<.5)sfx('tick');}
+ if(t){const dx=t.x-mvCat.x;flip=dx<0;if(t.rest&&Math.abs(dx)<C.reach){pose='playbow'; /* head down over the piece; the eating picture shows a tin of food, which is wrong here (Nov 27) */t.life=1;mvCat.ate++;wait=720;if(Math.random()<.5)sfx('tick');}
   else{mvCat.x=Math.round(Math.max(C.x0,Math.min(C.x1,mvCat.x+Math.max(-C.step,Math.min(C.step,dx)))));pose=t.rest?(Math.abs(dx)>C.step?'stalk':'pounce'):(Math.random()<.6?(dx<0?'leap_l':'leap_r'):'pounce');if(pose==='leap_l'||pose==='leap_r')flip=false;}}
  else pose=['playbow','stalk','sit1'][Math.floor(Math.random()*3)];
  mvCat.left=flip;mvCatShow(pose,flip&&pose!=='sit1');mvCatT=setTimeout(mvCatPlayStep,wait);}
 function mvCatPounce(x){if(!mvCat||mvCat.playing||mvCat.walking)return;clearTimeout(mvCatT);mvCat.awake=true;if(mvCat.y<800){mvCatShow('sit1');mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);return;} /* on the couch's back it only looks up */mvCatShow(x<mvCat.x?'leap_l':'pounce');setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow('sit1');},900);mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);}
 /* holding the machine */
-function mvPopDown(){if(mvPopping)return;const t0=performance.now();mvPopping={t0,spilled:false};mvOver('mvpop','movieroom/acc_machine_pop.png',MV_ON.popPic); /* the room's own machine with its glass full, over the glass only (tools/popcorn_machine.py). It was a separate, larger drawing of another machine laid over the whole thing, which covered a garland hanging in front of the awning (Jackie, Dec 2: "the popcorn machine is different and illogically obscures decoration when its popping") */sfx('tick');mvFxGo();mvPopFlyGo();
+function mvPopDown(){if(mvPopping)return;const t0=performance.now();mvPopping={t0,spilled:false};mvOver('mvpop','movieroom/acc_machine_pop.png',MV_ON.popPic); /* the room's own machine with its glass full, over the glass only (tools/popcorn_machine.py). It was a separate, larger drawing of another machine laid over the whole thing, which covered a garland hanging in front of the awning (Dec 2: "the popcorn machine is different and illogically obscures decoration when its popping") */sfx('tick');mvFxGo();mvPopFlyGo();
  const tick=()=>{if(!mvPopping||!mvEl)return;const held=performance.now()-mvPopping.t0;
   mvKernel(MV_ON.pop.x+76+rnd(-30,30),MV_ON.pop.y+120,rnd(-1.5,1.5),rnd(-5,-2),{g:.4,life:26,end:1e9}); // popping inside the glass
   if(held>3200){if(!mvPopping.spilled){mvPopping.spilled=true;mvNote('It’s overflowing.');} // over the top, down to the floor on the left, for the cat
    mvKernel(MV_ON.pop.x+rnd(10,140),MV_ON.pop.y+150,rnd(-3.5,-1),rnd(-4,-1),{end:1e9,floor:rnd(880,925),life:900,land:Math.random()<.2?()=>mvCatPounce(140):null});}
   mvPopT=setTimeout(tick,90);};tick();}
-const MV_POP_MIN=1300; // a tap still pops for a moment before the kinds are offered (Jackie, Nov 27: "the popcorn doesn't pop": on a phone a tap was over before anything showed)
+const MV_POP_MIN=1300; // a tap still pops for a moment before the kinds are offered (Nov 27: "the popcorn doesn't pop": on a phone a tap was over before anything showed)
 function mvPopPicOff(){if(mvPopFly){setTimeout(mvPopPicOff,500);return;}if(mvPopping)return;const im=mvEl&&mvEl.querySelector('.mvpop');if(im)im.hidden=true;}
 function mvPopUp(){if(!mvPopping||mvPopping.ending)return;const left=MV_POP_MIN-(performance.now()-mvPopping.t0),end=()=>{if(!mvPopping)return;clearTimeout(mvPopT);mvPopping=null;if(mvEl)mvOffer('corn');mvPopPicOff();}; /* the machine's popping picture stays while pieces are still flying out */
  if(left>0){mvPopping.ending=true;setTimeout(end,left);}else end();}
 /* choosing, then handing over */
 let mvPourN=0;function mvPourShow(c){mvOver('mvpour','movieroom/soda_stream_'+c+'.png',{x:(MV_POUR[c]||MV_POUR.red)-24,y:276,w:48,h:38},1800);}
-function mvOffer(kind){if(!mvWho.length){if(kind==='soda')mvPourShow(['red','blue','yellow'][mvPourN++%3]); /* the fountain still pours when you touch it, a tap at a time, as the machine still pops (Jackie, Dec 2: "now the soda fountain doesn't pour", "when there's no one in there even", "I want to see it just no menu") */return;} /* nobody in the room: no menu and no note, for popcorn and for drinks (Jackie, Dec 2: "When you touch the popcorn don't say 'there's no onne here to have it' - same with drinks - just don't show the menu") */ /* with no monster in the room the buckets offer nothing; the machine still pops (Jackie, Nov 27: "i don't want the popcorn to offer me selections if there's no monster in there. but i do want thepopping !!") */const L=kind==='corn'?MV_CORN:MV_SODA,pre=kind==='corn'?'acc_corn_':'acc_cup_';
+function mvOffer(kind){if(!mvWho.length){if(kind==='soda')mvPourShow(['red','blue','yellow'][mvPourN++%3]); /* the fountain still pours when you touch it, a tap at a time, as the machine still pops (Dec 2: "now the soda fountain doesn't pour", "when there's no one in there even", "I want to see it just no menu") */return;} /* nobody in the room: no menu and no note, for popcorn and for drinks (Dec 2: "When you touch the popcorn don't say 'there's no onne here to have it' - same with drinks - just don't show the menu") */ /* with no monster in the room the buckets offer nothing; the machine still pops (Nov 27: "i don't want the popcorn to offer me selections if there's no monster in there. but i do want thepopping !!") */const L=kind==='corn'?MV_CORN:MV_SODA,pre=kind==='corn'?'acc_corn_':'acc_cup_';
  const el=mvPanel('mvoffer','<div class="mvplist"><h2>'+(kind==='corn'?'Popcorn':'Soda')+'</h2><div class="mvtiles">'+L.map(([id,name])=>'<button type="button" class="mvtile" data-id="'+id+'"><img'+(id==='swamp'?' class="mvswamp"':'')+' src="movieroom/'+pre+(id==='swamp'?'yellow':id)+'.png" alt="" draggable="false"><span>'+name+'</span></button>').join('')+'</div></div>');
  el.querySelectorAll('.mvtile').forEach(b=>b.onclick=()=>{const it=L.find(q=>q[0]===b.dataset.id);mvHand(kind,it[0],it[1].replace(/ \(.*/,''));});}
 function mvHand(kind,id,name){mvTrayClose();if(kind==='soda'){const c=id==='swamp'?'yellow':id;mvPourShow(c);} /* a stream under the tap that was chosen, on the room's own fountain (tools/soda_pour.py). It was a separate, larger drawing of another fountain laid over the whole thing, which covered a garland hanging in front of it, as the popping machine did */
  if(!mvWho.length)return;
  if(mvWho.length===1){mvGive(mvWho[0],kind,id,name);return;}
  mvHeld={kind,id,name};mvNote('Who is the '+name.toLowerCase()+' for? Tap a monster.',true);mvEl.dataset.give='1';}
-const MV_CORN_SINK=24; /* the bucket sits this far down behind the couch's back, its foot hidden, so it reads as held in a lap and not stood on the couch (Jackie, Dec 2: "make the popcorn lower that the plant is holding") */
+const MV_CORN_SINK=24; /* the bucket sits this far down behind the couch's back, its foot hidden, so it reads as held in a lap and not stood on the couch (Dec 2: "make the popcorn lower that the plant is holding") */
 function mvGive(w,kind,id,name){mvHeld=null;if(mvEl)delete mvEl.dataset.give;sfx('chime');const y=MV_SEAT.top;
- /* the bucket and the cup stand side by side on the monster's right, clear of the monster and of each other; the seats are far enough apart that the next monster is clear of them too (Jackie, Nov 27: "if the monsters are separate the popcorn and drinks may not overlap - just don't let them overlap") */
+ /* the bucket and the cup stand side by side on the monster's right, clear of the monster and of each other; the seats are far enough apart that the next monster is clear of them too (Nov 27: "if the monsters are separate the popcorn and drinks may not overlap - just don't let them overlap") */
  const edge=w.x+w.pic.width/2;
  if(kind==='corn'){w.corn=id;mvOnCouch('mvcorn mvcorn'+w.id,'movieroom/acc_corn_'+id+'.png',{x:edge+31,y:y+MV_CORN_SINK,k:.36,sink:MV_CORN_SINK});const fav=MV_FAV(w)===id;
   if(st.started)withPlant(w.id,()=>{st.full=clamp((st.full||0)+.35,0,1);});if(fav){mvHop(w,3);mvNote(w.name+' loves '+name.toLowerCase()+'. Tap '+w.name+' to throw some.');}else mvNote(w.name+' has the '+name.toLowerCase()+'. Tap '+w.name+' to throw some.');
   const b=mvEl.querySelector('.mvcorn'+w.id);if(b){b.onclick=()=>mvThrow(w);b.style.pointerEvents='auto';b.style.cursor='pointer';}}
- else{w.soda=id;mvOnCouch('mvcup mvcup'+w.id,'movieroom/acc_cup_'+(id==='swamp'?'yellow':id)+'.png',{x:w.x-w.pic.width/2-26,y:y+MV_CORN_SINK,k:.34,sink:MV_CORN_SINK});/* the cup sits down with the bucket, on the monster's other side (Jackie, Dec 2: "Lower the cup", "maybe put it on the other side of the monster") */mvBurpT=performance.now()+2500;mvFxGo();
+ else{w.soda=id;mvOnCouch('mvcup mvcup'+w.id,'movieroom/acc_cup_'+(id==='swamp'?'yellow':id)+'.png',{x:w.x-w.pic.width/2-26,y:y+MV_CORN_SINK,k:.34,sink:MV_CORN_SINK});/* the cup sits down with the bucket, on the monster's other side (Dec 2: "Lower the cup", "maybe put it on the other side of the monster") */mvBurpT=performance.now()+2500;mvFxGo();
   if(st.started)withPlant(w.id,()=>{st.needs.thirst=0;});mvNote(w.name+' has the '+name.toLowerCase()+'.');{const c=mvEl.querySelector('.mvcup'+w.id);if(c)c.classList.toggle('mvswamp',id==='swamp');}}
  if(st.started)save();}
 function mvWhoTap(i){const w=mvWho[i];if(!w)return;if(mvHeld){mvGive(w,mvHeld.kind,mvHeld.id,mvHeld.name);return;}if(w.corn)mvThrow(w);else mvHop(w,1);} // a monster with popcorn throws some when tapped
@@ -6106,7 +6025,7 @@ function mvThrow(w){if(!w.corn)return;sfx('tick');const x0=w.x+w.pic.width/2,y0=
  if(mvCat)mvKernel(x0,y0,(mvCat.x-x0)/40,-12,{end:1e9,floor:mvCat.y-6,life:500,land:()=>mvCatPounce(x0)});mvHop(w,1);}
 function mvGlasses(){mvTint=(mvTint+1)%MV_TINTS.length;if(mvEl)mvEl.dataset.tint=MV_TINTS[mvTint];sfx('tick');mvNote(MV_TINT_NAME[MV_TINTS[mvTint]]);}
 /* reading: a book's pages one at a time */
-/* THE MOVIE ROOM'S BOOKS OPEN LIKE BOOKS (Jackie, Nov 27: "make sure that every page in every book in both rooms look great and make
+/* THE MOVIE ROOM'S BOOKS OPEN LIKE BOOKS (Nov 27: "make sure that every page in every book in both rooms look great and make
    sense in terms of publishing and reformat as necessary"). A book opens on two facing pages. The first left page is its title
    page: the title, who wrote it and when, and for the old books a line saying it is an extract in the author's own words. The
    words are then set out a few sentences to a page, never breaking a sentence, so every page fits its paper on a phone; a page
@@ -6128,10 +6047,9 @@ function mvRead(book,i=0){const P=mvBookPages(book),n=P.length;i=clamp(i-(i%2),0
  el.querySelector('h2').textContent=book.t;const B=el.querySelectorAll('.mvbp');mvBookPage(B[0],P[i],i);mvBookPage(B[1],P[i+1],i+1);el.querySelector('.mvrfoot span').textContent=i?'Pages '+i+' and '+(i+1)+' of '+(n-1):'';
  const back=()=>mvRead(book,i-2),on=()=>i<n-2?mvRead(book,i+2):mvTrayClose();const pv=el.querySelector('.mvrprev');pv.disabled=i===0;pv.onclick=back;el.querySelector('.mvrnext').onclick=on;B[0].onclick=()=>{if(i>0)back();};B[1].onclick=on;sfx('paper');}
 function mvShelfOfBooks(title,about,books){const el=mvPanel('mvbooks','<img src="movieroom/acc_book_open.png" alt="" draggable="false"><div class="mvplist"><h2>'+title+'</h2><p>'+about+'</p>'+
-  /* the three trilogy books sit together under one heading, Fantasy trilogy trivia, and are not told apart by the colour of their cases any more (Jackie, Dec 2: "combine the three tolkien books in the movie room bokoshelf into one category that doesn't say red noe blue one etc and bare just under 'fantasy trilogy trivia'") */
+  /* the three trilogy books sit together under one heading, Fantasy trilogy trivia, and are not told apart by the colour of their cases any more (Dec 2: "combine the three tolkien books in the movie room bokoshelf into one category that doesn't say red noe blue one etc and bare just under 'fantasy trilogy trivia'") */
   books.map((b,i)=>(b.own&&!(books[i-1]&&books[i-1].own)?'<h3 class="mvphead">Fantasy trilogy trivia</h3>':'')+'<button type="button" class="mvpfilm" data-i="'+i+'"><b></b><span></span></button>').join('')+'</div>');
  el.querySelectorAll('.mvpfilm').forEach(b=>{const k=books[+b.dataset.i];b.querySelector('b').textContent=k.t;const sp=b.querySelector('span');if(k.own)sp.remove();else sp.textContent=k.by;b.onclick=()=>mvRead(k);});}
-function mvBoxSet(){mvShelfOfBooks('The box set','Fantasy trilogy trivia.',MV_BOXSET);}
 MV_BOXSET.forEach(k=>k.own=true); /* written for the game, so their title pages do not call them extracts */
 function mvFilmBooks(){mvShelfOfBooks('Books about film','Old books about the movies, in their own words, and some fantasy trilogy trivia.',(mvBooks||[]).concat(MV_BOXSET));} // the box set's three books live here now that the Kalimbasizer has its place
 fetch('movieroom/books.json?v='+encodeURIComponent(window.MP_VERSION||'')).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.books)mvBooks=j.books.filter(b=>b.pages&&b.pages.length).map(b=>({t:b.title,by:b.by+', '+b.year,pages:b.pages}));}).catch(()=>{});
@@ -6141,7 +6059,7 @@ function mvThingsWire(){const st2=mvEl.querySelector('.mvstage'),add=(k,label,fn
  mvWho.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='mvhot mvwho';b.dataset.i=i;b.setAttribute('aria-label',w.name);const h=w.pic.height*MV_SEAT.show;b.style.cssText=mvPct({x:w.x-w.pic.width/2,y:MV_SEAT.top-h,w:w.pic.width,h});b.onclick=()=>mvWhoTap(i);st2.insertBefore(b,mvEl.querySelector('.mvnote'));});add('fountain','Soda',()=>mvOffer('soda'));add('cups','Soda',()=>mvOffer('soda'));
  for(const k in MV_DRAWERS){MV_SPOTS['dr_'+k]=MV_DRAWERS[k];add('dr_'+k,{decor:'The decorations drawer',lights:'The string lights drawer',blankets:'The blankets drawer',curtains:'The curtains drawer',tickets:'The ticket stubs drawer',lost:'Lost and found'}[k]||'A drawer',()=>mvDrawer(k));}
  add('glasses','Tint the film',mvGlasses);add('boxset','Scorimba',openKalimba);add('books','Books about film',mvFilmBooks);mvEl.dataset.tint=MV_TINTS[mvTint];}
-/* THE DRAWERS (Jackie, Nov 27: "Maybe we should put something in each drawer in the movie room"; "Decorations go in a drawer. Cat toys
+/* THE DRAWERS (Nov 27: "Maybe we should put something in each drawer in the movie room"; "Decorations go in a drawer. Cat toys
    in another. String lights in another."). The room has six drawers. Three are used so far:
    - the left-hand unit's drawer holds the decorations: choose an occasion and its garland hangs across the back of the couch
      and its floor piece stands at the left end of the rug (the screen is never covered);
@@ -6149,22 +6067,22 @@ function mvThingsWire(){const st2=mvEl.querySelector('.mvstage'),add=(k,label,fn
    - the right-hand unit's drawer holds the string lights: a strand along the top of the wall, behind the plants, twinkling as
      in the study room.
    What is up is remembered with the save (mvDecor, mvLights). */
-const MV_DRAWERS={decor:{x:118,y:604,w:246,h:60},lights:{x:412,y:606,w:200,h:50},blankets:{x:627,y:606,w:200,h:50},curtains:{x:842,y:606,w:202,h:50},tickets:{x:1058,y:606,w:200,h:50},lost:{x:1312,y:604,w:250,h:60}}/* THE SIX DRAWERS, left to right: decorations, string lights, blankets, curtains, ticket stubs, lost and found (Jackie, Nov 27: "we need 4 drawers because i got rid of toys", then "i like curtains, lost and found, blankets, and ticket stubs") *//* the cat toys drawer was taken out (Jackie, Nov 27: "get rid of toys"); the toy code below is kept, unused, in case it comes back *//* the first three drawers from the left, in the order you would dress a room: decorations, then string lights, then the cat's toys (Jackie, Nov 27: "we also want the drawers to be logically organized left to right"); the other three are empty for now */,MV_TOP_MASK=new Image();MV_TOP_MASK.src='movieroom/topmask.png';
+const MV_DRAWERS={decor:{x:118,y:604,w:246,h:60},lights:{x:412,y:606,w:200,h:50},blankets:{x:627,y:606,w:200,h:50},curtains:{x:842,y:606,w:202,h:50},tickets:{x:1058,y:606,w:200,h:50},lost:{x:1312,y:604,w:250,h:60}}/* THE SIX DRAWERS, left to right: decorations, string lights, blankets, curtains, ticket stubs, lost and found (Nov 27: "we need 4 drawers because i got rid of toys", then "i like curtains, lost and found, blankets, and ticket stubs") *//* the cat toys drawer was taken out (Nov 27: "get rid of toys") *//* the first three drawers from the left, in the order you would dress a room: decorations, then string lights, then the cat's toys (Nov 27: "we also want the drawers to be logically organized left to right"); the other three are empty for now */,MV_TOP_MASK=new Image();MV_TOP_MASK.src='movieroom/topmask.png';
 let mvLightsT=0;
 function mvLightsDraw(){const c=mvEl&&mvEl.querySelector('.mvlights');if(!c)return;const x=c.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);let n=st.mvLights;
  if(!n||typeof LIGHTS_IMG==='undefined')return;if(LIGHTS_OLD[n])n=st.mvLights=LIGHTS_OLD[n];if(n==='auto')n=lightsAuto(); /* Seasonal: with the movie room's decorations, or the time of year */const on=LIGHTS_IMG[n+'_on'],off=LIGHTS_IMG[n+'_off'];if(!ok(on)||!ok(off)||!MV_TOP_MASK.complete)return;const ox=35,oy=6;x.drawImage(st.mvLightsOff?off:on,ox,oy);if(st.mvLightsOff){x.globalCompositeOperation='destination-in';x.drawImage(MV_TOP_MASK,0,0);return;}
  const B=LIGHTS_META&&LIGHTS_META[n]&&LIGHTS_META[n].bulbs;if(B)for(const i of lightsOut(B.length)){const [bx,by,bw,bh]=B[i];x.clearRect(ox+bx,oy+by,bw,bh);x.drawImage(off,bx,by,bw,bh,ox+bx,oy+by,bw,bh);}
  x.globalCompositeOperation='destination-in';x.drawImage(MV_TOP_MASK,0,0);}
-/* A TAP ON THE STRING LIGHTS TURNS THEM OFF AND ON (Jackie, Dec 2: "Make it so you can turn off the string lights by clicking them in the
+/* A TAP ON THE STRING LIGHTS TURNS THEM OFF AND ON (Dec 2: "Make it so you can turn off the string lights by clicking them in the
    movie room"). They stay hanging, unlit, until tapped again; choosing a strand from the drawer lights it. */
 function mvLightsTap(){if(!st.mvLights){mvNote('The string lights are in their drawer.');return;}st.mvLightsOff=!st.mvLightsOff;if(st.started)save();mvLightsDraw();sfx('tick');mvNote(st.mvLightsOff?'The string lights are off.':'The string lights are on.');}
 function mvLightsSet(n){st.mvLights=n||'';st.mvLightsOff=false;if(st.started)save();mvLightsDraw();sfx(n?'chime':'tick');mvNote(n?'The string lights are up.':'The string lights are back in the drawer.');}
-/* WHERE THE MOVIE ROOM'S DECORATIONS GO (Jackie, Nov 27: "garland across top left and top right unit and decoration on left side a
+/* WHERE THE MOVIE ROOM'S DECORATIONS GO (Nov 27: "garland across top left and top right unit and decoration on left side a
    little below the shelving and kinda larger but not huge"). The garland hangs twice, once along the top of each shelf unit, so
    the screen and the couch are left clear. The floor piece stands on the floor at the left, just below the left unit, at
    MV_DECOR.fk times its size in the study. (They used to be one garland along the couch's back and a small floor piece in the
    front left corner.) */
-/* SIZES CHECKED AGAINST THE ROOM (Jackie, Nov 28: "the big pumpkin is too big and overlaps the couch slightly at the very least. It
+/* SIZES CHECKED AGAINST THE ROOM (Nov 28: "the big pumpkin is too big and overlaps the couch slightly at the very least. It
    should be behind it"). Every piece now stands lower and a little further left, clear of the decorations drawer above it and
    of the couch beside it; the big pumpkin and the tree are drawn at MV_DECOR.pk and .tk times their pictures, close to the
    other pieces' size; and the couch's own left arm (movieroom/couch_arm.png, tools/couch_arm.py) is laid over the piece, so
@@ -6173,26 +6091,26 @@ const MV_DECOR={gl:{x:238,y:196,k:1.05},gr:{x:1437,y:196,k:1.05},f:{x:180,y:850}
 const MV_POUR={red:1363,blue:1400,yellow:1436}; // the middle of each tap's end in the room's picture
 const MV_LEAVES={l:{x:60,y:90,w:330,h:210},r:{x:1280,y:90,w:330,h:210}}; // where the shelf plants' leaves are in the room's picture (tools/shelf_leaves.py)
 function mvDecorShow(){if(!mvEl)return;if(typeof decorOld==='function')decorOld('mvDecor');const id=st.mvDecor,gd=((id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id))||{}).garland||'';for(const c of ['.mvgarland','.mvgarland2','.mvleafl','.mvleafr','.mvfloorpiece','.mvarm']){const e=mvEl.querySelector(c);if(e)e.hidden=true;}
- if(gd){const g1=mvOnCouch('mvgarland','decor/g_'+gd+'.png',MV_DECOR.gl,true),g2=mvOnCouch('mvgarland2','decor/g_'+gd+'.png',MV_DECOR.gr,true),l1=mvOver('mvleafl','movieroom/leaves_l.png',MV_LEAVES.l,0,true),l2=mvOver('mvleafr','movieroom/leaves_r.png',MV_LEAVES.r,0,true);if(g2&&l1&&l2){g2.after(l1);l1.after(l2);}} /* the leaves that trail down from the plants on top of the shelves are laid back over the garlands (tools/shelf_leaves.py), so a garland hangs behind them (Jackie, Dec 2: "the leaves of the plants in the movie room are being obscured by decoration") */const s=id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id),fl=s&&s.floor;
+ if(gd){const g1=mvOnCouch('mvgarland','decor/g_'+gd+'.png',MV_DECOR.gl,true),g2=mvOnCouch('mvgarland2','decor/g_'+gd+'.png',MV_DECOR.gr,true),l1=mvOver('mvleafl','movieroom/leaves_l.png',MV_LEAVES.l,0,true),l2=mvOver('mvleafr','movieroom/leaves_r.png',MV_LEAVES.r,0,true);if(g2&&l1&&l2){g2.after(l1);l1.after(l2);}} /* the leaves that trail down from the plants on top of the shelves are laid back over the garlands (tools/shelf_leaves.py), so a garland hangs behind them (Dec 2: "the leaves of the plants in the movie room are being obscured by decoration") */const s=id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id),fl=s&&s.floor;
  if(fl){const fp=mvOnCouch('mvfloorpiece',fl==='pumpkin'?'pumpkin1.png':fl==='tree'?'tree1.png':'decor/'+fl+'.png',{x:MV_DECOR.f.x,y:MV_DECOR.f.y,k:fl==='pumpkin'?MV_DECOR.pk:fl==='tree'?MV_DECOR.tk:MV_DECOR.fk},true),arm=mvOver('mvarm','movieroom/couch_arm.png',MV_ARM_AT,0,true);if(fp&&arm)fp.after(arm);}}
-function mvDecorSet(id){st.mvDecor=id||'';if(st.started)save();mvDecorShow();mvLightsDraw();sfx(id?'chime':'tick');mvNote(id?'The decorations are out.':'The decorations are back in the drawer.');} /* a set is its thing for the floor and its garland, which hangs on both shelf units (Jackie, Nov 27: "I don't want them separate, I want sets") */
-/* THE BLANKETS DRAWER (Jackie, Nov 27: "i like curtains, lost and found, blankets, and ticket stubs"). Six throws from her sheet take
+function mvDecorSet(id){st.mvDecor=id||'';if(st.started)save();mvDecorShow();mvLightsDraw();sfx(id?'chime':'tick');mvNote(id?'The decorations are out.':'The decorations are back in the drawer.');} /* a set is its thing for the floor and its garland, which hangs on both shelf units (Nov 27: "I don't want them separate, I want sets") */
+/* THE BLANKETS DRAWER (Nov 27: "i like curtains, lost and found, blankets, and ticket stubs"). Six throws from the art sheet take
    the place of the cream throw over the left end of the couch's back. Each is one picture laid over the room's own, covering
    the old throw with a patch of bare couch and the new throw on it (tools/decor2_build.py); the cream one is the room's
    picture with nothing over it. Monsters and the cat on the couch are drawn in front, as before. */
 const MV_BLANKET_AT={x:430,y:676,w:210,h:204},MV_BLANKETS=[['','Cream with blue bands'],['check','Red check'],['daisy','Daisies'],['knit','Green cable knit'],['patch','Patchwork'],['cloud','Clouds'],['moon','Moon and stars']];
 function mvBlanketApply(){if(!mvEl)return;const id=MV_BLANKETS.some(q=>q[0]===st.mvBlanket)?st.mvBlanket:'',e=mvEl.querySelector('.mvblanket');if(!id){if(e)e.hidden=true;return;}mvOver('mvblanket','movieroom/blanket_'+id+'.png',MV_BLANKET_AT,0,true);}
 function mvBlanketSet(id){st.mvBlanket=id||'';if(st.started)save();mvBlanketApply();sfx('paper');mvNote('A different blanket is over the couch.');}
-/* THE DRAWERS' MENUS (Jackie, Nov 27: "within the drawers the menus should be neat with each image tightly managed"). All three
+/* THE DRAWERS' MENUS (Nov 27: "within the drawers the menus should be neat with each image tightly managed"). All three
    are the same grid of equal tiles: a picture held inside a box of one size, with its name underneath. A decoration shows its floor
    piece, a strand shows its first few bulbs, a toy shows itself. Taking things down is the first tile when something is up. */
-function mvDrawerTile(id,name,pic,on){return '<button type="button" class="mvdt'+(on?' on':'')+'" data-id="'+id+'"><i'+(pic?' style="background-image:url('+pic+')"':'')+(pic&&pic.includes('lights_')?' class="strand"':'')+'>'+(pic?'':'📦')+'</i>'/* a tile with no picture of its own shows an emoji that fits, here the box things go back into (Jackie, Nov 27: "Use relevant emojis" where a crude stand-in was drawn; it was a plain cross) */+'<span>'+name+'</span></button>';}
+function mvDrawerTile(id,name,pic,on){return '<button type="button" class="mvdt'+(on?' on':'')+'" data-id="'+id+'"><i'+(pic?' style="background-image:url('+pic+')"':'')+(pic&&pic.includes('lights_')?' class="strand"':'')+'>'+(pic?'':'📦')+'</i>'/* a tile with no picture of its own shows an emoji that fits, here the box things go back into (Nov 27: "Use relevant emojis" where a crude stand-in was drawn; it was a plain cross) */+'<span>'+name+'</span></button>';}
 function mvDecorPic(s){return s.floor==='pumpkin'?PUMPKIN[0].src:s.floor==='tree'?TREE[0].src:'decor/'+s.floor+'.png';}
 /* TICKET STUBS: one for every film watched to its end, kept in the drawer. */
 function mvTickets(){const seen=mvSeen(),all=MV_SHELVES.concat(MV_MORE).flatMap(s=>s.films),got=[];for(const id of seen){const f=all.find(q=>q.id===id);if(f&&!got.includes(f))got.push(f);}
- const el=mvPanel('mvdrawer','<div class="mvplist"><h2>Ticket stubs</h2><p>Watch an entire film from your library and collect a ticket, stored here.'+(got.length?' You have '+got.length+' of '+new Set(all.map(f=>f.id)).size+'.':'')+'</p>' /* Jackie, Nov 27: "Change the ticket drawer description to something like watch an entire film from your library and collect a ticket stored here" */+'<div class="mvstubs">'+got.map((f,i)=>'<div class="mvstub" data-i="'+i+'"><i>ADMIT ONE</i><b></b><span></span></div>').join('')+'</div></div>');
+ const el=mvPanel('mvdrawer','<div class="mvplist"><h2>Ticket stubs</h2><p>Watch an entire film from your library and collect a ticket, stored here.'+(got.length?' You have '+got.length+' of '+new Set(all.map(f=>f.id)).size+'.':'')+'</p>' /* Nov 27: "Change the ticket drawer description to something like watch an entire film from your library and collect a ticket stored here" */+'<div class="mvstubs">'+got.map((f,i)=>'<div class="mvstub" data-i="'+i+'"><i>ADMIT ONE</i><b></b><span></span></div>').join('')+'</div></div>');
  el.querySelectorAll('.mvstub').forEach(d=>{const f=got[+d.dataset.i];d.querySelector('b').textContent=f.t;d.querySelector('span').textContent=f.by;});}
-/* THE CURTAINS' COLOUR (Jackie, Nov 27, choosing the drawers: "i like curtains, lost and found, blankets, and ticket stubs"). The
+/* THE CURTAINS' COLOUR (Nov 27, choosing the drawers: "i like curtains, lost and found, blankets, and ticket stubs"). The
    screen's curtains can be red velvet (as painted), midnight blue, forest green, old gold or plum. Nothing is redrawn: the
    painted red is turned to the other colour, on the closed and half-open curtains and on the open ones at the sides of the screen
    (a second copy of the room picture, cut to the curtains' place, carries the colour there). Kept with the game's settings. */
@@ -6210,26 +6128,16 @@ function mvDrawer(k){let h='',pick;if(k==='tickets'){mvTickets();return;}if(k===
   h='<h2>Decorations</h2><div class="mvdgrid">'+DECOR_GROUPS.map(([gn],i)=>'<div class="mvhead">'+gn+'</div>'+(i===0&&st.mvDecor?mvDrawerTile('','Take them down',''):'')+DECOR_SETS.filter(q=>q.group===gn).map(t).join('')).join('')+'</div>';}
  else if(k==='blankets'){pick=mvBlanketSet;h='<h2>Blankets</h2><div class="mvdgrid">'+MV_BLANKETS.map(([id,n])=>mvDrawerTile(id,n,'movieroom/blanket_'+(id||'cream')+'_icon.png',(st.mvBlanket||'')===id)).join('')+'</div>';}
  else if(k==='lights'){pick=mvLightsSet;h='<h2>String lights</h2><div class="mvdgrid">'+(st.mvLights?mvDrawerTile('','Take them down',''):'')+[['auto','Seasonal']].concat(LIGHTS_KINDS).map(([id,n])=>mvDrawerTile(id,n,'decor/lights_'+(id==='auto'?lightsAuto():id)+'_on.png',st.mvLights===id)).join('')+'</div>';}
- else{pick=id=>mvToy(CUB_TOYS.find(t=>t.id===id));h='<h2>Cat toys</h2><div class="mvdgrid">'+CUB_TOYS.map(t=>mvDrawerTile(t.id,t.name,CUB_IMG[t.id].src)).join('')+'</div>';}
  const el=mvPanel('mvdrawer','<div class="mvplist">'+h+'</div>');el.querySelectorAll('.mvdt').forEach(b=>b.onclick=()=>{mvTrayClose();pick(b.dataset.id);});}
-/* THE CAT PLAYS ON THE FLOOR (Jackie, Nov 27: "the cat interacts weird with the toys in the movie room and also pops over the couch
-   so it doesn't look natural when they are in front of the couch"). A toy used to be set down wherever the cat was, so with the
-   cat asleep along the couch's back the toy and the playing cat hung in front of the couch. Now a cat on the couch's back hops
-   down to the floor beside the couch first, on whichever side is nearer, and the toy is set on the floor next to it. It naps
-   there afterwards. Popcorn landing only makes a cat on the floor pounce; on the couch's back it just looks up. */
-function mvCatDown(){if(!mvCat||mvCat.y>800)return;const sp=mvCat.x<835?MV_CAT_SPOTS[1]:MV_CAT_SPOTS[2];Object.assign(mvCat,{x:sp.x,y:sp.y,k:sp.k,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)]});}
-function mvToy(t){if(!mvCat||mvCat.walking){mvNote('The cat is not here.');return;}mvCatDown();const left=mvCat.x>835?-1:1;mvOnCouch('mvtoy',CUB_IMG[t.id].src,{x:mvCat.x+left*86,y:mvCat.y,k:mvCat.k*1.1});sfx('chime');
- clearTimeout(mvCatT);mvCat.awake=true;let at=0;for(const [pose,sec] of t.seq){if(!at)mvCatShow(pose);else setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow(pose);},at*1000);at+=sec;} // the same poses, in the same order, as with that toy in the study room
- if(t.pic)setTimeout(()=>{const im=mvEl&&mvEl.querySelector('.mvtoy');if(im)im.src=CUB_IMG[t.pic].src;},300);mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);
- const who=typeof catName==='function'?catName():'The cat';mvNote(who+' '+t.say);}
+/* Popcorn landing only makes a cat on the floor pounce; on the couch's back it just looks up. */
 /* TONIGHT'S FILM, AND WHAT YOU HAVE SEEN. The button at the top of the film menu puts on tonight's film: one of the collection, the
    same all day and a different one tomorrow. A film watched to its end is remembered on this device and marked "seen" in its list. */
 const MV_AMP={x:1392,y:398,w:156,h:78},MV_SEEN_KEY='monsterplant.films.seen';
 function mvSeen(){try{return JSON.parse(localStorage.getItem(MV_SEEN_KEY)||'[]');}catch(e){return [];}}
 function mvSeenAdd(f){try{const L=mvSeen();if(!L.includes(f.id)){L.push(f.id);localStorage.setItem(MV_SEEN_KEY,JSON.stringify(L));}}catch(e){}}
 function mvTonight(){const all=MV_SHELVES.filter(q=>!q.extra).flatMap(s=>s.films),d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return all[n%all.length];}
-/* THE LIBRARY, CONDENSED (Jackie, Dec 2: "let's rethink how the film library is organized and condense"; she took the seven shelves
-   by kind "plus Scorable Films and Locally Scored Films", and added "maybe there's a description for each category as well as
+/* THE LIBRARY, CONDENSED (Dec 2: "let's rethink how the film library is organized and condense"; the choice was the seven shelves
+   by kind "plus Scorable Films and Locally Scored Films", with the addition "maybe there's a description for each category as well as
    film"). The collections above and in movieroom/library.json stay as they are underneath (the things on the shelving, tonight's
    film and Scorimba still use them); the library's menu shows them joined into seven shelves, then One-minute films, then
    Scorable films (every silent film, which Scorimba can score) and Locally scored films (what was Your films). MV_ABOUT is one
@@ -6365,10 +6273,10 @@ function mvShown(){const used=new Set(MV_GROUPS.flatMap(g=>g[3])),G=MV_GROUPS.ma
 /* choosing a film: a tap on the reels, the tapes or the discs opens that shelf's list */
 let mvPickEl=null,mvLast=MV_SHELVES[0];
 function mvPickClose(){if(mvPickEl){mvPickEl.remove();mvPickEl=null;}}
-function mvChoose(f){mvPickClose();mvStillCh=null;const v=mvEl.querySelector('video');mvFilm=f;if(f.chan==null){mvChanLeave();mvChan=null;clearTimeout(mvDigitT);mvDigits='';} /* something from the library or the shelves: no channel is on, and it stays off when the film ends (Jackie, Dec 2: "Stay off"); a channel number half typed on the remote is dropped too, so it cannot tune in over the film a moment later */if(mvRemEl)setTimeout(mvRemShow,50);
+function mvChoose(f){mvPickClose();mvStillCh=null;const v=mvEl.querySelector('video');mvFilm=f;if(f.chan==null){mvChanLeave();mvChan=null;clearTimeout(mvDigitT);mvDigits='';} /* something from the library or the shelves: no channel is on, and it stays off when the film ends (Dec 2: "Stay off"); a channel number half typed on the remote is dropped too, so it cannot tune in over the film a moment later */if(mvRemEl)setTimeout(mvRemShow,50);
  const start=()=>{try{v.pause();}catch(e){}mvEl.dataset.paused='';mvSet('closed');mvPlay();};
  if(mvState==='closed')start();else{v.pause();mvCurtains(false,start);}} // a film already showing: the curtains close on it first
-/* YOUR FILMS (Jackie, Nov 27: "when it records we can elect to add it to our own film library section with a custom title card").
+/* YOUR FILMS (Nov 27: "when it records we can elect to add it to our own film library section with a custom title card").
    The film menu's last tab lists the films you have played a soundtrack for on the Kalimbasizer, each under the title you gave it,
    with how long it is and how much room it takes. Choosing one plays the film with your sound, after its title card. Remove takes
    one off this device. All of them together are held to SCORES_MAX (js/scores.js), and the films themselves are never stored. */
@@ -6377,7 +6285,7 @@ let mvCardNext=null,mvCardT=0;
 const mvFilmByKey=k=>{k=scoreFilmKey(k);for(const sh of MV_SHELVES.concat(MV_MORE))for(const f of sh.films)if(scoreKey(f)===k)return f;return null;};
 const mvClock=d=>Math.floor(d/60)+':'+String(Math.floor(d%60)).padStart(2,'0');
 function mvCardShow(){const c=mvEl&&mvEl.querySelector('.mvcard'),q=mvCardNext;mvCardNext=null;if(!c||!q||!mvFilm||scoreKey(mvFilm)!==scoreFilmKey(q.key))return;const col=MV_CARDS[q.card]||MV_CARDS[0];
- c.style.background=col[0];c.style.color=col[1];c.innerHTML='<b></b><span></span>';c.querySelector('b').textContent=q.film;c.querySelector('span').textContent=q.by?'scored by '+q.by:''; /* no title for the soundtrack itself (Jackie, Nov 27: "No song title, it's just the score"): the card reads like the film's own, with who scored it */ /* the film's own title is the biggest thing on the card (Jackie, Nov 27: "the title of the movie has to be bigger than anything"); the name you gave your soundtrack and who scored it go under it */ /* Jackie, Nov 27: the card "shouldn't say played by or played on the kalimbasizer, instead it should say scored by and then whatever the player's chosen name is"; with no name given, that part is left off */c.hidden=false;clearTimeout(mvCardT);mvCardT=setTimeout(()=>{c.hidden=true;},3500);}
+ c.style.background=col[0];c.style.color=col[1];c.innerHTML='<b></b><span></span>';c.querySelector('b').textContent=q.film;c.querySelector('span').textContent=q.by?'scored by '+q.by:''; /* no title for the soundtrack itself (Nov 27: "No song title, it's just the score"): the card reads like the film's own, with who scored it */ /* the film's own title is the biggest thing on the card (Nov 27: "the title of the movie has to be bigger than anything"); the name you gave your soundtrack and who scored it go under it */ /* Nov 27: the card "shouldn't say played by or played on the kalimbasizer, instead it should say scored by and then whatever the player's chosen name is"; with no name given, that part is left off */c.hidden=false;clearTimeout(mvCardT);mvCardT=setTimeout(()=>{c.hidden=true;},3500);}
 /* Share hands the soundtrack's file to the phone's own share sheet (messages, mail, AirDrop, whatever is there); where there is no
    share sheet it is saved as a download. Adding one reads a file someone sent: it must be for a film in this collection and fit. */
 function mvShare(k){scoreFile(k).then(file=>{if(!file)return;if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:file.name}).catch(()=>{});return;}
@@ -6389,8 +6297,8 @@ function mvPickMine(){scoreList().then(L=>{if(!mvPickEl)return;const box=mvPickE
  box.querySelectorAll('.mvmines').forEach(b=>b.onclick=()=>mvShare(L[+b.dataset.i].key));const fi=box.querySelector('.mvminefile');box.querySelector('.mvmineadd').onclick=()=>fi.click();fi.onchange=()=>{if(fi.files&&fi.files[0])mvAddFile(fi.files[0]);};
  box.querySelectorAll('.mvpfilm').forEach(b=>{const q=L[+b.dataset.i],f=mvFilmByKey(q.key);b.querySelector('b').textContent=q.film;b.querySelector('span').textContent=(q.by?'scored by '+q.by+' · ':'')+mvClock(q.dur)+(q.parts>1?' · '+q.parts+' parts':'')+' · '+scoreSize(q.size);b.disabled=!f;b.onclick=()=>{mvMode='mine';mvScorePick=q.key;mvCardNext=q;mvChoose(f);};});
  box.querySelectorAll('.mvminex').forEach(b=>b.onclick=()=>{const q=L[+b.dataset.i];scoreDropKey(q.key).then(()=>{if(mvScoreKey===q.key){mvScoreStop();mvScoreKey='';}return mvScoresLoad();}).then(()=>{mvNote('Removed from Locally scored films.');mvPickMine();});});});}
-function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;const seen=mvSeen(),sibs=mvShown();sh=sibs.find(q=>q.id===sh.id)||sibs.find(q=>q.from&&q.from.includes(sh.id))||sibs[0];mvLast=sh; /* one menu for the whole collection, whichever film thing was tapped (Jackie, Nov 27: "maybe we need all those movie clicks to lead to the same menu"); it opens on the collection you last looked at */mvPickEl=document.createElement('div');mvPickEl.className='screen mvpick';
- /* THE FILM LIBRARY'S OWN PAGE (Jackie, Nov 27: "in the film library i want it to say film library at the top and clearly organize the
+function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;const seen=mvSeen(),sibs=mvShown();sh=sibs.find(q=>q.id===sh.id)||sibs.find(q=>q.from&&q.from.includes(sh.id))||sibs[0];mvLast=sh; /* one menu for the whole collection, whichever film thing was tapped (Nov 27: "maybe we need all those movie clicks to lead to the same menu"); it opens on the collection you last looked at */mvPickEl=document.createElement('div');mvPickEl.className='screen mvpick';
+ /* THE FILM LIBRARY'S OWN PAGE (Nov 27: "in the film library i want it to say film library at the top and clearly organize the
     library so the ui and menu are compelling and clean"). A title bar that says Film library, with tonight's film on its right;
     under it the collections in one column down the left, each with how many films it holds, and the chosen collection's films on
     the right. It had been a picture of a reel beside a row of wrapping tabs with the collection's name as the only heading. */
@@ -6398,9 +6306,9 @@ function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;cons
   '<div class="mvptabs">'+sibs.map(q=>'<button type="button" class="mvptab'+(q===sh?' on':'')+'" data-id="'+q.id+'" data-n="'+q.films.length+'">'+q.name+'</button>').join('')+'</div>'+
   '<div class="mvplist"><h2>'+sh.name+'</h2><p>'+sh.about+'</p>'+(sh===MV_MINE?'<div class="mvmine"></div>':'')+
   sh.films.map((f,i)=>'<button type="button" class="mvpfilm" data-i="'+i+'"><b>'+f.t+'</b><span>'+f.by+' · '+f.len+(seen.includes(f.id)?' · seen':'')+'</span>'+(MV_ABOUT[f.id]?'<i>'+MV_ABOUT[f.id]+'</i>':'')+'</button>').join('')+'</div></div><button type="button" class="mvpx" aria-label="Close">×</button></div>';
- mvPickEl.querySelectorAll('.mvpfilm').forEach(b=>b.onclick=()=>{mvMode='film';mvChoose(sh.films[+b.dataset.i]);});mvPickEl.querySelector('.mvpx').onclick=mvPickClose;/* no "Tonight's film" button (Jackie, Nov 27: "I don't want a 'tonight's film' either") */mvPickEl.querySelectorAll('.mvptab').forEach(b=>b.onclick=()=>mvPick(sibs.find(q=>q.id===b.dataset.id)));if(sh===MV_MINE)mvPickMine();
+ mvPickEl.querySelectorAll('.mvpfilm').forEach(b=>b.onclick=()=>{mvMode='film';mvChoose(sh.films[+b.dataset.i]);});mvPickEl.querySelector('.mvpx').onclick=mvPickClose;/* no "Tonight's film" button (Nov 27: "I don't want a 'tonight's film' either") */mvPickEl.querySelectorAll('.mvptab').forEach(b=>b.onclick=()=>mvPick(sibs.find(q=>q.id===b.dataset.id)));if(sh===MV_MINE)mvPickMine();
  mvPickEl.onclick=e=>{if(e.target===mvPickEl)mvPickClose();};ui.appendChild(mvPickEl);}
-/* WALKING OVER (Jackie, Dec 2: "We also need a loading screen for the movie room", "Maybe it should say like walking over", then
+/* WALKING OVER (Dec 2: "We also need a loading screen for the movie room", "Maybe it should say like walking over", then
    "I think the walking over cover should last like 2 seconds"). Each time the movie room is opened a cover in the look of the
    game's own loading screen says "Walking over" for two seconds. If the room's pictures are still being fetched after that it
    stays until they are in, eight seconds at most. */
@@ -6426,15 +6334,15 @@ function openMovieRoom(){
  const v=mvEl.querySelector('video');v.addEventListener('ended',mvEnd);['loadstart','waiting','stalled','playing','canplay','pause','emptied','error'].forEach(ev=>v.addEventListener(ev,()=>mvStand(ev)));['play','pause','seeked','ended'].forEach(ev=>v.addEventListener(ev,()=>mvSoundApply()));['play','pause'].forEach(ev=>v.addEventListener(ev,()=>mvRemShow()));v.addEventListener('timeupdate',mvScoreTick);v.addEventListener('timeupdate',mvInterCheck);v.addEventListener('error',()=>{if(v.getAttribute('src'))mvTrouble('The film could not be reached. It needs a connection.');});v.addEventListener('playing',mvTroubleOver);
  mvEl.querySelector('.mvtap').onclick=mvScreen;mvEl.querySelector('.mvremote').onclick=mvRemote;mvEl.querySelector('.mvknob').onclick=mvLightStep;mvEl.querySelectorAll('.mvlamp').forEach(b=>b.onclick=mvLightStep);mvEl.querySelector('.mvamp').onclick=mvSoundStep;mvEl.querySelectorAll('.mvhot[data-shelf]').forEach(b=>b.onclick=()=>mvPick());mvEl.querySelector('.mvback').onclick=openRooms;
  mvEl.querySelector('.mvcat').onclick=mvCatTap;ui.appendChild(mvEl);mvLoadCover();mvSet('closed');mvCurtApply();mvBlanketApply();mvSoundApply();mvCatEnter();mvThingsWire();mvLightApply();mvScoresLoad();mvDecorShow();mvLightsDraw();MV_TOP_MASK.complete||MV_TOP_MASK.addEventListener('load',mvLightsDraw,{once:true});clearInterval(mvLightsT);mvLightsT=setInterval(mvLightsDraw,LIGHTS_TWINK);}
-function closeMovieRoom(){if(!mvEl)return;mvStillCh=null;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearTimeout(mvStandT);mvStandT=0;clearTimeout(mvStandHoldT);mvStandHoldT=0;mvStandGo=false;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvTvClose();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;clearTimeout(mvTimer);const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
-/* LEAVING A ROOM (Jackie, Nov 26: "Maybe somewhere in each room there's a leave button basically and you can then choose a room from a
+function closeMovieRoom(){if(!mvEl)return;mvStillCh=null;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearTimeout(mvStandT);mvStandT=0;clearTimeout(mvStandHoldT);mvStandHoldT=0;mvStandGo=false;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
+/* LEAVING A ROOM (Nov 26: "Maybe somewhere in each room there's a leave button basically and you can then choose a room from a
    screen"). Each room has a Leave button; it opens a screen with a picture of every room, and a tap on one takes you there. Pausing a
    film is left to the film: leaving the movie room stops it. */
 const ROOMS=[{id:'main',name:'The study room',pic:'movieroom/thumb_main.png'},{id:'movie',name:'The movie room',pic:'movieroom/thumb_movie.png'}];
 let roomsEl=null;
 function roomNow(){return movieRoomOpen()?'movie':'main';}
 function closeRooms(){if(roomsEl){roomsEl.remove();roomsEl=null;}}
-/* THE RADIO GOES OFF WHEN YOU LEAVE ITS ROOM (Jackie, Dec 2: "The radio keeps playing after you move to another room. Have it
+/* THE RADIO GOES OFF WHEN YOU LEAVE ITS ROOM (Dec 2: "The radio keeps playing after you move to another room. Have it
    automatically turn off."). It is the study's radio, so going to any other room switches it off, and its panel is closed. It stays
    off when you come back, until you turn it on. */
 function goRoom(id){closeRooms();if(id===roomNow())return;if(roomNow()==='main'&&typeof radio!=='undefined'){radio.hold=false;if(typeof radioPanelClose==='function')radioPanelClose();if(radio.on)radioOff(false);}if(id==='movie')openMovieRoom();else closeMovieRoom();sfx('paper');}
@@ -6447,9 +6355,9 @@ document.getElementById('leaveBtn').addEventListener('click',e=>{e.stopPropagati
 
 ;/* ======== js/decor.js ======== */
 'use strict';
-/* HOLIDAY DECORATIONS (Jackie, Nov 25). They are kept in the cupboard at the bottom of the right bookcase: open it, choose
+/* HOLIDAY DECORATIONS (Nov 25). They are kept in the cupboard at the bottom of the right bookcase: open it, choose
    Decorations, and pick what to decorate for. Any set can go up on any day, one at a time, and it is remembered.
-   After a first round of art that had no fixed places, Jackie had it started over: "we start over completely with decorations with a
+   After a first round of art that had no fixed places, it was started over: "we start over completely with decorations with a
    fresh prompt and all new categories based on fit", for four spaces: "Desk, window hanging, shelves, and floor where pumpkin is".
    Every occasion has one thing for each (art_src/decor/, cut and sized by tools/decor_build.py into decor/<id>_<space>.png):
      w  the window: a garland with little lights, hung across the top of the window, in front of the glass and behind the curtains
@@ -6459,7 +6367,7 @@ document.getElementById('leaveBtn').addEventListener('click',e=>{e.stopPropagati
         Christmas's is the tree, which rock and sway when tapped (js/seasonal.js)
    The garland's lights blink now and then. Nothing else here can be tapped or played with: several of these things are sacred to
    the people who keep the day, so they are shown plainly. */
-/* SECOND ROUND (Jackie, Nov 27: "let's start completely over with decorations and string lights", after "maybe get chat to make a
+/* SECOND ROUND (Nov 27: "let's start completely over with decorations and string lights", after "maybe get chat to make a
    beach ball? and then rethink everything in that way -- like things that indicate a season or holiday or fun event", and
    "WHEN WE ARE CONSIDERING DECORATIONS WE SHOULD CONSIDER MORE REASONS TO DECORATE THAN HOLIDAYS"). The thirty sets are gone.
    A set is now one object standing on the floor (decor/t_<id>.png, cut by tools/decor2_build.py), chosen from four
@@ -6475,10 +6383,10 @@ const DECOR_GROUPS=[['Seasons and weather',[['boots','Rain boots'],['beachball',
   ['eidlantern','Eid'],['irises','Children’s Day'],['lotus','Vesak'],['hibiscus','Juneteenth'],['midsummer','Midsummer'],['pride','Pride'],['tanabata','Tanabata'],['morningglory','Summer festival']]],
  ['Holidays, August to December',[['pampas','Mid-Autumn'],['bojagi','Chuseok'],['rangoli','Diwali'],['jackolantern','Halloween'],['marigolds','Day of the Dead'],['dreidel','Hanukkah'],['winterlantern','Winter lights'],['smalltree','Christmas'],['tree','The big tree'],
   ['kwanzaa','Kwanzaa'],['applepie','Harvest'],['snowglobe','Snow globe'],['poinsettia','Poinsettia'],['presents','Presents'],['paperlantern','Paper lantern'],['mandarins','Mandarins'],['skates','Ice skates']]]];
-/* Jackie, seeing the cut sheet, Nov 27: "no telescope, guitar, globe". Those three are out of the list and their pictures are not kept.
+/* On seeing the cut sheet, Nov 27: "no telescope, guitar, globe". Those three are out of the list and their pictures are not kept.
    Two pieces were first held back, the morning glory (its bamboo frame ends in two small crosses) and the moon garland (a star
-   beside each crescent); asked about them she said "all are fine", so both are in. */
-/* SETS, NOT SEPARATE PICKS (Jackie, Nov 27, after a first build where the garland had its own list: "No I don't want them separate, I
+   beside each crescent); the answer about them was "all are fine", so both are in. */
+/* SETS, NOT SEPARATE PICKS (Nov 27, after a first build where the garland had its own list: "No I don't want them separate, I
    want sets lol"). Every decoration is a set again: its thing for the floor and the garland that goes with it, put out and put
    away together by one choice. Thirteen garlands serve the sixty-two sets, so related sets share one. */
 const DECOR_GARLAND={boots:'rain',beachball:'citrus',leaves:'leaves',sledge:'snow',umbrellas:'rain',stormlamp:'rain',fan:'citrus',pinwheels:'bunting',moonlamp:'moons',seedlings:'blossom',squash:'leaves',pumpkin:'leaves',sunflower:'citrus',firewood:'evergreen',sandbucket:'citrus',picnic:'citrus',
@@ -6492,45 +6400,40 @@ const DECOR_IMG={};for(const s of DECOR_SETS)if(s.floor[1]==='_')DECOR_IMG[s.flo
 const DECOR_OLD={lny:'kumquat',hina:'peach',nowruz:'hyacinth',blossom:'peach',easter:'eggtree',songkran:'waterjar',eid:'eidlantern',kodomo:'irises',vesak:'lotus',juneteenth:'hibiscus',obon:'',autumn:'pumpkin',midautumn:'pampas',chuseok:'bojagi',diwali:'rangoli',halloween:'jackolantern',muertos:'marigolds',harvest:'applepie',advent:'winterlantern',hanukkah:'dreidel',solstice:'snowglobe',christmas:'tree',birthday:'present'};
 function decorOld(k){const o=DECOR_OLD[st[k]];if(o!==undefined)st[k]=o||null;}
 function decorNow(){decorOld('decor');return DECOR_SETS.find(s=>s.id===st.decor)||null;}
-function decorOffered(){return DECOR_SETS;}
 function decorBoxes(){return [];} // nothing stands on the shelf or the desk in this round
 // what stands on the floor spot: 'pumpkin', 'tree' or the name of a decoration picture (drawn by js/seasonal.js)
 function decorFloor(){const s=decorNow();return s?s.floor:null;}
 function decorInCubby(){return false;} // the framed cat keeps its place
 function drawDecor(){}
 function garlandNow(){const d=decorNow();return d?d.garland:'';} // the garland of the set that is out
-// the garland's little lights blink now and then (Jackie: "1 light animation for every occasion"): every 6 to 16 seconds they go dim and
-// bright three times, a frame swap between the garland's two pictures. Not with reduced motion.
-const LIGHTS_GAP=[6000,16000],LIGHTS_STEP=160;let lightsAt=0;
-function lightsDim(){const now=performance.now();if(!lightsAt)lightsAt=now+rnd(LIGHTS_GAP[0],LIGHTS_GAP[1]);if(now<lightsAt)return false;const k=Math.floor((now-lightsAt)/LIGHTS_STEP);if(k>=6){lightsAt=now+rnd(LIGHTS_GAP[0],LIGHTS_GAP[1]);return false;}return k%2===0;}
-/* INSIDE THE WINDOW (Jackie: "garland and stuff should go behind the curtains, but in front of the windows ... they're like inside").
+/* INSIDE THE WINDOW (request: "garland and stuff should go behind the curtains, but in front of the windows ... they're like inside").
    The garland is drawn only through the shape of the window's opening between the open curtains (decor/winmask.png), and before the
    closed curtains are drawn, so cloth always covers it. */
 const WIN_AT={x:240,y:118,cx:444,top:150,lx:444,ly:560},WIN_MASK=img('decor/winmask.png');
-/* STRING LIGHTS ALONG THE TOP OF THE WALL (Jackie, Nov 26: "we could have string lights all the way across the top very small";
+/* STRING LIGHTS ALONG THE TOP OF THE WALL (Nov 26: "we could have string lights all the way across the top very small";
    asked which, "Across"). One strand runs the width of the room just under the ceiling, drawn only through the bare wallpaper there
    (decor/topmask.png), so it passes behind the hanging plants and covers nothing. It replaces the garland that hung on the
-   right-hand wall; the occasion's garland stays in the window. Her sheet has six strands, each drawn lit and dark
+   right-hand wall; the occasion's garland stays in the window. The art sheet has six strands, each drawn lit and dark
    (tools/lights_build.py): warm white on ordinary days, and one of the others while the room is decorated for an occasion.
    While lit, two bulbs at a time show their dark picture for a
    moment, a twinkle made of whole frame swaps; with reduced motion they hold still. */
 const WALL_AT={x:1040,y:34,cx:1240,top:40},WALL_MASK=img('decor/wallmask.png'); // the right-hand wall's shape, kept for anything hung there later
 const LIGHTS_AT={x:35,y:38},TOP_AT={x:0,y:30},TOP_MASK=img('decor/topmask.png'),LIGHTS_TWINK=1700,LIGHTS_OUT=2;
-const LIGHTS_KINDS_IDS=['warm','blossom','sunshine','leaves','snow','rainbow','redgold','orange','bluewhite','lantern'],LIGHTS_OLD={multi:'rainbow',star:'warm',pastel:'blossom',ember:'orange'}; /* the second sheet's ten strands (Jackie, Nov 27); a save that names one of the first six gets the nearest of these */
+const LIGHTS_KINDS_IDS=['warm','blossom','sunshine','leaves','snow','rainbow','redgold','orange','bluewhite','lantern'],LIGHTS_OLD={multi:'rainbow',star:'warm',pastel:'blossom',ember:'orange'}; /* the second sheet's ten strands (Nov 27); a save that names one of the first six gets the nearest of these */
 const LIGHTS_IMG={};let LIGHTS_META=null;LIGHTS_KINDS_IDS.forEach(n=>{LIGHTS_IMG[n+'_on']=img('decor/lights_'+n+'_on.png');LIGHTS_IMG[n+'_off']=img('decor/lights_'+n+'_off.png');});
 fetch('decor/lights.json').then(r=>r.json()).then(j=>{LIGHTS_META=j;}).catch(()=>{});
 const lightsCv=document.createElement('canvas');
 const LIGHTS_KINDS=[['warm','Warm white'],['blossom','Blossom'],['sunshine','Sunshine'],['leaves','Falling leaves'],['snow','Snow day'],['rainbow','Rainbow'],['redgold','Red and gold'],['orange','Orange and purple'],['bluewhite','Blue and white'],['lantern','Paper lanterns']];
-/* SEASONS AND HOLIDAYS (Jackie, Nov 27: "for the string lights choose seasonal for the general seasonal choice and then break up the
+/* SEASONS AND HOLIDAYS (Nov 27: "for the string lights choose seasonal for the general seasonal choice and then break up the
    decoration categories into seasonal (spring summer fall winter), and then specific holidays"). Four of the thirty sets are the
    seasons' own; the rest are holidays. The lights' "Seasonal" choice goes with whatever is up, and with the time of year when
    nothing is: pastel in spring, many colours in summer, orange and purple in autumn, gold stars in winter. */
-/* STRING LIGHTS ARE NOT PART OF A SET (Jackie, Nov 27: "string lights aren't included in decoration packages"). Putting decorations out never changes the strand. "Seasonal" goes by the time of year alone: blossom in spring, sunshine in summer, falling leaves in autumn, snow day in winter. */
+/* STRING LIGHTS ARE NOT PART OF A SET (Nov 27: "string lights aren't included in decoration packages"). Putting decorations out never changes the strand. "Seasonal" goes by the time of year alone: blossom in spring, sunshine in summer, falling leaves in autumn, snow day in winter. */
 const LIGHTS_SEASON={spring:'blossom',summer:'sunshine',autumn:'leaves',winter:'snow'};
 function lightsAuto(){return LIGHTS_SEASON[typeof seasonNow==='function'?seasonNow():'winter']||'warm';}
 function lightsStrand(){if(LIGHTS_OLD[st.lightsKind])st.lightsKind=LIGHTS_OLD[st.lightsKind];if(st.lightsKind&&LIGHTS_IMG[st.lightsKind+'_on'])return st.lightsKind;return lightsAuto();} // a strand you chose yourself stays up; otherwise it follows the decorations
 function lightsPick(id){st.lightsKind=id||'';if(st.noLights)st.noLights=false;st.lightsDark=false;sfx('chime');const n=(LIGHTS_KINDS.find(q=>q[0]===id)||[])[1];tell(n?'The string lights are '+n.toLowerCase()+'.':'The string lights follow the season.',{kind:'info',key:'decor',now:true});save();}
-/* Always lit, day and night, unless you turn them off by tapping them; tap again and they are lit again (Jackie, Nov 27: "I want the
+/* Always lit, day and night, unless you turn them off by tapping them; tap again and they are lit again (Nov 27: "I want the
    string lights to always be lit up and twinkles here and there or you can turn them off i guess if you click them"). Off, the
    strand hangs dark; taking it down altogether is still in the cupboard. */
 const LIGHTS_TAP={x:250,y:36,w:1170,h:60}; // the stretch of strand between the two hanging plants
@@ -6540,7 +6443,7 @@ function lightsOut(n){if(n&&typeof tantrumWild==='function'&&tantrumWild()){cons
   // which bulbs are dark this moment: a few, chosen afresh every LIGHTS_TWINK ms, the same ones for the whole of that time
  if((typeof tsCalm==='function'&&tsCalm())||!n)return [];const k=Math.floor(performance.now()/LIGHTS_TWINK),out=[];let h=(k*2654435761)>>>0;
  for(let i=0;i<LIGHTS_OUT;i++){h=(Math.imul(h^(h>>>15),2246822519)+i*374761393)>>>0;out.push(h%n);}return out;}
-function lightsSet(on){st.noLights=!on;sfx('tick');tell(on?'The string lights are up.':'The string lights are back in the cupboard.',{kind:'info',key:'decor',now:true});save();} // they can be taken down like the other decorations (Jackie, Nov 27: "we also need to be able to turn off the decorations")
+function lightsSet(on){st.noLights=!on;sfx('tick');tell(on?'The string lights are up.':'The string lights are back in the cupboard.',{kind:'info',key:'decor',now:true});save();} // they can be taken down like the other decorations (Nov 27: "we also need to be able to turn off the decorations")
 function drawStringLights(){if(!st.started||st.noLights||!ok(TOP_MASK))return;const n=lightsStrand(),on=LIGHTS_IMG[n+'_on'],off=LIGHTS_IMG[n+'_off'];if(!ok(on)||!ok(off))return;
  const cv=lightsCv;if(cv.width!==TOP_MASK.naturalWidth){cv.width=TOP_MASK.naturalWidth;cv.height=TOP_MASK.naturalHeight;}const x=cv.getContext('2d'),ox=LIGHTS_AT.x-TOP_AT.x,oy=LIGHTS_AT.y-TOP_AT.y;
  x.globalCompositeOperation='source-over';x.clearRect(0,0,cv.width,cv.height);const dark=litPic(off,lightAt(W/2,LIGHTS_AT.y+40));
@@ -6559,7 +6462,7 @@ function decorSet(id){const s=DECOR_SETS.find(q=>q.id===id);st.decor=s?s.id:null
 
 ;/* ======== js/cupboard.js ======== */
 'use strict';
-/* TOFU'S CUPBOARD (Jackie, Nov 18: the star door at the bottom of the right bookcase is "Tofu's cupboard"; the toys are Jackie's sheet,
+/* TOFU'S CUPBOARD (Nov 18: the star door at the bottom of the right bookcase is "Tofu's cupboard"; the toys are from the art sheet,
    Nov 23). A tap opens it (the star door is out of the way and a couple of the toys show inside) and a small tray holds what is kept inside: a ball of yarn, a felt mouse, a feather wand, a jingle
    ball and a tin of cat treats. Press one and drag it to the cat, as a treat is dragged to a monster. What the cat does is posture
    only, from its own drawn poses (play bow, pounce, stalk, leap, eating): never an expression.
@@ -6577,7 +6480,7 @@ const CUB_TOYS=[
 const CUB_IMG={};['yarn','mouse','wand','bell','tin','tin_open'].forEach(n=>CUB_IMG[n]=img('cub_'+n+'.png'));
 const cub={item:null,x:0,y:0,over:false,t:0};let cubEl=null;const CUB_HIDE=4000;
 function cubIsOpen(){return !!cubEl||!!cub.item;}
-/* The cupboard keeps two kinds of thing (Jackie, Nov 25: "in the cabinet we can choose cat stuff or decorations"). A tap on the star door
+/* The cupboard keeps two kinds of thing (Nov 25: "in the cabinet we can choose cat stuff or decorations"). A tap on the star door
    asks which; Cat toys shows the toys to drag to the cat, as before, and Decorations lists what the room can be decorated for (js/decor.js). */
 function cubTray(){if(cubEl){cubEl.remove();}cubEl=document.createElement('div');cubEl.className='ttray tsb';
  cubEl.addEventListener('pointerdown',e=>e.stopPropagation());cubEl.addEventListener('click',e=>e.stopPropagation());ui.appendChild(cubEl);return cubEl;}
@@ -6588,7 +6491,7 @@ function cubToys(){const el=cubTray();el.dataset.k='toys';
    const im=document.createElement('img');im.src=CUB_IMG[s.id].src;im.alt='';im.draggable=false;b.appendChild(im);
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();cubGrab(s,e);});el.appendChild(b);}
  cubPlace();cub.t=performance.now();}
-/* STRING LIGHTS have their own list (Jackie, Nov 27: "string lights should be a separate menu in the cabinet"): take them down or hang
+/* STRING LIGHTS have their own list (Nov 27: "string lights should be a separate menu in the cabinet"): take them down or hang
    them, turn them off or on, and choose the strand. "Seasonal" is the strand that goes with whatever the room is
    decorated for, and with the time of year when it is not; any other choice stays up whatever the occasion. */
 function cubLights(){const el=cubTray();el.dataset.k='lights';el.classList.add('cubdecor','cublightsmenu');
@@ -6596,7 +6499,7 @@ function cubLights(){const el=cubTray();el.dataset.k='lights';el.classList.add('
  if(!st.noLights)el.appendChild(cubBtn(st.lightsDark?'Turn them on':'Turn them off',()=>{lightsTap();cubClose();},'cubdown'));
  for(const [id,name] of [['','Seasonal']].concat(LIGHTS_KINDS)){const b=cubBtn(name,()=>{lightsPick(id);cubClose();},(st.lightsKind||'')===id?'on':'');b.dataset.id=id||'auto';el.appendChild(b);}
  cubPlace();cub.t=performance.now();}
-// the list of what to decorate for. Taking things down comes first, where it is seen without scrolling (Jackie, Nov 27: "I need the
+// the list of what to decorate for. Taking things down comes first, where it is seen without scrolling (Nov 27: "I need the
 // option to remove decorations"; it had been the last of thirty-one buttons); the set that is up is marked
 function cubPic(b,src){const im=document.createElement('img');im.src=src;im.alt='';im.draggable=false;b.prepend(im);return b;} // each choice shows its own picture beside its name
 function cubDecor(){const el=cubTray();el.dataset.k='decor';el.classList.add('cubdecor','cubpics');
@@ -6613,7 +6516,7 @@ addEventListener('resize',()=>setTimeout(cubPlace,50));
 function cubPos(e){const [x,y]=toGame(e);cub.x=x+(rightHand()?-30:30)/S;cub.y=y-46/S;cub.over=catHit(cub.x,cub.y)||catHit(x,y);}
 function cubGrab(s,e){cub.item=s;cubPos(e);cub.t=performance.now();sfx('pop');addEventListener('pointermove',cubMove);addEventListener('pointerup',cubUp);addEventListener('pointercancel',cubUp);}
 function cubMove(e){if(cub.item){cubPos(e);chaseStart();}}
-/* THE CAT CHASES THE FEATHER (Jackie, Nov 28: "we should make the feather tool play time a little more fun too, like maybe you can like
+/* THE CAT CHASES THE FEATHER (Nov 28: "we should make the feather tool play time a little more fun too, like maybe you can like
    follow the feather as you like drag it around or something, and if it catches it then you know what you tell me"). While the
    feather wand is in your hand and the cat is willing, the cat comes down to the floor and runs after it wherever you drag
    it, turning to face it. Bring the feather within reach and the cat pounces, or leaps if it is high, and catches it: a pop,
@@ -6637,7 +6540,7 @@ function chaseFrame(){return cat.chaseF==='walk'?CATF['walk'+(Math.floor(T*8)%2+
 function cubUp(){removeEventListener('pointermove',cubMove);removeEventListener('pointerup',cubUp);removeEventListener('pointercancel',cubUp);
  const s=cub.item,over=cub.over;cub.item=null;cub.over=false;cub.t=performance.now();if(!s)return;if(over)cubGive(s);else sfx('tick');}
 // the cat is offered a toy
-/* A TREAT ALWAYS MAKES IT UP (Jackie, Nov 28: her friend "is trying to play with a cat, but she thinks it's mad at her because it like won't
+/* A TREAT ALWAYS MAKES IT UP (Nov 28: a friend who tried the game "is trying to play with a cat, but she thinks it's mad at her because it like won't
    play with anything and it won't let her pet it, so how does she get it back to normal"). Two different cats look like that: a
    new, shy cat that does not trust you yet, and a cat that has been petted or pestered past its patience. Neither said what
    to do. Now the tin of treats works on both, whatever mood the cat is in: a shy cat creeps over, eats, and trusts you a
@@ -6646,13 +6549,13 @@ function cubUp(){removeEventListener('pointermove',cubMove);removeEventListener(
 function cubTreat(s){const N=catName(),shy=catTrust()<TRUST_SHY,huffy=!!cat.huff||patLow()||['annoyed','settle','loafwake','fedup'].includes(cat.state)||(cat.pester||0)>0;if(cat.state==='away'||cat.state==='mad')return false;
  if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patFull();cat.pester=0;cat.huff=0;cat.huffN=0;cat.shyT=0;trustGain(shy?.12:.05);sfx(s.sfx||'pop');setTimeout(()=>sfx('purr'),1800);
  tell(shy?N+' creeps over and eats a few treats. '+N+' trusts you a little more.':huffy?N+' forgives you and eats a few treats.':N+' eats a few treats.',{kind:'info',who:'cat'});if(typeof bump==='function')bump('catPlays');save();return true;}
-function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});if(s.id==='tin'&&cubTreat(s))return;
+function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});if(s.id==='tin'){if(!cubTreat(s))say(N+' is too cross for treats right now. Give '+N+' a minute alone.');return;}
  if(['annoyed','settle','loafwake','fedup'].includes(cat.state)||cat.huff){say(N+' is not in the mood for the '+s.name+'. Give '+N+' a minute alone, or a treat from the tin.');return;}
  if(catTrust()<TRUST_SHY){if(cat.state==='sleep'){say(N+' sleeps on.');return;}
   if(cat.state!=='walk'){cat.state='look';cat.t=0;cat.lookNap=0;cat.faceX=null;}trustGain(.03);say(N+' is still shy and watches the '+s.name+' from a safe distance. Treats from the tin help.');return;}
  if(patLow()){say(N+' has had enough play for now. A nap or a treat will fix that.');return;}
  const woke=cat.state==='sleep';if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}
- cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patHit(.18);trustGain(.03);sfx(s.sfx||'pop');if(s.id==='tin')setTimeout(()=>sfx('purr'),1800);
+ cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patHit(.18);trustGain(.03);sfx(s.sfx||'pop');
  say(woke?N+' wakes up and '+s.say:N+' '+s.say);if(typeof bump==='function')bump('catPlays');save();}
 // the frame of its play right now (js/cat.js catFrame)
 function cubFrame(){const P=cat.play;if(!P)return CATF.sit1;let t=cat.t;for(const[f,d]of P.toy.seq){if(t<d)return CATF[f]||CATF.sit1;t-=d;}return CATF.sit1;}
@@ -6736,7 +6639,7 @@ const VIEW_CARDS=[{"f":"card01.jpg","t":"The girl in the moon","by":"Exhibit Sup
 
 ;/* ======== js/viewer.js ======== */
 'use strict';
-/* THE VIEWFINDER (Jackie, Nov 17: "a viewfinder where you can like look at it and see cool fun ... random public domain images";
+/* THE VIEWFINDER (Nov 17: "a viewfinder where you can like look at it and see cool fun ... random public domain images";
    Nov 23: "i thought we were just looking at those double image pictures"). The wood and brass viewer on the lower wall shelf is a
    stereoscope, and what it shows is stereo cards: the real double-picture cards people slid into viewers like it from the 1850s to
    the 1920s. A tap clicks its lever and opens it on a card, held in the viewer's wooden slide. Tap the card (or the arrows) for the
@@ -6766,13 +6669,13 @@ function openViewer(){if(viewEl||typeof VIEW_CARDS==='undefined'||!VIEW_CARDS.le
  viewEl.querySelector('.vwpic').addEventListener('error',()=>{if(viewEl)viewEl.querySelector('.vwcap').textContent='That card did not load.';});
  ui.appendChild(viewEl);viewBusy=false;viewI=(viewI+1)%VIEW_CARDS.length;viewShow();}
 function closeViewer(){if(!viewEl)return;viewLookEnd(true);viewEl.remove();viewEl=null;sfx('tick');}
-/* LOOKING THROUGH IT (Jackie, Nov 25: "Is there any way to kind of simulate the experience of looking through the viewer"). A stereo card
+/* LOOKING THROUGH IT (Nov 25: "Is there any way to kind of simulate the experience of looking through the viewer"). A stereo card
    is two photographs taken a few inches apart, one for each eye, and the viewer's lenses merge them into one picture with depth. A flat
    screen cannot do that, so the old trick is used: the view swaps between the left picture and the right one a few times a second, and
    near things shift while far things hold still. Tap the card and the screen goes dark but for the shape you see through a pair of
    lenses, with the one picture filling it. Tap again to step back to the card. A frame swap only; with reduced motion the left
    picture is shown still. Where the two pictures line up on each card is worked out by tools/viewer_build.py (the card's 's'). */
-const VIEW_SWAP=0; /* 0 = the view holds still (Jackie, Nov 25: "I don't like the viewing experience, it would be more 3d not moving"); it was 240 ms between swaps */const VIEW_LAYER=.5; /* how strongly the right photograph lies over the left (Jackie, Nov 26: "I want to layer") */let viewLookT=0,viewEye=0;
+const VIEW_SWAP=0; /* 0 = the view holds still (Nov 25: "I don't like the viewing experience, it would be more 3d not moving"); it was 240 ms between swaps */const VIEW_LAYER=.5; /* how strongly the right photograph lies over the left (Nov 26: "I want to layer") */let viewLookT=0,viewEye=0;
 function viewLookDraw(){const lk=viewEl&&viewEl.querySelector('.vwlook');if(!lk)return;const v=VIEW_CARDS[viewI],im=viewEl.querySelector('.vwpic'),c=lk.querySelector('canvas');if(!v.s||!im.naturalWidth)return;
  const[lx,ly,rx,ry,w,h]=v.s;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}c.parentNode.style.setProperty('--ar',(w/h).toFixed(4)); // the frame takes the photograph's own shape, so all of it shows
  const g=c.getContext('2d');g.globalAlpha=1;g.drawImage(im,lx,ly,w,h,0,0,w,h);g.globalAlpha=VIEW_LAYER;g.drawImage(im,rx,ry,w,h,0,0,w,h);g.globalAlpha=1;} // the card's two photographs, one laid over the other where they line up: what is at the matched distance is sharp, nearer and farther things double a little
@@ -6784,7 +6687,7 @@ function viewLookEnd(quiet){if(viewLookT){clearInterval(viewLookT);viewLookT=0;}
 
 ;/* ======== js/moonlore.js ======== */
 'use strict';
-/* WHAT TONIGHT'S MOON IS CALLED IN DIFFERENT TRADITIONS (Jackie, Nov 25: the moon card should carry "the evening's astrological significance or
+/* WHAT TONIGHT'S MOON IS CALLED IN DIFFERENT TRADITIONS (Nov 25: the moon card should carry "the evening's astrological significance or
    features in different cultures"). Everything here is worked out from the date and where the moon is, and every line only
    describes: it names the night and says what a tradition holds about it. Nothing is predicted and nobody is told what to do.
 
@@ -6876,13 +6779,13 @@ function moonTraditions(t){t=t??Date.now();const out=[];
 
 ;/* ======== js/moonpage.js ======== */
 'use strict';
-/* THE MOON PAGE (Jackie, Nov 25: "Let's redo the moon thing", then a page "plus the evening's astrological significance or features in
+/* THE MOON PAGE (Nov 25: "Let's redo the moon thing", then a page "plus the evening's astrological significance or features in
    different cultures"). A tap on the moon dial opens one card about tonight's moon: its picture (the same little moon that hangs in
    the window, drawn large), its phase and how lit it is, what that does tonight, and then what tonight's moon
    is in several traditions, Western astrology among them, each on the same footing (js/moonlore.js). A festival is listed only on its own night. Nothing is sent anywhere:
    it is all worked out on the phone from the date. */
 let moonEl=null;
-/* THE MOON'S PICTURE (Jackie, Nov 25: "find images to represent the moon from classic public domain", "to replace the shitty one of for
+/* THE MOON'S PICTURE (Nov 25: "find images to represent the moon from classic public domain", "to replace the shitty one of for
    instance a waning gibbous"; shown the candidates: "Yes, Hevelius"). Johannes Hevelius watched the moon from a rooftop in Danzig and
    engraved it night by night through a whole month for the book Selenographia (1647). The 28 plates are kept with the game, each cut
    to the moon and otherwise untouched (moon/hNN.jpg, tools/moon_plates.py; scans from the Bibliothèque nationale de France, public
@@ -6891,11 +6794,11 @@ let moonEl=null;
 const MOON_PLATE_AGE=[0.0, 1.09, 2.18, 3.28, 4.37, 5.46, 6.55, 7.65, 8.74, 9.83, 10.92, 12.02, 13.11, 14.2, 15.3, 16.25, 17.19, 18.14, 19.08, 20.03, 20.98, 21.92, 22.87, 23.82, 24.76, 25.71, 26.65, 27.6];
 function moonPlate(t){const a=moonAge(t);let best=0,bd=99;MOON_PLATE_AGE.forEach((p,i)=>{const d=Math.min(Math.abs(p-a),MOON_MONTH-Math.abs(p-a));if(d<bd){bd=d;best=i;}});return 'moon/h'+String(best+1).padStart(2,'0')+'.jpg';}
 function moonSouth(){try{const h=typeof homePlace==='function'?homePlace():null;return !!h&&h.lat<0;}catch(e){return false;}}
-// Only tonight (Jackie, Nov 25: "stay in the present and skip any reference to tomorrow's moon unless it explicitly affects today's reading"):
+// Only tonight (Nov 25: "stay in the present and skip any reference to tomorrow's moon unless it explicitly affects today's reading"):
 // no countdown to the next full or new moon, and no word on when the moon changes sign.
 function moonPhaseLines(t){const name=moonName(t),lit=Math.round(moonLit(t)*100);
  return [name==='new moon'?'Tonight is the new moon, when the sky is dark.':name==='full moon'?'Tonight is the full moon.':/quarter/.test(name)?'Tonight the moon is at its '+name+', half lit.':'Tonight the moon is a '+name+', '+lit+'% lit.'];}
-/* WHAT TONIGHT'S MOON DOES (Jackie, Nov 25: "I love significance -- I need to care ... what does that affect? tides? moods?"). Three plain
+/* WHAT TONIGHT'S MOON DOES (Nov 25: "I love significance -- I need to care ... what does that affect? tides? moods?"). Three plain
    lines for tonight's phase: the tides (the sun and moon pull together at new and full moon and against each other at the half moons),
    when the moon is up and how dark the night is, and what Western astrologers hold the phase to be good for, said as their view. */
 const MOON_DOES={
@@ -6916,7 +6819,7 @@ function openMoonPage(){if(moonEl)return;const t=Date.now(),el=document.createEl
  const fig=add(top,'div','mpfig'),im=add(fig,'img','mppic');im.alt='';im.draggable=false;im.src=moonPlate(t);if(moonSouth())im.classList.add('mpsouth');add(fig,'div','mpcredit','Johannes Hevelius, 1647');
  const tt=add(top,'div','mptt');const nm=moonName(t);add(tt,'h2','mph',nm[0].toUpperCase()+nm.slice(1));
  for(const s of moonPhaseLines(t))add(tt,'p','',s);
- /* Each line sits in its own little rounded box with a coloured tag saying what it is about (Jackie, Nov 25: "each little thing ... in its
+ /* Each line sits in its own little rounded box with a coloured tag saying what it is about (Nov 25: "each little thing ... in its
     own cute little rounded box like on its own card in that card ... a lot more kawaii AND cool"). The colours are flat pastels with the
     game's dark outline; a tag's colour goes with its box. */
  const box=(grid,tag,text,tint)=>{const b=add(grid,'div','mpitem mp'+tint);add(b,'span','mpchip',tag);add(b,'p','',text);return b;};
@@ -6924,7 +6827,7 @@ function openMoonPage(){if(moonEl)return;const t=Date.now(),el=document.createEl
  const D=MOON_DOES[nm]||[],g1=sect('What it does tonight');[['Tides','aqua'],['Sky','lilac'],['Astrologers say','pink']].forEach(([tag,tint],k)=>{if(D[k])box(g1,tag,D[k],tint);});
  if(typeof moonTraditions==='function'){const E=moonTraditions(t);
   if(E.fest.length){const g=sect('Tonight');for(const s of E.fest)box(g,'Festival',s,'gold');}
-  const g2=sect('Tonight’s moon in different traditions'),cal=E.lines.filter(l=>l.where==='Calendars'),trad=E.lines.filter(l=>l.where!=='Calendars'); /* no tradition is the default one and the rest "elsewhere" (Jackie, Nov 25): Western astrology is one box among the others, in A to Z order of where each comes from */
+  const g2=sect('Tonight’s moon in different traditions'),cal=E.lines.filter(l=>l.where==='Calendars'),trad=E.lines.filter(l=>l.where!=='Calendars'); /* no tradition is the default one and the rest "elsewhere" (Nov 25): Western astrology is one box among the others, in A to Z order of where each comes from */
   for(const s of moonSignLines(t))trad.push({where:'Western',say:s});trad.sort((a,b)=>a.where.localeCompare(b.where));
   const TAG={Arabic:['Arabic','sand'],'Hawaiʻi':['Hawaiian','mint'],India:['Indian','peach'],Japan:['Japanese','pink'],Western:['Western','lilac']};
   for(const l of trad){const[tag,tint]=TAG[l.where]||[l.where,'sand'];box(g2,tag,l.say,tint);}
@@ -6944,7 +6847,7 @@ const alphaCache=new Map();function alphaAt(im,u,v){let a=alphaCache.get(im.src)
 // tap only on the plant's painted pixels (with a little slack), so things peeking out behind it stay clickable
 function onPlantPx(x,y){if(st.stage<0||behindCurtain())return false;const b=plantBox();if(!b.img||!ok(b.img))return onPlant(x,y);const sx=b.img.naturalWidth/b.w,sy=b.img.naturalHeight/b.h;for(const[dx,dy]of[[0,0],[10,0],[-10,0],[0,10],[0,-10]])if(alphaAt(b.img,(x+dx-b.x)*sx,(y+dy-b.y)*sy)>40)return true;return false;}
 function onPlant(x,y){if(st.stage<0||behindCurtain())return false;const b=plantBox();return x>=b.x-10&&x<=b.x+b.w+10&&y>=b.y-10&&y<=baseY()+4;}
-// over a book you can open, the cursor is a magnifying glass (Jackie, Nov 17); the same checks, in the same order, as the tap below
+// over a book you can open, the cursor is a magnifying glass (Nov 17); the same checks, in the same order, as the tap below
 function overBook(x,y){return st.started&&st.stage>=0&&!held.tool&&!onPlantPx(x,y)&&!sillHit(x,y)&&!catHit(x,y)&&!inR(x,y,DRAWERS)&&!inR(x,y,MOONBOX)&&onBookshelf(x,y);}
 cv.addEventListener('mousemove',e=>{[mx,my]=toGame(e);cv.style.cursor=held.tool?'none':overBook(mx,my)?'zoom-in':'pointer';});
 cv.addEventListener('mouseleave',()=>{mx=my=-99;});
@@ -6970,7 +6873,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){held.tool=null;closeBubble()
 cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;return;}if(!st.started||st.stage<0)return;const [x,y]=toGame(e);closeBubble();sfx('tick');
  if(!held.tool&&!onPlantPx(x,y)&&sillHit(x,y)){sillTap();return;} // what Sloth's paw left on the windowsill
  if(!held.tool&&!onPlantPx(x,y)&&catHit(x,y)){petCat(x);return;}
- if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,DRAWERS)){openArchive();return;} // the drawers hold the files of past monsters (Jackie, Nov 8); the journal opens from a name tag
+ if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,DRAWERS)){openArchive();return;} // the drawers hold the files of past monsters (Nov 8); the journal opens from a name tag
  if(!held.tool&&!onPlantPx(x,y)&&seasonPoke(x,y))return; // the pumpkin or the tree, sitting on the book stack (js/seasonal.js)
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,MOONBOX)){fidgetPoke(x,y);openTarot();return;} // the moon box on the right bookcase: a tarot reading (js/tarot.js), day or night
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,CUPBOARD)){cubOpen();return;} // the star door: Tofu's cupboard (js/cupboard.js)
@@ -6978,13 +6881,13 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
  if(!held.tool&&!st.noLights&&typeof lightsTap==='function'&&inR(x,y,LIGHTS_TAP)){lightsTap();return;} // the string lights along the top of the wall: a tap turns them off or on (js/decor.js)
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,SAMPLER)){openSampler();return;} // the sampler on the top shelf opens its own app (js/sampler.js), day or night
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,RADIO)){radioTap();fidgetPoke(x,y);return;} // the radio on the desk: on or off (js/radio.js), day or night
- /* GOODNIGHT IS AT THE BASSINET (Jackie, Nov 27: "make clicking the bed a goodnight situation and then make clicking the journal a
-    goodnight potential too but never the couch"; the bed she meant was the monsters' bassinet, not the cat's bed, which had been
+ /* GOODNIGHT IS AT THE BASSINET (Nov 27: "make clicking the bed a goodnight situation and then make clicking the journal a
+    goodnight potential too but never the couch"; the bed that was meant was the monsters' bassinet, not the cat's bed, which had been
     given the question by mistake: "the pet bed shouldn't signal a goodnight it should bounce. only the bassinet and the chair
     when someone's in it"). By day a tap on the bassinet, anywhere the monster in it is not, asks whether to settle in for the
     night; the journal has a Goodnight button too (js/journal.js). The armchair asks only while someone is in it, a monster or
     the cat; empty, it does nothing. The cat's bed bounces like any other thing in the room. */
- /* goodnight is only in the journal now: a tap on the bassinet or the occupied armchair no longer asks (Jackie, Dec 2: "Change goodnight option to only if you click the journal not the bed or chair etc") */
+ /* goodnight is only in the journal now: a tap on the bassinet or the occupied armchair no longer asks (Dec 2: "Change goodnight option to only if you click the journal not the bed or chair etc") */
  if(!held.tool&&!onPlantPx(x,y)&&fidgetPoke(x,y))return; // doodads work day or night
  if(st.night){ // night: lights and curtains still work; wake only on purpose
   if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx(st.lamp?'chime':'sigh');save();return;}
@@ -7001,15 +6904,14 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
  if(held.tool){held.tool=null;return;}
  if(on){if(growTap())return; /* ready to grow up: it grows now (js/growup.js) */pet();return;}
  if(inR(x,y,CAN)||inR(x,y,COOLER)){canTake(x,y);canFresh=performance.now();return;} // the water cooler: you take the cup, filled, to water with
- // treats only come from the mini fridge (Jackie, Nov 18; it was the SNACKS cabinet)
+ // treats only come from the mini fridge (Nov 18; it was the SNACKS cabinet)
  if(inR(x,y,JAR)){openSnacks(x,y);return;}
- if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');return;}
+ if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');save();return;}
  if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx('tick');sfx(st.lamp?'chime':'sigh');save();return;}
  if(inR(x,y,LAMP)){st.desk=st.desk===false;sfx('tick');save();return;}
  if(inR(x,y,WALL_LAMP)){st.wall=st.wall===false;sfx('tick');save();return;}
 
 });
-function chairTaken(){return allRaw().some(p=>p.stage>=0&&(p.perch==='chair'||p.id===chairId))||(typeof cat!=='undefined'&&cat.spot==='chair');} // a monster sitting or napping in the armchair, or the cat on it
 
 ;/* ======== js/start.js ======== */
 'use strict';
@@ -7030,18 +6932,17 @@ function wakePlant(){const q=['thirst','attention','light'].filter(n=>st.met[n])
  st.lc=clamp(st.lc+(Object.keys(st.met).length>=2?.05:-.05),-1,1);const ng=st.nge||0,nl=st.nlc||0;st.ge=ng+(st.ge-ng)*.9;st.lc=nl+(st.lc-nl)*.9; // drifts back toward its NATURE, not toward bland
  st.lastNight=st.stage>=4&&q>=.99?'well':''; // wakeRoom names who slept well; growing happens on the clock now (Tamagotchi time), not here
  st.met={};st.lightGood=0;st.needs.thirst=Math.max(st.needs.thirst,.65);
- // COMMITMENT (Jackie): a charm stays while you keep giving its treat; after KEEP days without it, the charm drifts away (it comes back faster: 3 treats)
+ // COMMITMENT (as requested): a charm stays while you keep giving its treat; after KEEP days without it, the charm drifts away (it comes back faster: 3 treats)
  const KEEP=3,FADE_WORD={solar:'sunny',peat:'moss',cotton:'sugar',pizza:'pizza',plants:'flower',fossil:'dino',blood:'blood'};st.tLast=st.tLast||{};const faded=[];
  for(const t of SNACKS){if((st.traits||[]).includes(t.trait)&&st.day-(st.tLast[t.id]||st.day)>KEEP){st.traits=st.traits.filter(x=>x!==t.trait);st.dormant=(st.dormant||[]).concat(t.trait);st.treats[t.id]=0;if(st.wear===t.trait)st.wear=null;faded.push(t);}}
  if(faded.length){const fw=who();setTimeout(()=>tell(fw+', no longer a '+faded.map(t=>FADE_WORD[t.id]).join(' or ')+'-monster? Try a new snack for a new accessory and trait.',{kind:'info'}),5500);}
 }
 function wakeRoom(){st.day++;st.dayT=clockLive()?clockDayT():0;st.night=false;st.lastMorning=morningOf();sfx('chime');patFull(); // the cat's patience is full each morning
- const d=new Date(),season=seasonNow();
  const slept=allRaw().filter(q=>q.stage>=4&&q.lastNight),all=allRaw().filter(q=>q.stage>=4); // who slept well, by name
  const well=!slept.length?'':slept.length>1&&slept.length===all.length?' Both slept well and their dreams were pleasant and relaxing.':' '+slept.map(q=>nameOf(q,true)).join(' and ')+(slept.length>1?' slept well and their dreams were':' slept well and its dreams were')+' pleasant and relaxing.';
  tell(`Morning! Day ${st.day}.`+well,{kind:'important'});slothArrive();save();}
 /* ---------- start + quiz ---------- */
-/* WELCOME BACK (Jackie, Nov 7): it tells you what happened while you were away, in fun ways that fit each monster's nature, mood
+/* WELCOME BACK (Nov 7): it tells you what happened while you were away, in fun ways that fit each monster's nature, mood
    and friendships, and EVERYTHING it says is really there in the room: the game makes it happen first, then says it.
    Away a while (30+ min): everyone got a little thirsty (they're paler); one thing per monster or pair, picked from what's true of them:
      friends -> they scooted close together;  bickering -> they're sulking on opposite sides (grumpy faces, then they make up);
@@ -7091,16 +6992,16 @@ function welcomeBack(){const away=LOADED_LAST_SEEN?(Date.now()-LOADED_LAST_SEEN)
 function startFlow(){
  if(st.started&&st.stage>=0){const s=screen(`<h1>Monster Plant</h1><p class="vername">Prototype V2: Two Rooms and Some Basics</p><p>Welcome back. Day ${st.day}.</p><div class="opts"><button data-k="go">Continue</button><button data-k="new">Start over</button></div>`,{go:d=>{d.remove();audioInit();ksPersist();welcomeBack();},new:d=>{d.remove();audioInit();ksCopy('before starting over');st=fresh();quiz();}});ksStart(s);return;} // starting over keeps a copy first (js/keepsafe.js)
  const s0=screen(`<h1>Monster Plant</h1><p>Prototype V2: Two Rooms and Some Basics</p><p>Sound on. A few silly questions decide which seed you get.</p><div class="opts"><button data-k="go">Begin</button><button data-k="load">Load a backup</button></div>`,{go:d=>{d.remove();audioInit();ksPersist();quiz();},load:()=>ksLoadFile()});ksOffer(s0);ksStart(s0);} // a backup file, or a copy still on this phone (js/keepsafe.js)
-// THE OPENING (Jackie, Nov 4): every new game starts in the daytime, curtains open, both lamps off
+// THE OPENING (Nov 4): every new game starts in the daytime, curtains open, both lamps off
 function openingRoom(){Object.assign(st,{dayT:.3,night:false,curtain:'open',lamp:false,desk:false});curK=0;}
 function quiz(){openingRoom();const picks=QUIZ.map(pool=>pool[Math.floor(Math.random()*pool.length)]);let bits=0,i=0;
  const ask=()=>{const q=picks[i];sfx('pop');
   screen(`<p class="tssmall">Question ${i+1} of 4</p><h1>${q[0]}</h1><div class="opts"><button data-k="a">${q[1]}</button><button data-k="b">${q[2]}</button></div>`,{a:d=>{d.remove();next(0);},b:d=>{d.remove();next(1);}});};
  const next=v=>{bits=bits*2+v;i++;if(i<4)ask();else plantSeed(bits);};ask();}
-// a second plant only ever comes from Sloth's note (plants.js), never from the start screen (Jackie, Nov 7)
+// a second plant only ever comes from Sloth's note (plants.js), never from the start screen (Nov 7)
 function plantSeed(sp){
  giveNature(st);st.species=sp;
- nameStep(st,()=>{st.started=true;st.stage=0;st.timer=0;if(!st.catBornAt)st.catBornAt=Date.now();openingRoom();if(clockLive()&&!brightHours(clockDayT())){st.lamp=true;st.desk=true;st.wall=true;} /* begun in the evening or at night: the lamps are on, so the first room is not a dark one (Jackie, Nov 25) */sfx('soil');
+ nameStep(st,()=>{st.started=true;st.stage=0;st.timer=0;if(!st.catBornAt)st.catBornAt=Date.now();openingRoom();if(clockLive()&&!brightHours(clockDayT())){st.lamp=true;st.desk=true;st.wall=true;} /* begun in the evening or at night: the lamps are on, so the first room is not a dark one (Nov 25) */sfx('soil');
   tell(seedHello(st.name),{kind:'important'});save();});}
 function seedHello(n){return 'Hello, '+n+'! Your little seed is on the window sill growing, or move it to the desk and turn on the lamp.';}
 // its name is picked for it (js/names.js) and shared in the hello; rename it anytime by tapping its name in the journal (no naming screens)
@@ -7109,7 +7010,7 @@ function nameStep(p,done){if(!p.name)p.name=makeName(p);done();}
 ;/* ======== js/debug.js ======== */
 'use strict';
 /* Debug drawer (right side). Opening it switches to TEST MODE: a copy of the real save; nothing done here touches the real game. */
-/* ---------- TEST MODE (Jackie): debug must never change the real game ----------
+/* ---------- TEST MODE (as requested): debug must never change the real game ----------
    Open: snapshot the real save (and the cat), then everything happens on that copy; saves go to TEST_KEY (saving.js).
    "Back to my game": the snapshot comes back exactly. "Keep these changes in my real game": only when asked (tap twice).
    Anything the game schedules for later while testing (a seed arriving, a title cheer) is dropped if test mode ends first. */
@@ -7255,7 +7156,7 @@ function buildDbg(){const sc=dbg.scrollTop;SYNC=[];dbg.innerHTML='';
 function dbgAddPlant(){if(plantCount()>=MAX_PLANTS){say('Room for '+MAX_PLANTS+' plants at most.',3,true);return;}if(!st.started||st.stage<0){Object.assign(st,{started:true,stage:0});dbgPid=st.id;return;}const p=freshPlant();addPlant(p);dbgPid=p.id;}
 function dbgRemovePlant(){const id=pRaw().id;if(plantCount()<=1){say('Keep at least one plant (or use Brand-new game).',3,true);return;}
  if(st.id===id)swapIn(0);st.others=st.others.filter(q=>q.id!==id);dbgPid=st.id;ACT=st.id;pickChair();}
-// test mode only (Jackie, Nov 8): sends the plant being tended off to the files in the desk, on the copy; Back to my game undoes it
+// test mode only (Nov 8): sends the plant being tended off to the files in the desk, on the copy; Back to my game undoes it
 const DBG_PLACES=['Off to see the ocean','Staying with Sloth, PhD','Gone to live in the mountains'];let dbgPlace=0;
 function dbgMoveOut(){if(!TESTING)return;moveOut(pRaw().id,DBG_PLACES[dbgPlace++%DBG_PLACES.length]);dbgPid=st.id;}
 function dbgAskGo(){if(!TESTING)return;const q=pRaw();if(q.stage<8){say('Only adults ask to go.',3,true);return;}goAsk(q.id);}
@@ -7374,7 +7275,7 @@ function buildNudge(c){const q=s=>c.querySelector(s),kind=()=>q('#nKind').value;
  c.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!nudgeKey)return;const t=nudgeKey.kind==='plant'?NUDGE.plant:NUDGE.cat,[dx,dy]=b.dataset.n.split(',').map(Number),v=t[nudgeKey.key]||[0,0];
   const n=dx||dy?[v[0]+dx,v[1]+dy]:[0,0];if(n[0]||n[1])t[nudgeKey.key]=n;else delete t[nudgeKey.key];
   try{localStorage.setItem('mp-nudges',JSON.stringify(NUDGE));}catch(e){}show();});
- q('#nDone').onclick=()=>{if(nudgeKey&&nudgeKey.kind==='plant'&&st.nap>1e5)st.nap=0;cat.hold=false;if(cat.nap>1e5)cat.nap=rnd(30,70);nudgeKey=null;show();};
+ q('#nDone').onclick=()=>{if(nudgeKey&&nudgeKey.kind==='plant'&&st.nap>1e5)st.nap=0;cat.hold=false;if(cat.nap>1e5)cat.nap=rnd(30,70);if(cat.state==='walk'&&!cat.path){cat.state='wake';cat.t=1.2;}nudgeKey=null;show();};
  q('#nCopy').onclick=()=>{const t='const NUDGE='+JSON.stringify(NUDGE)+';',o=q('#nOut');o.style.display='block';o.value=t;o.select();if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});say('Nudge table copied. Paste it over the NUDGE line in js/nudges.js.',6,true);}; // if the browser won't copy, the selected text box is there to copy by hand
  show();}
 
@@ -7382,7 +7283,7 @@ function buildNudge(c){const q=s=>c.querySelector(s),kind=()=>q('#nKind').value;
 'use strict';
 /* Main: the game loop. Loads last, then starts everything. */
 /* ---------- loop ---------- */
-function update(dt){const sp=gameSpeed();T+=dt;catUpdate(PAUSED?0:dt);
+function update(dt){T+=dt;catUpdate(PAUSED?0:dt);
  capTick();
  if(blink>0)blink-=dt;else if(Math.random()<dt*.35)blink=.14;
  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.t-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.g*dt;if(q.t<=0)parts.splice(i,1);}
@@ -7395,7 +7296,7 @@ function update(dt){const sp=gameSpeed();T+=dt;catUpdate(PAUSED?0:dt);
 let lastWall=Date.now();
 function awayInTab(){const w=Date.now(),gap=(w-lastWall)/1000;lastWall=w;if(gap<60||!st.started||plantCount()===0)return;
  const said=catchUp(gap);said.forEach((x,i)=>tell((i===0?'While you were away: ':'')+x,{kind:'important',key:'tabaway'+i}));if(said.length)save();}
-/* THIRTY FRAMES A SECOND, AND NO DRAWING UNDER A COVER (Jackie, Dec 2, after the phone review: "A, B and D"). The room was repainted
+/* THIRTY FRAMES A SECOND, AND NO DRAWING UNDER A COVER (Dec 2, after the phone review: "A, B and D"). The room was repainted
    at the screen's own rate, 60 to 120 times a second, though its pictures change a few times a second; and it was repainted while
    the movie room or the sampler covered every bit of it. The loop now takes at most 30 frames a second, and while one of those
    screens is open the room is still updated but not painted. */
@@ -7407,7 +7308,7 @@ function loop(now){requestAnimationFrame(loop);if(now-last<FRAME_MS-2)return; //
 // ask for every weight of the lettering right away, not on first use, so pages are laid out with the real letters (the journal re-lays itself if one arrives late)
 if(document.fonts&&document.fonts.load)[500,600,700,800].forEach(w=>document.fonts.load(w+' 16px Nunito').catch(()=>{}));
 whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame(loop);if(window.MP_BOOT_OK)MP_BOOT_OK(); /* the room is up: the page stops watching itself start (index.html) */
- /* SAVING WHEN IT IS NEEDED (Jackie, Dec 2, after the phone review: "A, B and D"). The whole save was written twice a second for as
+ /* SAVING WHEN IT IS NEEDED (Dec 2, after the phone review: "A, B and D"). The whole save was written twice a second for as
     long as the game was open, about 7,200 writes an hour. Everything that changes the game already saves when it happens, so the
     timer now writes every 15 seconds, and the game also saves when it is hidden or closed, which is when a phone is about to
     put it away. */
@@ -7418,7 +7319,7 @@ whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame
 
 ;/* ======== js/help.js ======== */
 'use strict';
-/* THE CHEAT SHEET (Jackie, Nov 27: "maybe we should have a little cheat sheet help tab thing that pops up for everything that does
+/* THE CHEAT SHEET (Nov 27: "maybe we should have a little cheat sheet help tab thing that pops up for everything that does
    something and says what", "like a translucent little ? in a circle you can click"). A small see-through ? in a circle sits
    at the top left of every room, just before the Rooms button. A tap opens a sheet that lists everything in that room that does something, with
    what it does, in plain words. A tap on the ×, outside the sheet or on the ? again puts it away.
@@ -7429,16 +7330,16 @@ const HELP={main:{title:'The study',rows:[
   ['🏷️','A name tag','Tap to open that monster’s journal. Goodnight is in the journal.'],
   ['💧','Water cooler','Drag the cup from the cooler and hold it over a monster. It pours by itself.'],
   ['🧊','Mini fridge','Snacks. Drag one to a monster.'],
-  ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Jackie, Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
+  ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
   ['⭐','Star cupboard','Cat toys, decorations and string lights.'],
   ['💡','Lamps and string lights','Tap to turn them on or off.'],
   ['🪟','Window','Tap to open or close the curtains.'],
   ['🗄️','Desk drawers','The files of your past monsters.'],
-  ['📻','Radio','Tap to turn it on or off.'], /* the milk crate's line is out: Jackie, Nov 27, "milk crate does not put a record on the radio" (the code means it to, when no bassinet stands there, but it does not for her) */
+  ['📻','Radio','Tap to turn it on or off.'], /* the milk crate's line is out: Nov 27, "milk crate does not put a record on the radio" (the code means it to, when no bassinet stands there, but it does not in play) */
   ['🎛️','Sampler on the top shelf','The Crates: make songs from old records.'],
   ['🔮','Crystal ball','Tap for a prophecy.'],
   ['🌗','Moon dial','Tells you about tonight’s moon.'],
-  ['🃏','Moon box','Birth charts, tarot and I Ching readings.'], /* Jackie, Nov 27: "Moon box has birth charts, tarot, and i ching readings" */
+  ['🃏','Moon box','Birth charts, tarot and I Ching readings.'], /* Nov 27: "Moon box has birth charts, tarot, and i ching readings" */
   ['🖼️','Picture viewer','Old pictures to look through.'],
   ['🔒','Lockbox','Keep your game safe with a backup.'],
   ['🐈','The cat','Tap to pet. Drag the feather wand and it chases. If it walks off, a treat from the tin makes up.'],
@@ -7466,12 +7367,12 @@ function helpOpen(){if(helpEl){helpClose();return;}if(typeof sfx==='function')sf
  const R=helpEl.querySelector('.helprows');R.style.gridTemplateRows='repeat('+Math.ceil(H.rows.length/2)+',auto)'; /* two columns read downwards, left then right */for(const [ic,name,what] of H.rows){const d=document.createElement('div');d.className='helprow';const i=document.createElement('i');i.textContent=ic;i.setAttribute('aria-hidden','true');const b=document.createElement('b');b.textContent=name;const s=document.createElement('span');s.textContent=what;d.append(i,b,s);R.appendChild(d);}
  helpEl.querySelector('.helpx').onclick=helpClose;helpEl.addEventListener('click',e=>{if(e.target===helpEl)helpClose();});helpEl.addEventListener('pointerdown',e=>e.stopPropagation());ui.appendChild(helpEl);}
 helpBtn.addEventListener('click',e=>{e.stopPropagation();helpOpen();});helpBtn.addEventListener('pointerdown',e=>e.stopPropagation());
-/* It stands first at the top left, 18 pixels in, with the Rooms button straight after it (Jackie, Nov 27: "put the ? before ...
+/* It stands first at the top left, 18 pixels in, with the Rooms button straight after it (Nov 27: "put the ? before ...
    rooms"). The style sheet places both; this only hides the ? while the game has not begun or a full page such as the journal,
    the sampler or Scorimba is open. */
 function helpPlace(){helpBtn.hidden=!st.started||[...document.querySelectorAll('.screen')].some(e=>!e.matches('.movieroom,.helpsheet'));}
 /* No timer: it finds its place only when something that could move or hide it happens (the window changes size, or a page is
-   opened or closed over the room), which costs a phone nothing while you simply play (Jackie, Nov 27: "do whatever is best also
+   opened or closed over the room), which costs a phone nothing while you simply play (Nov 27: "do whatever is best also
    for the phone battery throughout all this and memory"). */
 let helpDue=0;function helpSoon(){if(helpDue)return;helpDue=requestAnimationFrame(()=>{helpDue=0;helpPlace();});}
 addEventListener('resize',helpSoon);new MutationObserver(helpSoon).observe(ui,{childList:true});new MutationObserver(helpSoon).observe(document.body,{childList:true});helpSoon();
