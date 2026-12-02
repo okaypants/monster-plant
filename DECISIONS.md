@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Seven more Tales of Tomorrow episodes play on Nexterday (Dec 2)
+
+- Jackie, asked whether the rest should move: "IDK which do they fit better? Nextderday is like past predictions of the future or speculative fiction or visions of the future and future science. I feel like that is not really what's happening on that channel wwhich has a violin concert?"
+- Tales of Tomorrow is speculative fiction, so eight of its ten episodes are now on Nexterday. The Crystal Egg and Ice from Space, which are about space, stay on Space.
+- Open: most of Nexterday is factory, industry and home films, which do not fit her description. Asked her where those should go.
+
 ### Tales of Tomorrow: Ahead of His Time plays on Nexterday (Dec 2)
 
 - Jackie: "tales of tomorrow: ahead of its time should be in nexterday not space".
