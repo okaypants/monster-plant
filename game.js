@@ -5785,7 +5785,7 @@ function mvBanner(ch,title){const b=mvEl&&mvEl.querySelector('.mvchb');if(!b)ret
    there is only that rule, and one more she added: "if you watched for more than 5 minutes you should be allowed to pick up where
    you left off". So a channel watched for MV_CH_KEEP seconds or more keeps your exact place in what was on, however long you
    are away. */
-const MV_CH_HOLD=300,MV_CH_KEEP=300;
+const MV_CH_HOLD=300,MV_CH_KEEP=300,MV_CH_IN=20;
 function mvChanLeave(){const ch=mvChan;if(!ch||ch.live||!mvEl)return;const now=Date.now()/1000,v=mvEl.querySelector('video');ch.leftAt=now;if(ch.on&&ch.since&&now-ch.since>=MV_CH_KEEP)ch.resume={it:ch.on.it,pos:v.currentTime||0};}
 function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};const now=Date.now()/1000;
  if(!fromStart&&ch.resume){const r=ch.resume;ch.resume=null;if(r.pos<r.it.d-3){ch.on={it:r.it,t0:now-r.pos};return {it:r.it,off:r.pos};}} // watched five minutes or more before leaving: it picks up exactly where you left it
@@ -5803,6 +5803,10 @@ function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};
  if(fromStart&&ads.length&&last&&(last.ad?(ch.brk||0)<(ch.brkN||1):(ch.prog||0)>=BREAK)){if(!last.ad){ch.brk=0;ch.brkN=1+(Math.random()<.5?1:0);ch.prog=0;}it=any(fresh(ads),()=>1);ch.brk=(ch.brk||0)+1;}
  else if(!fromStart&&ads.length&&Math.random()<.125){it=any(ads,()=>1);ch.brk=1;ch.brkN=1;ch.prog=0;}
  else{it=any(fresh(shows.length?shows:L),x=>(x.d||0)<=900?2:1); /* short pieces come up twice as often as long episodes, so flipping keeps finding something strange (Jackie, Nov 28: "it was just like getting enraptured by the channels before, and now it just feels like [MeTV] or [Nick at Nite]") */ch.prog=(fromStart?ch.prog||0:Math.random()*BREAK)+(it.d||0);}
+ /* Tuning in lands a little way into the programme (Jackie, Dec 2: "start channels like 20 seconds into the thing its playing"), past
+    the titles and close enough to the start that the picture does not wait. A commercial, or anything under a minute and a half,
+    still starts from its beginning, and so does whatever follows when a programme ends. */
+ if(!fromStart&&!it.ad&&(it.d||0)>=90)off=MV_CH_IN;
  ch.on={it,t0:now-off};return {it,off};}
 function mvTune(ch,fromStart){if(!mvEl||!ch)return;mvTicketOff();if(mvChan&&mvChan!==ch)mvChanLeave();if(mvChan!==ch||!ch.since)ch.since=Date.now()/1000;ch.leftAt=0;mvChan=ch;const a=mvChanPick(ch,fromStart),f=mvChanFilm(ch,a.it);mvSeekTo=a.off;mvRemShow();mvGuideClose();if(!fromStart)sfx('tick'); /* no click when one thing follows another on a channel, only when you change it yourself (Jackie, Nov 27: "no click between segments in channels") */
  if(mvState==='open'&&!mvInter){mvFilm=f;mvEl.dataset.paused='';mvMode='film';mvStart();mvBanner(ch,ch.live?ch.about:a.it.t);mvNote('');}
