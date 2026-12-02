@@ -69,6 +69,25 @@ def misfits(j):
             if not any(y.get('id') == x.get('id') or y.get('t') == x.get('t') for y in ch[b]['list']): ch[b]['list'].append(x)
             n += 1
     print('misfits moved', n, '| Blind Box', len(ch[19]['list']))
+# VARIETY SHOWS (Jackie, Dec 2: "Move the variety song shows hosted by someone to reruns or start a new variety show channel with those kinds
+# of shows with many different acts and a host"). A new channel, Variety Shows (23): whole hosted shows of ten minutes or more, taken from
+# On Set and Stage (17) and from Rerun TV (3). Single songs and clips stay where they are.
+VARIETY = {'n': 23, 'name': 'Variety Shows', 'about': 'Whole shows with a host and many acts: singers, bands, comedians and guests'}
+import re
+VAR17 = re.compile(r"Show\b|Showroom|Coke Time|Kraft Music Hall|Toast of the Town|Barn Dance|Grand Ole Opry|Polka Parade|Laine Time|Arnold Time|The Big Record|Arthur Murray Party|New Year's Eve Party|Make Mine Music|Jazz Party|Goodyear Frolics|The Music Hall|Super Circus")
+VAR3 = re.compile(r"Colgate|Cavalcade of Stars|Ed Wynn Show|Texaco Star|^The Buick|Kraft Music Hall|Red Skelton|Liberace Show|Garry Moore|Jack Benny Hour|Pinky Lee|George Jessel")
+def variety(j):
+    ch = {c['n']: c for c in j['channels']}
+    if 23 not in ch:
+        v = dict(VARIETY, list=[]); j['channels'].insert(j['channels'].index(ch[17]) + 1, v); ch[23] = v
+    ch[23].update(VARIETY)
+    for n, rx in ((17, VAR17), (3, VAR3)):
+        got = [x for x in ch[n]['list'] if not x.get('ad') and rx.search(x.get('t', '')) and (x.get('d') or 0) >= 600]
+        ch[n]['list'] = [x for x in ch[n]['list'] if x not in got]
+        for x in got:
+            if not any(y.get('id') == x.get('id') for y in ch[23]['list']): ch[23]['list'].append(x)
+    if ch[17].get('ads') and not ch[23].get('ads'): ch[23]['ads'] = list(ch[17]['ads'])
+    print('Variety Shows', len(ch[23]['list']), '| On Set and Stage', len(ch[17]['list']), '| Rerun TV', len(ch[3]['list']))
 if __name__ == '__main__':
     j = json.load(open(P, encoding='utf-8')); ch = {c['n']: c for c in j['channels']}
     for i, a, b in MOVES:
@@ -79,4 +98,5 @@ if __name__ == '__main__':
     split(j)
     one_stage(j)
     misfits(j)
+    variety(j)
     json.dump(j, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

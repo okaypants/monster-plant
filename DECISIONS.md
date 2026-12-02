@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### A new Variety Shows channel for hosted shows (Dec 2)
+
+- Jackie: "Move the variety song shows hosted by someone to reruns or start a new variety show channel with those kinds of shows with many different acts and a host".
+- A new channel, Variety Shows, at 6 on the dial. It has 106 whole shows with a host and guests: Dinah Shore, Rosemary Clooney, Patti Page, Perry Como, Liberace, Frankie Laine, the barn dances and Grand Ole Opry, Super Circus, and from Rerun TV the Colgate Comedy Hour, Milton Berle, Red Skelton, Ed Wynn and others.
+- On Set and Stage keeps the single songs, concerts, dance, opera and acts. Rerun TV keeps its comedies, quiz shows, detectives and westerns.
+- Chosen by title and by being ten minutes or longer. tools/tv_moves.py keeps it when the channels are rebuilt.
+
 ### Programmes that fit nowhere are on Blind Box (Dec 2)
 
 - Jackie: "Move anything that doesn't really fit anywhere to blind box".
