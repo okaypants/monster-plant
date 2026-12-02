@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The cat no longer walks backward in the movie room (Dec 2)
+
+- Jackie: "sometimes the cat walks backward int he movie room".
+- The cat has one walking picture, facing right. The study turns it round for walking left; the movie room did not, so the cat left the room facing the wrong way. It is turned round there now.
+
 ### The Works is renamed Industry (Dec 2)
 
 - Jackie: "Call it Industry? or something like that".
