@@ -50,7 +50,15 @@ function loadGiveUp(){if(!LOADED){LOAD_LEFT=0;loadDone();}}
 function loadWatch(){clearTimeout(LOAD_T);if(LOADED||!LOAD_GO||(typeof TESTING!=='undefined'&&TESTING))return;LOAD_T=setTimeout(loadGiveUp,Math.max(0,Math.min(LOAD_STALL_MS,LOAD_T0+LOAD_MAX_MS-performance.now())));}
 function loadShow(){const e=document.querySelector('#loading .lpct');if(e&&LOAD_ALL)e.textContent=Math.min(100,Math.round((LOAD_ALL-LOAD_LEFT)/LOAD_ALL*100))+'%';}
 function whenLoaded(go){LOAD_GO=go;LOAD_T0=performance.now();if(window.MP_BOOT_OK)MP_BOOT_OK();loadShow();loadDone();loadWatch();}
-function img(src){const i=new Image();if(!LOADED&&!LOAD_LAZY.test(src)){LOAD_LEFT++;LOAD_ALL++;const d=()=>{LOAD_LEFT--;loadShow();loadDone();loadWatch();};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});}i.onerror=()=>showErr('could not load '+src);i.src=src;return i;}
+function img(src){const i=new Image();i._src=src;imgWake(i);return i;}
+/* PICTURES FETCHED WHEN THEY ARE WANTED (Jackie, Dec 2, after the phone review: "Whatever is best"). The drawings of all sixteen kinds
+   of monster at every age, about 24 MB, were fetched before the game began, though a player has two monsters at most. imgLater
+   makes a picture that is not fetched until imgWake is called on it, and lazyPics wraps a list so that reading one of its
+   pictures wakes it. A picture woken while the game is still loading is waited for like any other. js/plants.js uses these for
+   the kid, teen, adult and elder drawings, and wakes the ones for the monsters in the save as it starts. */
+function imgLater(src){const i=new Image();i._src=src;return i;}
+function imgWake(i){if(!i||!i._src)return i;const src=i._src;i._src='';if(!LOADED&&!LOAD_LAZY.test(src)){LOAD_LEFT++;LOAD_ALL++;const d=()=>{LOAD_LEFT--;loadShow();loadDone();loadWatch();};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});}i.onerror=()=>showErr('could not load '+src);i.src=src;return i;}
+function lazyPics(a){return new Proxy(a,{get(t,k){const v=t[k];if(v&&v._src)imgWake(v);return v;}});}
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 // REAL BOTTOM (Nov 3): empty rows under a picture's lowest solid pixel (the pot's bottom, the cat's paws), measured once per picture.
 // Plants and the cat are placed so that pixel sits exactly on the spot's surface line, not the picture's edge.
@@ -277,7 +285,7 @@ const chillVary=v=>1+(Math.random()*2-1)*v;
 let AC=null,NB=null,BUS=null;
 const SFX_VOL=.5,SFX_TOP=1900; // the bus: overall loudness, and the brightest any sound gets (Hz)
 function audioInit(){try{AC=new (window.AudioContext||window.webkitAudioContext)();NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=SFX_TOP;lp.Q.value=.5;BUS=AC.createGain();BUS.gain.value=SFX_VOL;BUS.connect(lp).connect(AC.destination);recLoad();}catch(e){AC=null;}}
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=SFX_TOP;lp.Q.value=.5;BUS=AC.createGain();BUS.gain.value=SFX_VOL;BUS.connect(lp).connect(AC.destination);recLoad();acWake();}catch(e){AC=null;}}
 function env(gn,t0,a,peak,dur){a=Math.max(a,CHILL.rise);gn.gain.setValueAtTime(0.0001,t0);gn.gain.exponentialRampToValueAtTime(peak,t0+a);gn.gain.exponentialRampToValueAtTime(0.0001,t0+Math.max(dur,a+.02));}
 function noise(t0,dur,type,f,q,peak,a=0.02){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=AC.createGain();env(gn,t0,a,peak,dur);s.connect(fl).connect(gn).connect(BUS);s.start(t0,Math.random());s.stop(t0+dur+.05);return {s,fl,gn};}
 function tone(t0,dur,type,f0,f1,peak,a=0.02){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);const gn=AC.createGain();env(gn,t0,a,peak,dur);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;o.connect(lp).connect(gn).connect(BUS);o.start(t0);o.stop(t0+dur+.05);return o;}
@@ -308,7 +316,15 @@ const BOOP={f0:370,f1:294,dur:.18,peak:.06,rise:.024};let boopAt=0;
 function boop(){const t=AC.currentTime+.005;if(t-boopAt<CHILL.gap)return;boopAt=t;const pv=chillVary(CHILL.pitchVary),lv=chillVary(CHILL.levelVary);const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0*pv,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1*pv,t+BOOP.dur);
  lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak*lv,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
  o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+BOOP.dur+.05);}
-function sfx(n,force){if(!AC||!BUS)return;if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
+/* THE SOUND RESTS WHEN NOTHING IS PLAYING. A running sound system keeps the phone's speaker circuit awake even in silence, which costs battery all
+   the while the game is open. Four seconds after the last sound it is put to sleep, and the next sound wakes it. The radio plays through it too,
+   so it never rests while the radio is on. */
+const AC_REST_MS=4000;let acRestT=0;
+function acBusy(){return typeof radio!=='undefined'&&radio.on;}
+function acRest(){if(AC&&AC.state==='running'&&!acBusy())try{AC.suspend();}catch(e){}}
+function acWake(){if(!AC)return;if(AC.state==='suspended'&&!document.hidden)try{AC.resume();}catch(e){}clearTimeout(acRestT);acRestT=setTimeout(acRest,AC_REST_MS);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)acRest();});
+function sfx(n,force){if(!AC||!BUS)return;acWake();if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
 case'crinkle':for(let i=0;i<5;i++)noise(t+i*rnd(.04,.08),.05,'bandpass',1600,1.2,.025,.01);break;
 case'rumble':{const o=tone(t,.9,'sine',70,55,.22,.12);const l=AC.createOscillator();l.frequency.value=6;const lg=AC.createGain();lg.gain.value=8;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+1);break;}
@@ -352,7 +368,7 @@ function otherPos(){return allRaw().filter(p=>p.id!==st.id&&p._pos).map(p=>p._po
    on its way (saved as bugNote, bugJournal, bugSend), and a keepsake's or a leaving monster's destination reads with the new name. The old names appear only on the next lines (tests/old_names_test.py allows them here). */
 function migrateSave(s){if(!s)return s;for(const[a,b]of[['bugNote','slothNote'],['bugJournal','slothJournal'],['bugSend','slothSend']])if(a in s){if(s[b]==null)s[b]=s[a];delete s[a];}
  const fix=v=>typeof v==='string'?v.replace(/Slowmallow|Doctor Bug/g,'Sloth, PhD'):v; // OLD NAMES OK
- for(const e of s.archive||[]){e.dest=fix(e.dest);if(e.snap)e.snap.goDest=fix(e.snap.goDest);}
+ for(const e of s.archive||[]){e.dest=fix(e.dest);if(e.snap)e.snap.goDest=fix(e.snap.goDest);if(typeof archTrim==='function')archTrim(e);}
  for(const q of [s].concat(s.others||[]))if(q.goDest)q.goDest=fix(q.goDest);
  if((s.slothNote==='sill'||s.letterNote==='sill')&&!s.sillItem)s.sillItem='envelope'; // a note that was on the sill before the paw is an envelope there now (Nov 10)
  return s;}
@@ -1548,13 +1564,13 @@ function litOver(x,cw,ch,L){if(!L||!L.dim)return;const m=litMask;m.width=cw;m.he
 ;/* ======== js/plants.js ======== */
 'use strict';
 /* Plants: ages, sprites, faces, charms, pots (paused), needs and light, scooting, personality, friends, titles, seeds and breeding. */
-const BABY=[],ELDER=[];for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');BABY.push(img('baby_'+n+'.png'));ELDER.push(img('elder_'+n+'.png'));}
+const BABY0=[],ELDER0=[];for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');BABY0.push(imgLater('baby_'+n+'.png'));ELDER0.push(imgLater('elder_'+n+'.png'));}const BABY=lazyPics(BABY0),ELDER=lazyPics(ELDER0); // each kind's drawings are fetched when first wanted (js/core.js)
 // seedling pot (Jackie's sheet, 2 frames per stage): soil, first sprout, then the bigger sprout halfway through the sprout stage.
 // Drawn at half size in code (never resized): the sheet's pot is 238 px across, baby_01's is 140, so it lands a bit smaller, and halving stays crisp.
 const SEEDLING={soil:[img('seedling_soil1.png'),img('seedling_soil2.png')],sprout:[img('seedling_sprout1.png'),img('seedling_sprout2.png')],bigsprout:[img('seedling_bigsprout1.png'),img('seedling_bigsprout2.png')]},SEED_K=.42,SEED_SIT={sill:-8,desk:-10,crate:-20}; /* the small pot sits back on its surface, not at the front edge: the middle of the window ledge, the back of the desk top (clear of the chair in front of the desk), up on the bassinet's mattress (Jackie, Nov 25) */ // at the front of the rug; depthK makes it ~.43 on the desk
 function seedFrame(){const k=st.stage<1?'soil':st.timer<GROW_FOR[1]/2?'sprout':'bigsprout';return SEEDLING[k][Math.floor(T*.6)%2];} // slow 2-frame swap
-const BABY_SLEEP=[];for(let i=1;i<=16;i++)BABY_SLEEP.push(img('baby_'+String(i).padStart(2,'0')+'_sleep.png'));
-const BABY_EAT=[];for(let i=1;i<=16;i++)BABY_EAT.push(img('baby_'+String(i).padStart(2,'0')+'_eat.png')); // the same kid with its mouth open (tools/kid_eat.py)
+const BABY_SLEEP0=[];for(let i=1;i<=16;i++)BABY_SLEEP0.push(imgLater('baby_'+String(i).padStart(2,'0')+'_sleep.png'));const BABY_SLEEP=lazyPics(BABY_SLEEP0);
+const BABY_EAT0=[];for(let i=1;i<=16;i++)BABY_EAT0.push(imgLater('baby_'+String(i).padStart(2,'0')+'_eat.png'));const BABY_EAT=lazyPics(BABY_EAT0); // the same kid with its mouth open (tools/kid_eat.py)
 const SLEEP_OFF=[[0, 0], [-4, -1], [-1, 3], [-4, 11], [-1, 3], [-2, 2], [-2, 3], [1, 3], [0, 4], [0, 4], [-2, 4], [-1, 5], [1, -2], [0, 2], [2, 3], [0, 2]]; // sleeping baby offset vs awake; only x is used now (the bottom is anchored by the real bottom)
 const EYE_O=[],EYE_C=[],MOUTH=[];for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');EYE_O.push(img('eyes_'+n+'_open.png'));EYE_C.push(img('eyes_'+n+'_blink.png'));if(i<=12)MOUTH.push(img('mouthB_'+n+'.png'));}
 const EYE_NAMES=['big round','small dot','sparkle','sly cat','square','flower','tall oval','lashed','sleepy','swirl','sinister','slit','three-shine','pink lids','startled','blushing'];
@@ -1588,7 +1604,16 @@ function quirkMotion(dt){if(st.bonkT>0)st.bonkT-=dt;if(st.nodT>0)st.nodT-=dt;if(
  st.free=st.free||{x:SPOT.rugC.x,y:SPOT.rugC.y};st.free.x+=f.vx*dt;
  if(st.free.x<FLOOR_X0+60){st.free.x=FLOOR_X0+60;f.vx=Math.abs(f.vx);}if(st.free.x>FLOOR_X1-60){st.free.x=FLOOR_X1-60;f.vx=-Math.abs(f.vx);}}
 // NEW teen/adult art per species (from Jackie), shown at target heights: teen 45%, adult 60% of the room
-const NEWART={1:{teen:img('teen_01.png'),adult:img('adult_01.png'),face:{teen:[0.494, 0.398],adult:[0.491, 0.511]}},2:{teen:img('teen_02.png'),adult:img('adult_02.png'),face:{teen:[0.499, 0.363],adult:[0.493, 0.375]}},3:{teen:img('teen_03.png'),adult:img('adult_03.png'),face:{teen:[0.493, 0.477],adult:[0.498, 0.532]}},4:{teen:img('teen_04.png'),adult:img('adult_04.png'),face:{teen:[0.5, 0.503],adult:[0.486, 0.523]}},5:{teen:img('teen_05.png'),adult:img('adult_05.png'),face:{teen:[0.494, 0.414],adult:[0.503, 0.497]}},6:{teen:img('teen_06.png'),adult:img('adult_06.png'),face:{teen:[0.492, 0.401],adult:[0.507, 0.364]}},7:{teen:img('teen_07.png'),adult:img('adult_07.png'),face:{teen:[0.501, 0.445],adult:[0.5, 0.491]}},8:{teen:img('teen_08.png'),adult:img('adult_08.png'),face:{teen:[0.497, 0.352],adult:[0.499, 0.414]}},9:{teen:img('teen_09.png'),adult:img('adult_09.png'),face:{teen:[0.495, 0.42],adult:[0.509, 0.465]}},10:{teen:img('teen_10.png'),adult:img('adult_10.png'),face:{teen:[0.542, 0.48],adult:[0.491, 0.532]}},11:{teen:img('teen_11.png'),adult:img('adult_11.png'),face:{teen:[0.491, 0.53],adult:[0.469, 0.528]}},12:{teen:img('teen_12.png'),adult:img('adult_12.png'),face:{teen:[0.503, 0.431],adult:[0.495, 0.385]}},13:{teen:img('teen_13.png'),adult:img('adult_13.png'),face:{teen:[0.499, 0.242],adult:[0.505, 0.267]}},14:{teen:img('teen_14.png'),adult:img('adult_14.png'),face:{teen:[0.499, 0.289],adult:[0.503, 0.318]}},15:{teen:img('teen_15.png'),adult:img('adult_15.png'),face:{teen:[0.499, 0.368],adult:[0.499, 0.419]}},16:{teen:img('teen_16.png'),adult:img('adult_16.png'),face:{teen:[0.5, 0.419],adult:[0.498, 0.422]}}};
+const NEWART0={1:{teen:imgLater('teen_01.png'),adult:imgLater('adult_01.png'),face:{teen:[0.494, 0.398],adult:[0.491, 0.511]}},2:{teen:imgLater('teen_02.png'),adult:imgLater('adult_02.png'),face:{teen:[0.499, 0.363],adult:[0.493, 0.375]}},3:{teen:imgLater('teen_03.png'),adult:imgLater('adult_03.png'),face:{teen:[0.493, 0.477],adult:[0.498, 0.532]}},4:{teen:imgLater('teen_04.png'),adult:imgLater('adult_04.png'),face:{teen:[0.5, 0.503],adult:[0.486, 0.523]}},5:{teen:imgLater('teen_05.png'),adult:imgLater('adult_05.png'),face:{teen:[0.494, 0.414],adult:[0.503, 0.497]}},6:{teen:imgLater('teen_06.png'),adult:imgLater('adult_06.png'),face:{teen:[0.492, 0.401],adult:[0.507, 0.364]}},7:{teen:imgLater('teen_07.png'),adult:imgLater('adult_07.png'),face:{teen:[0.501, 0.445],adult:[0.5, 0.491]}},8:{teen:imgLater('teen_08.png'),adult:imgLater('adult_08.png'),face:{teen:[0.497, 0.352],adult:[0.499, 0.414]}},9:{teen:imgLater('teen_09.png'),adult:imgLater('adult_09.png'),face:{teen:[0.495, 0.42],adult:[0.509, 0.465]}},10:{teen:imgLater('teen_10.png'),adult:imgLater('adult_10.png'),face:{teen:[0.542, 0.48],adult:[0.491, 0.532]}},11:{teen:imgLater('teen_11.png'),adult:imgLater('adult_11.png'),face:{teen:[0.491, 0.53],adult:[0.469, 0.528]}},12:{teen:imgLater('teen_12.png'),adult:imgLater('adult_12.png'),face:{teen:[0.503, 0.431],adult:[0.495, 0.385]}},13:{teen:imgLater('teen_13.png'),adult:imgLater('adult_13.png'),face:{teen:[0.499, 0.242],adult:[0.505, 0.267]}},14:{teen:imgLater('teen_14.png'),adult:imgLater('adult_14.png'),face:{teen:[0.499, 0.289],adult:[0.503, 0.318]}},15:{teen:imgLater('teen_15.png'),adult:imgLater('adult_15.png'),face:{teen:[0.499, 0.368],adult:[0.499, 0.419]}},16:{teen:imgLater('teen_16.png'),adult:imgLater('adult_16.png'),face:{teen:[0.5, 0.419],adult:[0.498, 0.422]}}};
+const NEWART=new Proxy(NEWART0,{get(t,k){const v=t[k];if(v&&v.teen&&(v.teen._src||v.adult._src)){imgWake(v.teen);imgWake(v.adult);}return v;}});
+// the drawings for the monsters in the save are fetched now, so they are in before the room shows; a kind that arrives later is fetched when it is first drawn
+function artPics(sp){const n=NEWART0[sp+1];return [BABY0[sp],ELDER0[sp],BABY_SLEEP0[sp],BABY_EAT0[sp]].concat(n?[n.teen,n.adult]:[]);}
+function artWake(sp){if(sp==null||sp<0||sp>15)return;artPics(sp).forEach(imgWake);}
+// whether a kind's drawings are in, and a call back once they are (the journal draws a portrait again when its pictures arrive)
+function artReady(sp){return sp==null||sp<0||sp>15||artPics(sp).every(i=>!i._src&&i.complete);}
+function artThen(sp,f){if(artReady(sp))return;artWake(sp);const P=artPics(sp).filter(i=>!i.complete);let n=P.length;if(!n){f();return;}const d=()=>{if(--n===0)f();};P.forEach(i=>{i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});});}
+if(/[?&]test\b/.test(location.search))for(let i=0;i<16;i++)artWake(i); // the tests change a monster's kind on the spot and look at once, so they have every kind ready
+else if(st.started)for(const q of [st].concat(st.others||[]))artWake(q.species);
 // AGE SIZES at the front of the rug (100%); depthK shrinks them farther back. A teen is 1.45x a kid, an adult 1.9x (adult = 60% of the room, as Jackie set).
 // Every kid is the same height (they only ever sit around 2/3 depth, so none is drawn bigger than its PNG). A teen or adult drawing
 // shorter than AGE_REF isn't blown up to full height (squat ones stay squat, as Jackie decided), so those come out a little under 1.45x / 1.9x.
@@ -3242,7 +3267,8 @@ function trimBox(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height
  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
  return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};}
 // the plant as it looks right now (age, face, worn charm, mood): drawn by the game itself on a cleared patch of the room canvas, copied out, then the room is put back
-function plantPortrait(id,bw,bh){let out=null;withPlant(id,()=>{if(st.stage<0)return;const b=plantBox();
+let jArtT=0;function jArtLater(){clearTimeout(jArtT);jArtT=setTimeout(()=>{if(jEl)try{renderJournal();}catch(e){}},80);} // the open page is drawn again once a monster's pictures are in
+function plantPortrait(id,bw,bh){let out=null;withPlant(id,()=>{if(st.stage<0)return;if(!artReady(st.species)){artThen(st.species,jArtLater);return;} /* this kind's drawings are still on their way (a monster that left long ago, say): an empty picture for now */const b=plantBox();
   const x0=clamp(Math.floor(b.x-b.w*.2),0,W-1),y0=clamp(Math.floor(b.y-b.h*.4),0,H-1),w=Math.min(W-x0,Math.ceil(b.w*1.4)),h=Math.min(H-y0,Math.ceil(b.h*1.45));
   const keep=g.getImageData(x0,y0,w,h);g.clearRect(x0,y0,w,h);try{drawPlant();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(cv,x0,y0,w,h,0,0,w,h);
    const t=trimBox(c);if(t)out=fitCanvas(c,t.x,t.y,t.w,t.h,bw,bh);}finally{g.putImageData(keep,x0,y0);}});
@@ -3348,12 +3374,15 @@ const ARCH_CALM={nap:0,listen:0,over:0,overType:'',grump:0,float:null,walk:null,
 const ARCH_WORLD=['catTrust','catBond','catSeen','catNaps','catName','leftHand']; // what its relationship pages read from the room
 let jKeep=null,jArchSub=0; // the archived monster whose keepsake is open; which spread of books to come back to
 const jsonCopy=o=>JSON.parse(JSON.stringify(o));
+/* a kept journal only ever shows the cat's feelings about that monster and the ones who lived with it, so those are the only ones kept: the
+   whole list, one entry for every monster there has ever been, was being copied into every journal, and the save grew faster the longer the game was played */
+function archTrim(e){const b=e&&e.world&&e.world.catBond;if(!b)return e;const ids=new Set([e.id,e.snap&&e.snap.id].concat((e.pals||[]).map(x=>x&&x.id)).map(String));for(const k of Object.keys(b))if(!ids.has(String(k)))delete b[k];return e;}
 function plantFields(o){const c={};for(const k of Object.keys(o))if(!GLOBAL.has(k)&&k!=='_pos')c[k]=o[k];return Object.assign(jsonCopy(c),jsonCopy(ARCH_CALM));}
 /* moveOut(plant or id, where it went, [copies of monsters who left with it]): saves a frozen copy of its journal in st.archive, takes it out of the room, its name tag and its
    ribbon (those read the live plants), and says so. The cat's page stays live. Returns the archive entry. */
 function moveOut(p,dest,also=[]){const id=p&&typeof p==='object'?p.id:p,q=allRaw().find(x=>x.id===id&&x.stage>=0);if(!q)return null;
  const world={};for(const k of ARCH_WORLD)if(st[k]!==undefined)world[k]=st[k];
- const e={id,name:q.name||NAMES[q.species],dest:dest||'',day:st.day,snap:plantFields(q),pals:allRaw().filter(x=>x.id!==id&&x.stage>=0).map(plantFields).concat(also),world:jsonCopy(world)};
+ const e={id,name:q.name||NAMES[q.species],dest:dest||'',day:st.day,snap:plantFields(q),pals:allRaw().filter(x=>x.id!==id&&x.stage>=0).map(plantFields).concat(also),world:jsonCopy(world)};archTrim(e);
  if(READ.has(id))closeStory(true);if(drag.id===id){drag.on=false;drag.down=false;}
  if(st.id!==id)st.others=st.others.filter(x=>x.id!==id);
  else if((st.others||[]).length){swapIn(0);st.others=st.others.filter(x=>x.id!==id);}
@@ -5647,14 +5676,23 @@ function mvTicketDue(f){return !!(f&&f.f&&!f.loop&&f.chan==null&&!mvSeen().inclu
 function mvTicketHint(){const f=mvFilm,e=mvEl&&mvEl.querySelector('.mvtix');if(!e)return;if(!mvTicketDue(f)||mvTixFor===f)return;mvTixFor=f;e.hidden=false;clearTimeout(mvTixT);mvTixT=setTimeout(()=>{e.hidden=true;},7000);}
 function mvTicketOff(){const e=mvEl&&mvEl.querySelector('.mvtix');if(e)e.hidden=true;clearTimeout(mvTixT);}
 function mvStart(){const v=mvLoad(),p=v.play();mvBegun=mvFilm;mvTicketHint();mvCardShow();mvEl.dataset.paused='';mvLightApply();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;mvTrouble('The film could not start. It needs a connection.');});} /* starting something else before the last thing had begun also ends up here, as an AbortError, which is no trouble at all: it used to put the message up and leave it there (Jackie, Nov 27: "sometimes a 'the film could not start it needs a connection' gets stuck on screen i hate it") */
-function mvScreen(){if(!mvEl||mvState==='half')return;if(mvInterEnd())return;const v=mvEl.querySelector('video');sfx('paper');
+function mvScreen(){if(!mvEl||mvState==='half')return;if(mvInterEnd())return;if(mvState==='closed'&&mvStillGo())return;const v=mvEl.querySelector('video');sfx('paper');
  if(mvState==='closed'){if(mvFilm&&mvBegun===mvFilm){mvLoad();mvCurtains(true,mvStart);}else{mvEl.dataset.paused=v.paused?'1':'';mvCurtains(true);}} /* opening the curtains on something already chosen starts it playing again from where it stopped (Jackie, Nov 27: "make the video automatically start playing again when you reopen the curtain in a single session without having to press play again"); only something that has already been playing since you came in does this; otherwise the curtains open on a still or black screen, as before */
  else{v.pause();mvEl.dataset.paused='1';mvCurtains(false);}}
-function mvPlay(){if(!mvEl||mvState==='half')return;if(mvInterEnd())return;const v=mvEl.querySelector('video'),f=mvFilm;
+function mvPlay(){if(!mvEl||mvState==='half')return;if(mvInterEnd())return;if(mvState==='closed'&&mvStillGo())return;const v=mvEl.querySelector('video'),f=mvFilm;
  if(!f){mvPick();mvNote('Choose something to watch.');return;}
  if(mvState==='closed'){mvNote(f.chan!=null?'':f.t+', '+f.by); /* a channel says what it is on the screen itself, so the cream note stays away and does not cover it */sfx('paper');mvLoad();mvCurtains(true,mvStart);return;}
  if(v.paused)mvStart();else{v.pause();mvEl.dataset.paused='1';mvLightApply();}}
-function mvEnd(){if(!mvEl||mvState==='closed'||!mvFilm)return;if(mvChan&&!mvChan.live){mvTune(mvChan,true);return;} /* on a channel something else simply begins, from its start */const won=mvTicketDue(mvFilm),wt=mvFilm.t;if(!mvFilm.loop&&mvFilm.f)mvSeenAdd(mvFilm);mvTicketOff();
+/* A CHANNEL DOES NOT PLAY ALL NIGHT TO NOBODY. A channel goes from one thing to the next without end, and on a phone's own data that is about
+   225 MB an hour. When two hours have gone by with no touch anywhere in the movie room, the curtains close as the thing that was on finishes, with the
+   next thing ready; a tap on the screen carries on. A film from the library is never stopped, and nothing is ever cut off part way. */
+const MV_STILL_MS=2*3600*1000;let mvTouchAt=0,mvStillCh=null;
+function mvStill(){const ch=mvChan,v=mvEl.querySelector('video');try{v.pause();}catch(e){}mvEl.dataset.paused='1';
+ mvCurtains(false,()=>{if(!mvEl||mvChan!==ch)return;mvStillCh=ch;mvNote('The channel had been on for two hours, so the curtains closed. Tap the screen to keep watching.',true);});}
+function mvStillGo(){const ch=mvStillCh;if(!ch||!mvEl)return false;mvStillCh=null;mvTouchAt=Date.now();mvNote('');if(mvChan!==ch)return false;mvTune(ch,true);return true;} // the next thing on that channel begins
+// a film stops when the game is hidden (another app, a locked phone) so it does not go on fetching; it waits, paused, for play
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||!mvEl)return;const v=mvEl.querySelector('video');if(v&&!v.paused&&mvState==='open'){v.pause();mvEl.dataset.paused='1';mvLightApply();}});
+function mvEnd(){if(!mvEl||mvState==='closed'||!mvFilm)return;if(mvChan&&!mvChan.live){if(Date.now()-mvTouchAt>MV_STILL_MS)mvStill();else mvTune(mvChan,true);return;} /* on a channel something else simply begins, from its start */const won=mvTicketDue(mvFilm),wt=mvFilm.t;if(!mvFilm.loop&&mvFilm.f)mvSeenAdd(mvFilm);mvTicketOff();
  const v=mvEl.querySelector('video');v.pause();mvEl.dataset.paused='';mvCurtains(false,()=>{try{v.currentTime=0;}catch(e){}mvNote(won?'🎟️ Your ticket for '+wt+' is in the ticket drawer.':'');});}
 /* THE WATCHERS (Jackie, Nov 26: "when they sit down to watch, you see them from the backside a little bit kind of like MST3K").
    While the curtains are open, the monsters sit on the couch as dark shapes against the screen, their lower halves
@@ -6298,7 +6336,7 @@ function mvShown(){const used=new Set(MV_GROUPS.flatMap(g=>g[3])),G=MV_GROUPS.ma
 /* choosing a film: a tap on the reels, the tapes or the discs opens that shelf's list */
 let mvPickEl=null,mvLast=MV_SHELVES[0];
 function mvPickClose(){if(mvPickEl){mvPickEl.remove();mvPickEl=null;}}
-function mvChoose(f){mvPickClose();const v=mvEl.querySelector('video');mvFilm=f;if(f.chan==null){mvChanLeave();mvChan=null;clearTimeout(mvDigitT);mvDigits='';} /* something from the library or the shelves: no channel is on, and it stays off when the film ends (Jackie, Dec 2: "Stay off"); a channel number half typed on the remote is dropped too, so it cannot tune in over the film a moment later */if(mvRemEl)setTimeout(mvRemShow,50);
+function mvChoose(f){mvPickClose();mvStillCh=null;const v=mvEl.querySelector('video');mvFilm=f;if(f.chan==null){mvChanLeave();mvChan=null;clearTimeout(mvDigitT);mvDigits='';} /* something from the library or the shelves: no channel is on, and it stays off when the film ends (Jackie, Dec 2: "Stay off"); a channel number half typed on the remote is dropped too, so it cannot tune in over the film a moment later */if(mvRemEl)setTimeout(mvRemShow,50);
  const start=()=>{try{v.pause();}catch(e){}mvEl.dataset.paused='';mvSet('closed');mvPlay();};
  if(mvState==='closed')start();else{v.pause();mvCurtains(false,start);}} // a film already showing: the curtains close on it first
 /* YOUR FILMS (Jackie, Nov 27: "when it records we can elect to add it to our own film library section with a custom title card").
@@ -6343,7 +6381,7 @@ function mvLoadCover(){if(!mvEl)return;const el=mvEl,ims=[...el.querySelectorAll
  let left=ims.length,timeUp=false;const done=()=>{if(c.parentNode)c.remove();},one=()=>{if(--left<=0&&timeUp)done();};ims.forEach(i=>{i.addEventListener('load',one,{once:true});i.addEventListener('error',one,{once:true});});setTimeout(()=>{timeUp=true;if(left<=0)done();},MV_WALK_MS);setTimeout(done,8000);}
 function openMovieRoom(){
  if(mvEl)return;
- mvEl=document.createElement('div');mvEl.className='screen movieroom';
+ mvEl=document.createElement('div');mvEl.className='screen movieroom';mvTouchAt=Date.now();mvEl.addEventListener('pointerdown',()=>{mvTouchAt=Date.now();},true);
  mvEl.innerHTML='<div class="mvstage"><video playsinline preload="none" style="'+mvPct(MV.screen)+'"></video><div class="mvcard" hidden style="'+mvPct(MV.screen)+'"></div><div class="mvchb" hidden style="'+mvPct(MV.screen)+'"></div><div class="mvstand" hidden style="'+mvPct(MV.screen)+'"><i></i><b>STAY TUNED</b><span></span></div>'+'<div class="mvtix" hidden style="'+mvPct(MV.screen)+'"><div class="mvstub"><i>🎟️ ADMIT ONE</i><span>Watch this film to the end to collect its ticket.</span></div></div>'+
   '<img class="mvroom" src="movieroom/room.png" alt="" draggable="false"><img class="mvroomtint" src="movieroom/room_curtains.png" alt="" draggable="false" hidden><img class="mvcurtain mvcurtL" src="movieroom/curtain_closed.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'"><img class="mvcurtain mvcurtR" src="movieroom/curtain_closed.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'"><img class="mvcurtain mvcurtint mvcurtL" src="movieroom/curtain_cloth.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'"><img class="mvcurtain mvcurtint mvcurtR" src="movieroom/curtain_cloth.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'">'+
   '<canvas class="mvseats" width="'+MV.W+'" height="'+MV.H+'" hidden></canvas>'+'<canvas class="mvfx" width="'+MV.W+'" height="'+MV.H+'"></canvas>'+'<canvas class="mvlights" width="'+MV.W+'" height="100"></canvas>'+
@@ -6359,7 +6397,7 @@ function openMovieRoom(){
  const v=mvEl.querySelector('video');v.addEventListener('ended',mvEnd);['loadstart','waiting','stalled','playing','canplay','pause','emptied','error'].forEach(ev=>v.addEventListener(ev,()=>mvStand(ev)));['play','pause','seeked','ended'].forEach(ev=>v.addEventListener(ev,()=>mvSoundApply()));['play','pause'].forEach(ev=>v.addEventListener(ev,()=>mvRemShow()));v.addEventListener('timeupdate',mvScoreTick);v.addEventListener('timeupdate',mvInterCheck);v.addEventListener('error',()=>{if(v.getAttribute('src'))mvTrouble('The film could not be reached. It needs a connection.');});v.addEventListener('playing',mvTroubleOver);
  mvEl.querySelector('.mvtap').onclick=mvScreen;mvEl.querySelector('.mvremote').onclick=mvRemote;mvEl.querySelector('.mvknob').onclick=mvLightStep;mvEl.querySelectorAll('.mvlamp').forEach(b=>b.onclick=mvLightStep);mvEl.querySelector('.mvamp').onclick=mvSoundStep;mvEl.querySelectorAll('.mvhot[data-shelf]').forEach(b=>b.onclick=()=>mvPick());mvEl.querySelector('.mvback').onclick=openRooms;
  mvEl.querySelector('.mvcat').onclick=mvCatTap;ui.appendChild(mvEl);mvLoadCover();mvSet('closed');mvCurtApply();mvBlanketApply();mvSoundApply();mvCatEnter();mvThingsWire();mvLightApply();mvScoresLoad();mvDecorShow();mvLightsDraw();MV_TOP_MASK.complete||MV_TOP_MASK.addEventListener('load',mvLightsDraw,{once:true});clearInterval(mvLightsT);mvLightsT=setInterval(mvLightsDraw,LIGHTS_TWINK);}
-function closeMovieRoom(){if(!mvEl)return;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearTimeout(mvStandT);mvStandT=0;clearTimeout(mvStandHoldT);mvStandHoldT=0;mvStandGo=false;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvTvClose();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;clearTimeout(mvTimer);const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
+function closeMovieRoom(){if(!mvEl)return;mvStillCh=null;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearTimeout(mvStandT);mvStandT=0;clearTimeout(mvStandHoldT);mvStandHoldT=0;mvStandGo=false;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvTvClose();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;clearTimeout(mvTimer);const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
 /* LEAVING A ROOM (Jackie, Nov 26: "Maybe somewhere in each room there's a leave button basically and you can then choose a room from a
    screen"). Each room has a Leave button; it opens a screen with a picture of every room, and a tap on one takes you there. Pausing a
    film is left to the film: leaving the movie room stops it. */
