@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### A book does not shut after its last page (Dec 2)
+
+- Jackie: "U don't like that the songbook books just abriptly close when you click forward bcs the song goes away - I don't like that for any of the ooks actually".
+- Turning on from the last page of a read now opens the next read in the same book at its title page. It used to close the book.
+- A record playing from the song book keeps playing when the pages move on. It stops when it ends, when you stop it, when you play another, or when the book is closed.
+- The book closes when you tap the room outside it, as before.
+
 ### The sounds are back: the sound system no longer rests after four quiet seconds (Dec 2)
 
 - Jackie: "I noticed there are no sounds at all in-game anymore. Is that on purpose?"

@@ -278,11 +278,12 @@ el.classList.toggle('sleft',!!(pg&&pg.o));el.classList.toggle('sornp',!!(pg&&pg.
    (Tried first and dropped, Jackie: "that looks bad": chords over the words and a tune played by the game.) */
 let song=null; // the record that's playing: {el, s}
 function isSong(s){return !!(s&&s.rec);}
-function songButton(r){let b=storyEl.querySelector('.splay');if(!isSong(r.s)){if(b)b.remove();if(song)songStop();return;}
- if(song&&song.s!==r.s)songStop(); // flipped back to another read
+/* A record that is playing keeps playing when the pages move on to another song: it stops when it ends, when you stop it, when
+   you play another, or when the book is closed (Jackie, Dec 2: "the song goes away"). The button always belongs to the song on the page. */
+function songButton(r){let b=storyEl.querySelector('.splay');if(!isSong(r.s)){if(b)b.remove();return;}
  if(!b){b=document.createElement('button');b.type='button';b.className='splay tsb';storyEl.appendChild(b);
-  b.addEventListener('click',e=>{e.stopPropagation();if(song)songStop();else songPlay();});}
- b.textContent=song?'Stop':'Play the record';}
+  b.addEventListener('click',e=>{e.stopPropagation();const q=READ.get(+storyEl.dataset.id),mine=song&&q&&song.s===q.s;if(song)songStop();if(!mine)songPlay();});}
+ b.textContent=song&&song.s===r.s?'Stop':'Play the record';}
 function songStop(){if(!song)return;const a=song.el;song=null;a.onended=a.onerror=null;try{a.pause();a.removeAttribute('src');a.load();}catch(e){}radioHold(false);
  if(storyEl){const b=storyEl.querySelector('.splay');if(b)b.textContent='Play the record';}}
 function songPlay(){if(!storyEl)return;const r=READ.get(+storyEl.dataset.id);if(!r||!isSong(r.s))return;const rec=r.s.rec;radioHold(true);
@@ -291,11 +292,15 @@ function songPlay(){if(!storyEl)return;const r=READ.get(+storyEl.dataset.id);if(
  a.onended=()=>{if(song===me)songStop();};a.onerror=fail;const p=a.play();if(p&&p.catch)p.catch(fail);
  tell('Playing “'+r.s.t+'”, '+rec.by+'.',{kind:'info'});songButton(r);}
 function turnStory(){if(!storyEl||storyEl.dataset.turning)return;const id=+storyEl.dataset.id,r=READ.get(id);if(!r)return closeStory();
- if(r.page+2>=readPages(r.s).length)return closeStory();sfx('page');if(tsCalm()){r.page+=2;showStory();return;} // reduce motion: the next pages just appear
+ /* THE BOOK DOES NOT SHUT AFTER THE LAST PAGE (Jackie, Dec 2: "I don't like that the songbook books just abriptly close when you click forward bcs the
+    song goes away - I don't like that for any of the ooks actually"). Turning on from the last page opens the next read in the same book at its
+    title, the way turning back from a title opens the one before. The book closes when you tap the room. */
+ let to=null;if(r.page+2>=readPages(r.s).length){const s=nextRead(r.bk.id);if(!s||s===r.s){sfx('tick');return;}to={page:0,s};save();}else to={page:r.page+2};
+ sfx('page');if(tsCalm()){Object.assign(r,to);showStory();return;} // reduce motion: the next pages just appear
  storyEl.dataset.turning=1; // no second turn until this one has landed (this line had slipped into the comment above, so a quick double tap could turn twice)
  const f=document.createElement('div');f.className='sturn sturn1 jstep';storyEl.querySelector('.scover').appendChild(f); // the right page lifts
  setTimeout(()=>{f.className='sturn sturn2 jstep';},90); // and lands on the left
- setTimeout(()=>{f.remove();r.page+=2;delete storyEl.dataset.turning;showStory();},180);}
+ setTimeout(()=>{f.remove();Object.assign(r,to);delete storyEl.dataset.turning;showStory();},180);}
 /* Flipping back (Jackie, Nov 15): tap the left page. It turns back two pages (the same 2-frame flip, the other way); from the title
    page it goes back to the read before this one in the same book, opened at its title. At the very first read there's nothing
    before, so nothing happens. */

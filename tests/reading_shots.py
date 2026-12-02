@@ -68,15 +68,19 @@ async def main():
         await pg.screenshot(path=os.path.join(OUT, "4_page_turning.png"))
         await pg.evaluate("()=>__step(.2)")
         await pg.screenshot(path=os.path.join(OUT, "5_next_pages.png"))
-        for _ in range(12):
-            if not await pg.evaluate("()=>!!document.querySelector('.story')"):
+        first = await pg.evaluate("()=>READ.get(st.id).s.t")
+        for _ in range(40):
+            if await pg.evaluate("(t)=>READ.get(st.id).s.t!==t", first):
                 break
             await pg.mouse.click(sb["x"] + sb["width"] * .7, sb["y"] + sb["height"] / 2)
             await pg.evaluate("()=>__step(.3)")
+        if not await pg.evaluate("(t)=>!!document.querySelector('.story')&&READ.get(st.id).s.t!==t&&READ.get(st.id).page===0", first):
+            fails.append("after the last page the book should stay open at the next read's title")
+        await pg.evaluate("()=>{closeStory();__step(.3)}")
         await pg.evaluate("()=>__step(.25)")
         await pg.screenshot(path=os.path.join(OUT, "6_book_hops_home.png"))
         if await pg.evaluate("()=>!!document.querySelector('.story')||spotKey()==='chair'"):
-            fails.append("after the last page the book should close and the monster go back")
+            fails.append("when the book is closed the monster should go back")
         # a kid in the armchair with the grimoire
         await pg.evaluate("()=>{st.stage=4;st.perch='books';st.nge=-.5;__step(1);capClear();startReading(st.id,BOOKS[3]);__step(.4);}")
         await pg.wait_for_timeout(300)
