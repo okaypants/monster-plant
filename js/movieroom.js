@@ -245,7 +245,7 @@ function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.na
   /* what the channels show stays on the channels (Jackie, Nov 27: "the channels should not be in the film archive tho"); only the one-minute films are also a shelf */}
  const ads=(L.find(c=>c.n===0)||{list:[]}).list; /* old commercials are programmed in between the films, two at a time, as a station would (Jackie, Nov 27: "old commercials programmed in") */
  for(const c of L){const A=c.ads&&c.ads.length?c.ads:ads;if(c.n===0||c.n===MV_SHORT_N||!A.length)continue; /* none on the one-minute films: a commercial is as long as the film (Jackie, Nov 28: "the one minute films channel doesn't have any commercials because they're too long for that format") */const out=[];c.list.forEach((it,k)=>{out.push(it);for(let j=0;j<2;j++)out.push(Object.assign({ad:1},A[(k*2+j+c.n*5)%A.length]));});c.list=out;}
- MV_CH=L.filter(c=>c.n>0&&c.list.length).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);}
+ MV_CH=L.filter(c=>c.n>0&&c.n!==MV_SHORT_N&&c.list.length).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);} /* the one-minute films are not a channel any more: they are kept for the film library, where they are a shelf of their own (Jackie, Dec 2: "Get rid of one minute movies and reserve them for the film catalogue") */
 /* THE LIBRARY'S SECOND HELPING (Jackie, Nov 27: "I want a much bigger film library", "including film and tv that have fallen into
    public domain before their time and other ephemera as good as what you've already found", "a larger quantity of viewing
    options"). movieroom/library.json, made and checked by tools/library_build.py, holds more collections: abstract films, Dada,

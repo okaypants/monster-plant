@@ -8,6 +8,7 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "Maybe there should be an old school stay tuned type image while the video loads on channels". While a channel's picture is fetched the screen shows colour bars with STAY TUNED and the channel's name. Channels only.
 - Jackie: "Get rid of the kids channel and redistribute the items". Channel 8 is gone. Its items went to Rerun TV, Science Films, Travelogue, Yesterday's Tomorrow, Culture and Odd Films by subject; ones another channel already had were not added twice (tools/no_kids.py, to be run again after the channels are rebuilt).
 - Jackie: "Swap the content in the weather channel for something more universal". The weather channel was the Pacific Northwest from space. It is now the widest view the satellite gives as a film: the Americas, the Atlantic and the west of Africa and Europe. There is no whole-Earth film from that source.
+- Jackie: "Get rid of one minute movies and reserve them for the film catalogue". Channel 13, One-Minute Films, is off the channels. The films stay in the film library as their own shelf.
 
 ### Night never outlasts the night (Dec 2)
 
