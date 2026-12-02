@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The loading screen holds until the pictures are in (Dec 2)
+
+- Jackie: "I just loaded monster plant after deleting my temp files and cache and it was like blanking out while loading images so the load screen really didn't work".
+- Two likely causes. The loading screen gave up after seven seconds, so on a first load the room came up with pictures still missing. And the page's start-up check took a slow first load for a failed one and loaded the page again, which blanks the screen.
+- The loading screen now stays as long as pictures keep arriving and shows how far along it is as a percentage. It gives up only if nothing has arrived for twelve seconds, or after a minute and a half in all.
+- The start-up check is told the game's code is running as soon as it is, and allows forty seconds for the first download instead of fifteen.
+- Not confirmed on a real phone with an empty cache.
+
 ### Channels start about 20 seconds in (Dec 2)
 
 - Jackie: "start channels like 20 seconds into the thing its playing".

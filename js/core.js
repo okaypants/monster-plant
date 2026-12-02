@@ -36,9 +36,19 @@ function loadDone(){if(LOADED||!LOAD_GO||LOAD_LEFT>0)return;LOADED=true;const go
    to ask for several hundred pictures before it would show the room, 160 of them decorations that are not needed to draw it. Two
    things now: the decorations' pictures are fetched without being waited for, and the loading screen never waits more than
    LOAD_MAX_MS; anything still on its way then simply appears when it arrives, as every drawing already checks its picture is in. */
-const LOAD_MAX_MS=7000,LOAD_LAZY=/^decor\//;
-function whenLoaded(go){LOAD_GO=go;loadDone();if(!LOADED&&!(typeof TESTING!=='undefined'&&TESTING))setTimeout(()=>{if(!LOADED){LOAD_LEFT=0;loadDone();}},LOAD_MAX_MS);}
-function img(src){const i=new Image();if(!LOADED&&!LOAD_LAZY.test(src)){LOAD_LEFT++;const d=()=>{LOAD_LEFT--;loadDone();};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});}i.onerror=()=>showErr('could not load '+src);i.src=src;return i;}
+/* THE LOADING SCREEN HOLDS UNTIL THE PICTURES ARE IN (Jackie, Dec 2: "I just loaded monster plant after deleting my temp files and cache
+   and it was like blanking out while loading images so the load screen really didn't work"). With nothing saved on the phone every
+   picture has to be fetched, which takes longer than the seven seconds the loading screen used to wait, so the room came up with
+   pictures still missing; and the page's own start-up check (index.html) took a slow first load for a failed one and loaded the page
+   again, which blanked the screen. Now: the loading screen stays as long as pictures keep arriving, and says how far along it is;
+   it gives up only if nothing at all has arrived for LOAD_STALL_MS, or after LOAD_MAX_MS in all; and the start-up check is told the
+   game's code is running as soon as it is, so a slow fetch of pictures is never mistaken for a failed start. */
+const LOAD_MAX_MS=90000,LOAD_STALL_MS=12000,LOAD_LAZY=/^decor\//;let LOAD_ALL=0,LOAD_T=0,LOAD_T0=0;
+function loadGiveUp(){if(!LOADED){LOAD_LEFT=0;loadDone();}}
+function loadWatch(){clearTimeout(LOAD_T);if(LOADED||!LOAD_GO||(typeof TESTING!=='undefined'&&TESTING))return;LOAD_T=setTimeout(loadGiveUp,Math.max(0,Math.min(LOAD_STALL_MS,LOAD_T0+LOAD_MAX_MS-performance.now())));}
+function loadShow(){const e=document.querySelector('#loading .lpct');if(e&&LOAD_ALL)e.textContent=Math.min(100,Math.round((LOAD_ALL-LOAD_LEFT)/LOAD_ALL*100))+'%';}
+function whenLoaded(go){LOAD_GO=go;LOAD_T0=performance.now();if(window.MP_BOOT_OK)MP_BOOT_OK();loadShow();loadDone();loadWatch();}
+function img(src){const i=new Image();if(!LOADED&&!LOAD_LAZY.test(src)){LOAD_LEFT++;LOAD_ALL++;const d=()=>{LOAD_LEFT--;loadShow();loadDone();loadWatch();};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});}i.onerror=()=>showErr('could not load '+src);i.src=src;return i;}
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 // REAL BOTTOM (Nov 3): empty rows under a picture's lowest solid pixel (the pot's bottom, the cat's paws), measured once per picture.
 // Plants and the cat are placed so that pixel sits exactly on the spot's surface line, not the picture's edge.

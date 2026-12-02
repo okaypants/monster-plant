@@ -32,7 +32,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 @media (orientation:portrait){body>.screen.kalimba iframe{left:calc(6% + env(safe-area-inset-left,0px));width:calc(88% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 8px);height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px);border-radius:20px}}
 /* LOADING SCREEN (Jackie, Nov 10): covers everything until the room's pictures are all in. The dots are a frame swap (no fades). */
 #loading{position:fixed;inset:0;z-index:98;background:#19101b;/* the page's own color, so no strip shows under it on a phone (Jackie, Nov 17) */display:flex;align-items:center;justify-content:center;padding:30px;box-sizing:border-box}
-#loading .ldots i{font-style:normal;animation:ld1 1.2s step-end infinite}#loading .ldots i:nth-child(2){animation-name:ld2}#loading .ldots i:nth-child(3){animation-name:ld3}
+#loading .lpct{min-height:1.2em;margin:0;font-weight:800;opacity:.8}#loading .ldots i{font-style:normal;animation:ld1 1.2s step-end infinite}#loading .ldots i:nth-child(2){animation-name:ld2}#loading .ldots i:nth-child(3){animation-name:ld3}
 @keyframes ld1{0%{visibility:hidden}25%{visibility:visible}}@keyframes ld2{0%{visibility:hidden}50%{visibility:visible}}@keyframes ld3{0%{visibility:hidden}75%{visibility:visible}}
 @media (prefers-reduced-motion:reduce){#loading .ldots i{animation:none}}
 #ui{position:absolute;inset:0;pointer-events:none}
@@ -465,7 +465,7 @@ body.testing #testBadge{display:block}
 <div id="rot"><i class="ostars"></i><i class="ostars o2"></i><div class="open"><img class="osprout" src="seedling_sprout1.png" alt=""><h1>Monster Plant</h1><p>Turn your phone sideways to play</p></div></div>
 <!-- OPENING SCREENS (Jackie, Nov 17): night plum, a small sprout in its pot (still), the name in green, a few stars; the look is in css/textstyle.css -->
 <!-- LOADING SCREEN: covers the room until every picture has arrived (js/core.js takes it away); under the turn-your-phone note -->
-<div id="loading" role="status"><i class="ostars"></i><i class="ostars o2"></i><div class="open tsscreen"><img class="osprout" src="seedling_sprout1.png" alt=""><h1>Monster Plant</h1><p>Getting the room ready<span class="ldots"><i>.</i><i>.</i><i>.</i></span></p></div></div>
+<div id="loading" role="status"><i class="ostars"></i><i class="ostars o2"></i><div class="open tsscreen"><img class="osprout" src="seedling_sprout1.png" alt=""><h1>Monster Plant</h1><p>Getting the room ready<span class="ldots"><i>.</i><i>.</i><i>.</i></span></p><p class="lpct" aria-hidden="true"></p></div></div>
 <div id="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="wrap">
 <canvas id="c" width="1670" height="942" aria-label="Monster plant room"></canvas>
@@ -491,7 +491,7 @@ window.MP_VERSION='20261202110436';if(!/[?&]test\b/.test(location.search))fetch(
    or if the room is still not up after 15 seconds, it loads itself again, by itself, up to twice. If that still fails it says
    so plainly with a button to try again. Once the room is running the count is cleared. Pictures are not part of this: a
    missing picture never stopped the game. Tests start it their own way and are left alone. */
-(function(){var K='mp-boot',MAX=2,WAIT=15000,done=false;if(/[?&]test\b/.test(location.search)||navigator.webdriver)return;
+(function(){var K='mp-boot',MAX=2,WAIT=40000,done=false;if(/[?&]test\b/.test(location.search)||navigator.webdriver)return;
  function n(){try{return +sessionStorage.getItem(K)||0}catch(e){return MAX}}
  function again(why){if(done||window.MP_ALIVE)return;done=true;var c=n();if(c<MAX){try{sessionStorage.setItem(K,c+1);if(window.MP_LOADED_AS==='bundle')sessionStorage.setItem('mp-files','1')}catch(e){}location.reload();return} /* a second try loads the separate files, in case it was the joined file that failed */
   var d=document.createElement('div');d.id='bootfail';d.style.cssText='position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#19101b;color:#fdebc9;font:700 18px/1.4 system-ui,sans-serif;text-align:center;padding:24px';
