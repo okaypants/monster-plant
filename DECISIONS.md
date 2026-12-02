@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Programmes that fit nowhere are on Blind Box (Dec 2)
+
+- Jackie: "Move anything that doesn't really fit anywhere to blind box".
+- Every channel's titles were read against what the channel says it is. Moved to Blind Box: seven painting and sculpture films that were on the performance channel, In the Street, Morevna Episode 3 and Just Imagine from Video Art, Caltrans Photolog Sample and Flying Businessman from Travelogue, and Analyzing Sports With Film from Science Films.
+- Moved to a channel they fit instead: the eight Tholpavakoothu shadow-puppet plays, Harry Partch and the Jejune concert to On Set and Stage; Nature's Cameo to Nature; three transport films and Down the Gasoline Trail to Industry; one Lights Out episode from Space to Rerun TV.
+- Judged by title, not by watching. tools/tv_moves.py keeps the moves when the channels are rebuilt.
+
 ### One performance channel: Music Videos and Variety Acts are folded into On Set and Stage (Dec 2)
 
 - Jackie: "Let's have one perforamnce channel - combine on set and stage, music videos and variety acts".

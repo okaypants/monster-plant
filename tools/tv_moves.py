@@ -49,6 +49,26 @@ def one_stage(j):
             if a.get('id') not in ads: st.setdefault('ads', []).append(a); ads.add(a.get('id'))
         j['channels'].remove(c)
     print(st['name'], len(st['list']))
+# MISFITS (Jackie, Dec 2: "Move anything that doesn't really fit anywhere to blind box"). Every channel's titles were read against what the
+# channel says it is. What fits nowhere goes to Blind Box (19); what plainly belongs on another channel goes there. (from, to, words in the title)
+MISFITS = [
+ (17, 19, 'Five Artists'), (17, 19, 'Diego Rivera'), (17, 19, "Rembrandt's back"), (17, 19, 'Modern glass 1940'), (17, 19, 'Art academy outdoors'),
+ (17, 19, 'Modern sculpture on the hill'),                                # painting and sculpture, not performances
+ (16, 19, 'In the Street'), (16, 19, 'Morevna'), (16, 19, 'Just Imagine'),  # a street documentary, a new cartoon, a car advertisement
+ (16, 17, 'Tholpavakoothu'), (16, 17, 'Harry Partch'), (16, 17, 'Jejune live'),  # shadow puppet theatre and concerts are performances
+ (5, 19, 'Caltrans Photolog'), (5, 19, 'Flying Businessman'), (5, 10, "Nature's Cameo"),
+ (5, 22, 'Transportation: Bus'), (5, 22, 'Boats'), (5, 22, 'Air Transportation'),
+ (6, 3, 'Lights Out: Just What Happened'),                                  # not a space story; the rest of Lights Out is on Rerun TV
+ (7, 22, 'Down the Gasoline Trail'), (7, 19, 'Analyzing Sports With Film')]
+def misfits(j):
+    ch = {c['n']: c for c in j['channels']}; n = 0
+    for a, b, words in MISFITS:
+        got = [x for x in ch[a]['list'] if words in x.get('t', '') and (words != 'Boats' or x.get('t') == 'Boats')]
+        ch[a]['list'] = [x for x in ch[a]['list'] if x not in got]
+        for x in got:
+            if not any(y.get('id') == x.get('id') or y.get('t') == x.get('t') for y in ch[b]['list']): ch[b]['list'].append(x)
+            n += 1
+    print('misfits moved', n, '| Blind Box', len(ch[19]['list']))
 if __name__ == '__main__':
     j = json.load(open(P, encoding='utf-8')); ch = {c['n']: c for c in j['channels']}
     for i, a, b in MOVES:
@@ -58,4 +78,5 @@ if __name__ == '__main__':
         print(i, 'moved' if got else 'already moved', ch[a]['name'], '->', ch[b]['name'])
     split(j)
     one_stage(j)
+    misfits(j)
     json.dump(j, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
