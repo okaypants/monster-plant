@@ -6134,6 +6134,140 @@ const MV_AMP={x:1392,y:398,w:156,h:78},MV_SEEN_KEY='monsterplant.films.seen';
 function mvSeen(){try{return JSON.parse(localStorage.getItem(MV_SEEN_KEY)||'[]');}catch(e){return [];}}
 function mvSeenAdd(f){try{const L=mvSeen();if(!L.includes(f.id)){L.push(f.id);localStorage.setItem(MV_SEEN_KEY,JSON.stringify(L));}}catch(e){}}
 function mvTonight(){const all=MV_SHELVES.filter(q=>!q.extra).flatMap(s=>s.films),d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return all[n%all.length];}
+/* THE LIBRARY, CONDENSED (Jackie, Dec 2: "let's rethink how the film library is organized and condense"; she took the seven shelves
+   by kind "plus Scorable Films and Locally Scored Films", and added "maybe there's a description for each category as well as
+   film"). The collections above and in movieroom/library.json stay as they are underneath (the things on the shelving, tonight's
+   film and Scorimba still use them); the library's menu shows them joined into seven shelves, then One-minute films, then
+   Scorable films (every silent film, which Scorimba can score) and Locally scored films (what was Your films). MV_ABOUT is one
+   line about each film, shown under its title. */
+const MV_GROUPS=[
+ ['magic','Magic and fairy tales','Trick films, fairy stories and hand-painted colour from the first years of cinema.',['reel','colour']],
+ ['toons','Cartoons and puppets','Cartoons, cut paper, silhouettes and puppets, from 1908 to the 1940s.',['vhs','shadows','toons']],
+ ['strange','Strange and beautiful','Abstract films of moving shapes, and playful Dada shorts. Some of these flicker and flash.',['light','dreams']],
+ ['world','The real world','Cities, far places, the sea, flowers and insects, filmed before 1930.',['city','faraway','swim','small']],
+ ['works','How things work','Factories, telephones and instruments, and short films made to sell or teach something.',['machine','odd']],
+ ['comedy','Comedies','Silent comedies.',['bluray']],
+ ['feature','Feature films','Long films for a long sitting: classic features, 1950s monster movies and two silents. The old ones carry the attitudes of their day, and the monster movies are not for the smallest viewers.',['matinee','late','long']]];
+const MV_ABOUT={
+ 'ATripToTheMoon20Fps':'Astronomers ride a cannon shell to the moon, meet the moon people and fall home into the sea.',
+ 'The_Impossible_Voyage':'A club of travellers sets off by train, car and submarine, and flies straight into the sun.',
+ 'silent-le-royaume-des-fes-aka-the-kingdom-of-the-fairies':'A witch carries off a princess, and a prince follows through storms and under the sea.',
+ 'la-sirene-1904-georges-melies':'A magician fills a fish tank from a top hat, and a mermaid appears in it.',
+ 'silent-the-electric-hotel':'A couple checks into a hotel where the luggage unpacks itself and the brushes do their own work.',
+ 'Alice_in_Wonderland_1903':'The first film of Alice, with the rabbit hole, the tea party and the Queen’s procession. Parts are damaged.',
+ 'namakura-gatana-1917':'A samurai buys a blunt sword and loses every fight. The oldest Japanese cartoon that survives.',
+ 'dobutsu-olympic-taikai_1928':'Animals hold a sports day in cut paper.',
+ 'silent-rozhdestvo-obitateley-lesa-aka-the-insects-christmas':'A Father Christmas ornament climbs down from the tree and throws a party for the insects and a frog.',
+ 'silent-aschenputtel-aka-cinderella':'The fairy tale told in black paper silhouettes cut with scissors.',
+ 'silent-gertie-the-dinosaur':'A cartoonist calls a dinosaur out of a cave and asks for tricks. Gertie mostly does as Gertie likes.',
+ 'silent-fantasmagorie-aka-a-fantasy':'A chalk-line figure tumbles through one changing shape after another. One of the first cartoons.',
+ 'silent-one-week':'Newlyweds build a house from a kit after someone renumbers the crates.',
+ 'silent-the-scarecrow':'Two farmhands share a one-room house where everything folds, swings or hangs on a string.',
+ 'silent-the-boat':'A family launches a home-made boat, and everything that can go wrong at sea does.',
+ 'silent-the-rink':'A clumsy waiter turns out to be a wonderful roller skater.',
+ 'painleve-jean-hyas-et-stenorinques':'Small crabs dress themselves in seaweed, and a worm opens like a flower.',
+ 'silent-le-pcheur-de-perles-aka-the-pearl-fisher':'A diver dreams of a sea floor with shell-women and giant fish, in stencilled colour.',
+ 'RomanceOfPearlCultureInJapan1922':'Divers and oyster workers at a pearl farm in Japan.',
+ 'silent-effets-de-mer':'Nothing but waves breaking on rocks.',
+ 'silent-rough-sea':'A minute of heavy waves coming in.',
+ '1912-chronochrome-gaumont-flowers':'Bowls of fruit and vases of flowers turning slowly, in true colour from 1912.',
+ 'LadislasStarevichTheAntAndTheGrasshopper1911':'The old fable acted by real insects made into puppets.',
+ '1912LadislasStarevichTheBeautifulLeukanida.3gp':'Stag beetles fight a medieval war over a beetle queen.',
+ 'silent-la-mtamorphose-du-papillon-aka-a-butterflys-metamorphosis':'A caterpillar becomes a butterfly with hand-coloured wings.',
+ 'LesTulipes':'Dancers bloom out of giant tulips.',
+ 'annabelle-butterfly-dance-1894':'A dancer swirls a wide skirt like wings, tinted by hand frame by frame.',
+ 'danse-serpentine-par-mme-bob-walter':'A dancer spins long silk sleeves into waves.',
+ 'CrationDeLaSerpentine':'A devil invents a dance, and one dancer becomes a stage full of swirling silk.',
+ 'silent-loie-fuller':'A bat flies in and turns into a dancer whose silk changes colour.',
+ 'silent-le-voyage-sur-jupiter-aka-a-trip-to-jupiter':'A king dreams of climbing a ladder past the moon and Saturn to Jupiter.',
+ '1912-chronochrome-gaumont-venice':'Canals, gondolas and palaces in true colour, filmed in 1912.',
+ 'silent-opus-ii':'Soft painted shapes swell and slide across the dark.',
+ 'silent-opus-iii':'Sharp blocks and bars pulse like machinery.',
+ 'silent-opus-iv':'Stripes and waves flicker faster and faster.',
+ 'silent-rhythmus-23':'White and grey squares grow, shrink and cross.',
+ 'Filmstudie1925':'Floating eyes, faces and circles drift through each other.',
+ 'study-no.-6-studie-nr.-6-oskar-fischinger-1930-480p':'Chalk-white streaks dart and curl across black.',
+ 'tusalava_1929':'Cell-like shapes grow, join and swallow each other.',
+ '1930LAZSLOMOHOLYNAGYEINLICHTSPIEL':'A turning metal sculpture throws moving shadows and reflections.',
+ 'zweigroschenzauber-aka-two-pence-magic_1929':'An advertisement for a picture magazine, built from shapes that rhyme with each other.',
+ 'ghosts_before_breakfast':'Hats fly off, teacups break and mend, and beards come and go.',
+ 'silent-entracte':'A cannon dances, a game of chess gets rained on and a funeral turns into a chase.',
+ 'silent-la-folie-du-docteur-tube-aka-the-madness-of-doctor-tube':'A scientist invents a powder that bends everyone out of shape.',
+ 'inflation_1928':'Banknotes pile up and the zeros multiply.',
+ 'the-life-and-death-of-9413-a-hollywood-extra_1928':'An actor arrives in Hollywood and becomes a number, in a film made on a kitchen table.',
+ 'la-tour_1928':'The Eiffel Tower, looked at from the ground to the top.',
+ 'tudes-de-mouvements-aka-studies-in-movement_1928':'Paris traffic, filmed from the street.',
+ 'silent-kino-pravda-no-19--chernoe-more--ledovityi-okean--moskva':'A newsreel journey from the Black Sea to the Arctic and back to Moscow.',
+ 'tokyo-march-1929-480p':'What is left of a lost film: Tokyo streets, a geisha and a hit song.',
+ 'twentyfourdollar-island_1928':'Manhattan’s harbour, bridges and towers.',
+ 'Moydodir':'A child who will not wash is chased through the city by an angry washstand.',
+ 'silent-tale-of-crab-temple':'A silhouette film in which crabs defeat a snake demon.',
+ 'oira-no-yakyu_1930':'Rabbits play tanuki at baseball.',
+ 'sarumasamune-aka-the-monkey-masamune_1930':'A courier saves a monkey from a hunter and is rewarded with a famous sword.',
+ 'jido-shoka-eiga-muramatsuri_1930':'A sing-along in cut paper, with a bouncing ball.',
+ 'silent-the-frogs-who-wanted-a-king':'The frogs ask for a king and get a log, and then a stork.',
+ 'silent-danse-macabre':'A short ballet with a drawn figure of Death.',
+ 'silent-the-ghost-of-slumber-mountain':'A hermit’s ghost lends a magic telescope that shows dinosaurs.',
+ 'RomanceDoVendedorDeFrutasChina1922':'A fruit seller rigs a staircase to win a doctor’s daughter. The oldest complete Chinese film.',
+ 'ViagensDeCornlioPires1925':'A Brazilian folklorist films the countryside and its people.',
+ 'paseoaplayaanchachile1903':'A picnic with dancing in Valparaíso. The oldest Chilean film that survives.',
+ 'JaffaGateJerusalem1897':'A crowd passing through a city gate in 1897.',
+ 'silent-danseuses-cambodgiennes-du-roi-norodom':'Court dancers perform outdoors.',
+ '1911-kinemacolor-nubia-wadi-halfa-and-the-second-cataract':'The Nile and its banks in early natural colour.',
+ 'trip-to-brazil-charles-urban-ing-1910':'Emigrants on an ocean liner from Genoa to Rio.',
+ 'SteelASy1936':'Ore becomes molten steel, then rails, wire and beams.',
+ 'MasterHa1936':'Foundry workers and toolmakers in a car factory, cut to an orchestra.',
+ '74PrinciplesOfElectroMagnetismParts1and2':'Iron filings and drawn field lines show how magnets and coils work.',
+ 'SoundWavesAn':'What sound is, and how instruments make it.',
+ 'gov.dod.dimoc.25029':'From the first photographs of a running horse to high-speed cameras.',
+ 'Skylab-SpaceStationI':'The first American space station and the crews who lived in it.',
+ 'CaseofSp1940':'A man wishes all springs away, and a cartoon sprite grants the wish.',
+ 'Hired1940':'A sales manager learns how to train a new salesman.',
+ 'OutofThi1954':'An angel and a devil argue over a bread salesman.',
+ 'HomeEcon1951':'Students choose home economics at college in 1951.',
+ 'BrazilGe1942':'How a big Brazilian newspaper is made each day.',
+ 'GraciasA1944':'A thank-you film about the goods Latin America supplied in the 1940s.',
+ 'TheGrainThatBuiltAHemisphere':'The story of corn, from wild grass to farms across the Americas.',
+ 'SomewhereInDreamland_24':'Two poor children dream of a land made of sweets and toys.',
+ 'the_cobweb_hotel':'A spider runs a hotel for flies, and the guests fight back.',
+ 'Dancing_On_The_Moon_1935':'Animal couples take a rocket to the moon for their honeymoon.',
+ 'Christmas_Comes_But_Once_A_Year_1936':'An inventor turns kitchen things into toys for the children of an orphanage.',
+ 'BalloonLand_450':'A town of balloon people is attacked by the Pincushion Man.',
+ 'JackFrost_':'A bear cub who will not hibernate runs away into the winter.',
+ 'The_Sunshine_Makers_1935':'Cheerful gnomes bottle sunshine and share it with their gloomy neighbours.',
+ '24.-to-spring-1936':'Gnomes under the ground mine the colours for spring.',
+ 'the-dover-boys-at-pimento-university':'Three college brothers rescue their fiancée from a villain, with great style.',
+ 'his_girl_friday':'A newspaper editor tries to stop a star reporter from quitting, at top speed.',
+ 'little_princess':'A girl at a London boarding school loses everything and keeps believing her father will return.',
+ 'my_favorite_brunette':'A baby photographer is mistaken for a detective.',
+ 'TheFlyingDeuces':'Two friends join the Foreign Legion to forget a heartbreak.',
+ 'meet_john_doe_ipod':'A reporter invents a letter from a desperate man, then has to find someone to play the part.',
+ 'The_Killer_Shrews':'Giant shrews, played by dogs in costume, trap people on an island.',
+ 'giant_gila_monster':'A giant lizard troubles a small town of hot-rod teenagers.',
+ 'Phantom_Planet':'An astronaut lands on an asteroid of tiny people and shrinks to their size.',
+ 'plan-9-from-outer-space':'Aliens raise the dead, with flying saucers on strings.',
+ 'Killers_from_space':'A scientist is taken by aliens with ping-pong-ball eyes.',
+ 'Phantom_From_Space':'Investigators chase an invisible visitor in a spacesuit.',
+ 'The_Little_Shop_of_Horrors.mpeg':'A florist’s helper raises a plant that keeps asking to be fed.',
+ '1929-days-of-youth':'Two students like the same girl and follow her on a ski trip. The earliest Ozu film that survives.',
+ 'peopleOnSundaymenschenAmSonntag1930':'Five Berliners, played by themselves, spend a Sunday at the lake.',
+ 'Irwin-RiceKiss':'Two stage actors kiss. It caused a scandal in 1896.',
+ 'LeMonstre':'A magician makes a skeleton dance and grow.',
+ 'LeChaudronInfernal':'Demons stir a cauldron and ghosts rise out of it.',
+ 'ThomasEdisonHorseDrawnFireEngines':'Fire engines gallop past the camera.',
+ 'star_theatre_1901':'A theatre is taken down in two minutes by time-lapse, then put back up.',
+ 'SF125':'An express train rushes past a track crew.',
+ 'LaFlammeMerveilleuse':'A magician conjures with a flame.',
+ 'dance1895':'A dancer swirls a wide skirt.',
+ '11-arrival-of-a-train-at-la-ciotat':'A train pulls into a station. Among the first films ever shown.',
+ 'LaSortieDeLUsineLumireLyon':'Workers leave a factory at the end of the day. The first film the Lumières showed.',
+ 'CEP_00_002':'Skaters on a frozen pond in a city park.',
+ 'CEP00089':'A moving train snatches a mail bag from a hook.',
+ 'LhommeOrchestre':'One performer becomes a whole band of seven.',
+ 'CEP00090':'Trolley cars passing on a city street.'};
+function mvShown(){const used=new Set(MV_GROUPS.flatMap(g=>g[3])),G=MV_GROUPS.map(([id,name,about,from])=>({id,name,about,from,films:from.flatMap(k=>(MV_SHELVES.find(q=>q.id===k)||{films:[]}).films)})).filter(g=>g.films.length);
+ const sc={id:'scorable',name:'Scorable films',about:'Silent films you can score. Tap the kalimba on the shelf, choose one of these and press Record.',films:[...new Map(mvKalimbaFilms().flatMap(q=>q.films).map(f=>[f.id,f])).values()]};
+ return G.concat(MV_SHELVES.filter(q=>!used.has(q.id)),MV_MORE,sc,MV_MINE);} // a collection that is in no shelf yet shows under its own name
 /* choosing a film: a tap on the reels, the tapes or the discs opens that shelf's list */
 let mvPickEl=null,mvLast=MV_SHELVES[0];
 function mvPickClose(){if(mvPickEl){mvPickEl.remove();mvPickEl=null;}}
@@ -6144,7 +6278,7 @@ function mvChoose(f){mvPickClose();const v=mvEl.querySelector('video');mvFilm=f;
    The film menu's last tab lists the films you have played a soundtrack for on the Kalimbasizer, each under the title you gave it,
    with how long it is and how much room it takes. Choosing one plays the film with your sound, after its title card. Remove takes
    one off this device. All of them together are held to SCORES_MAX (js/scores.js), and the films themselves are never stored. */
-const MV_MINE={id:'mine',name:'Your films',pic:'movieroom/acc_reel.png',about:'Films that you or a friend scored.',films:[]},MV_CARDS=[['#1C1C1B','#FBF8F1'],['#F2B8A2','#1C1C1B'],['#BFD8B8','#1C1C1B'],['#C9C3E6','#1C1C1B']];
+const MV_MINE={id:'mine',name:'Locally scored films',pic:'movieroom/acc_reel.png',about:'Films that you or a friend scored, kept on this device.',films:[]},MV_CARDS=[['#1C1C1B','#FBF8F1'],['#F2B8A2','#1C1C1B'],['#BFD8B8','#1C1C1B'],['#C9C3E6','#1C1C1B']];
 let mvCardNext=null,mvCardT=0;
 const mvFilmByKey=k=>{k=scoreFilmKey(k);for(const sh of MV_SHELVES.concat(MV_MORE))for(const f of sh.films)if(scoreKey(f)===k)return f;return null;};
 const mvClock=d=>Math.floor(d/60)+':'+String(Math.floor(d%60)).padStart(2,'0');
@@ -6155,13 +6289,13 @@ function mvCardShow(){const c=mvEl&&mvEl.querySelector('.mvcard'),q=mvCardNext;m
 function mvShare(k){scoreFile(k).then(file=>{if(!file)return;if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:file.name}).catch(()=>{});return;}
  const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);mvNote('Saved as a file you can send.');}).catch(()=>mvNote('It could not be shared.',true));}
 function mvAddFile(file){return scoreFromFile(file).then(rec=>{if(!mvFilmByKey(rec.key)){mvNote('That soundtrack is for a film that is not in this collection.',true);return;}
- return scoreAdd(rec).then(()=>mvScoresLoad()).then(()=>{mvNote('Added '+rec.film+(rec.by?', scored by '+rec.by:'')+'.');mvPickMine();});}).catch(e=>mvNote(e&&e.message==='full'?'Your films is full. Remove one first.':'That file is not a soundtrack.',true));}
+ return scoreAdd(rec).then(()=>mvScoresLoad()).then(()=>{mvNote('Added '+rec.film+(rec.by?', scored by '+rec.by:'')+'.');mvPickMine();});}).catch(e=>mvNote(e&&e.message==='full'?'Locally scored films is full. Remove one first.':'That file is not a soundtrack.',true));}
 function mvPickMine(){scoreList().then(L=>{if(!mvPickEl)return;const box=mvPickEl.querySelector('.mvmine');if(!box)return;const used=L.reduce((n,q)=>n+q.size,0);
  box.innerHTML=(L.length?L.map((q,i)=>'<div class="mvminerow"><button type="button" class="mvpfilm" data-i="'+i+'"><b></b><span></span></button><button type="button" class="mvrbtn mvmines" data-i="'+i+'">📤 Share</button><button type="button" class="mvrbtn mvminex" data-i="'+i+'">🗑️ Remove</button></div>').join(''):'<p>Nothing here yet. Tap the kalimba on the shelf, choose a film, and press Record.</p>')+'<button type="button" class="mvrbtn mvmineadd">📥 Add a soundtrack someone sent you</button><input type="file" class="mvminefile" hidden><p class="mvmineuse">Using '+scoreSize(used)+' of '+scoreSize(SCORES_MAX)+'.</p>';
  box.querySelectorAll('.mvmines').forEach(b=>b.onclick=()=>mvShare(L[+b.dataset.i].key));const fi=box.querySelector('.mvminefile');box.querySelector('.mvmineadd').onclick=()=>fi.click();fi.onchange=()=>{if(fi.files&&fi.files[0])mvAddFile(fi.files[0]);};
  box.querySelectorAll('.mvpfilm').forEach(b=>{const q=L[+b.dataset.i],f=mvFilmByKey(q.key);b.querySelector('b').textContent=q.film;b.querySelector('span').textContent=(q.by?'scored by '+q.by+' · ':'')+mvClock(q.dur)+(q.parts>1?' · '+q.parts+' parts':'')+' · '+scoreSize(q.size);b.disabled=!f;b.onclick=()=>{mvMode='mine';mvScorePick=q.key;mvCardNext=q;mvChoose(f);};});
- box.querySelectorAll('.mvminex').forEach(b=>b.onclick=()=>{const q=L[+b.dataset.i];scoreDropKey(q.key).then(()=>{if(mvScoreKey===q.key){mvScoreStop();mvScoreKey='';}return mvScoresLoad();}).then(()=>{mvNote('Removed from your films.');mvPickMine();});});});}
-function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;mvLast=sh;const seen=mvSeen(),sibs=MV_SHELVES.concat(MV_MORE,MV_MINE); /* one menu for the whole collection, whichever film thing was tapped (Jackie, Nov 27: "maybe we need all those movie clicks to lead to the same menu"); it opens on the collection you last looked at */mvPickEl=document.createElement('div');mvPickEl.className='screen mvpick';
+ box.querySelectorAll('.mvminex').forEach(b=>b.onclick=()=>{const q=L[+b.dataset.i];scoreDropKey(q.key).then(()=>{if(mvScoreKey===q.key){mvScoreStop();mvScoreKey='';}return mvScoresLoad();}).then(()=>{mvNote('Removed from Locally scored films.');mvPickMine();});});});}
+function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;const seen=mvSeen(),sibs=mvShown();sh=sibs.find(q=>q.id===sh.id)||sibs.find(q=>q.from&&q.from.includes(sh.id))||sibs[0];mvLast=sh; /* one menu for the whole collection, whichever film thing was tapped (Jackie, Nov 27: "maybe we need all those movie clicks to lead to the same menu"); it opens on the collection you last looked at */mvPickEl=document.createElement('div');mvPickEl.className='screen mvpick';
  /* THE FILM LIBRARY'S OWN PAGE (Jackie, Nov 27: "in the film library i want it to say film library at the top and clearly organize the
     library so the ui and menu are compelling and clean"). A title bar that says Film library, with tonight's film on its right;
     under it the collections in one column down the left, each with how many films it holds, and the chosen collection's films on
@@ -6169,7 +6303,7 @@ function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;mvLa
  mvPickEl.innerHTML='<div class="mvpbox mvlib"><div class="mvlibhead"><h1>Film library</h1></div><div class="mvlibbody">'+
   '<div class="mvptabs">'+sibs.map(q=>'<button type="button" class="mvptab'+(q===sh?' on':'')+'" data-id="'+q.id+'" data-n="'+q.films.length+'">'+q.name+'</button>').join('')+'</div>'+
   '<div class="mvplist"><h2>'+sh.name+'</h2><p>'+sh.about+'</p>'+(sh===MV_MINE?'<div class="mvmine"></div>':'')+
-  sh.films.map((f,i)=>'<button type="button" class="mvpfilm" data-i="'+i+'"><b>'+f.t+'</b><span>'+f.by+' · '+f.len+(seen.includes(f.id)?' · seen':'')+'</span></button>').join('')+'</div></div><button type="button" class="mvpx" aria-label="Close">×</button></div>';
+  sh.films.map((f,i)=>'<button type="button" class="mvpfilm" data-i="'+i+'"><b>'+f.t+'</b><span>'+f.by+' · '+f.len+(seen.includes(f.id)?' · seen':'')+'</span>'+(MV_ABOUT[f.id]?'<i>'+MV_ABOUT[f.id]+'</i>':'')+'</button>').join('')+'</div></div><button type="button" class="mvpx" aria-label="Close">×</button></div>';
  mvPickEl.querySelectorAll('.mvpfilm').forEach(b=>b.onclick=()=>{mvMode='film';mvChoose(sh.films[+b.dataset.i]);});mvPickEl.querySelector('.mvpx').onclick=mvPickClose;/* no "Tonight's film" button (Jackie, Nov 27: "I don't want a 'tonight's film' either") */mvPickEl.querySelectorAll('.mvptab').forEach(b=>b.onclick=()=>mvPick(sibs.find(q=>q.id===b.dataset.id)));if(sh===MV_MINE)mvPickMine();
  mvPickEl.onclick=e=>{if(e.target===mvPickEl)mvPickClose();};ui.appendChild(mvPickEl);}
 /* WALKING OVER (Jackie, Dec 2: "We also need a loading screen for the movie room", "Maybe it should say like walking over", then
