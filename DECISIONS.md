@@ -2,6 +2,11 @@
 
 Everything that has been decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### A new game starts with the wall lamp off (Dec 2)
+
+- Asked whether a new game should start with the wall lamp off like the other two lamps, the answer was "Yes, wall lamp off".
+- A game begun by day opened with the floor and desk lamps off and the wall lamp lit, because the wall lamp was added later and the opening room never set it. All three now start off by day. A game begun in the evening or at night still starts with all three on.
+
 ### Fixes from the code review, second part (Dec 2)
 
 - Request: the same review, with every fix approved ahead of time.

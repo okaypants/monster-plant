@@ -77,7 +77,7 @@ function startFlow(){
  if(st.started&&st.stage>=0){const s=screen(`<h1>Monster Plant</h1><p class="vername">Prototype V2: Two Rooms and Some Basics</p><p>Welcome back. Day ${st.day}.</p><div class="opts"><button data-k="go">Continue</button><button data-k="new">Start over</button></div>`,{go:d=>{d.remove();audioInit();ksPersist();welcomeBack();},new:d=>{d.remove();audioInit();ksCopy('before starting over');st=fresh();quiz();}});ksStart(s);return;} // starting over keeps a copy first (js/keepsafe.js)
  const s0=screen(`<h1>Monster Plant</h1><p>Prototype V2: Two Rooms and Some Basics</p><p>Sound on. A few silly questions decide which seed you get.</p><div class="opts"><button data-k="go">Begin</button><button data-k="load">Load a backup</button></div>`,{go:d=>{d.remove();audioInit();ksPersist();quiz();},load:()=>ksLoadFile()});ksOffer(s0);ksStart(s0);} // a backup file, or a copy still on this phone (js/keepsafe.js)
 // THE OPENING (Nov 4): every new game starts in the daytime, curtains open, both lamps off
-function openingRoom(){Object.assign(st,{dayT:.3,night:false,curtain:'open',lamp:false,desk:false});curK=0;}
+function openingRoom(){Object.assign(st,{dayT:.3,night:false,curtain:'open',lamp:false,desk:false,wall:false});curK=0;}
 function quiz(){openingRoom();const picks=QUIZ.map(pool=>pool[Math.floor(Math.random()*pool.length)]);let bits=0,i=0;
  const ask=()=>{const q=picks[i];sfx('pop');
   screen(`<p class="tssmall">Question ${i+1} of 4</p><h1>${q[0]}</h1><div class="opts"><button data-k="a">${q[1]}</button><button data-k="b">${q[2]}</button></div>`,{a:d=>{d.remove();next(0);},b:d=>{d.remove();next(1);}});};
