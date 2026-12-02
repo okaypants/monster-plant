@@ -48,7 +48,7 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
     when someone's in it"). By day a tap on the bassinet, anywhere the monster in it is not, asks whether to settle in for the
     night; the journal has a Goodnight button too (js/journal.js). The armchair asks only while someone is in it, a monster or
     the cat; empty, it does nothing. The cat's bed bounces like any other thing in the room. */
- if(!held.tool&&!st.night&&bassinetOut()&&!onPlantPx(x,y)&&inR(x,y,BASS_NIGHT)){openBubble(BASS_NIGHT.x+40,BASS_NIGHT.y-110,'Settle in for the night?'+tsChoices(CHOICES.night),{y:tuckIn,n:closeBubble});return;}
+ /* goodnight is only in the journal now: a tap on the bassinet or the occupied armchair no longer asks (Jackie, Dec 2: "Change goodnight option to only if you click the journal not the bed or chair etc") */
  if(!held.tool&&!onPlantPx(x,y)&&fidgetPoke(x,y))return; // doodads work day or night
  if(st.night){ // night: lights and curtains still work; wake only on purpose
   if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx(st.lamp?'chime':'sigh');save();return;}
@@ -71,6 +71,6 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
  if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx('tick');sfx(st.lamp?'chime':'sigh');save();return;}
  if(inR(x,y,LAMP)){st.desk=st.desk===false;sfx('tick');save();return;}
  if(inR(x,y,WALL_LAMP)){st.wall=st.wall===false;sfx('tick');save();return;}
- if(inR(x,y,CHAIR)&&!onPlant(x,y)&&chairTaken()){openBubble(CHAIR.x,CHAIR.y-90,'Settle in for the night?'+tsChoices(CHOICES.night),{y:tuckIn,n:closeBubble});return;}
+
 });
 function chairTaken(){return allRaw().some(p=>p.stage>=0&&(p.perch==='chair'||p.id===chairId))||(typeof cat!=='undefined'&&cat.spot==='chair');} // a monster sitting or napping in the armchair, or the cat on it

@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Goodnight is only in the journal (Dec 2)
+
+- Jackie: "Change goodnight option to only if you click the journal not the bed or chair etc".
+- A tap on the bassinet or on the armchair with someone in it no longer asks "Settle in for the night?". The Goodnight button in the journal is the only way to say it.
+
 ### The dial is laid out like cable, with a News channel, and Nexterday (Dec 2)
 
 - Jackie: "Let's reorder the channels", "Let's mimic actual cable order style". Low numbers are the broadcast stations, with gaps as on a real dial; the cable tier follows in blocks; the test card is at 99.

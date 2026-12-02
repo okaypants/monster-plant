@@ -7,14 +7,13 @@
    added, changed or taken out, change its line here too. */
 const HELP={main:{title:'The study',rows:[
   ['🌱','Your monster','Tap to pet it. Drag it to move it somewhere else.'],
-  ['🏷️','A name tag','Tap to open that monster’s journal.'],
+  ['🏷️','A name tag','Tap to open that monster’s journal. Goodnight is in the journal.'],
   ['💧','Water cooler','Drag the cup from the cooler and hold it over a monster. It pours by itself.'],
   ['🧊','Mini fridge','Snacks. Drag one to a monster.'],
   ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Jackie, Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
   ['⭐','Star cupboard','Cat toys, decorations and string lights.'],
   ['💡','Lamps and string lights','Tap to turn them on or off.'],
   ['🪟','Window','Tap to open or close the curtains.'],
-  ['🌙','Bassinet','Tap to say goodnight. The armchair does too when someone is in it.'],
   ['🗄️','Desk drawers','The files of your past monsters.'],
   ['📻','Radio','Tap to turn it on or off.'], /* the milk crate's line is out: Jackie, Nov 27, "milk crate does not put a record on the radio" (the code means it to, when no bassinet stands there, but it does not for her) */
   ['🎛️','Sampler on the top shelf','The Crates: make songs from old records.'],
