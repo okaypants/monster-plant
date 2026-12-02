@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Cuts Tofu's extra poses (art_src/tofu_poses.png: Jackie's sheet in the old cat's style, twelve poses on magenta) into
-old_cat/cat_<pose>.png, at the old cat's own size (his sitting pose is 218 px tall). Background removal and sizing only.
+"""Cuts Tofu's extra poses (art_src/tofu_poses.png: the art sheet in the old cat's style, twelve poses on magenta) into
+old_cat/cat_<pose>.png, at the old cat's own size (the sitting pose is 218 px tall). Background removal and sizing only.
 Small loose marks beside a pose (the flick lines by the annoyed tail) are left out: Tofu shows mood by posture, with no
 expression marks. leap_l is leap_r mirrored. Run: python3 tools/tofu_cut.py"""
 import os

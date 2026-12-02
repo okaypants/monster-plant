@@ -1,13 +1,13 @@
 'use strict';
-/* SLOTH'S PAW (Jackie, Nov 10): Sloth, PhD delivers by paw, not paper airplane. A very slow paw reaches in through the window, sets
-   what it brought on the windowsill and slides back out. Art: Jackie's sheet (sloth_paw_sheet.png), cut into sloth_paw_envelope.png,
+/* SLOTH'S PAW (Nov 10): Sloth, PhD delivers by paw, not paper airplane. A very slow paw reaches in through the window, sets
+   what it brought on the windowsill and slides back out. Art: the art sheet (sloth_paw_sheet.png), cut into sloth_paw_envelope.png,
    sloth_paw_seed.png, sloth_paw_empty.png, envelope.png and seed_packet.png, with only the magenta removed. Drawn at one third size,
    nearest-neighbor (PAW_K): the envelope paw is then as tall as the window's lower row of panes.
    What it brings, each its own piece on the sill that you tap:
      the envelope  (the seedling note, Sloth's letters)  -> the question or the letter, as before
      the seed packet (a seedling you said yes to)         -> planted in the little pot the usual way
    When you send a seed to Sloth, PhD the packet goes on the sill and the empty paw comes for it.
-   The window opens for it (Jackie, Nov 14): the lower sash slides up one row of panes over 1 s first and back down after the paw
+   The window opens for it (Nov 14): the lower sash slides up one row of panes over 1 s first and back down after the paw
    has gone, so the paw never passes through the glass (drawSash below; it moves the window's own pixels, nothing new drawn).
    Movement: whole pixels, no easing, no rotation, never a wave or a loop: slides in over 3 s, pauses, settles the item one step onto the
    sill, pauses, slides out over 3 s (taking: in, pause, one step down, picks it up, one step up, pause, out).
@@ -74,7 +74,7 @@ function plantGift(){st.sillItem=null;if(plantCount()>=MAX_PLANTS){save();return
 function dbgPaw(){if(!st.pawWait){const A=allRaw().find(q=>q.stage>=8&&!q.goDest);if(A)letterLand(A.id);else if(slothReady()){st.slothNote='sill';st.pawWait='envelope';}else st.pawWait='seed';}
  st.curtain='open';curK=0;st.night=false;paw=null;pawStart();}
 
-/* THE WINDOW OPENS FOR THE PAW (Jackie, Nov 14). The bottom row of panes is the lower sash: it slides up in front of the row above
+/* THE WINDOW OPENS FOR THE PAW (Nov 14). The bottom row of panes is the lower sash: it slides up in front of the row above
    (whole pixels, straight line, 1 s), the paw reaches in through the gap, and it slides back down once the paw has gone.
    The sash is the bottom row's bars (SASH, room coordinates); it rises SASH.rise, one row of panes. Through the open gap you see
    outside with no bars. Behind the armchair and the curtains nothing changes. The bars are taken from the lit room, so day,

@@ -1,5 +1,5 @@
 'use strict';
-/* JOURNAL (Jackie, Nov 4): a cozy keepsake book opened from the name tags (the desk drawers hold the files now), not a status screen.
+/* JOURNAL (Nov 4): a cozy keepsake book opened from the name tags (the desk drawers hold the files now), not a status screen.
    Calm and almost wordless: short labels only, no numbers, no meters or bars, no settings screens. No new art: the plants' own
    sprites, the treat and charm pictures and the cat's frames, plus tiny icons drawn here in the room's palette.
    One open book (cream pages, dark stepped pixel outline), fitted to the screen with no scrolling. Ribbons along the top pick the
@@ -38,10 +38,10 @@ const ICONS={
  byplant:['..g..g.','.ggg.gg','..ggg..','...g...','.ppppp.','..ppp..'],
  left:['...k','..kk','.kkk','kkkk','.kkk','..kk','...k'],right:['k...','kk..','kkk.','kkkk','kkk.','kk..','k...'],
  sloth:['bbbbbbbbbbbbbbbb','...b........b...','...b........b...','...bb......bb...','....bbbbbbbb....','...bbbbbbbbbb...','..bbbbbbbbbbbb..','..bb...bb...bb..','..bb...bb...bb..','..bbbbbbbbbbbb..','...bbbb..bbbb...','....bbbbbbbb....','.....bbbbbb.....']}; // (the paper airplane icon is gone: Sloth's notes show the envelope art, Nov 10)
-/* EMOJIS WHERE THE LITTLE PIXEL ICONS WERE ROUGH (Jackie, Dec 2: "There are a lot of icons in the journal that could be emojis and look
+/* EMOJIS WHERE THE LITTLE PIXEL ICONS WERE ROUGH (Dec 2: "There are a lot of icons in the journal that could be emojis and look
    rough rn. Like Idk what one of the weird grey blobs is as a like"). The grey blob was the icon for liking shade. Each of these is
    now an emoji at the size the icon had; the page arrows, the sloth and the rug (which has no emoji) are still drawn. */
-const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴',rug:'🟫',left:'⬅️',right:'➡️'}; /* the rug and the page arrows too (Jackie, Dec 2: "all the icons shold be rea lemojis"); there is no rug emoji, so the rug is a brown square */
+const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴',rug:'🟫',left:'⬅️',right:'➡️'}; /* the rug and the page arrows too (Dec 2: "all the icons shold be rea lemojis"); there is no rug emoji, so the rug is a brown square */
 function pix(name,px=4,flip=false){if(JEMO[name]){const e=document.createElement('span');e.className='jemo';e.dataset.e=JEMO[name];e.dataset.n=name;e.setAttribute('aria-hidden','true');e.style.fontSize=Math.round((ICONS[name].length+2)*px*.82)+'px';if(flip)e.style.transform='scaleX(-1)';return e;}
  const m=ICONS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=(w+2)*px;c.height=(h+2)*px;c.className='jpix';
  const x=c.getContext('2d'),cell=(i,j)=>{const ch=m[j]&&m[j][i];return ch&&ch!=='.';},at=i=>flip?w-1-i:i;
@@ -85,7 +85,7 @@ function bornLine(){return temperament().replace('It seems ','Born ').replace(/\
 
 /* ---------- the book ---------- */
 function jdiv(cls,kids=[],txt){const e=document.createElement('div');e.className=cls;if(txt!=null)e.textContent=txt;for(const k of kids)if(k)e.appendChild(k);return e;}
-const LAB_ICON={}; // the section labels are words alone: Likes, Friends and Quirks had small signs beside them, which the words did not need (Jackie, Dec 2: "Likes and Quirks don't need emojis next to them bexause they have text")
+const LAB_ICON={}; // the section labels are words alone: Likes, Friends and Quirks had small signs beside them, which the words did not need (Dec 2: "Likes and Quirks don't need emojis next to them bexause they have text")
 function jlabel(t){const l=jdiv('jlab',[],null);if(LAB_ICON[t])l.appendChild(tsEmo(LAB_ICON[t],'tslabicon tsemo'));l.appendChild(document.createTextNode(t));return l;}
 function fitBook(){if(!jEl)return;const noRib=jEl.classList.contains('archive'),r=wrap.getBoundingClientRect(),k=Math.min(r.width*.96/JB.w,r.height*.95/(JB.h+(noRib?0:JB.rib))),dy=noRib?-Math.round(JB.rib/2*k):0; // the Files have no ribbons: their room goes to the pages
  jEl.bookK=k;const bk=jEl.querySelector('.jbook');bk.style.setProperty('--jk',k);bk.style.transform=`translate(-50%,calc(-50% + ${dy}px)) scale(${k})`;} // --jk keeps small print at 14px or more on screen (css/textstyle.css)
@@ -93,7 +93,7 @@ function closeJournal(){if(jEl){jEl.remove();jEl=null;}jKeep=null;if(jPage==='ar
 function jPages(){const P=allRaw().filter(q=>q.stage>=0).slice(0,MAX_PLANTS).map(q=>'p'+q.id);P.push('cat');if(worldItems().length)P.push('world');P.push('safe');return P;} // 'safe': Keep it safe (js/keepsafe.js), always last
 function openJournal(page){sfx('paper');closeJournal();
  const P=jPages();jPage=page&&P.includes(page)?page:P.includes('p'+st.id)?'p'+st.id:P[0];
- jEl=document.createElement('div');jEl.className='screen journal';jEl.innerHTML='<div class="jbook"><div class="jribs"></div><div class="jcover jstep"><div class="jpage jstep jl"></div><div class="jpage jstep jr"></div></div><button type="button" class="jclose tsb" aria-label="Close">×</button>'+(st.night?'':'<button type="button" class="jnight tsb">🌙 Goodnight</button>')+'</div>'; /* closing the day from the journal (Jackie, Nov 27: "make clicking the journal a goodnight potential too") */
+ jEl=document.createElement('div');jEl.className='screen journal';jEl.innerHTML='<div class="jbook"><div class="jribs"></div><div class="jcover jstep"><div class="jpage jstep jl"></div><div class="jpage jstep jr"></div></div><button type="button" class="jclose tsb" aria-label="Close">×</button>'+(st.night?'':'<button type="button" class="jnight tsb">🌙 Goodnight</button>')+'</div>'; /* closing the day from the journal (Nov 27: "make clicking the journal a goodnight potential too") */
  {const gn=jEl.querySelector('.jnight');if(gn)gn.addEventListener('click',e=>{e.stopPropagation();closeJournal();tuckIn();});}
  jEl.addEventListener('click',e=>{if(e.target===jEl)closeJournal();}); // tap outside the book
  jEl.querySelector('.jclose').addEventListener('click',e=>{e.stopPropagation();closeJournal();});
@@ -124,7 +124,7 @@ function renderJournal(){if(!jEl)return;if(jPage==='archive'){renderArchive();re
   a.addEventListener('click',e=>{e.stopPropagation();jTurn(jPage,to);});(side==='jprev'?L:R).appendChild(a);};
  if(jSub>0)arrow('jprev',jSub-1);if(jSub<subs.length-1)arrow('jnext',jSub+1);
  // inside the back cover (the last page, Keep it safe): which hand carries the carafe (tap to flip). Only there, and that page keeps
- // its bottom strip clear for it (.jback), so the hand never sits on a page's words (Jackie, Nov 17)
+ // its bottom strip clear for it (.jback), so the hand never sits on a page's words (Nov 17)
  R.classList.toggle('jback',jPage==='safe');
  if(jPage==='safe'){const hand=document.createElement('button');hand.type='button';hand.className='jhand';hand.setAttribute('aria-label',st.leftHand?'Left-handed':'Right-handed');hand.appendChild(pix('hand',3,!!st.leftHand));
  hand.addEventListener('click',e=>{e.stopPropagation();st.leftHand=!st.leftHand;sfx('tick');save();renderJournal();});R.appendChild(hand);}
@@ -132,7 +132,7 @@ function renderJournal(){if(!jEl)return;if(jPage==='archive'){renderArchive();re
  if(st.slothJournal&&slothReady()){const n=document.createElement('button');n.type='button';n.className='jslothnote';n.setAttribute('aria-label','A note from Sloth, PhD');n.appendChild(imgPic(ITEM_ART.envelope,46,31));
   n.addEventListener('click',e=>{e.stopPropagation();slothCard();});R.appendChild(n);}
  if(letterInJournal())letterJournalNote(R);}
-/* ON A PHONE (Jackie, Nov 10): the print never shrinks below 14px, so a full page (an adult with titles, charms and every quirk) can be
+/* ON A PHONE (Nov 10): the print never shrinks below 14px, so a full page (an adult with titles, charms and every quirk) can be
    too tall. Whatever doesn't fit on the right page moves, whole, to a next spread behind the page arrow, under the same name. */
 function spill(R,key){let n=0;const kids=()=>[...R.children].filter(c=>c.classList.contains('jgroup')||c.classList.contains('jrow'));
  while(R.scrollHeight>R.clientHeight+1&&kids().length>1){kids().pop().remove();n++;}jEl.more=jEl.more||{};const changed=(jEl.more[key]||0)!==n;jEl.more[key]=n;return changed;}
@@ -146,7 +146,7 @@ function slothCard(){const old=jEl.querySelector('.jslothask');if(old){old.remov
  c.querySelector('[data-k=y]').addEventListener('click',e=>{e.stopPropagation();slothYes();renderJournal();c.remove();});
  c.querySelector('[data-k=n]').addEventListener('click',e=>{e.stopPropagation();c.remove();});jEl.querySelector('.jcover').appendChild(c);}
 
-/* ---------- THE FILES (Jackie, Nov 8; called the Archive in code): the desk drawers hold the journals of monsters who have moved out ----------
+/* ---------- THE FILES (Nov 8; called the Archive in code): the desk drawers hold the journals of monsters who have moved out ----------
    The current journals open from the name tags, bottom left. Tapping the drawers opens this over the room in 3 stepped frames: one
    closed, code-drawn book per monster that has moved out. Tap a book for its journal as a read-only keepsake, frozen as of the
    day it left, with a last page "Out in the world". moveOut() is the one way out of the room, whatever ends up sending a monster off. */
@@ -225,7 +225,7 @@ function plantPages(L,R){
  const gw=grewLine();if(gw)L.appendChild(jdiv('jstamp jgrew',[],gw)); // its latest grow-up, in words (js/growup.js)
  L.appendChild(jdiv('jborn',[],bornLine()));
  // likes: its light, and the last treat it loved (blank until then)
- // in words, not small pictures: one picture alone did not say what it stood for (Jackie, Dec 2: "the things under 'Likes' etc and areas where emojis are too vague as singular signifiers should be text instead")
+ // in words, not small pictures: one picture alone did not say what it stood for (Dec 2: "the things under 'Likes' etc and areas where emojis are too vague as singular signifiers should be text instead")
  const favT=st.fav&&SNACKS.concat(MASH).find(t=>t.id===st.fav),LIKE_LIGHT={sun:'Sunshine',shade:'Shade',night:'The dark'};
  const likes=jdiv('jrow',[jdiv('jgroup',[jlabel('Likes'),jdiv('jstamps jlikes',[jdiv('jstamp',[],LIKE_LIGHT[st.pref]||LIKE_LIGHT.night)].concat(favT?[jdiv('jstamp',[],favT.name)]:[]))])]);
  // friends: a tiny portrait of the other plant with a heart or a squiggle, or nothing
@@ -264,18 +264,18 @@ function catPages(L,R){
  L.appendChild(catNameTag()); // his name (tap to rename)
  const f=CATF.loaf1&&ok(CATF.loaf1)?CATF.loaf1:CATF.sit1;
  L.appendChild(jdiv('jportrait',[imgPic(f,220,170)]));
- /* the rating says what it is (Jackie, Dec 2: "the rating under the cat should be more clear idk that it is"): a line of words over it, four paws with the ones not yet earned shown faint, and the level in words under it. It was a hand and a few paws with no words. */
+ /* the rating says what it is (Dec 2: "the rating under the cat should be more clear idk that it is"): a line of words over it, four paws with the ones not yet earned shown faint, and the level in words under it. It was a hand and a few paws with no words. */
  L.appendChild(jdiv('jdetail jtrusthead',[],'How much '+catName()+' trusts you'));
  L.appendChild(jdiv('jpaws',Array.from({length:4},(_,i)=>{const e=pix('paw',5);if(i>=paws)e.classList.add('jpawoff');return e;})));
  L.appendChild(jdiv('jdetail',[],['Still shy','Lets you pet','Fond of you','Adores you'][paws-1]));
  const pals=allRaw().filter(q=>q.stage>=0).map(q=>({q,m:catMark(q.id)})).filter(o=>o.m); // each monster: a heart if he naps by it, a squiggle if it spooks him
  if(pals.length)R.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),jdiv('jstamp',[],o.m==='heart'?'Naps close by':'Wary of each other')]))]));
- const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,1); /* one favourite, the spot napped in most (Jackie, Dec 2: "the cat should only have one favorite spot to nap"); it showed the top three */
+ const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,1); /* one favourite, the spot napped in most (Dec 2: "the cat should only have one favorite spot to nap"); it showed the top three */
  if(naps.length)R.appendChild(jdiv('jgroup',[jlabel('Favorite nap'),jdiv('jicons',naps.flatMap(([k])=>[pix(k,5),jdiv('jnapname',[],NAP_NAME[k])]))]));
  const seen=st.catSeen||{};
  R.appendChild(jdiv('jgroup',[jlabel('Quirks'),jdiv('jstamps jquirks',Object.keys(CAT_QUIRKS).map(k=>seen[k]?jdiv('jstamp',[],CAT_QUIRKS[k]):jdiv('jstamp jfaint',[],'not seen yet')))]));}
 
-/* ---------- RELATIONSHIPS (Jackie, Nov 7): each one gets its own spread ----------
+/* ---------- RELATIONSHIPS (Nov 7): each one gets its own spread ----------
    A monster: it & you, it & the other monster, it & the cat.  The cat: the cat & you, the cat & each monster.
    Left page: the two of them side by side (a heart, a squiggle or a little hand between) and a fun detail or two.
    Right page: milestones as stamps that fill in when they happen (faint until then). No numbers. */
@@ -312,7 +312,7 @@ function relPages(L,R,sp){const q=raw(sp.q),o=raw(sp.o),cb=q?((st.catBond||{})[q
 /* ---------- out in the world (hidden until it has something) ---------- */
 function worldPages(L,R){L.appendChild(jdiv('jname',[],'Out in the world'));for(const it of worldItems())R.appendChild(jdiv('jgroup',[jlabel(it.label||'')]));}
 
-/* FILES SIGN (Jackie, Nov 8; replaces the Nov 4 JOURNAL plate, which was too small to notice; the word was ARCHIVE until Nov 10,
+/* FILES SIGN (Nov 8; replaces the Nov 4 JOURNAL plate, which was too small to notice; the word was ARCHIVE until Nov 10,
    now FILES so the letters can be bigger): a sign in the SNACKS sign's shape (clipped corners) in the text style's brass
    (brass face, dark brass letters, toffee rim, cocoa outline; Nov 10) set over the top drawer's knob. Drawn in code from the room palette on whole pixels (2 room units each); the five
    letters are 8 pixels tall with 2-pixel stems, as big as the plate allows with the plate filling most of the drawer face. It never
@@ -327,7 +327,7 @@ const PLATE=(()=>{const t='FILES',tw=[...t].reduce((n,ch)=>n+PFONT[ch][0].length
   const ink=new Set();let cx=3;for(const ch of t){PFONT[ch].forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='#')ink.add((cx+i)+','+(3+j));}));cx+=PFONT[ch][0].length+1;}
   for(let j=0;j<h;j++){let r='';for(let i=0;i<w;i++){const dx=Math.min(i,w-1-i),dy=Math.min(j,h-1-j),d=dx+dy;
     r+=d<2?'.':(d===2||dx===0||dy===0)?'o':(d===3||dx===1||dy===1)?'h':ink.has(i+','+j)?'t':'b';}rows.push(r);}return rows;})();
-const PCOL={o:TS.ink,h:TS.toffee,b:TS.brass,t:TS.brassInk}; // the text style's brass plate (Jackie, Nov 10): cocoa outline, toffee rim, brass face, dark brass letters
+const PCOL={o:TS.ink,h:TS.toffee,b:TS.brass,t:TS.brassInk}; // the text style's brass plate (Nov 10): cocoa outline, toffee rim, brass face, dark brass letters
 let placardCv=null,placardKey='',placardRef=null;
 function panelAvg(src,sx,sy){const c=document.createElement('canvas');c.width=60;c.height=12;const x=c.getContext('2d');x.drawImage(src,sx,sy,60,12,0,0,60,12);const d=x.getImageData(0,0,60,12).data;let r=0,gg=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2];}const n=d.length/4;return [r/n,gg/n,b/n];}
 function drawPlacard(key){const dayNow=sceneDay();if(!dayNow)return;

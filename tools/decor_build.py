@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the holiday decorations out of Jackie's ten sheets (art_src/decor/sheetNN.png, Nov 25) into decor/<occasion>_<space>.png.
+"""Cuts the holiday decorations out of the ten art sheets (art_src/decor/sheetNN.png, Nov 25) into decor/<occasion>_<space>.png.
 Each sheet has three occasions, one per row, and in each row four things from left to right, one for each space in the room:
   w  the window: a garland, made exactly as wide as the window's opening between the open curtains
   s  the shelf: a small upright thing, made to fit the bookcase cubby where the framed cat stands

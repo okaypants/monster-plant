@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The movie room's television lineup (Jackie, Nov 28: "make sure that the channels that we have on the TV, like a deep in content",
-"I want like plenty of TV", "dig deep for like old TV episodes", "with really deep programming"; she took the proposed lineup and
-names with "Great").
+"""The movie room's television lineup (Nov 28: "make sure that the channels that we have on the TV, like a deep in content",
+"I want like plenty of TV", "dig deep for like old TV episodes", "with really deep programming"; the proposed lineup and
+names were accepted with "Great").
 Reads the checked episode lists in research_notes/movieroom/tv/ (five researches of public-domain television on the Internet
 Archive), sorts them into channels, keeps what was already on the channels where it fits, drops what was flagged as unsuitable,
 asks the Archive whether each file really is H.264 video (reads the start, and if need be the end, of each file), and writes
@@ -23,13 +23,13 @@ CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whali
 CUT_T=re.compile(r'VIGA|Big Picture|Mikado|Sauvages',re.I) # The Mikado (yellowface) and Rameau's Les Sauvages are left out unwatched
 MUSICKIND=re.compile(r'music|song|band|concert|perform|punk|rock|video clip|live set|gig',re.I)
 def oldculture(i):
-    """Culture keeps only old pieces (Jackie, Nov 28: "I hate the culture section", "I want nice quality stuff old stuff I guess but
+    """Culture keeps only old pieces (Nov 28: "I hate the culture section", "I want nice quality stuff old stuff I guess but
     only internationally top tier ballet opera etc or otherwise quaint but sweet old stuff"): made before 1975, and no lectures or
     second copies of the 1926 Vitaphone shorts"""
     m=re.search(r'(18|19|20)\d\d',str(i.get('y') or ''))
     return bool(m) and int(m.group(0))<1975 and not re.search(r'Spotlight on Opera|Musical Forms|^Giovanni Martinelli sings|^Marion Talley sings',i['t'])
 def oldmusic(i,always=False):
-    """music videos and band performances only from before 2000 (Jackie, Nov 28: "I mean no contemporary music videos")"""
+    """music videos and band performances only from before 2000 (Nov 28: "I mean no contemporary music videos")"""
     m=re.search(r'(19|20)\d\d',str(i.get('y') or ''));old=bool(m) and int(m.group(0))<2000
     return old or not (always or MUSICKIND.search(str(i.get('kind',''))))
 # 1940s jukebox films of jazz and blues players whose notes said "must be watched": twelve still frames of each were looked at on
@@ -42,7 +42,7 @@ def ok(i):return i['t'] in FRAMES or (not CUT.search(i.get('flag') or '') and no
 import unicodedata
 def _norm(t):t=unicodedata.normalize('NFKD',str(t).lower());return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)','',t))
 # every film in the film library, from its shelves in js/movieroom.js and movieroom/library.json: the channels never show one of them
-# (Jackie, Nov 28: "none of the content on the channels crosses over the film library")
+# (Nov 28: "none of the content on the channels crosses over the film library")
 _js=open(os.path.join(ROOT,'js','movieroom.js')).read();_js=_js[_js.index('const MV_SHELVES='):]
 LIB_T={_norm(t) for t in re.findall(r"\bt:'((?:[^'\\]|\\.)*)'",_js[:_js.index('];')])}|{_norm(f['t']) for sh in json.load(open(os.path.join(ROOT,'movieroom','library.json')))['shelves'] for f in sh['films']}
 LIB_ID={m for m in re.findall(r"\bid:'([^']+)'",_js[:_js.index('];')])}|{f['id'] for sh in json.load(open(os.path.join(ROOT,'movieroom','library.json')))['shelves'] for f in sh['films']}
@@ -70,7 +70,7 @@ OWN={3:[{'id':'pdburnsallen','f':'S01e01TheKleebobCardGame.mp4','t':'Burns and A
     {'id':'USAF-11087','f':'USAF-11087.mp4','t':'The Takarazuka Revue: ballet','y':'1946','d':1240,'by':'US Air Force film, National Archives; public domain'}],
  6:[{'id':'tales_of_tomorrow_09_the_crystal_egg','f':'tales_of_tomorrow_9_the_crystal_egg.mp4','t':'Tales of Tomorrow: The Crystal Egg','y':'1951','d':1427},
     {'id':'CaptainZ-Ro','f':'Ep23-560520LeonardoDaVinci.mp4','t':'Captain Z-Ro: Leonardo da Vinci','y':'1956','d':1587}]}
-# Music has the whole shows and Music Videos the single songs (Jackie, Dec 2: "Shows vs songs"): a piece under ten minutes is a
+# Music has the whole shows and Music Videos the single songs (Dec 2: "Shows vs songs"): a piece under ten minutes is a
 # song, unless it is a promo, a trailer or a handful of clips
 SHOWBIT=re.compile(r'promo|trailer|^Clips from',re.I)
 song=lambda i:(i.get('d') or 0)<600 and not SHOWBIT.search(i['t'])
@@ -87,7 +87,7 @@ CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(
  (9,'Music','Whole music shows: variety, big bands, jazz, country and concerts',[i for i in MUSOK if not song(i)]+[i for i in SHOWS+SONGS if not song(i)]),
  (10,'Nature','Animals, parks, forests and the sea',old(5)+by(SCI,'group','nature')),
  (11,'How-to','Cooking, gardening, crafts and how things are made',[i for i in by(SCI,'group','how-to') if not SCI_KIDS.search(i['t'])]+[i for i in by(SCI,'group','science-space') if SCI_HOW.search(i['t'])]),
- # the four channels Jackie asked for next (Nov 28): "an MTV kind of station", "a really really cool version of that with underground
+ # the four channels asked for next (Nov 28): "an MTV kind of station", "a really really cool version of that with underground
  # art shit and weirdness and tons of music and performances" ("I almost want like 120 minutes but a channel"), "ballet. opera, that
  # sort of thing", "a food channel". These come from more places than the Internet Archive, so each item carries its own address.
  (15,'Music Videos','Songs back to back, one at a time',[i for i in SONGS if song(i)]+[i for i in MUSOK if song(i)]+[i for i in NEWF('music_videos.md') if i.get('group') not in ('alt','culture') and oldmusic(i,True)]),
@@ -115,12 +115,12 @@ def h264(i):
         tail=rng(u,'-1048576');v=True if b'avc1' in tail else (False if b'moov' in tail else None)
     if v is not None:cache[u]=v # an unanswered request (Wikimedia Commons turns away quick repeats) is asked again next time
     return v
-# NEWSREELS AND AIMED ADS (Jackie, Nov 28: "I want related news reels and only related ads and everything else too, like all the other
+# NEWSREELS AND AIMED ADS (Nov 28: "I want related news reels and only related ads and everything else too, like all the other
 # channels", "just pepper around the ones that kind of could apply to anything cause they're just general ads", "target those ads to
 # channels the way real advertising people"). A newsreel joins the programmes of each channel it suits; an ad is shown on the
 # channels it is aimed at, and a general ad anywhere.
 ADS0=NEWF('ads.md')
-NEWS=NEWF('newsreels.md')+NEWF('shorts.md') # fun shorts for every channel too (Jackie, Nov 28: "fun shorts for every single channel and ensuring that they're either related to them or, you know, fun or appropriate at least")
+NEWS=NEWF('newsreels.md')+NEWF('shorts.md') # fun shorts for every channel too (Nov 28: "fun shorts for every single channel and ensuring that they're either related to them or, you know, fun or appropriate at least")
 # Comedy, Mystery, Spooky and Westerns became Rerun TV (3) on Nov 28; shorts, newsreels and ads aimed at them go there
 FOLD={4:3,5:3,7:3}
 for i in NEWS+ADS0:i['for']=sorted({FOLD.get(n,n) for n in (i.get('for') or [])},key=str)

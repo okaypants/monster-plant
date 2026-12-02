@@ -1,4 +1,4 @@
-"""Seasonal items (Jackie, Nov 15): autumn leaves past the window, the pumpkin (autumn) and the tree (winter) on the crate.
+"""Seasonal items (Nov 15): autumn leaves past the window, the pumpkin (autumn) and the tree (winter) on the crate.
 
 Run from the repository root:  python3 tests/seasonal_shots.py
 Pictures to tests/screenshots/seasonal/ (plus sheet.png, the crate and window up close).
@@ -115,7 +115,7 @@ async def main():
         # a kid on the crate: the pumpkin makes room
         await pg.evaluate("()=>{SEASON_OVERRIDE='autumn';st.stage=4;st.species=7;st.perch='crate';st.place={baby:'crate'};capClear();__step(2);capClear();__step(.05);}")
         check(await pg.evaluate("()=>spotKey()") == "crate", "the kid didn't get onto the crate")
-        # a kid means the bassinet is out: the pumpkin stands on the floor in the front left corner instead (Jackie, Nov 23)
+        # a kid means the bassinet is out: the pumpkin stands on the floor in the front left corner instead (Nov 23)
         check(await pg.evaluate("()=>bassinetOut()&&seasonItem()==='pumpkin'&&seasonBox().x<200&&seasonBox().y+seasonBox().h>860"), "a kid in the bassinet and the pumpkin is not on the floor by the bookcase")
         await shot("kid_on_stack", "Autumn, a kid in the bassinet: the pumpkin stands on the floor")
         await pg.evaluate("()=>{SEASON_OVERRIDE='winter';capClear();__step(2);capClear();__step(.05);}")

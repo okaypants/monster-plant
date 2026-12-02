@@ -41,7 +41,7 @@ def defringe(rgb,hole,ring=3):
     bad=hole|pink
     idx=nd.distance_transform_edt(bad,return_distances=False,return_indices=True)
     out=rgb.copy();out[pink]=rgb[idx[0][pink],idx[1][pink]];return out
-"""JACKIE'S COLOUR CHANGES (Nov 19): nine named colours, each with the colour it is now and the colour it should be. The art itself
+"""THE COLOUR CHANGES ASKED FOR (Nov 19): nine named colours, each with the colour it is now and the colour it should be. The art itself
 is not redrawn: every pixel of that colour's family, in that thing's part of the picture, is moved by the same step, so its
 shading and its dark outlines stay as drawn."""
 def hx(h):return np.array([int(h[i:i+2],16) for i in (1,3,5)],float)
@@ -74,7 +74,7 @@ def wall_dots(a):
         m=(off<60)&(t>.08)&nd.binary_dilation(island[y0:y1,x0:x1]==i,iterations=2);out[y0:y1,x0:x1][m]=(bg+np.clip(t,0,1)[...,None]*(dst-bg))[m]
     return out
 def wallpaper(a):
-    """Repaints the wallpaper's pattern so it is even (Jackie, Nov 25: "you also need to repaint some of the wallpaper again / there are a lot
+    """Repaints the wallpaper's pattern so it is even (Nov 25: "you also need to repaint some of the wallpaper again / there are a lot
     of light colored dots and inconsistent patterning"). Two things were wrong. Where a dot touched a picture frame, a lamp or a shelf it
     had been missed when the dots were turned blue, so it was still cream; and the drawing's dots wander, some rows 60 pixels apart and
     some 70. So every dot is taken off the wall (each takes the plain wall colour nearest to it) and the pattern is stamped again from
@@ -133,7 +133,7 @@ def recolour(a):
     a=shift(a,box(sh,756,548,910,770),'#2C2B29','#24323F',46) # the mini fridge
     return a.clip(0,255).astype(np.int32)
 def nudge(a,x0,y0,x1,y1,dx):
-    """Moves one painted thing sideways on the wall (Jackie, Nov 19: the shell sat too far left of the drum machine). Its pixels are
+    """Moves one painted thing sideways on the wall (Nov 19: the shell sat too far left of the drum machine). Its pixels are
     whatever in the box is not wall; the gap it leaves is plain wall."""
     bg=hx('#024359');reg=a[y0:y1,x0:x1].astype(float);far=np.sqrt(((reg-bg)**2).sum(2));m=nd.binary_fill_holes(nd.binary_closing(far>=62,iterations=2))
     lab,n=nd.label(m);m=lab==(1+int(np.argmax(nd.sum(m,lab,range(1,n+1))))) # the thing itself, not a stray wallpaper dot
@@ -148,10 +148,10 @@ def build_room():
         if s[1].start>640:frames.append(s)
     a=defringe(a,keep);alpha=np.where(keep,0,255).astype(np.uint8)
     # the last trace of the pink the panes were drawn in: a faintly purple pixel or two along every edge of the glass. By day nobody sees it;
-    # against the night sky it was a thin lit line round the bars and the curtains (Jackie, Nov 25). Those pixels take the colour beside them.
+    # against the night sky it was a thin lit line round the bars and the curtains (Nov 25). Those pixels take the colour beside them.
     near=nd.binary_dilation(keep,iterations=3)&~keep;purp=near&(a[...,0]>a[...,1]+10)&(a[...,2]>a[...,1]+10)
     idx=nd.distance_transform_edt(keep|purp,return_distances=False,return_indices=True);a[purp]=a[idx[0][purp],idx[1][purp]]
-    # the frames: Jackie's pictures, each sized to cover its opening (bigpic.png the tree, smallpic.png Tofu asleep)
+    # the frames: the two pictures, each sized to cover its opening (bigpic.png the tree, smallpic.png Tofu asleep)
     for s in frames:
         hole=keep[s];h,w=hole.shape;t=Image.open(os.path.join(SRC,'smallpic.png' if w<180 else 'bigpic.png')).convert('RGB')
         k=max(w/t.width,h/t.height);t=t.resize((round(t.width*k),round(t.height*k)),Image.BOX);ox,oy=(t.width-w)//2,(t.height-h)//2
@@ -209,7 +209,7 @@ def build_carry(sh2):
     frame(35,236,130,False).save(os.path.join(ROOT,'carry_cup_tilt.png'),optimize=True)
     frame(105,262,112,True).save(os.path.join(ROOT,'carry_cup_pour.png'),optimize=True)
 def build_curtains(room):
-    """The closed curtains (curtains.png: Jackie's, on magenta, drawn with their rod). Only the cloth is used, since the rod is already
+    """The closed curtains (curtains.png: on magenta, drawn with their rod). Only the cloth is used, since the rod is already
     in the room; it is sized to hang from under the rod to just below the sill, across both open curtains. One whole-room layer;
     the floor lamp, the vine and the armchair stay in front of it."""
     a=room[...,:3].astype(np.int32);c=load('curtains.png');bg=magenta(c,200)
@@ -223,7 +223,7 @@ def build_curtains(room):
     A=sm[...,3:];rgb=np.where(A>0,sm[...,:3]*255/np.maximum(A,1),0).clip(0,255);A=np.where(A>=128,255,0)
     out=np.zeros((H,W,4),np.uint8);out[y0:y1,x0:x1]=np.dstack([rgb,A]).astype(np.uint8)
     yy,xx=np.mgrid[0:H,0:W]
-    # WHAT STAYS IN FRONT OF THE CLOTH (Jackie, Nov 25: with the curtains drawn "some of the imagery is offset"). The floor lamp and the armchair
+    # WHAT STAYS IN FRONT OF THE CLOTH (Nov 25: with the curtains drawn "some of the imagery is offset"). The floor lamp and the armchair
     # were kept in front by an oval and a slanted line, which did not match them: beside the lamp's shade and at the armchair's corner the
     # open curtains showed through, like a second, shifted picture. Each is now its own true shape, read from the room: everything reached
     # from a point inside it without crossing its dark outline, plus that outline.
@@ -277,7 +277,7 @@ def build_views(panes):
         v=np.asarray(im).astype(np.int32);q=(v//8).reshape(-1,3);keys,cnt=np.unique(q,axis=0,return_counts=True);sky=keys[cnt.argmax()]*8+4
         m=np.abs(v-sky).sum(2)<70 # every bit of sky, the small gaps between leaves too
         # and the rim: where sky meets a leaf, the picture has in-between pixels that are still bluish. By day they are invisible; against a
-        # night sky they showed as a faint pale outline round everything in the window (Jackie, Nov 25). Bluish pixels touching the sky go too.
+        # night sky they showed as a faint pale outline round everything in the window (Nov 25). Bluish pixels touching the sky go too.
         blue=(v[...,2]>v[...,0]+28)&(v[...,1]>v[...,0]+8)&(np.abs(v-sky).sum(2)<260)
         for _ in range(3):m|=nd.binary_dilation(m,iterations=1)&blue
         m|=blue&(np.abs(v-sky).sum(2)<170) # and small patches of sky shut in between leaves
@@ -291,7 +291,7 @@ def build_views(panes):
         Image.fromarray(np.dstack([v,np.where(m,0,255)]).astype(np.uint8),'RGBA').save(os.path.join(ROOT,'viewfg_'+n+'.png'),optimize=True)
 CRATE=[(238,633),(381,622),(437,651),(435,770),(288,785),(238,754)] # the milk crate's outline in the room, a little generous
 def build_bassinet(room):
-    """The bassinet stands where the milk crate does while a monster is young (Jackie, Nov 23). The crate is painted into the room, so
+    """The bassinet stands where the milk crate does while a monster is young (Nov 23). The crate is painted into the room, so
     a patch of what is behind it is made: the panelled wall carries on down from just above the crate (each column keeps its own
     colour, so the panel lines run on), and the skirting and the floor carry on from just right of it (each row keeps its colour)."""
     from PIL import ImageDraw
@@ -305,7 +305,7 @@ def build_bassinet(room):
         out[y-y0,:,:3]=wallc if y<wall_end else row[y]
     out[...,3]=np.where(m[y0:y1,x0:x1],255,0)
     Image.fromarray(out,'RGBA').save(os.path.join(ROOT,'obj_nocrate.png'),optimize=True)
-    sh4=load('sheet4.png');sc=.47 # the bassinet seen from the front, its hood at the back (Jackie, Nov 23: the side view "looks kind of dumb sideways")
+    sh4=load('sheet4.png');sc=.47 # the bassinet seen from the front, its hood at the back (Nov 23: the side view "looks kind of dumb sideways")
     cut(sh4,371,82,424,489,sc,holes=True).save(os.path.join(ROOT,'obj_bass.png'),optimize=True)
     cut(sh4,1204,82,424,489,sc,holes=True).save(os.path.join(ROOT,'obj_bass_bed.png'),optimize=True)
     sh=load('sheet3.png')
@@ -313,13 +313,13 @@ def build_bassinet(room):
     return {'nocrate':[int((x0+x1)//2),int(y1)],'wall_end':wall_end}
 def build_cupboard():
     """Tofu's cupboard, open (sheet5.png), and the toys kept in it, each cut out whole.
-    Jackie, Nov 25: "it looks strange when the cat food door opens. and empty". The drawing's door is seen at an angle the room is not, so
+    Nov 25: "it looks strange when the cat food door opens. and empty". The drawing's door is seen at an angle the room is not, so
     it is left out: open, the star door is simply out of the way and the inside shows. The inside is the drawing's lower shelf and what is
     under it, sized to cover the star door, with a couple of the toys in it (the ball of yarn and the felt mouse), so it is not an empty box."""
     sh=load('sheet5.png');inside=Image.fromarray(sh[316:474,210:364].astype(np.uint8),'RGB').resize((158,156),Image.LANCZOS).convert('RGBA') # between the bookcase's own posts
     toys={'yarn':(757,275,259,185),'mouse':(1088,292,301,140),'wand':(122,646,219,271),'bell':(1170,710,133,155),'tin':(446,714,200,168),'tin_open':(747,718,307,164),'yarn_ball':(484,275,170,172)}
     for n,(x,y,w,h) in toys.items():cut(sh,x,y,w,h,.8,holes=True).save(os.path.join(ROOT,'cub_'+n+'.png'),optimize=True)
-    # The shelf is moved down to the middle (Jackie, Nov 25: "move the shelf inside the cabinet down so you can put a couple decorations on
+    # The shelf is moved down to the middle (Nov 25: "move the shelf inside the cabinet down so you can put a couple decorations on
     # top and then have a couple cat things below"). The drawing has its shelf near the top, so the picture is put together again from
     # its own rows: plain back wall above, then the shelf (its top, its front edge and the shadow under it), then the bottom of the cupboard.
     src=np.asarray(inside).copy();new=src.copy();new[0:62]=src[46:108];new[62:98]=src[8:44];new[98:156]=src[98:156];inside=Image.fromarray(new,'RGBA')
@@ -333,7 +333,7 @@ def build_cupboard():
     inside.save(os.path.join(ROOT,'obj_cup_open.png'),optimize=True)
     return {'cup_open':[inside.width,inside.height]}
 def build_frame():
-    """The framed picture of the cat that stands in the bookcase where the wind-up cat was (sheet6.webp; Jackie, Nov 25): upright, tipped
+    """The framed picture of the cat that stands in the bookcase where the wind-up cat was (sheet6.webp; Nov 25): upright, tipped
     (for when it is tapped), and upright with its eyes shut for a blink. The blink is the upright one with each eye painted over in the
     fur above it and one short dark line drawn where the eye was."""
     sh=load('sheet6.webp');sc=.193 # as big as the cubby allows
@@ -345,7 +345,7 @@ def build_frame():
         ys,xs=np.where(lab==i);cy,cx=int(round(ys.mean())),int(round(xs.mean()));fur=a[cy-5,cx,:3].copy() # the plain fur of the forehead above the eye
         a[cy-3:cy+4,cx-3:cx+4,:3]=fur;a[cy+1,cx-2:cx+3,:3]=(40,16,12)
     Image.fromarray(a,'RGBA').save(os.path.join(ROOT,'obj_frame_blink.png'),optimize=True)
-    g=np.asarray(up).copy() # and with its eyes lit green for a moment (Jackie, Nov 25: "with glowing eyes sometime"): each dark eye becomes a bright green one with a pale middle
+    g=np.asarray(up).copy() # and with its eyes lit green for a moment (Nov 25: "with glowing eyes sometime"): each dark eye becomes a bright green one with a pale middle
     for i in eyes:
         ys,xs=np.where(lab==i);cy,cx=int(round(ys.mean())),int(round(xs.mean()));g[ys,xs,:3]=(150,255,70);g[cy-1:cy+1,cx-1:cx+1,:3]=(236,255,190)
     Image.fromarray(g,'RGBA').save(os.path.join(ROOT,'obj_frame_glow.png'),optimize=True)

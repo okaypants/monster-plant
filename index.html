@@ -23,34 +23,34 @@ canvas{display:block;image-rendering:pixelated;touch-action:none;-webkit-user-se
 /* On an iPhone, run from the home screen with the phone upright, the page is laid out shorter than the screen by the height of the clock bar, which leaves a dead strip at the bottom. Making the page that much taller lets it be drawn to the bottom edge. Sideways the bar has no height, so the game itself is unchanged. */
 html{min-height:calc(100% + env(safe-area-inset-top,0px))}
 html.kal-open #rot{display:none!important}body>.screen.kalimba{position:fixed;left:0;top:0;right:0;bottom:0;min-height:100vh;min-height:max(100vh,100dvh);z-index:98;margin:0;padding:0;background:#19101b url(sky_a.png) 0 0/1920px 1200px;image-rendering:pixelated;display:block}
-/* THE NIGHT SKY IS BEHIND THE INSTRUMENT TOO (Jackie, Nov 27: "maybe we need to cut back both sides when its vertical and add the space background like in the rest of the game"). Its ground is the same sky of constellations as round the rooms, with the same two layers of blinking stars. Upright, the instrument stands in from both sides with rounded corners, so the sky shows down each edge; whatever the phone leaves uncovered at the top or bottom is sky as well. */
+/* THE NIGHT SKY IS BEHIND THE INSTRUMENT TOO (Nov 27: "maybe we need to cut back both sides when its vertical and add the space background like in the rest of the game"). Its ground is the same sky of constellations as round the rooms, with the same two layers of blinking stars. Upright, the instrument stands in from both sides with rounded corners, so the sky shows down each edge; whatever the phone leaves uncovered at the top or bottom is sky as well. */
 body>.screen.kalimba>i{position:absolute;inset:0;background-size:1920px 1200px;image-rendering:pixelated;pointer-events:none}body>.screen.kalimba>i:nth-of-type(1){background-image:url(sky_b.png);animation:ost 3.1s step-end infinite}body>.screen.kalimba>i:nth-of-type(2){background-image:url(sky_c.png);animation:ost 4.7s step-end -2s infinite}
 @media (prefers-reduced-motion:reduce){body>.screen.kalimba>i{animation:none!important}}
-/* ON AN IPHONE (Jackie's screenshot, Nov 27): the instrument's top buttons were under the clock and the island, and a dark strip was left at the bottom. The instrument now sits inside the phone's safe area on every side, and its cream ground fills the whole screen behind it. */
+/* ON AN IPHONE (a screenshot, Nov 27): the instrument's top buttons were under the clock and the island, and a dark strip was left at the bottom. The instrument now sits inside the phone's safe area on every side, and its cream ground fills the whole screen behind it. */
 body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px);top:env(safe-area-inset-top,0px);width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0}
 @media (orientation:portrait){body>.screen.kalimba iframe{left:calc(6% + env(safe-area-inset-left,0px));width:calc(88% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 8px);height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px);border-radius:20px}}
-/* LOADING SCREEN (Jackie, Nov 10): covers everything until the room's pictures are all in. The dots are a frame swap (no fades). */
-#loading{position:fixed;inset:0;z-index:98;background:#19101b;/* the page's own color, so no strip shows under it on a phone (Jackie, Nov 17) */display:flex;align-items:center;justify-content:center;padding:30px;box-sizing:border-box}
+/* LOADING SCREEN (Nov 10): covers everything until the room's pictures are all in. The dots are a frame swap (no fades). */
+#loading{position:fixed;inset:0;z-index:98;background:#19101b;/* the page's own color, so no strip shows under it on a phone (Nov 17) */display:flex;align-items:center;justify-content:center;padding:30px;box-sizing:border-box}
 #loading .lpct{min-height:1.2em;margin:0;font-weight:800;opacity:.8}#loading .ldots i{font-style:normal;animation:ld1 1.2s step-end infinite}#loading .ldots i:nth-child(2){animation-name:ld2}#loading .ldots i:nth-child(3){animation-name:ld3}
 .mvload{position:absolute;inset:0;z-index:60;background:#19101b;display:flex;align-items:center;justify-content:center;padding:30px;box-sizing:border-box}.mvload .ldots i{font-style:normal;animation:ld1 1.2s step-end infinite}.mvload .ldots i:nth-child(2){animation-name:ld2}.mvload .ldots i:nth-child(3){animation-name:ld3}
 @keyframes ld1{0%{visibility:hidden}25%{visibility:visible}}@keyframes ld2{0%{visibility:hidden}50%{visibility:visible}}@keyframes ld3{0%{visibility:hidden}75%{visibility:visible}}
 @media (prefers-reduced-motion:reduce){#loading .ldots i{animation:none}}
 #ui{position:absolute;inset:0;pointer-events:none}
-/* UI LOOK: Nunito text (Jackie, Nov 15; one step heavier than the old Fredoka weights); the colors and shapes of every word are in css/textstyle.css (Jackie, Nov 10). This block is layout. */
+/* UI LOOK: Nunito text (Nov 15; one step heavier than the old Fredoka weights); the colors and shapes of every word are in css/textstyle.css (Nov 10). This block is layout. */
 .screen{position:absolute;inset:var(--cut,0px) 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(25,16,27,.84);pointer-events:auto;text-align:center;gap:16px;padding:20px;box-sizing:border-box}
 .screen:not(.journal) h1{font-weight:700;font-size:52px;margin:0;color:#c8d145}
 .screen:not(.journal) p{margin:0;font-size:22px;max-width:600px}
 .screen:not(.journal) .opts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-/* NAME TAGS (Jackie, Nov 4): each monster's name in a small cream pill at the bottom left (both, when there are two). Tap one to open its journal page. */
+/* NAME TAGS (Nov 4): each monster's name in a small cream pill at the bottom left (both, when there are two). Tap one to open its journal page. */
 #nameTags{position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;gap:6px;z-index:30;pointer-events:none}
-/* THE STORY (Jackie, Nov 7): a small open book facing us, two cream pages with a dark stepped outline, the book's color as its cover edge */
+/* THE STORY (Nov 7): a small open book facing us, two cream pages with a dark stepped outline, the book's color as its cover edge */
 .story{position:absolute;z-index:44;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;font-size:max(11px,calc(var(--S)*27px));font-weight:600;line-height:1.3;color:#4a2a4f}
 .story .scover{position:absolute;inset:0;background:var(--bc);outline:max(2px,calc(var(--S)*5px)) solid #341839;padding:max(3px,calc(var(--S)*8px));box-sizing:border-box;display:flex;gap:max(2px,calc(var(--S)*6px));box-shadow:inset 0 0 0 max(2px,calc(var(--S)*6px)) var(--bc)}
 .story .spage{flex:1;background:#fff4e2;padding:max(5px,calc(var(--S)*16px)) max(6px,calc(var(--S)*18px));box-sizing:border-box;display:flex;align-items:center;text-align:center;overflow:hidden}
 .story .sl{box-shadow:inset -6px 0 0 #f3e2c8}.story .sr{box-shadow:inset 6px 0 0 #f3e2c8}
 .story .sturn{position:absolute;top:8%;height:84%;background:#fff4e2;outline:3px solid #341839}
 .story .sturn1{left:50%;width:32%}.story .sturn2{left:18%;width:32%}
-/* JOURNAL (Jackie, Nov 4): a keepsake book. Cream pages, dark stepped pixel outline; design size 760x446, scaled to fit (fitBook in journal.js). */
+/* JOURNAL (Nov 4): a keepsake book. Cream pages, dark stepped pixel outline; design size 760x446, scaled to fit (fitBook in journal.js). */
 .screen.viewer{z-index:55;padding:10px;gap:10px;background:#140c16}
 .vwrow{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;min-height:0}
 .vwslide{position:relative;background:#a8683a;border:3px solid #2a1630;padding:14px 12px 18px;box-shadow:0 6px 0 #6f4224;cursor:pointer;min-width:0} /* the viewer's wooden slide, flat colours */
@@ -106,9 +106,9 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .mvremotep .mvpbox>img{width:calc(var(--S)*110px)}
 /* the remote, down the right of the room; the guide and the channel banner, on the screen */
 .mvrem{position:absolute;right:2%;top:4%;bottom:4%;width:19%;z-index:6;background:#2b2530;border:max(2px,calc(var(--S)*5px)) solid #120d15;border-radius:calc(var(--S)*34px);padding:calc(var(--S)*16px) calc(var(--S)*14px);box-sizing:border-box;display:flex;flex-direction:column;gap:calc(var(--S)*10px);box-shadow:calc(var(--S)*-6px) calc(var(--S)*6px) 0 rgba(0,0,0,.35);pointer-events:auto}
-.mvremd{background:#0d1f17;color:#8df0b6;border-radius:6px;padding:calc(var(--S)*8px) calc(var(--S)*10px);font:700 max(11px,calc(var(--S)*20px))/1.2 ui-monospace,Menlo,Consolas,monospace;min-height:4.6em;overflow:hidden;text-align:left;margin-right:max(34px,calc(var(--S)*54px))} /* a taller display, which brings the keys down a little (Jackie, Nov 27) */
+.mvremd{background:#0d1f17;color:#8df0b6;border-radius:6px;padding:calc(var(--S)*8px) calc(var(--S)*10px);font:700 max(11px,calc(var(--S)*20px))/1.2 ui-monospace,Menlo,Consolas,monospace;min-height:4.6em;overflow:hidden;text-align:left;margin-right:max(34px,calc(var(--S)*54px))} /* a taller display, which brings the keys down a little (Nov 27) */
 .mvremx{position:absolute;right:calc(var(--S)*10px);top:calc(var(--S)*12px);width:calc(var(--S)*44px);height:calc(var(--S)*44px);min-width:24px;min-height:24px;border-radius:50%;border:0;background:#fdebc9;color:#3a2418;font:800 max(13px,calc(var(--S)*26px))/1 inherit;cursor:pointer;padding:0}
-.mvremrow{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--S)*8px)}.mvremrow.three{grid-template-columns:1fr 1.25fr 1fr;margin-top:auto}.mvremrow.three .mvrk{font-size:max(18px,calc(var(--S)*40px));padding:calc(var(--S)*16px) 0;min-height:calc(var(--S)*84px)} /* play, back and on are the biggest keys (Jackie, Nov 27: "i wish the play button etc were bigger") */.mvremrow.one{grid-template-columns:1fr}.mvremrow.modes{padding:0 3%}.mvremrow.modes .mvrk{min-height:calc(var(--S)*62px);font-size:max(12px,calc(var(--S)*26px))}.mvremrow.modes .mvrk.on,.mvremrow.three .mvrk.on{background:#f2b441}.mvrem .mvremrow.chrow{display:grid;grid-template-columns:1fr 1fr;padding:0 3%;box-sizing:border-box;width:100%}.mvremrow.chrow .mvrk{width:100%;white-space:nowrap;font-size:max(13px,calc(var(--S)*27px));min-height:calc(var(--S)*86px)} /* Jackie, Nov 27: "bigger channel up and down" */.mvrempad{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--S)*8px);padding:0 3%}.mvrempad .mvrk{font-size:max(14px,calc(var(--S)*30px));min-height:calc(var(--S)*72px)}.mvremrow.one .mvrk{min-height:calc(var(--S)*58px)} /* every key big enough for a finger (Jackie, Nov 27: "everything should be big enough for fingers you know", "everything is very thin") */
+.mvremrow{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--S)*8px)}.mvremrow.three{grid-template-columns:1fr 1.25fr 1fr;margin-top:auto}.mvremrow.three .mvrk{font-size:max(18px,calc(var(--S)*40px));padding:calc(var(--S)*16px) 0;min-height:calc(var(--S)*84px)} /* play, back and on are the biggest keys (Nov 27: "i wish the play button etc were bigger") */.mvremrow.one{grid-template-columns:1fr}.mvremrow.modes{padding:0 3%}.mvremrow.modes .mvrk{min-height:calc(var(--S)*62px);font-size:max(12px,calc(var(--S)*26px))}.mvremrow.modes .mvrk.on,.mvremrow.three .mvrk.on{background:#f2b441}.mvrem .mvremrow.chrow{display:grid;grid-template-columns:1fr 1fr;padding:0 3%;box-sizing:border-box;width:100%}.mvremrow.chrow .mvrk{width:100%;white-space:nowrap;font-size:max(13px,calc(var(--S)*27px));min-height:calc(var(--S)*86px)} /* Nov 27: "bigger channel up and down" */.mvrempad{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--S)*8px);padding:0 3%}.mvrempad .mvrk{font-size:max(14px,calc(var(--S)*30px));min-height:calc(var(--S)*72px)}.mvremrow.one .mvrk{min-height:calc(var(--S)*58px)} /* every key big enough for a finger (Nov 27: "everything should be big enough for fingers you know", "everything is very thin") */
 .mvrk{font:inherit;font-weight:800;font-size:max(12px,calc(var(--S)*24px));color:#3a2418;background:#fdebc9;border:0;border-radius:calc(var(--S)*14px);box-shadow:0 calc(var(--S)*4px) 0 #8a6a4a;cursor:pointer;padding:calc(var(--S)*6px) 0;min-height:0;line-height:1.1}.mvrk:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6a4a}
 .mvrk.mvrpower{background:#d8402c;color:#fff;font-size:max(12px,calc(var(--S)*24px));box-shadow:0 calc(var(--S)*4px) 0 #7a1d12}.mvrempad .mvrk.mvrinfo{font-size:max(18px,calc(var(--S)*40px));background:#bfe0ee}.mvrempad .mvrk.mvrguide{font-size:max(18px,calc(var(--S)*40px));background:#f2b441}.mvrk.mvrplay{background:#ee6a4a;color:#fff}.mvremrow.one.two{grid-template-columns:1fr 1fr}.mvrk.mvrcast{background:#bfe0ee}.mvrk.mvrcast.on{background:#f2b441}
 .mvguide{position:absolute;z-index:5;background:rgba(14,22,52,.94);color:#eaf0ff;display:flex;flex-direction:column;gap:calc(var(--S)*4px);padding:calc(var(--S)*14px) calc(var(--S)*18px);box-sizing:border-box;overflow:auto;text-align:left;pointer-events:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -116,7 +116,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .mvgrow{display:grid;grid-template-columns:2.2em 12em 1fr;gap:.6em;align-items:baseline;font:inherit;font-size:max(10px,calc(var(--S)*18px));color:inherit;background:rgba(255,255,255,.07);border:0;border-radius:4px;padding:calc(var(--S)*3px) calc(var(--S)*10px);text-align:left;cursor:pointer}.mvgrow.on{background:#ffd866;color:#1b1430}
 .mvgrow i{font-style:normal;font-weight:700;text-align:right}.mvgrow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mvgrow span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mvgrow em{display:none}
 .mvtix{position:absolute;display:flex;justify-content:center;align-items:flex-start;padding-top:calc(var(--S)*14px);box-sizing:border-box;pointer-events:none}.mvtix[hidden]{display:none}.mvtix .mvstub{max-width:62%;box-shadow:0 calc(var(--S)*4px) 0 rgba(0,0,0,.45)}.mvtix .mvstub span{font-size:max(12px,calc(var(--S)*19px));opacity:1;font-weight:700}
-.mvchb{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:calc(var(--S)*4px);padding:calc(var(--S)*16px) 14% calc(var(--S)*26px);/* at the bottom, in the middle, clear of the curtains at the sides (Jackie, Nov 27: the words "get cut off by the curtains") */box-sizing:border-box;pointer-events:none;font-family:ui-monospace,Menlo,Consolas,monospace;color:#8df0b6;text-shadow:0 0 6px #000,2px 2px 0 #000}.mvchb[hidden]{display:none}.mvchb b{font-size:max(13px,calc(var(--S)*30px))}.mvchb span{font-size:max(11px,calc(var(--S)*20px));color:#fff}
+.mvchb{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:calc(var(--S)*4px);padding:calc(var(--S)*16px) 14% calc(var(--S)*26px);/* at the bottom, in the middle, clear of the curtains at the sides (Nov 27: the words "get cut off by the curtains") */box-sizing:border-box;pointer-events:none;font-family:ui-monospace,Menlo,Consolas,monospace;color:#8df0b6;text-shadow:0 0 6px #000,2px 2px 0 #000}.mvchb[hidden]{display:none}.mvchb b{font-size:max(13px,calc(var(--S)*30px))}.mvchb span{font-size:max(11px,calc(var(--S)*20px));color:#fff}
 .mvfx{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 .mvswamp,.movieroom .mvover.mvswamp{filter:hue-rotate(38deg) saturate(.75) brightness(calc(.78*var(--mvb,1)))} /* swamp fizz stays green on the couch: the room's dimming rule is more specific, so the tint is given there too */
 .movieroom[data-give] .mvwho{outline:max(2px,calc(var(--S)*5px)) dashed #fdebc9;outline-offset:2px;border-radius:12px}
@@ -126,7 +126,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .mvstubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--S)*250px),1fr));gap:calc(var(--S)*12px)}.mvstub{background:#f6d77a;color:#3a2418;border:max(2px,calc(var(--S)*3px)) dashed #3a2418;border-radius:8px;padding:calc(var(--S)*8px) calc(var(--S)*12px);display:flex;flex-direction:column;gap:2px;text-align:left}.mvstub i{font-style:normal;font-weight:800;letter-spacing:.14em;font-size:max(10px,calc(var(--S)*15px));opacity:.7}.mvstub b{font-size:max(13px,calc(var(--S)*21px));line-height:1.15}.mvstub span{font-size:max(11px,calc(var(--S)*16px));opacity:.8}
 .mvdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--S)*184px),1fr));gap:calc(var(--S)*12px);width:min(100%,calc(var(--S)*1000px))}.mvdgrid .mvhead{grid-column:1/-1}
 .mvdt{font:inherit;font-weight:800;font-size:max(12px,calc(var(--S)*18px));line-height:1.15;color:#3a2418;background:#fff4e0;border:max(2px,calc(var(--S)*3px)) solid #3a2418;border-radius:12px;padding:calc(var(--S)*8px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:calc(var(--S)*6px);min-width:0}
-.mvdt i{display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--S)*84px);background:center/contain no-repeat;image-rendering:pixelated;font-style:normal;font-size:calc(var(--S)*56px);line-height:1}.mvdt i.strand{background-size:auto 46%;background-position:left center} /* no dark strip behind a strand (Jackie, Nov 27: "the menu for decorations and stuff has a background") */
+.mvdt i{display:flex;align-items:center;justify-content:center;width:100%;height:calc(var(--S)*84px);background:center/contain no-repeat;image-rendering:pixelated;font-style:normal;font-size:calc(var(--S)*56px);line-height:1}.mvdt i.strand{background-size:auto 46%;background-position:left center} /* no dark strip behind a strand (Nov 27: "the menu for decorations and stuff has a background") */
 .mvdt span{display:block;text-align:center;overflow-wrap:break-word;max-width:100%}.mvdt.on{background:#3a2418;color:#fdebc9}
 .mvchips{gap:calc(var(--S)*8px)}.mvchips .mvrbtn.on{background:#3a2418;color:#fdebc9}.mvdrawer .mvpbox{max-width:90%;width:min(90%,calc(var(--S)*1080px))}.mvdrawer .mvplist{width:100%}
 .mvknobtick{position:absolute;background:#3a2606;pointer-events:none;filter:brightness(var(--mvb,1))}
@@ -221,7 +221,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .jl .jgroup{text-align:center}.jl .jgroup .jicons{justify-content:center}
 .jturn{position:absolute;top:6px;height:388px;background:#fff4e2;outline:4px solid #341839;z-index:2}
 .jturn1{left:380px;width:250px}.jturn2{left:130px;width:250px}
-/* the radio's dial (Jackie, Nov 16): CRATES or WORLD, a tuning strip, back and next, and what's on */
+/* the radio's dial (Nov 16): CRATES or WORLD, a tuning strip, back and next, and what's on */
 .rpanel,.rpanel.tsb{position:absolute;z-index:46;pointer-events:auto;width:340px;padding:12px 14px 12px;font-size:16px;touch-action:none;user-select:none;-webkit-user-select:none}
 .rtop{display:flex;gap:6px;align-items:center}
 .rbtn{font:inherit;font-weight:800;font-size:15px;color:var(--ts-ink);background:var(--ts-shade);border:2px solid var(--ts-ink);border-radius:10px;padding:6px 9px;min-height:40px;cursor:pointer}
@@ -243,16 +243,16 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .rname span{white-space:normal;min-height:2.5em;display:flex;align-items:center;justify-content:center} /* what it plays: up to two lines */
 .rname em{color:var(--ts-rust)}
 /* the moon box's tarot (js/tarot.js): a velvet cloth, the deck, three cards, and a card read big */
-/* sleek cream (Jackie, Nov 16: not purple or blue, not warm "old guy castle" colors): cream cloth, white panel, near-black ink, magenta and green only as accents */
-.tarot{z-index:51;/* above the game's speech bubbles, name tags and the two corner buttons, which used to cover the edges of the box (Jackie, Nov 17) */overflow:hidden;--tcloth:#fbf7ef;--tpanel:#ffffff;--ttext:#1d1a18;--taccent:#c4155c;--tsub:#16795a;--tquote:#5d5753;--tbtn:#ffffff;--tbtnink:#1d1a18;--ton:#c4155c;--tonink:#ffffff;--tedge:#1d1a18}
+/* sleek cream (Nov 16: not purple or blue, not warm "old guy castle" colors): cream cloth, white panel, near-black ink, magenta and green only as accents */
+.tarot{z-index:51;/* above the game's speech bubbles, name tags and the two corner buttons, which used to cover the edges of the box (Nov 17) */overflow:hidden;--tcloth:#fbf7ef;--tpanel:#ffffff;--ttext:#1d1a18;--taccent:#c4155c;--tsub:#16795a;--tquote:#5d5753;--tbtn:#ffffff;--tbtnink:#1d1a18;--ton:#c4155c;--tonink:#ffffff;--tedge:#1d1a18}
 .tarot .tsb::before{background:var(--tedge);box-shadow:var(--ts-sx) var(--ts-sy) 0 var(--tedge)}.tarot button.tsb{--bg:var(--tbtn);color:var(--tbtnink)}
-.tarot .tbox{position:relative;--bg:var(--tcloth);color:var(--ttext);width:min(760px,100%);height:min(560px,100%);flex:none;box-sizing:border-box;padding:16px 18px 30px;/* the words at the bottom sit clear of the edge (Jackie, Nov 17) */display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px}
+.tarot .tbox{position:relative;--bg:var(--tcloth);color:var(--ttext);width:min(760px,100%);height:min(560px,100%);flex:none;box-sizing:border-box;padding:16px 18px 30px;/* the words at the bottom sit clear of the edge (Nov 17) */display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px}
 .tarot .tx,.tarot .tbk{position:absolute;left:10px;top:10px;width:40px;height:40px;font:inherit;font-size:24px;font-weight:800;cursor:pointer;z-index:3;padding:0}
 .tarot .tbk{left:58px;font-size:36px;line-height:1;padding-bottom:6px}.tarot .tbk[hidden]{display:none}
-/* SPACING (Jackie, Nov 17: "I really dislike this spacing"): the top row stays at the top; the picture and its words are one
+/* SPACING (Nov 17: "I really dislike this spacing"): the top row stays at the top; the picture and its words are one
    group, 12px apart, in the middle of what is left, with the empty room split evenly above and below. Nothing is pinned
    to the bottom on its own. The Celtic Cross and the charts fill the height (.tfull). */
-/* SPACE BETWEEN ALL ITEMS (Jackie, Nov 17): the group never shrinks into the top row; rows of things are at least 8px apart */
+/* SPACE BETWEEN ALL ITEMS (Nov 17): the group never shrinks into the top row; rows of things are at least 8px apart */
 .tstage{flex:0 0 auto;margin-top:auto;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
 .tstage.tfull{flex:1;margin-top:0}.tsay{margin-bottom:auto}.tstage.tfull+.tsay{margin-bottom:0}.tsay:empty{min-height:0!important}
 /* card of the day: the card large on the left, and beside it its name, its meaning, the rest of the reading and the small note */
@@ -297,7 +297,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .tnum{position:absolute;left:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--ton);color:var(--tonink);font-size:12px;font-weight:800;line-height:16px;text-align:center;pointer-events:none;z-index:2}
 .tcross .ts1 .tnum{left:auto;right:-6px;top:auto;bottom:-6px}
 .tone .tcard{height:min(40vh,230px)}
-/* under each turned card: its name with its place in parentheses, then its meaning (Jackie, Nov 16) */
+/* under each turned card: its name with its place in parentheses, then its meaning (Nov 16) */
 .tspread.tthree,.tspread.tone{width:100%;justify-content:center;gap:min(3vw,28px)}
 .tthree .tslot{flex:1 1 0;max-width:230px;min-width:0}.tone .tslot{max-width:440px}
 .tthree .tcard{height:min(30vh,190px)}
@@ -312,7 +312,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .tftext{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-height:100%;overflow:auto}
 .tfsum{margin-top:6px;padding-top:10px;border-top:2px solid #e6dfd2;display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%}.tfsum .tsumtx{font-size:14px;font-weight:600;line-height:1.35;text-align:left;-webkit-line-clamp:3}.tfsum .tnote{justify-content:flex-start;text-align:left}
 .tfocus .tlab,.tfocus .tmn{text-align:left}.tfocus .tmn{font-size:15px}.tfwhere{font-size:14px;font-weight:600;color:var(--tquote);line-height:1.3;text-align:left}
-/* the box's menu (Jackie, Nov 17): one big button for each thing inside */
+/* the box's menu (Nov 17): one big button for each thing inside */
 .tmenu{display:flex;gap:min(3vw,22px);justify-content:center;align-items:stretch;width:100%}
 .tmitem{flex:1 1 0;max-width:210px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 12px 16px;font:inherit;cursor:pointer;text-align:center}
 .tmitem b{font-size:20px;font-weight:800;color:var(--taccent)}.tmitem .tmd{font-size:14px;font-weight:600;line-height:1.3}
@@ -338,7 +338,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .tarot .tread.iread{gap:26px}.tarot .tread.iread .ihex{margin-left:0}
 @media (max-height:520px){.ihex{--il:10px}.icoin{width:56px;height:56px}.izh{font-size:22px}.iname{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.icoin.ispin{animation:none}}
-/* what the reading is about: five small buttons under the deck (Jackie, Nov 17) */
+/* what the reading is about: five small buttons under the deck (Nov 17) */
 .tarot .ttopic.thad{color:var(--taccent)}.itopics{margin-top:10px}
 .ttoday{display:flex;flex-direction:column;gap:8px;width:100%;max-width:640px;max-height:min(58vh,340px);overflow-y:auto;padding:4px 6px 8px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
 .ttrow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 14px 10px;font:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
@@ -348,7 +348,7 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .ttopic{font:inherit;font-size:15px;font-weight:800;padding:7px 13px;cursor:pointer;background:none;border:none;border-radius:999px;color:var(--ttext)}.tarot .ttopic.on{background:var(--tsub);color:#fff}
 @media (max-height:520px){.tdeckcol{gap:8px}.tdeckcol .tcard{height:min(38vh,210px)}.tdeckcol .tdeck{height:calc(min(38vh,210px) + 18px);width:calc(min(38vh,210px)*1/2 + 18px)}.ttopic{font-size:14px;padding:6px 11px}}
 /* choosing a spread: little outlined cards drawn as the spread is laid (one, three in a row, the cross and its column) */
-.tmc{position:absolute;box-sizing:border-box;width:20px;height:34px;border:2px solid var(--tedge);border-radius:3px;background:#02245a url(tarot/back.png) center/cover}/* each little card shows the deck's back (Jackie, Dec 2: "They are blank decks") */
+.tmc{position:absolute;box-sizing:border-box;width:20px;height:34px;border:2px solid var(--tedge);border-radius:3px;background:#02245a url(tarot/back.png) center/cover}/* each little card shows the deck's back (Dec 2: "They are blank decks") */
 .tmicon.tmione,.tmicon.tmithree,.tmicon.tmicross{position:relative;width:118px;height:min(30vh,120px)}
 .tmione .tmc{width:44px;height:76px;left:37px;top:calc(50% - 38px)}
 .tmithree .tmc{width:30px;height:52px;top:calc(50% - 26px)}.tmithree .tmc0{left:5px}.tmithree .tmc1{left:44px}.tmithree .tmc2{left:83px}
@@ -357,11 +357,11 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .tmicross .tmc4{left:10px;top:calc(50% - 13px)}.tmicross .tmc5{left:56px;top:calc(50% - 13px)}
 .tmicross .tmc6{left:92px;top:calc(50% + 31px)}.tmicross .tmc7{left:92px;top:calc(50% + 2px)}.tmicross .tmc8{left:92px;top:calc(50% - 27px)}.tmicross .tmc9{left:92px;top:calc(50% - 56px)}
 @media (max-height:520px){.tmicross .tmc{width:12px;height:20px}.tmicross .tmc1{width:20px;height:12px;left:29px;top:calc(50% - 6px)}.tmicross .tmc0{top:calc(50% - 10px)}.tmicross .tmc2{top:calc(50% - 34px)}.tmicross .tmc3{top:calc(50% + 14px)}.tmicross .tmc4,.tmicross .tmc5{top:calc(50% - 10px)}.tmicross .tmc6{top:calc(50% + 24px)}.tmicross .tmc7{top:calc(50% + 2px)}.tmicross .tmc8{top:calc(50% - 20px)}.tmicross .tmc9{top:calc(50% - 42px)}}
-/* the reading summed up under the spread (Jackie, Nov 17): three lines at most, with a button that opens all of it */
+/* the reading summed up under the spread (Nov 17): three lines at most, with a button that opens all of it */
 .tsumtx{flex-basis:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .tnote{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--tquote)}
 .tsaymain{flex-basis:100%}
-.tmore{font:inherit;font-size:14px;font-weight:800;padding:6px 2px;cursor:pointer;background:none;border:none;color:var(--taccent);text-decoration:underline;text-underline-offset:3px} /* a link, not another bubble (Jackie, Nov 17) */
+.tmore{font:inherit;font-size:14px;font-weight:800;padding:6px 2px;cursor:pointer;background:none;border:none;color:var(--taccent);text-decoration:underline;text-underline-offset:3px} /* a link, not another bubble (Nov 17) */
 .tarot .tread.tsumfull .ttext{align-self:stretch}
 @media (max-height:520px){.tsumtx{-webkit-line-clamp:2}}
 .tnext{font:inherit;font-size:14px;font-weight:800;padding:5px 12px 6px;cursor:pointer;margin-top:2px}.tfnav{display:flex;gap:8px;flex-wrap:wrap}
@@ -388,14 +388,14 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .chf input{font:inherit;font-size:16px;font-weight:700;color:var(--ttext);background:var(--tpanel);border:2px solid var(--tedge);border-radius:10px;padding:6px 10px;max-width:320px}
 .chsug{display:flex;flex-direction:column;gap:2px;max-width:340px}.chpick{font:inherit;font-size:15px;font-weight:700;text-align:left;background:var(--tpanel);color:var(--ttext);border:1px solid var(--tedge);border-radius:8px;padding:5px 9px;cursor:pointer}
 .chbtns{margin-top:6px}.chsave{font:inherit;font-size:15px;font-weight:800;padding:6px 14px 7px;cursor:pointer;align-self:flex-start}.chedit{align-self:flex-start}
-/* treat tray (Jackie, Nov 4): a cream pill beside the SNACKS cabinet, seven thumb-sized treats, no words */
+/* treat tray (Nov 4): a cream pill beside the SNACKS cabinet, seven thumb-sized treats, no words */
 .ttray{position:absolute;z-index:45;pointer-events:auto;display:flex;gap:2px;padding:4px 10px;background:#fff4e2;border:2px solid #e8c9a8;border-radius:999px;box-shadow:0 3px 0 #d9b08c;touch-action:none;user-select:none;-webkit-user-select:none}
 .cubpick{font:inherit;font-size:15px;font-weight:800;padding:8px 14px;margin:2px;border:2px solid #2a1630;border-radius:999px;background:#fff;color:#2a1630;cursor:pointer;white-space:nowrap}
 .cubhead{flex-basis:100%;text-align:center;font-weight:800;color:#fdebc9;font-size:15px;padding:4px 0 0}.mvhead{flex-basis:100%;font-weight:800;font-size:max(14px,calc(var(--S)*22px));margin-top:calc(var(--S)*6px)}
 .cubpick.on{background:#ffcf40}.cubpick.cubdown{background:#fde0ea}
 .cubpics .cubhead{color:#5a3a22}.cubpics .cubpick{display:inline-flex;align-items:center;gap:6px}.cubpics .cubpick img{height:30px;width:34px;object-fit:contain;image-rendering:pixelated}
 .ttray.cubdecor{flex-wrap:wrap;justify-content:center;border-radius:18px;max-width:min(560px,92vw);max-height:76vh;overflow:auto;padding:8px;touch-action:auto}
-/* The paper box of a .tsb is drawn by two layers behind its contents, and in a list that scrolls they scrolled away with the first screenful, leaving the choices further down with nothing behind them (Jackie, Nov 27: "Decorations selections don't have a full background box"). A scrolling list gets a real background and border instead. */
+/* The paper box of a .tsb is drawn by two layers behind its contents, and in a list that scrolls they scrolled away with the first screenful, leaving the choices further down with nothing behind them (Nov 27: "Decorations selections don't have a full background box"). A scrolling list gets a real background and border instead. */
 .ttray.tsb.cubdecor{background:var(--ts-paper,#FFF4E0)!important;border:3px solid var(--ts-ink,#5B3A2E)!important;box-shadow:var(--ts-sx,0) var(--ts-sy,3px) 0 var(--ts-ink,#5B3A2E)!important}.ttray.tsb.cubdecor::before,.ttray.tsb.cubdecor::after{display:none}
 .ttreat{width:46px;height:46px;border:none;background:none;padding:2px;margin:0;cursor:grab;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-touch-callout:none}
 .ttreat img{max-width:40px;max-height:40px;image-rendering:pixelated;pointer-events:none}
@@ -404,14 +404,14 @@ body>.screen.kalimba iframe{position:absolute;left:env(safe-area-inset-left,0px)
 .btray{border-radius:22px!important;padding:8px 10px!important;align-items:flex-start}
 #dbgBtn{position:absolute;right:max(18px,env(safe-area-inset-right,0px));top:calc(18px + var(--cut,0px));z-index:50;pointer-events:auto;font:inherit;font-size:16px;padding:6px 12px;background:rgba(52,24,57,.5);color:#fdebc9;border:1px solid #6c61a4;border-radius:999px;cursor:pointer;opacity:.8}
 #dbgBtn:hover{opacity:1}
-html:not(.dbg) #dbgBtn{display:none}html:not(.dbg) #fsBtn{right:max(18px,env(safe-area-inset-right,0px))} /* no debug button in the game (Jackie, Nov 27: "get rid of the debug button"); it is still there for the tests, and for anyone who adds ?debug to the address */
-/* EVERYTHING YOU CAN TOUCH KEEPS AWAY FROM THE EDGES (Jackie, Nov 27: "anything touchable, like a button, should be a little bit away from the margins because sometimes they get covered by things"): every small thing that is always on screen (Rooms, full screen, the name tags, the ?) sits the same 18px from each edge it is near, or clear of the phone's own cut-outs if those are wider (Jackie, Nov 27: "are each like equidistant from each side they are on up or down left or right"), and the remote stands in from the right edge */
+html:not(.dbg) #dbgBtn{display:none}html:not(.dbg) #fsBtn{right:max(18px,env(safe-area-inset-right,0px))} /* no debug button in the game (Nov 27: "get rid of the debug button"); it is still there for the tests, and for anyone who adds ?debug to the address */
+/* EVERYTHING YOU CAN TOUCH KEEPS AWAY FROM THE EDGES (Nov 27: "anything touchable, like a button, should be a little bit away from the margins because sometimes they get covered by things"): every small thing that is always on screen (Rooms, full screen, the name tags, the ?) sits the same 18px from each edge it is near, or clear of the phone's own cut-outs if those are wider (Nov 27: "are each like equidistant from each side they are on up or down left or right"), and the remote stands in from the right edge */
 body:has(.movieroom) #leaveBtn{display:none} /* the movie room has its own Rooms button in the same place; two were stacked */
 body:has(.mvrem) #fsBtn{display:none} /* the full screen button sat on the remote's display; it is put away while the remote is out */
 .mvdrawer .mvplist h2{margin-right:max(34px,calc(var(--S)*60px));align-self:flex-start}
-#helpBtn{position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:calc(18px + var(--cut,0px));width:var(--helpw);height:var(--helpw);z-index:57;/* above the movie room, which is a page of its own laid over the study (Jackie, Nov 27: "movie room also gets a ?"), and under any sheet opened in it */pointer-events:auto;box-sizing:border-box;padding:0;font:inherit;font-weight:800;font-size:max(14px,calc(var(--S)*22px));line-height:1;border-radius:50%;border:max(1px,calc(var(--S)*2px)) solid rgba(58,36,24,.55);background:rgba(253,235,201,.6);color:rgba(58,36,24,.9);cursor:pointer}#helpBtn[hidden]{display:none}
-#wrap{--helpw:max(28px,calc(var(--S)*40px))} /* the ? stands first at the top left, with Rooms straight after it (Jackie, Nov 27: "put the ? before ... rooms"; it had been at the bottom right, and before that after Rooms) */
-/* THE SHEET, SET EVENLY (Jackie, Nov 27: "i wish the help guide was spaced more nicely it's kind of sloppy"): a ruled title, two columns read downwards, every line the same shape (picture, name, then what it does) with a hairline between lines */
+#helpBtn{position:absolute;left:max(18px,env(safe-area-inset-left,0px));top:calc(18px + var(--cut,0px));width:var(--helpw);height:var(--helpw);z-index:57;/* above the movie room, which is a page of its own laid over the study (Nov 27: "movie room also gets a ?"), and under any sheet opened in it */pointer-events:auto;box-sizing:border-box;padding:0;font:inherit;font-weight:800;font-size:max(14px,calc(var(--S)*22px));line-height:1;border-radius:50%;border:max(1px,calc(var(--S)*2px)) solid rgba(58,36,24,.55);background:rgba(253,235,201,.6);color:rgba(58,36,24,.9);cursor:pointer}#helpBtn[hidden]{display:none}
+#wrap{--helpw:max(28px,calc(var(--S)*40px))} /* the ? stands first at the top left, with Rooms straight after it (Nov 27: "put the ? before ... rooms"; it had been at the bottom right, and before that after Rooms) */
+/* THE SHEET, SET EVENLY (Nov 27: "i wish the help guide was spaced more nicely it's kind of sloppy"): a ruled title, two columns read downwards, every line the same shape (picture, name, then what it does) with a hairline between lines */
 .screen.helpsheet{z-index:60}.helpbox{position:relative;background:#fdebc9;color:#3a2418;border:max(2px,calc(var(--S)*5px)) solid #3a2418;border-radius:16px;padding:calc(var(--S)*26px) calc(var(--S)*34px) calc(var(--S)*22px);width:min(92%,calc(var(--S)*1360px));max-height:88%;box-sizing:border-box;display:flex;flex-direction:column;gap:calc(var(--S)*10px);text-align:left}
 .helpbox h2{margin:0;padding:0 max(34px,calc(var(--S)*60px)) calc(var(--S)*14px) 0;font-size:max(17px,calc(var(--S)*36px));line-height:1.1;border-bottom:max(2px,calc(var(--S)*4px)) solid #3a2418}
 .helprows{overflow:auto;display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:calc(var(--S)*44px);row-gap:0;align-items:stretch;min-height:0;padding-right:calc(var(--S)*8px)}
@@ -419,7 +419,7 @@ body:has(.mvrem) #fsBtn{display:none} /* the full screen button sat on the remot
 .helprow i{font-style:normal;grid-row:1 / span 2;align-self:center;justify-self:center;font-size:1.3em;line-height:1}.helprow b{font-weight:800;line-height:1.15}.helprow span{opacity:.82}
 .helpx{position:absolute;right:calc(var(--S)*14px);top:calc(var(--S)*12px);font:inherit;font-size:max(22px,calc(var(--S)*38px));background:none;border:0;color:#3a2418;cursor:pointer;line-height:1;min-width:34px;min-height:34px}
 @media (max-width:560px){.helprows{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none!important}}
-#leaveBtn{position:absolute;left:calc(max(18px,env(safe-area-inset-left,0px)) + var(--helpw) + 8px);top:calc(18px + var(--cut,0px));z-index:50;pointer-events:auto;font:inherit;font-weight:700;font-size:max(13px,calc(var(--S)*19px));padding:4px 11px;border-radius:999px;border:max(1px,calc(var(--S)*2px)) solid rgba(58,36,24,.55);background:rgba(253,235,201,.72);color:rgba(58,36,24,.9);cursor:pointer} /* the same cream button in every room (Jackie, Nov 27: "rooms is invisible in some scenes and cream colored in others. choose one"); in the study it used to be a faint dark pill */
+#leaveBtn{position:absolute;left:calc(max(18px,env(safe-area-inset-left,0px)) + var(--helpw) + 8px);top:calc(18px + var(--cut,0px));z-index:50;pointer-events:auto;font:inherit;font-weight:700;font-size:max(13px,calc(var(--S)*19px));padding:4px 11px;border-radius:999px;border:max(1px,calc(var(--S)*2px)) solid rgba(58,36,24,.55);background:rgba(253,235,201,.72);color:rgba(58,36,24,.9);cursor:pointer} /* the same cream button in every room (Nov 27: "rooms is invisible in some scenes and cream colored in others. choose one"); in the study it used to be a faint dark pill */
 .screen.rooms{z-index:60}.rmtitle{margin:0;color:#fdebc9;font-size:max(18px,calc(var(--S)*34px))}
 .rmrow{display:flex;gap:calc(var(--S)*40px);justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .rmcard{font:inherit;font-weight:800;font-size:max(14px,calc(var(--S)*24px));color:#3a2418;background:#fdebc9;border:max(2px,calc(var(--S)*5px)) solid #3a2418;border-radius:14px;padding:calc(var(--S)*14px);cursor:pointer;display:flex;flex-direction:column;gap:calc(var(--S)*10px);align-items:center}
@@ -466,7 +466,7 @@ body.testing #testBadge{display:block}
 </head>
 <body>
 <div id="rot"><i class="ostars"></i><i class="ostars o2"></i><div class="open"><img class="osprout" src="seedling_sprout1.png" alt=""><h1>Monster Plant</h1><p>Turn your phone sideways to play</p></div></div>
-<!-- OPENING SCREENS (Jackie, Nov 17): night plum, a small sprout in its pot (still), the name in green, a few stars; the look is in css/textstyle.css -->
+<!-- OPENING SCREENS (Nov 17): night plum, a small sprout in its pot (still), the name in green, a few stars; the look is in css/textstyle.css -->
 <!-- LOADING SCREEN: covers the room until every picture has arrived (js/core.js takes it away); under the turn-your-phone note -->
 <div id="loading" role="status"><i class="ostars"></i><i class="ostars o2"></i><div class="open tsscreen"><img class="osprout" src="seedling_sprout1.png" alt=""><h1>Monster Plant</h1><p>Getting the room ready<span class="ldots"><i>.</i><i>.</i><i>.</i></span></p><p class="lpct" aria-hidden="true"></p></div></div>
 <div id="sky" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -487,7 +487,7 @@ body.testing #testBadge{display:block}
 <!-- the game code, in sections; order matters (main.js last) -->
 <script>/* Is this page the newest? version.txt is read fresh each time; if it differs from this page's stamp, this is a saved old copy, and the page reloads itself at a new address so the newest one is fetched (tools/stamp.py). Not in the tests. */
 window.MP_VERSION='20261202155651';if(!/[?&]test\b/.test(location.search))fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==MP_VERSION&&!location.search.includes('v='+t))location.replace(location.pathname+'?v='+t);}).catch(()=>{});</script>
-<script>/* SO THE GAME ALWAYS OPENS (Jackie, Nov 28: "Sometimes when I open the game, [I] close it and restart it, and then it does. How do we make
+<script>/* SO THE GAME ALWAYS OPENS (Nov 28: "Sometimes when I open the game, [I] close it and restart it, and then it does. How do we make
    sure that's more consistent"). The game is 45 script files and its pictures. If one script does not arrive (a patchy connection is
    enough), nothing after it can run, and the loading screen used to sit there until the game was closed and opened again.
    Now the page watches itself start: if a script or the style sheet fails to load, if an error stops it before the room is up,
@@ -503,7 +503,7 @@ window.MP_VERSION='20261202155651';if(!/[?&]test\b/.test(location.search))fetch(
  addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet')))again('file');else if(t===window&&!window.MP_ALIVE)setTimeout(function(){again('error')},1500);},true);
  addEventListener('pageshow',function(e){if(e.persisted&&!window.MP_ALIVE)again('restored');});
  setTimeout(function(){again('slow')},WAIT);window.MP_BOOT_OK=function(){window.MP_ALIVE=1;try{sessionStorage.removeItem(K)}catch(e){}};})();</script>
-<script>/* ONE FILE TO FETCH, NOT FORTY-FIVE (Jackie, Nov 28, asked whether to join the game's scripts so it opens more reliably: "Yes, join them").
+<script>/* ONE FILE TO FETCH, NOT FORTY-FIVE (Nov 28, asked whether to join the game's scripts so it opens more reliably: "Yes, join them").
    The game's code is written as the separate files listed here, in the order they must run. When the game is stamped for publishing
    (tools/stamp.py) they are joined, in this order, into one file, game.js, and that one file is what a phone fetches: one thing to
    arrive, not forty-five that must all arrive.

@@ -1,5 +1,5 @@
 'use strict';
-/* KEEP IT SAFE (Jackie, Nov 16): four ways the game guards your progress, which lives only in this phone's browser.
+/* KEEP IT SAFE (Nov 16): four ways the game guards your progress, which lives only in this phone's browser.
    1. It asks the browser to keep the game's storage (navigator.storage.persist), so it isn't cleared to free up space.
    2. Copies on the phone: every 10 minutes of play, and before Start over or loading a backup, a copy of the save goes into a
       second store (IndexedDB 'mp-keep'); only the last 3 are kept, each new one replacing the oldest. The start screen offers the newest one back if the save itself is gone.
@@ -7,7 +7,7 @@
       songs) as one small file to keep in Files, iCloud or an email, and loads one back, on this phone or a new one. The file always has
       the same name, so a new backup saved in the same place replaces the last one.
    4. How to put the game on the Home Screen, for this device (iPhone and iPad, Android, a computer's browser), as one small
-      line on the loading screen and the start screen (Jackie: "a little reminder during a load screen", smooth on every
+      line on the loading screen and the start screen (request: "a little reminder during a load screen", smooth on every
       device; nothing pops up during play). Where the browser can do it in one tap (Chrome and Edge), a button does it.
       Safari clears a site's storage after 7 days of Safari use without a visit, but not for a game played from its icon.
       Not shown when the game is already playing from its icon. The Keep it safe page says it too.
@@ -41,7 +41,7 @@ function ksDump(n){return cratesTx([n],'readonly',(tx,put)=>{const out=[],c=tx.o
 async function ksBundle(){if(!TESTING)save();const b={app:'monster-plant',v:1,made:Date.now(),day:st.day,game:localStorage.getItem(KEY),radio:localStorage.getItem('mp-radio'),crates:{}};
   for(const n of KS_STORES){try{b.crates[n]=await ksDump(n)}catch(e){}}
   return JSON.stringify(b,ksOut)}
-// one name, always (Jackie: backups should replace each other, not pile up): saving it to the same place again replaces the old one;
+// one name, always (request: backups should replace each other, not pile up): saving it to the same place again replaces the old one;
 // the date it was made is inside the file, and loading it says which day it is
 function ksName(){return 'monster-plant-backup.json'}
 async function ksSaveFile(){

@@ -1,23 +1,23 @@
 'use strict';
 /* Room: room pictures, seasons, curtains, lamps, light & time of day, spots, hotspots, and drawing each frame. */
-/* THE ROOM (Jackie, Nov 18): one picture of the room, drawn once in daylight with every lamp off (room2.png; its window panes are
+/* THE ROOM (Nov 18): one picture of the room, drawn once in daylight with every lamp off (room2.png; its window panes are
    see-through). Each thing you can touch is its own picture (obj_*.png), placed on top. Golden hour, night, the lamps and shut
    curtains are light worked out here from that one picture (RULES 1: light itself may blend), so every thing in the room is lit the
    same way whatever state it is in. tools/room_build.py makes the pictures from art_src/room2/. */
 const ROOM2=img('room2.png'),CURT2=img('curtains2.png');
 const OBJ={};'frame frame_tilt frame_blink frame_glow cup coin trunk_open ball1 ball2 ball3 ball4 ball5 moon1 moon2 moon3 moon4 moon5 moon3w moon4w nocrate bass bass_bed cup_open'.split(' ').forEach(n=>OBJ[n]=img('obj_'+n+'.png'));
-/* Almost everything is painted into the room (Jackie, Nov 18). These few are their own pictures, drawn on top: the cat's framed picture in the bookcase (the wind-up cat
+/* Almost everything is painted into the room (Nov 18). These few are their own pictures, drawn on top: the cat's framed picture in the bookcase (the wind-up cat
    painted into the room is taken out of its cubby, and the frame stands there), the cup you carry, and the faces that change: the moon dial's phase, the crystal
    ball's mist, the trunk's lifted lid. Each has its name, the picture it shows right now (none = nothing drawn), and where the
    middle of its bottom edge rests. */
-/* THE CRYSTAL BALL AND THE FRAMED CAT TRADED PLACES (Jackie, Nov 27: "i do want the crystal ball and framed cat to trade places"): the frame stands on the right-hand bookcase's top shelf and the ball in the left-hand bookcase's cubby. The ball used to be painted into the room's picture; tools/ball_swap.py lifted it out as obj_ball1.png */
-const THINGS=[{n:'frame',x:1561,y:300,pic:()=>typeof decorInCubby==='function'&&decorInCubby()?null:typeof framePic==='function'?framePic():'frame'},{n:'cup',x:982,y:620,pic:()=>null}, /* no cup stands under the taps: it appears in your hand when you tap the water cooler (Jackie, Nov 25) */
+/* THE CRYSTAL BALL AND THE FRAMED CAT TRADED PLACES (Nov 27: "i do want the crystal ball and framed cat to trade places"): the frame stands on the right-hand bookcase's top shelf and the ball in the left-hand bookcase's cubby. The ball used to be painted into the room's picture; tools/ball_swap.py lifted it out as obj_ball1.png */
+const THINGS=[{n:'frame',x:1561,y:300,pic:()=>typeof decorInCubby==='function'&&decorInCubby()?null:typeof framePic==='function'?framePic():'frame'},{n:'cup',x:982,y:620,pic:()=>null}, /* no cup stands under the taps: it appears in your hand when you tap the water cooler (Nov 25) */
  
  {n:'moon',x:1355,y:367,pic:()=>moonDialPic()},{n:'ball',x:97,y:438,pic:()=>ballPic()},{n:'trunk',x:1562,y:479,pic:()=>thingOpen('trunk')?'trunk_open':null},
  {n:'cupboard',x:1563,y:738,pic:()=>typeof cubIsOpen==='function'&&cubIsOpen()?'cup_open':null},
  {n:'nocrate',x:338,y:786,pic:()=>bassinetOut()?'nocrate':null},{n:'bass',x:338,y:778,pic:()=>bassinetOut()?(bassAsleep()?'bass_bed':'bass'):null}];
 const thingBy=n=>THINGS.find(t=>t.n===n);
-/* THE BASSINET (Jackie, Nov 23): while a monster is young (a seed, a sprout or a kid) the bassinet stands where the milk crate does, and
+/* THE BASSINET (Nov 23): while a monster is young (a seed, a sprout or a kid) the bassinet stands where the milk crate does, and
    the crate comes back when nobody is young any more. It is seen from the front, its hood at the back, so whoever sits in it is framed by the hood. A young one sits in it as it would on the crate; when the one in it is asleep
    its blanket is up. A teen or adult already sitting on the crate keeps the crate, and so does the cat asleep on it. */
 const isYoung=q=>q.stage>=0&&q.stage<6;
@@ -26,12 +26,12 @@ function bassinetOut(){if(typeof st==='undefined'||!st.started)return false;cons
 const bassIn=q=>isYoung(q)&&(q.stage<4?(q.place||{}).seed==='crate':q.perch==='crate')&&!(drag.on&&drag.id===q.id); // sitting in it right now
 function bassAsleep(){return allRaw().some(q=>bassIn(q)&&(q.nap>0||st.night));}
 const CAT_BED_FRONT=[1462,838,208,98],CAT_BED_HOLLOW=[1562,838,64,22]; // the cat bed's front rim: the lower half of the bed, outside the oval of its hollow
-const BASS_FRONT=[[236,619,206,159]],BASS_FRONT_BED=[[236,619,206,159]]; /* from the dark line along the top of the cream mattress down (Jackie: "the black line above the cream in the bassinet should be where the monster pops up from"; it was from the rail down): a monster in the bassinet is behind the mattress, under the hood, with just its face showing (Jackie, Nov 27: "deep behind the white part but below the lowest arch of the bassinet like just a little face poking up") */ // its front rail (and the blanket's top edge), drawn again over whoever sits in it
+const BASS_FRONT=[[236,619,206,159]],BASS_FRONT_BED=[[236,619,206,159]]; /* from the dark line along the top of the cream mattress down (request: "the black line above the cream in the bassinet should be where the monster pops up from"; it was from the rail down): a monster in the bassinet is behind the mattress, under the hood, with just its face showing (Nov 27: "deep behind the white part but below the lowest arch of the bassinet like just a little face poking up") */ // its front rail (and the blanket's top edge), drawn again over whoever sits in it
 // a thing that opens (the jar's lid, the lockbox, the trunk, the viewer's lever) stays open for a moment after a tap
 const thingOpenT={};function thingOpen(n){return (thingOpenT[n]||0)>performance.now();}function openThing(n,ms=900){thingOpenT[n]=performance.now()+ms;}
 function thingMoving(n){const p=typeof FP!=='undefined'&&FP.find(q=>q.thing===n);return !!(p&&(Math.round(p.ox)||Math.round(p.oy)));} // bouncing: its own picture is drawn moved (js/fidgets.js)
 function moonDialPic(){const ahead=typeof moonDialAt==='function'?moonDialAt():null,f=typeof moonAge==='function'?moonAge(ahead??undefined)/MOON_MONTH:0; // tonight's moon, or the night the dial has been turned on to (js/fidgets.js) // the five drawn faces: waning crescent, full, gibbous, quarter, waxing crescent
- /* Jackie, Nov 26: "the moon in the window should match the moon in the spinning thing". The window's moon is the true one (lit on the
+ /* Nov 26: "the moon in the window should match the moon in the spinning thing". The window's moon is the true one (lit on the
     right while it grows, on the left while it shrinks). The dial's faces were handed out without regard to side, so a growing moon
     could show lit on the left. Now each face is used for the side it is drawn lit on: moon1 the young crescent (lit right), moon5
     the old crescent (lit left), moon4 and moon3 the last quarter and shrinking gibbous as drawn (lit left), and their mirror
@@ -50,7 +50,7 @@ function sceneDay(){if(!roomReady())return null;const key=THINGS.map(t=>thingMov
    warmer: strongest by the lamp and fading smoothly away, and a little over the whole room; its shade glows. Shut curtains dim the daytime enough that a lamp shows. */
 const GRADE={day:null,golden:'rgb(255,206,158)',night:'rgb(92,104,178)'},GRADE_SHUT={day:'rgb(200,194,190)',golden:'rgb(232,190,150)',night:'rgb(86,98,170)'};
 const LAMP_K={day:.0,golden:.55,night:1}; // how much a lamp's glow shows: nothing to add in daylight
-const LAMP_K_SHUT={day:.8,golden:.75,night:1}; // with the curtains shut the room is dimmer by day, so a lamp shows then too (Jackie, Nov 26: "When I turn on lights during the day and with blinds closed ... They turn on but don't change anything")
+const LAMP_K_SHUT={day:.8,golden:.75,night:1}; // with the curtains shut the room is dimmer by day, so a lamp shows then too (Nov 26: "When I turn on lights during the day and with blinds closed ... They turn on but don't change anything")
 const LAMP_ROOM=.2,LAMP_ROOM_MAX=.5,LAMP_REACH=2.1,LAMP_FALL=[[0,.95],[.18,.86],[.4,.56],[.65,.26],[.85,.08],[1,0]],LAMP_WARM='rgb(255,240,214)',lampCv=[]; // each lamp's lift to the whole room and its cap; how far its own light reaches (times its radius) and how it fades; the warmth of lamp light
 const GLOWS={lamp:{x:236,y:600,r:400,shade:[231,360,97,112],seed:[230,360]},desk:{x:1320,y:610,r:350,shade:[1318,446,50,44]},wall:{x:980,y:400,r:300,shade:[980,207,58,37],seed:[980,205]}}; // key = the lamp's on/off field in the save
 function lampsKey(){return LAMPS.map(p=>lampOn(p)?'1':'0').join('');}
@@ -59,7 +59,7 @@ const litCvs=new Map();
 function litLayer(name,src,srcKey){if(!src)return null;const tk=timeKey(),shut=st.curtain==='closed'&&curK>.5,key=srcKey+'|'+tk+'|'+lampsKey()+'|'+(shut?1:0);let e=litCvs.get(name);
  if(e&&e.key===key)return e.c;const c=e?e.c:mkCv(),x=c.getContext('2d');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,W,H);x.drawImage(src,0,0);
  const tint=(shut?GRADE_SHUT:GRADE)[tk];if(tint){x.globalCompositeOperation='multiply';x.fillStyle=tint;x.fillRect(0,0,W,H);}
- /* LAMP LIGHT (Jackie, Nov 25: "Lighting is not smooth and looks super weird. Entire room is not lit at night at all"). A lamp that is on
+ /* LAMP LIGHT (Nov 25: "Lighting is not smooth and looks super weird. Entire room is not lit at night at all"). A lamp that is on
     does two things. It lifts the whole room a little toward its daytime colours, and more with each lamp, so a room with its lamps on is a
     lit room. And around the lamp itself the light is strongest and fades away smoothly with distance (RULES 1: light itself may blend):
     no rings and no edge. The light is a mask (how lit each bit of the room is) and the warm daytime room is laid over the night room through it. */
@@ -79,7 +79,7 @@ function litLayer(name,src,srcKey){if(!src)return null;const tk=timeKey(),shut=s
 const shadeMasks={};
 function shadeMask(k,src){if(shadeMasks[k])return shadeMasks[k];const G=GLOWS[k],[sx,sy,sw,sh]=G.shade,w=sw*2,h=sh*2,mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
  const day=mk(),dx=day.getContext('2d');dx.drawImage(src,sx-sw,sy-sh,w,h,0,0,w,h);let d;try{d=dx.getImageData(0,0,w,h);}catch(e){return null;}const D=d.data;
- /* WHICH PIXELS ARE THE SHADE (Jackie, Nov 25: the floor lamp's glow ran onto the curtain beside it, and the wall lamp's lower corners stayed dim).
+ /* WHICH PIXELS ARE THE SHADE (Nov 25: the floor lamp's glow ran onto the curtain beside it, and the wall lamp's lower corners stayed dim).
     Where a lamp names a point inside its shade (seed), the shade is everything reached from there without crossing its dark outline, so it is
     the whole shade whatever its shape and never what is next to it. Without one (or if that spills out), it is the oval, as before. */
  let inside=null;if(G.seed){const open=o=>D[o+3]>0&&D[o]+D[o+1]+D[o+2]>300,m=new Uint8Array(w*h),q=[(G.seed[1]-(sy-sh))*w+(G.seed[0]-(sx-sw))];let n=0;
@@ -95,7 +95,7 @@ function shadePiece(k,src){const d=sceneDay(),sm=d&&shadeMask(k,d);if(!sm||!sm.w
  const x=c.getContext('2d');x.drawImage(sm.whole,0,0);x.globalCompositeOperation='source-in';x.drawImage(src,sx-sw,sy-sh,sw*2,sh*2,0,0,sw*2,sh*2);if(shadePieces.size>40)shadePieces.clear();p={c,x:sx-sw,y:sy-sh};shadePieces.set(key,p);return p;}
 function sceneLit(){const d=sceneDay();return d?litLayer('room',d,dayKey):null;}
 /* THE WINDOW: what is outside is drawn first, the room goes over it, and the view shows through the panes. One daytime picture per
-   season (view_*.png, Jackie's, Nov 18). At golden hour and at night the sky is a flat sunset or night colour and the tree is
+   season (view_*.png, the game's own art, Nov 18). At golden hour and at night the sky is a flat sunset or night colour and the tree is
    tinted to match; at night tonight's moon is drawn in the clear sky to the right of the tree (js/moon.js). */
 const PANES={x:316,y:170,w:256,h:334},SKY={day:'#8fc8ee',golden:'#f6a65c',night:'#0b1640'},VIEW_TINT={golden:'rgb(255,196,140)',night:'rgb(92,104,176)'};
 const VIEWS_OUT={},VIEWS_FG={};['spring','summer','autumn','winter'].forEach(n=>{VIEWS_OUT[n]=img('view_'+n+'.png');VIEWS_FG[n]=img('viewfg_'+n+'.png');}); // viewfg: the same view with its sky taken out (tools/room_build.py)
@@ -113,20 +113,20 @@ function seasonNow(){if(SEASON_OVERRIDE)return SEASON_OVERRIDE;const m=nowDate()
 const CURT_L=244,CURT_R=648,CURT_MID=446; // the closed curtains (curtains2.png, a whole-room layer): each side sweeps to the middle
 /* ---------- world ---------- */
 // spots in native room coordinates (base = where the pot bottom sits)
-// placement (Jackie): seedlings on the windowsill or desk; babies on the milk crate or book stack; grown plants on the floor. Drag the plant to move it.
+// placement (as requested): seedlings on the windowsill or desk; babies on the milk crate or book stack; grown plants on the floor. Drag the plant to move it.
 // SURFACE LINES (Nov 3, from the positioning audit): the row a pot's (or the cat's) lowest solid pixel rests on, read from the room art.
 // windowsill front edge, front of the desk top, front of the book on the milk crate, front of the top book's cover, the armchair seat, the cat bed's rim, the floor in front of the rug.
 // On the rug any y is floor (back 790 to front 918). Small per-species and per-frame fixes live in NUDGE (js/nudges.js).
 const SURFACE={sill:530/* the windowsill ledge (room art: the orange ledge, y 508-535) */,desk:550/* on the desktop, just behind its front edge (room art: top y 535-562) */,crate:660/* the crate's flat top (y 628-668) */,books:800/* on the floor in front of the mini fridge; the key is still 'books' from when a book stack stood by the desk, so old saves keep their place */,chair:640/* was 653, the seat's front edge */,bed:868/* down in the bed's hollow, on its cushion; the bed's front rim is drawn again over the cat (CAT_BED_FRONT) */,floor:925};
-const SPOT={sill:{x:400,y:SURFACE.sill}/* the open middle of the ledge; the armchair covers it right of x 478 */,desk:{x:1268,y:SURFACE.desk}/* between the radio and the desk lamp, in its pool of light */,crate:{x:336,get y(){return bassinetOut()?654:SURFACE.crate}}/* in the bassinet the pot sits a little way down behind the front rail, and further back: higher and smaller (Jackie, Nov 27: "it looks tucked behind the wicker front") */,books:{x:832,y:SURFACE.books,name:'by the fridge'},rugL:{x:300,y:918,name:'by the window'},rugC:{x:545,y:918,name:'by the armchair'},rugR:{x:1250,y:918,name:'by the desk'}}; // grown spots sit at the front edges so the carafe, books, snacks and curtains stay reachable
+const SPOT={sill:{x:400,y:SURFACE.sill}/* the open middle of the ledge; the armchair covers it right of x 478 */,desk:{x:1268,y:SURFACE.desk}/* between the radio and the desk lamp, in its pool of light */,crate:{x:336,get y(){return bassinetOut()?654:SURFACE.crate}}/* in the bassinet the pot sits a little way down behind the front rail, and further back: higher and smaller (Nov 27: "it looks tucked behind the wicker front") */,books:{x:832,y:SURFACE.books,name:'by the fridge'},rugL:{x:300,y:918,name:'by the window'},rugC:{x:545,y:918,name:'by the armchair'},rugR:{x:1250,y:918,name:'by the desk'}}; // grown spots sit at the front edges so the carafe, books, snacks and curtains stay reachable
 const GROUPS={get seed(){return bassinetOut()?['sill','desk','crate']:['sill','desk']}/* a seed or sprout may go in the bassinet too */,baby:['crate','books'],grown:['rugL','rugC','rugR']};
 SPOT.chair={x:628,y:SURFACE.chair,name:'in the armchair'};
-// WHERE EACH AGE FITS (Jackie, Nov 4): kids and teens can stand on the floor too, or sit on the crate or the book stack; adults are too big
+// WHERE EACH AGE FITS (Nov 4): kids and teens can stand on the floor too, or sit on the crate or the book stack; adults are too big
 // for those and stand on the floor. Teens and adults can also sit in the armchair awake (any age can nap there). st.perch = the furniture, or null = the floor.
 const PERCH={kid:['crate','books','chair'],teen:['crate','books','chair'],adult:['chair']}; // Nov 7: kids may sit in the armchair too
 /* ---------- light & time ---------- */
 function phase(t){return t<.25?'morning':t<.5?'midday':t<.7?'golden hour':t<.85?'dusk':'night';}
-/* THE REAL CLOCK (Jackie, Nov 10): the time of day is the device's own local time, read every frame, never saved as a game clock.
+/* THE REAL CLOCK (Nov 10): the time of day is the device's own local time, read every frame, never saved as a game clock.
    Sunrise and sunset follow the month (a cozy northern town, daylight saving included). Golden hour = the last hour and a half
    before sunset, dusk = the hour after it, night until sunrise. Debug (test mode) and the tests can hold the clock: st.mode 'actions'. */
 const SUN_TIMES=[[7.9,16.9],[7.3,17.6],[7.2,19.2],[6.4,19.9],[5.6,20.6],[5.2,21.1],[5.4,21],[6.1,20.3],[6.8,19.3],[7.5,18.3],[7.1,16.7],[7.8,16.3]]; // [sunrise, sunset] in clock hours, January to December
@@ -149,7 +149,7 @@ function clockTick(){if(!clockLive()||PAUSED)return; // debug's Pause time stops
  st.dayT=clockDayT();if(st.lastMorning==null){st.lastMorning=lastRise();return;}
  if(bubble||document.querySelector('.screen'))return;
  if(lastRise()>st.lastMorning){wake();return;}
- /* NIGHT NEVER OUTLASTS THE NIGHT (Jackie, Dec 2: "I just refreshed and it says it's night but rn it's actually daytime"). Saying goodnight
+ /* NIGHT NEVER OUTLASTS THE NIGHT (Dec 2: "I just refreshed and it says it's night but rn it's actually daytime"). Saying goodnight
     in the evening, after that day's morning had already been counted, left the room asleep through the next sunrise and all the
     next day, because that sunrise was taken as already used. Now a sunrise that has passed since goodnight was said always brings
     the morning. And a goodnight said in the daytime lasts NAP_NIGHT_MS at most: after that, in daylight, everyone simply wakes, with
@@ -162,13 +162,13 @@ const FLOOR_BACK=790,FLOOR_FRONT=918,FLOOR_X0=200,FLOOR_X1=1460;
 /* PERSPECTIVE (Nov 4): ONE scale curve for everything. A spot's depth is the row where its furniture touches the floor
    (the armchair's feet, the book stack's bottom...), not the surface the plant sits on; on the rug it's the plant's own row.
    Scale falls in a straight line toward the horizon: 100% at the front of the rug (918), smallest at the back wall (748).
-   HORIZON is set so the armchair (766) comes out at the 66% Jackie OK'd for plants asleep in it. Measured from room_day.png. */
+   HORIZON is set so the armchair (766) comes out at the 66% that was approved for plants asleep in it. Measured from room_day.png. */
 const HORIZON=464,DEPTH_FRONT=918,DEPTH_BACK=748;
-const DEPTH={sill:748/* the wall under the windowsill */,desk:766/* desk legs */,crate:777/* crate bottom */,books:766/* sized like the armchair and the desk beside it, as the book stack was */,chair:750/* a little behind the armchair's feet: whoever sits in it sits back in the seat (Jackie, Nov 27: "a little further back into the chair rn now it looks on the edge") */,bed:927/* cat bed bottom */,floor:925/* floor in front of the rug */};
+const DEPTH={sill:748/* the wall under the windowsill */,desk:766/* desk legs */,crate:777/* crate bottom */,books:766/* sized like the armchair and the desk beside it, as the book stack was */,chair:750/* a little behind the armchair's feet: whoever sits in it sits back in the seat (Nov 27: "a little further back into the chair rn now it looks on the edge") */,bed:927/* cat bed bottom */,floor:925/* floor in front of the rug */};
 function depthK(d){return clamp((d-HORIZON)/(DEPTH_FRONT-HORIZON),(DEPTH_BACK-HORIZON)/(DEPTH_FRONT-HORIZON),1);}
-const BASS_DEPTH=726,BASS_K=.6,BASS_TOP=589; // in the bassinet a monster is small enough to fit inside the hood, and the top of its head is BASS_TOP, just under the hood's arch; the rest of it is behind the mattress (594 at first; Jackie, Nov 27: "lift the baby up just a tiny tiny bit")
+const BASS_DEPTH=726,BASS_K=.6,BASS_TOP=589; // in the bassinet a monster is small enough to fit inside the hood, and the top of its head is BASS_TOP, just under the hood's arch; the rest of it is behind the mattress (594 at first; Nov 27: "lift the baby up just a tiny tiny bit")
 function spotDepth(k){if(k==='crate'&&bassinetOut())return BASS_DEPTH;return DEPTH[k]??(SPOT[k]?SPOT[k].y:DEPTH_FRONT);} // rug spots ('free', rugL/C/R): their own floor row
-/* NEVER SHARING A SPACE (Jackie, Nov 4): "I never want them sharing a space or on top of each other." A plant may only go where its sprite
+/* NEVER SHARING A SPACE (Nov 4): "I never want them sharing a space or on top of each other." A plant may only go where its sprite
    wouldn't overlap any other plant's (the side 15% of each box is mostly empty leaves, so it doesn't count). */
 function boxAt(perch,x,y){const p0=st.perch,f0=st.free;st.perch=perch;if(!perch)st.free={x,y};
  try{return plantBoxRaw();}finally{st.perch=p0;st.free=f0;if(f0)SPOT.free={x:f0.x,y:f0.y,name:''};}} // where this plant's sprite would be on that perch (null = the floor at x,y)
@@ -213,7 +213,7 @@ let curK=0; // 0 open .. 1 closed, eased
 function drawCurtains(k){if(k<.01||!ok(CURT2))return;const CURT=litLayer('curt',CURT2,'c');if(!CURT)return;const e=Math.round(k*12)/12; // eased; each side's leading edge sweeps to the middle like the fabric drawing shut
  const lw=(CURT_MID-CURT_L)*e,rw=(CURT_R-CURT_MID)*e;
  g.save();g.beginPath();g.rect(CURT_L-8,0,lw+8,H);g.rect(CURT_R-rw,0,rw+8,H);g.clip();g.drawImage(CURT,0,0);g.restore();}
-/* BEHIND THE CURTAINS (Jackie, Nov 8): a seedling on the windowsill is hidden when the curtains are closed. The closed curtains hang
+/* BEHIND THE CURTAINS (Nov 8): a seedling on the windowsill is hidden when the curtains are closed. The closed curtains hang
    down past the ledge, so the fabric sweeps over it as they close (whole curtain pixels, the same sweep as drawCurtains), and once
    they're shut it isn't drawn or tappable at all; tapping there works the curtains. Opening them shows it again. */
 function behindCurtain(){return st.stage>=0&&st.stage<4&&st.curtain==='closed'&&spotKey()==='sill'&&!(drag.on&&drag.id===st.id);}
@@ -235,7 +235,7 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
  
  const dl=daylight(st.dayT);
  if(lightMap&&st.started)drawLightMap(); // debug only: under the plants and cat
- // SIMPLE RULE (Jackie: web + DS friendly): frame swaps and whole-pixel moves only; no fades, rotation, gradients or smooth scaling
+ // SIMPLE RULE (request: web + DS friendly): frame swaps and whole-pixel moves only; no fades, rotation, gradients or smooth scaling
  let b=null;
  if(drag.on){const gp=stageGroup();for(const k of gp==='seed'?GROUPS.seed:PERCH[ageName()].filter(k=>!perchTaken(k))){const sp=SPOT[k],pulse=Math.floor(T*2)%2?.35:.22;g.fillStyle=`rgba(255,240,200,${pulse})`;g.beginPath();g.ellipse(sp.x,sp.y-4,k==='chair'?110:gp==='seed'?44:70,12,0,0,Math.PI*2);g.fill();}}
  drawSill(); // what Sloth's paw brought, and the paw itself, behind plants and the cat (js/paw.js)
@@ -252,7 +252,7 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
   if(inChair()&&rm)for(const[x,y,w,h]of CHAIR_FRONT)g.drawImage(rm,x,y,w,h,x,y,w,h);
   if(rm&&bassinetOut()&&bassIn(st)&&!onChair())for(const[x,y,w,h]of bassAsleep()?BASS_FRONT_BED:BASS_FRONT)g.drawImage(rm,x,y,w,h,x,y,w,h);
   const cx=b.x+b.w/2,top=b.y;
-  // each reaction has its own slot around the plant, outside its outline (Jackie: no overlaps, more space)
+  // each reaction has its own slot around the plant, outside its outline (request: no overlaps, more space)
   const base=baseY(),M=34,vh=inChair()?b.h:Math.max(b.h,440),vt=base-vh; // small plants get a taller virtual box so slots never stack
   const sz=n=>{const f=FX[n][0];return ok(f)?[f.naturalWidth*FX_SCALE,f.naturalHeight*FX_SCALE]:[0,0];};
   const slot=(n,where,rate,ph=0,sc)=>{const[w,h]=sc?[sz(n)[0]/FX_SCALE*sc,sz(n)[1]/FX_SCALE*sc]:sz(n);let x,y;
@@ -266,9 +266,9 @@ function draw(){const nowD=performance.now();dtDraw=Math.min(.1,(nowD-lastDraw)/
    fx(n,x,y,rate,ph,sc);};
   if(st.glare===2||(typeof tantrumMad==='function'&&tantrumMad(st.id))){fx('flames',cx,top-14-sz('flames')[1]/FX_SCALE*.27/2,5,0,.27);}
   if((st.nap>0||st.night)&&st.stage>=4){const[w,h]=[sz('zzz')[0]/FX_SCALE*.5,sz('zzz')[1]/FX_SCALE*.5];sleepZ('p'+st.id,b.x+b.w+w*.2,Math.min(top,vt+40)+h*1.4,.5);} // only plants whose eyes can close (elders' face kit); babies have their eyes drawn in // Zzz only when actually asleep (eyes closed); too dark = hunching smaller only
-  if(st.listen>0)slot('sparkles','side',3,0,SPARKLE_SC); // smaller and close in (Jackie): it was as big as a kid's face and drifted onto the next plant
+  if(st.listen>0)slot('sparkles','side',3,0,SPARKLE_SC); // smaller and close in (as requested): it was as big as a kid's face and drifted onto the next plant
   if(st.over>0&&st.overType!=='water'&&!(st.listen>0))slot('sweat','mr',2);
-  // thirst = fading to gray only (Jackie: no dust/crack marks)
+  // thirst = fading to gray only (request: no dust/crack marks)
  }
  if(typeof dbgFxDraw==='function')dbgFxDraw(); // debug: effect previews
  fidgetDrawTop();

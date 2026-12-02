@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the tarot deck out of Jackie's sheets (art_src/tarot/*.webp, drawn in ChatGPT, Nov 25) into tarot/<code>.png.
+"""Cuts the tarot deck out of the art sheets (art_src/tarot/*.webp, drawn Nov 25) into tarot/<code>.png.
 Each sheet is a few cards on white. The cards are found by the white gaps between them, fitted to 320 x 640 and
 given the same rounded corners. SHEETS says which card is where, reading each sheet left to right, top to bottom
 (None = a card on that sheet that was redrawn later and is not used).
@@ -32,7 +32,7 @@ def cards(a):
     return boxes
 from PIL import ImageDraw
 MASK=Image.new('L',(W*4,H*4),0);ImageDraw.Draw(MASK).rounded_rectangle((0,0,W*4-1,H*4-1),radius=22*4,fill=255);MASK=MASK.resize((W,H),Image.LANCZOS).point(lambda v:255 if v>=128 else 0) # every card gets the same rounded corners
-# The one change made to a drawing by hand (Jackie, Nov 25: "nine of wands has ten wands"): the middle wand of the row behind the fox is
+# The one change made to a drawing by hand (Nov 25: "nine of wands has ten wands"): the middle wand of the row behind the fox is
 # painted over with the card's own pink, so nine are left. Above the fox that is a plain block of pink the width of the wand; where the
 # wand ran down between the fox's ears, only the yellow and its soft edge are painted, never the fox's orange.
 ERASE={'W09':(144,176,156,172,(250,2,137))} # left, right, where the fox's ears begin, where the wand ends, the pink
@@ -43,8 +43,8 @@ def erase(card,x0,x1,y_fox,y_end,fill):
     return Image.fromarray(c.astype(np.uint8),'RGB').convert('RGBA')
 BACK='navy' # which colour of the back the deck wears
 def backs():
-    """The back (Jackie, Nov 25: "I want the design based on the actual ryder waithe"): the roses and lilies of the 1909 deck's back, drawn by
-    Jackie in the cards' style as a framed ornament of vines, in four colours (backs.webp: navy, pink, purple, cyan). It is a little wider
+    """The back (Nov 25: "I want the design based on the actual ryder waithe"): the roses and lilies of the 1909 deck's back, drawn by
+    in the cards' style as a framed ornament of vines, in four colours (backs.webp: navy, pink, purple, cyan). It is a little wider
     than the cards, so each is fitted by its width and its own flat ground colour is added in equal parts above and below; nothing of the
     drawing is trimmed. All four are saved (tarot/back_<colour>.png); back.png is the one in use."""
     im=Image.open(os.path.join(SRC,'backs.webp')).convert('RGB');a=np.asarray(im).astype(int);bx=cards(a);assert len(bx)==4,len(bx)

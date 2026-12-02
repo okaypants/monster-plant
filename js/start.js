@@ -16,7 +16,7 @@ function wakePlant(){const q=['thirst','attention','light'].filter(n=>st.met[n])
  st.lc=clamp(st.lc+(Object.keys(st.met).length>=2?.05:-.05),-1,1);const ng=st.nge||0,nl=st.nlc||0;st.ge=ng+(st.ge-ng)*.9;st.lc=nl+(st.lc-nl)*.9; // drifts back toward its NATURE, not toward bland
  st.lastNight=st.stage>=4&&q>=.99?'well':''; // wakeRoom names who slept well; growing happens on the clock now (Tamagotchi time), not here
  st.met={};st.lightGood=0;st.needs.thirst=Math.max(st.needs.thirst,.65);
- // COMMITMENT (Jackie): a charm stays while you keep giving its treat; after KEEP days without it, the charm drifts away (it comes back faster: 3 treats)
+ // COMMITMENT (as requested): a charm stays while you keep giving its treat; after KEEP days without it, the charm drifts away (it comes back faster: 3 treats)
  const KEEP=3,FADE_WORD={solar:'sunny',peat:'moss',cotton:'sugar',pizza:'pizza',plants:'flower',fossil:'dino',blood:'blood'};st.tLast=st.tLast||{};const faded=[];
  for(const t of SNACKS){if((st.traits||[]).includes(t.trait)&&st.day-(st.tLast[t.id]||st.day)>KEEP){st.traits=st.traits.filter(x=>x!==t.trait);st.dormant=(st.dormant||[]).concat(t.trait);st.treats[t.id]=0;if(st.wear===t.trait)st.wear=null;faded.push(t);}}
  if(faded.length){const fw=who();setTimeout(()=>tell(fw+', no longer a '+faded.map(t=>FADE_WORD[t.id]).join(' or ')+'-monster? Try a new snack for a new accessory and trait.',{kind:'info'}),5500);}
@@ -27,7 +27,7 @@ function wakeRoom(){st.day++;st.dayT=clockLive()?clockDayT():0;st.night=false;st
  const well=!slept.length?'':slept.length>1&&slept.length===all.length?' Both slept well and their dreams were pleasant and relaxing.':' '+slept.map(q=>nameOf(q,true)).join(' and ')+(slept.length>1?' slept well and their dreams were':' slept well and its dreams were')+' pleasant and relaxing.';
  tell(`Morning! Day ${st.day}.`+well,{kind:'important'});slothArrive();save();}
 /* ---------- start + quiz ---------- */
-/* WELCOME BACK (Jackie, Nov 7): it tells you what happened while you were away, in fun ways that fit each monster's nature, mood
+/* WELCOME BACK (Nov 7): it tells you what happened while you were away, in fun ways that fit each monster's nature, mood
    and friendships, and EVERYTHING it says is really there in the room: the game makes it happen first, then says it.
    Away a while (30+ min): everyone got a little thirsty (they're paler); one thing per monster or pair, picked from what's true of them:
      friends -> they scooted close together;  bickering -> they're sulking on opposite sides (grumpy faces, then they make up);
@@ -77,16 +77,16 @@ function welcomeBack(){const away=LOADED_LAST_SEEN?(Date.now()-LOADED_LAST_SEEN)
 function startFlow(){
  if(st.started&&st.stage>=0){const s=screen(`<h1>Monster Plant</h1><p class="vername">Prototype V2: Two Rooms and Some Basics</p><p>Welcome back. Day ${st.day}.</p><div class="opts"><button data-k="go">Continue</button><button data-k="new">Start over</button></div>`,{go:d=>{d.remove();audioInit();ksPersist();welcomeBack();},new:d=>{d.remove();audioInit();ksCopy('before starting over');st=fresh();quiz();}});ksStart(s);return;} // starting over keeps a copy first (js/keepsafe.js)
  const s0=screen(`<h1>Monster Plant</h1><p>Prototype V2: Two Rooms and Some Basics</p><p>Sound on. A few silly questions decide which seed you get.</p><div class="opts"><button data-k="go">Begin</button><button data-k="load">Load a backup</button></div>`,{go:d=>{d.remove();audioInit();ksPersist();quiz();},load:()=>ksLoadFile()});ksOffer(s0);ksStart(s0);} // a backup file, or a copy still on this phone (js/keepsafe.js)
-// THE OPENING (Jackie, Nov 4): every new game starts in the daytime, curtains open, both lamps off
+// THE OPENING (Nov 4): every new game starts in the daytime, curtains open, both lamps off
 function openingRoom(){Object.assign(st,{dayT:.3,night:false,curtain:'open',lamp:false,desk:false});curK=0;}
 function quiz(){openingRoom();const picks=QUIZ.map(pool=>pool[Math.floor(Math.random()*pool.length)]);let bits=0,i=0;
  const ask=()=>{const q=picks[i];sfx('pop');
   screen(`<p class="tssmall">Question ${i+1} of 4</p><h1>${q[0]}</h1><div class="opts"><button data-k="a">${q[1]}</button><button data-k="b">${q[2]}</button></div>`,{a:d=>{d.remove();next(0);},b:d=>{d.remove();next(1);}});};
  const next=v=>{bits=bits*2+v;i++;if(i<4)ask();else plantSeed(bits);};ask();}
-// a second plant only ever comes from Sloth's note (plants.js), never from the start screen (Jackie, Nov 7)
+// a second plant only ever comes from Sloth's note (plants.js), never from the start screen (Nov 7)
 function plantSeed(sp){
  giveNature(st);st.species=sp;
- nameStep(st,()=>{st.started=true;st.stage=0;st.timer=0;if(!st.catBornAt)st.catBornAt=Date.now();openingRoom();if(clockLive()&&!brightHours(clockDayT())){st.lamp=true;st.desk=true;st.wall=true;} /* begun in the evening or at night: the lamps are on, so the first room is not a dark one (Jackie, Nov 25) */sfx('soil');
+ nameStep(st,()=>{st.started=true;st.stage=0;st.timer=0;if(!st.catBornAt)st.catBornAt=Date.now();openingRoom();if(clockLive()&&!brightHours(clockDayT())){st.lamp=true;st.desk=true;st.wall=true;} /* begun in the evening or at night: the lamps are on, so the first room is not a dark one (Nov 25) */sfx('soil');
   tell(seedHello(st.name),{kind:'important'});save();});}
 function seedHello(n){return 'Hello, '+n+'! Your little seed is on the window sill growing, or move it to the desk and turn on the lamp.';}
 // its name is picked for it (js/names.js) and shared in the hello; rename it anytime by tapping its name in the journal (no naming screens)

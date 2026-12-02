@@ -1,5 +1,5 @@
 'use strict';
-/* How the tarot is read in the game (js/tarot.js). Jackie, Nov 17: "the overall reading should lean toward modern
+/* How the tarot is read in the game (js/tarot.js). Nov 17: "the overall reading should lean toward modern
    interpretation", with Waite's wording included as the source underneath.
    TAROT_M: how most readers read each card today, upright. TAROT_MR: the same card reversed, read the modern way (the
    upright meaning blocked, turned inward, overdone or just ending), kept gentle: nothing accuses anyone of lying,

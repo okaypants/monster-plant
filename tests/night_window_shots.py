@@ -1,4 +1,4 @@
-"""Night windows for every season (Jackie, Nov 10).
+"""Night windows for every season (Nov 10).
 
 Run from the repository root:  python3 tests/night_window_shots.py
 The night room in spring, summer, autumn and winter, curtains open and closed, to tests/screenshots/night_window/ (plus sheet.png).

@@ -2,7 +2,7 @@
 
 Run from the repository root, last of the channel tools (after tools/tv_lineup.py, no_kids.py, news_build.py and
 fold_music.py):  python3 tools/tv_places.py
-(Jackie, Dec 2: "Review all of the channels content including commercials and carefully consider how and where they best fit",
+(Dec 2: "Review all of the channels content including commercials and carefully consider how and where they best fit",
 "told by a tooth should be in how to", "a car commercial shouldn't be in the cartoon channel", "a juggling video that was
 misidentified as a music video".) Every title on every channel was read against its description in the research notes. Until
 now a film could run on each channel it had something to do with, so a dental film ran on Science Films and Odd Films and a
@@ -86,7 +86,7 @@ PLACE = {
       'Norman Goddard and His Glider', 'Kay Stinson, Aviator', 'California State Fair Highlights',
       'Round and Round (Widgets)', 'La légende du fantôme', 'The Little Train Robbery', "Fatty's Magic Pants",
       "The Burglar's Slide for Life", 'Cowboy Shoots at Audience*', 'The Mullinaires'],
- # Variety Acts, a channel of its own (Jackie, Dec 2: "Yes, make it"): acts that are not songs, not ballet and not a story
+ # Variety Acts, a channel of its own (Dec 2: "Yes, make it"): acts that are not songs, not ballet and not a story
  21: ['The Good Skates', 'A Handful of Clubs', 'Canine Capers', 'Three Winter Sisters*', "You'll Have to Marry Me", 'The Eccentric Entertainer',
       'Sol Violinsky, the Eccentric Entertainer', 'Lambchops', "Jack's Joke (Kinetophone)", 'Will Rogers Says: Lasso Demonstration',
       'Vitaphone variety act, 1926', 'Stunt Compilation', 'Dixie Cup Magician',

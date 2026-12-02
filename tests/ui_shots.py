@@ -1,4 +1,4 @@
-"""UI look: Nunito text in the one text style (Jackie, Nov 10; replaces the Nov 4 cream pills): cream paper, cocoa ink,
+"""UI look: Nunito text in the one text style (Nov 10; replaces the Nov 4 cream pills): cream paper, cocoa ink,
 a 3px cocoa outline with big round corners and a hard shadow (the room stays pixel art).
 
 Run from the repository root:  python tests/ui_shots.py

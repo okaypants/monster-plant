@@ -3,7 +3,7 @@
 from the Bibliothèque nationale de France by way of Wikimedia Commons, public domain; art_src/moon/NN.jpg in the book's order) and
 works out which night of the lunar month each shows, for the moon page (js/moonpage.js).
 Each plate is a circle with the lit part of the moon engraved inside it. The circle is found from where the ink is, the plate is cut
-to a square round it with a margin of paper (Jackie, Nov 26: "a little more room to breathe - the borders are touching parts"), and nothing in the engraving is changed. The plates are in the book's order through the month, and each one's night is taken from its place in that order (see age()).
+to a square round it with a margin of paper (Nov 26: "a little more room to breathe - the borders are touching parts"), and nothing in the engraving is changed. The plates are in the book's order through the month, and each one's night is taken from its place in that order (see age()).
 Writes moon/hNN.jpg and prints the list of ages. Run: python3 tools/moon_plates.py"""
 import os,glob,json,math
 import numpy as np,scipy.ndimage as nd

@@ -1,10 +1,10 @@
 'use strict';
 /* Audio: real recorded sounds (REC, in sounds/) and the old synth sounds (sfx, all muted). Sound slots for Garry are fplay() in fidgets.js. */
 /* ---------- audio ----------
-   Soft on purpose (Jackie, Nov 16: a lot of the sounds were abrasive). Everything goes through one quiet bus with a gentle
+   Soft on purpose (Nov 16: a lot of the sounds were abrasive). Everything goes through one quiet bus with a gentle
    low-pass, so nothing is sharp or hissy: sine and triangle tones only (no sawtooth or square buzz), noise only low or
    mid (no high hiss), and no attack faster than 8 ms (no clicks). The tap 'tick' is a tiny soft knock. */
-/* EVERY SOUND IS CALM ENOUGH TO HEAR A HUNDRED TIMES (Jackie, Nov 28: "All sounds should be like super ASMR, even if they're like
+/* EVERY SOUND IS CALM ENOUGH TO HEAR A HUNDRED TIMES (Nov 28: "All sounds should be like super ASMR, even if they're like
    repetitive, and you hear it a lot. It should be very chill. Use some academic research into technically chill sounds that we can
    hear a lot"). The research and its sources are in research_notes/sound/chill_sounds.md. The rules it gives, and CHILL below:
      top    nothing above about 1,900 Hz: sounds are rated unpleasant when their energy is at 2,500 to 5,500 Hz (Kumar 2008),
@@ -26,36 +26,36 @@ function audioInit(){try{AC=new (window.AudioContext||window.webkitAudioContext)
 function env(gn,t0,a,peak,dur){a=Math.max(a,CHILL.rise);gn.gain.setValueAtTime(0.0001,t0);gn.gain.exponentialRampToValueAtTime(peak,t0+a);gn.gain.exponentialRampToValueAtTime(0.0001,t0+Math.max(dur,a+.02));}
 function noise(t0,dur,type,f,q,peak,a=0.02){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=AC.createGain();env(gn,t0,a,peak,dur);s.connect(fl).connect(gn).connect(BUS);s.start(t0,Math.random());s.stop(t0+dur+.05);return {s,fl,gn};}
 function tone(t0,dur,type,f0,f1,peak,a=0.02){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);const gn=AC.createGain();env(gn,t0,a,peak,dur);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;o.connect(lp).connect(gn).connect(BUS);o.start(t0);o.stop(t0+dur+.05);return o;}
-// All off (Jackie, Nov 16: "I dislike them period"). The made-up synth sounds stay silent until Garry's real sounds
+// All off (Nov 16: "I dislike them period"). The made-up synth sounds stay silent until Garry's real sounds
 // arrive; the radio and the sampler play real recordings and are not affected. The debug drawer's Sounds group can still
 // play each one. To bring one back, take it out of SFX_OFF.
-// The five Jackie picked as real recordings (REC below) play anyway. 'paper' is every other paper or book moment
-// (pulling out a book, a letter landing, the curtain): silent, as Jackie chose no sound for pulling out a book.
+// The five that were picked as real recordings (REC below) play anyway. 'paper' is every other paper or book moment
+// (pulling out a book, a letter landing, the curtain): silent, as no sound was chosen for pulling out a book.
 const SFX_OFF=new Set(['tick','page','pop','chime','boing','purr','giggle','hmm','hum','sigh','pour','blub','slurp','burp','crunch','crinkle','fsss','soil','rumble','paper']);
 const SFX_ALL=['tick','page','letter','paper','pop','chime','boing','purr','giggle','hmm','hum','sigh','pour','blub','slurp','burp','crunch','crinkle','fsss','soil','rumble'];
-// Real recordings Jackie picked (Nov 16), all CC0 from Freesound, trimmed and evened out (see sounds/CREDITS.md).
+// Real recordings picked (Nov 16), all CC0 from Freesound, trimmed and evened out (see sounds/CREDITS.md).
 // These play instead of the synth sound of the same name. v is how loud each one plays.
 const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},tick:{f:'tap',v:.13,lp:850,rate:.9},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
 const REC_BUF={};
 function recLoad(){for(const [n,r] of Object.entries(REC))fetch('sounds/'+r.f+'.m4a').then(x=>x.ok?x.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{REC_BUF[n]=b;}).catch(()=>{});}
-/* THE TAP IS GENTLE (Jackie, Nov 28: "the click that goes off every time you click something is kind of a harsh sound. Maybe we need to
+/* THE TAP IS GENTLE (Nov 28: "the click that goes off every time you click something is kind of a harsh sound. Maybe we need to
    chill that out a little bit"). The same recording, played softer: about a third as loud, a touch lower, with its sharp top taken
    off (lp, a low-pass in Hz) and its first few thousandths of a second eased in (ease) so it has no hard edge. The other
    recordings play as they did. */
 function recPlay(n){const b=REC_BUF[n];if(!b||!chillOk(n))return;const r=REC[n],s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter(),t=AC.currentTime,v=r.v*CHILL.level*chillVary(CHILL.levelVary);
  s.buffer=b;s.playbackRate.value=(r.rate||CHILL.rate)*chillVary(CHILL.pitchVary);f.type='lowpass';f.frequency.value=r.lp||CHILL.top;f.Q.value=.4;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+CHILL.rise);s.connect(f).connect(g).connect(AC.destination);s.start();}
-/* A SOFT FINGERTIP BOOP (Jackie, Nov 28, after the recorded tap was played softer: "the quality still sounds like banging or something,
+/* A SOFT FINGERTIP BOOP (Nov 28, after the recorded tap was played softer: "the quality still sounds like banging or something,
    chopping, not a little soft fingertip boop"). The recording is a knock however quietly it is played, so the tap is no longer
    the recording: it is one round, low note that swells in over a fiftieth of a second, dips a little in pitch and fades inside
    a sixth of a second. No noise in it and no hard start, so nothing to bang. This is the one made-up sound that plays; on
-   Nov 16 she turned the made-up sounds off, and the rest of them stay off. sounds/tap.m4a is kept but not used. */
+   Nov 16 the made-up sounds were turned off, and the rest of them stay off. sounds/tap.m4a is kept but not used. */
 const BOOP={f0:370,f1:294,dur:.18,peak:.06,rise:.024};let boopAt=0;
 function boop(){const t=AC.currentTime+.005;if(t-boopAt<CHILL.gap)return;boopAt=t;const pv=chillVary(CHILL.pitchVary),lv=chillVary(CHILL.levelVary);const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0*pv,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1*pv,t+BOOP.dur);
  lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak*lv,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
  o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+BOOP.dur+.05);}
 /* THE SOUND RESTS ONLY WHILE THE GAME IS HIDDEN. For an hour on Dec 2 it also rested four seconds after the last sound and was woken by
    the next one. A phone only lets a sound system be woken from inside a tap, and most of the game's sounds come from timers, so once it had
-   rested it stayed silent (Jackie, Dec 2: "I noticed there are no sounds at all in-game anymore. Is that on purpose?"). Now it sleeps when
+   rested it stayed silent (Dec 2: "I noticed there are no sounds at all in-game anymore. Is that on purpose?"). Now it sleeps when
    the game is hidden, to save battery there, and wakes when the game is back and on every tap or key. */
 function acBusy(){return typeof radio!=='undefined'&&radio.on;}
 function acRest(){if(AC&&AC.state==='running'&&!acBusy())try{AC.suspend();}catch(e){}}

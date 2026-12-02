@@ -1,5 +1,5 @@
 'use strict';
-/* THE VIEWFINDER (Jackie, Nov 17: "a viewfinder where you can like look at it and see cool fun ... random public domain images";
+/* THE VIEWFINDER (Nov 17: "a viewfinder where you can like look at it and see cool fun ... random public domain images";
    Nov 23: "i thought we were just looking at those double image pictures"). The wood and brass viewer on the lower wall shelf is a
    stereoscope, and what it shows is stereo cards: the real double-picture cards people slid into viewers like it from the 1850s to
    the 1920s. A tap clicks its lever and opens it on a card, held in the viewer's wooden slide. Tap the card (or the arrows) for the
@@ -29,13 +29,13 @@ function openViewer(){if(viewEl||typeof VIEW_CARDS==='undefined'||!VIEW_CARDS.le
  viewEl.querySelector('.vwpic').addEventListener('error',()=>{if(viewEl)viewEl.querySelector('.vwcap').textContent='That card did not load.';});
  ui.appendChild(viewEl);viewBusy=false;viewI=(viewI+1)%VIEW_CARDS.length;viewShow();}
 function closeViewer(){if(!viewEl)return;viewLookEnd(true);viewEl.remove();viewEl=null;sfx('tick');}
-/* LOOKING THROUGH IT (Jackie, Nov 25: "Is there any way to kind of simulate the experience of looking through the viewer"). A stereo card
+/* LOOKING THROUGH IT (Nov 25: "Is there any way to kind of simulate the experience of looking through the viewer"). A stereo card
    is two photographs taken a few inches apart, one for each eye, and the viewer's lenses merge them into one picture with depth. A flat
    screen cannot do that, so the old trick is used: the view swaps between the left picture and the right one a few times a second, and
    near things shift while far things hold still. Tap the card and the screen goes dark but for the shape you see through a pair of
    lenses, with the one picture filling it. Tap again to step back to the card. A frame swap only; with reduced motion the left
    picture is shown still. Where the two pictures line up on each card is worked out by tools/viewer_build.py (the card's 's'). */
-const VIEW_SWAP=0; /* 0 = the view holds still (Jackie, Nov 25: "I don't like the viewing experience, it would be more 3d not moving"); it was 240 ms between swaps */const VIEW_LAYER=.5; /* how strongly the right photograph lies over the left (Jackie, Nov 26: "I want to layer") */let viewLookT=0,viewEye=0;
+const VIEW_SWAP=0; /* 0 = the view holds still (Nov 25: "I don't like the viewing experience, it would be more 3d not moving"); it was 240 ms between swaps */const VIEW_LAYER=.5; /* how strongly the right photograph lies over the left (Nov 26: "I want to layer") */let viewLookT=0,viewEye=0;
 function viewLookDraw(){const lk=viewEl&&viewEl.querySelector('.vwlook');if(!lk)return;const v=VIEW_CARDS[viewI],im=viewEl.querySelector('.vwpic'),c=lk.querySelector('canvas');if(!v.s||!im.naturalWidth)return;
  const[lx,ly,rx,ry,w,h]=v.s;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}c.parentNode.style.setProperty('--ar',(w/h).toFixed(4)); // the frame takes the photograph's own shape, so all of it shows
  const g=c.getContext('2d');g.globalAlpha=1;g.drawImage(im,lx,ly,w,h,0,0,w,h);g.globalAlpha=VIEW_LAYER;g.drawImage(im,rx,ry,w,h,0,0,w,h);g.globalAlpha=1;} // the card's two photographs, one laid over the other where they line up: what is at the matched distance is sharp, nearer and farther things double a little

@@ -1,7 +1,7 @@
 """Take the Kids channel (8) out of movieroom/channels.json and share its items among the other channels.
 
 Run from the repository root after tools/channels_build.py or tools/tv_lineup.py:  python3 tools/no_kids.py
-(Jackie, Dec 2: "Get rid of the kids channel and redistribute the items".) Each item goes to the channel whose subject it
+(Dec 2: "Get rid of the kids channel and redistribute the items".) Each item goes to the channel whose subject it
 fits, by its title; anything unmatched goes to Odd Films. An item the other channel already has is not added twice. Running it
 again when there is no channel 8 changes nothing."""
 import json, re

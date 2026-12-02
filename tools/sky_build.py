@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The night sky behind the game (Jackie, Nov 27: "i would like the blinking background for the empty space around the game to be
+"""The night sky behind the game (Nov 27: "i would like the blinking background for the empty space around the game to be
 constellations and smaller and all small pixels so that small amounts of the image aren't just empty and black"; then "can we make
 the constellations dimmer"; then "i want the actual wallpaper more varied because things repeat horizontally and vertically a lot").
 Draws one wide sky, shown at two screen pixels to one, so it covers a 1920 by 1200 screen before it repeats: thirty real

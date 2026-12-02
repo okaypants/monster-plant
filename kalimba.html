@@ -78,8 +78,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 #start svg .tn{transform-box:fill-box;transform-origin:50% 8%;animation:twang 3.6s ease-out infinite}
 @keyframes twang{0%,100%{transform:none}3%{transform:rotate(2.2deg)}9%{transform:rotate(-1.6deg)}15%{transform:rotate(1deg)}22%{transform:rotate(-.5deg)}30%{transform:none}}
 @media (prefers-reduced-motion:reduce){#start svg .tn{animation:none}}
-#start .tag{margin:calc(clamp(12px,2.6vh,22px)*-.55) 0 0;font-size:clamp(13px,min(4vw,3.6vh),20px);letter-spacing:.04em;opacity:.7} /* the game's own name for it (Jackie, Nov 27: "Call it kalimba-score, a practical kalimbasizer") */
-/* THE OPENING PICTURE says what this is for (Jackie, Nov 27: "same aesthetic but slightly more indicative of what we're doing"): the kalimba's sound hole is a film reel that turns slowly, and its bridge is a clapperboard's striped arm. */
+#start .tag{margin:calc(clamp(12px,2.6vh,22px)*-.55) 0 0;font-size:clamp(13px,min(4vw,3.6vh),20px);letter-spacing:.04em;opacity:.7} /* the game's own name for it (Nov 27: "Call it kalimba-score, a practical kalimbasizer") */
+/* THE OPENING PICTURE says what this is for (Nov 27: "same aesthetic but slightly more indicative of what we're doing"): the kalimba's sound hole is a film reel that turns slowly, and its bridge is a clapperboard's striped arm. */
 #start .reel{transform-origin:140px 278px;animation:reel 9s steps(30) infinite}@keyframes reel{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#start .reel{animation:none}}
 #start h1{margin:0;font:inherit;font-weight:700;font-size:clamp(28px,min(11vw,10vh),64px);line-height:1;letter-spacing:.02em;white-space:nowrap}
 #start .go{color:var(--ink);font-weight:600;font-size:clamp(17px,min(5.2vw,5.5vh),24px);letter-spacing:.04em;padding:.55em 1.5em;border:2.5px solid var(--ink);border-radius:999px;background:var(--cream);box-shadow:4px 4px 0 var(--ink);animation:go 1.6s steps(1) infinite}
@@ -93,7 +93,7 @@ html.night .cap.oct button:first-child{padding-left:5px}
 @media (min-aspect-ratio:11/10){html.night .cap,html.night .cap.nar{padding-left:11px;padding-right:6px}html.night .cap.oct{padding:0}html.night .cap .val,html.night .cap.nar .val{font-size:14px}html.night .cap.nar .led{right:8px}}
 #panel>:nth-child(1){--st:var(--snd)}#panel>:nth-child(2){--st:#EBDDA0}#panel>:nth-child(3){--st:#BFDDB6}#panel>:nth-child(4){--st:#A9D8D6}#panel>:nth-child(5){--st:#C4C3EC}#panel>:nth-child(6){--st:#E3C2DC}#panel>:nth-child(7){--st:#F0B9A4}#panel>:nth-child(8){--st:#EBDDA0}#panel>:nth-child(9){--st:#BFDDB6}#panel>:nth-child(10){--st:#A9D8D6}
 
-/* MONSTER PLANT'S COPY (Jackie, Nov 27: "I do like a monster-plant custom version of kalimbasizer"): a film plays in a strip under the
+/* MONSTER PLANT'S COPY (Nov 27: "I do like a monster-plant custom version of kalimbasizer"): a film plays in a strip under the
    buttons, and SCORE IT starts the film and the recorder together, so what you play is kept as that film's soundtrack. */
 #kfilm{grid-column:1/-1;display:flex;gap:8px;align-items:stretch;height:clamp(84px,24vh,200px)}
 #kv{height:100%;aspect-ratio:4/3;background:#000;border:1.4px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);object-fit:contain;flex:none}
@@ -101,7 +101,7 @@ html.night .cap.oct button:first-child{padding-left:5px}
 .cap.kcap{grid-column:auto;height:auto;min-height:58px}
 #kGo.recording{background:var(--selbg);color:var(--selfg)}#kGo.recording .led{background:#E5372B;box-shadow:0 0 8px #E5372B;animation:blink 1s steps(2) infinite}
 @media (max-width:560px){#kside{grid-template-columns:1fr}.cap.kcap{min-height:0;padding:5px 9px}.cap.kcap .val{margin-top:3px;font-size:13px}}
-/* WATCHING WHILE YOU PLAY (Jackie, Nov 27: "the in game kalimbasizer needs fewer keys or something to have a larger screen to watch
+/* WATCHING WHILE YOU PLAY (Nov 27: "the in game kalimbasizer needs fewer keys or something to have a larger screen to watch
    maybe? or maybe a UI shift"). With a film chosen and the screen sideways, the film takes the left of the screen at full height and
    the keys the right, two rows of seven. SET UP goes back to the whole instrument with the film small. */
 @media (min-aspect-ratio:11/10){
@@ -113,7 +113,7 @@ html.film #kside{flex:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px
 html.film .cap.kcap{display:block;min-height:0;height:auto;padding:4px 6px}html.film .cap.kcap .lbl{font-size:8px}html.film .cap.kcap .val{margin-top:2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 }
 #kside{grid-template-columns:1.4fr 1fr 1fr}
-/* UPRIGHT, FOR THE THUMBS (Jackie, Nov 27: "I think we need to switch kalimba-score to a vertical for thumb comfort"). With the phone
+/* UPRIGHT, FOR THE THUMBS (Nov 27: "I think we need to switch kalimba-score to a vertical for thumb comfort"). With the phone
    upright and a film chosen, the film is across the top, its bar and buttons under it, and the keys fill the bottom half where
    the thumbs are. */
 @media (max-aspect-ratio:11/10){
@@ -129,11 +129,11 @@ html:not(.film) .kx{display:none}
 #ksetup{display:none}html.film.setup #ksetup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;flex:none;padding-right:3px}html.film #kv,html.film #kbar{box-sizing:border-box}html.film .cap{min-width:0}
 html.film #ksetup .cap{display:block;grid-column:auto;height:auto;min-height:0;padding:4px 6px;overflow:hidden}html.film #ksetup .cap .lbl{font-size:8px}html.film #ksetup .cap .val{margin-top:2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}html.film #ksetup .cap .num{display:none}
 html.film #ksetup .cap.oct{display:flex;padding:0}html.film #ksetup #bRec,html.film #ksetup #bKeys,html.film #ksetup #bMet{display:none} /* recording and the click have their own buttons under the film, and the number of keys is fixed here */
-/* KALIMBA OPTIONS UP TOP, RECORDING BELOW (Jackie, Dec 2: "I think the menu should always be up top", then "I want the options for the kalimba up top and i want the recording options below"): with a film on, the kalimba's own options are always showing in a strip above the picture, and the recording buttons are under it. There is no button to open or close the options any more. */
+/* KALIMBA OPTIONS UP TOP, RECORDING BELOW (Dec 2: "I think the menu should always be up top", then "I want the options for the kalimba up top and i want the recording options below"): with a film on, the kalimba's own options are always showing in a strip above the picture, and the recording buttons are under it. There is no button to open or close the options any more. */
 html.film #kView{display:none}
 #kx{position:absolute;right:9px;top:6px;z-index:3;width:36px;height:36px;border-radius:50%;border:1.4px solid #1C1C1B;background:#FBF8F1;color:#1C1C1B;box-shadow:2px 2px 0 #1C1C1B;font:700 17px 'IBM Plex Mono',ui-monospace,monospace;line-height:1;cursor:pointer;padding:0}html:not(.film) #kx{display:none}
 #kq{position:absolute;left:9px;top:6px;z-index:3;width:30px;height:30px;border-radius:50%;border:1.4px solid #1C1C1B;background:#FBF8F1;color:#1C1C1B;box-shadow:2px 2px 0 #1C1C1B;font:700 15px 'IBM Plex Mono',ui-monospace,monospace;line-height:1;cursor:pointer;padding:0;opacity:.85}html:not(.film) #kq{display:none}
-/* THE INTRODUCTION (Jackie, Nov 27: "I also want an intro page for kalimba-score saying that most of the films in this collection are early 20th century films often with no recoverable score so with the kalimba-score the viewer can become the live accompanist or write and record the score itself for future permanent viewing. and then note that the kalimba-score is adapted from the kalimbasizer, a pocket thumb synthesizer"). It is shown the first time the instrument is opened and again from the ? on the corner of the film. */
+/* THE INTRODUCTION (Nov 27: "I also want an intro page for kalimba-score saying that most of the films in this collection are early 20th century films often with no recoverable score so with the kalimba-score the viewer can become the live accompanist or write and record the score itself for future permanent viewing. and then note that the kalimba-score is adapted from the kalimbasizer, a pocket thumb synthesizer"). It is shown the first time the instrument is opened and again from the ? on the corner of the film. */
 #kintro{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(28,28,27,.6);font-family:'IBM Plex Mono',ui-monospace,monospace}#kintro.on{display:flex}
 #kintro .box{background:var(--cap);color:var(--text);border:1.4px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;width:min(90vw,460px);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
 #kintro h3{margin:0;font-size:16px;letter-spacing:.08em}#kintro p{margin:0;font-size:13.5px;line-height:1.45}#kintro p.small{font-size:11.5px;opacity:.7}
@@ -188,7 +188,7 @@ html.film #kView{display:none}
     <button class="cap kcap" id="kView"><span class="lbl">KALIMBA</span><span class="val" id="kViewV">options</span></button>
     <button class="cap kcap" id="kBack"><span class="lbl">LEAVE</span><span class="val">close</span></button></div><button id="kx" type="button" aria-label="Close and go back to the movie room">✕</button><button id="kq" type="button" aria-label="About Scorimba">?</button></div>
 </div>
-<!-- renamed Scorimba (Jackie, Nov 27: "but i want to rename kalimbascore Scorimba"); it was Kalimba-Score -->
+<!-- renamed Scorimba (Nov 27: "but i want to rename kalimbascore Scorimba"); it was Kalimba-Score -->
 <div id="kintro"><div class="box"><h3>SCORIMBA</h3>
 <p>Most of the films in this collection were made in the early twentieth century, and for many of them no score survives.</p>
 <p>With Scorimba you can be the live accompanist and play along while a film runs. Or you can write and record a score for it, part by part, and keep it to watch with the film from then on.</p>
@@ -529,7 +529,7 @@ function draw(time){
   ctx.globalAlpha=1;ctx.fillStyle=fresh>.85?TE:'#55534E';ctx.beginPath();ctx.arc(lx+lw-13,ly+lh/2,3.5,0,TAU);ctx.fill();ctx.restore();
   for(const row of rows){
     row.forEach(t=>drawKey(t,time));
-    const y=row[0].bridgeY;ctx.save(); /* the bridge is a slim cream rail with a thin outline and a rivet over each key (Jackie, Nov 27: "I really dislike the black bar on the keys"); it was a thick black bar */
+    const y=row[0].bridgeY;ctx.save(); /* the bridge is a slim cream rail with a thin outline and a rivet over each key (Nov 27: "I really dislike the black bar on the keys"); it was a thick black bar */
     rr(G.bx+G.pad-4,y-3.5,G.bw-2*G.pad+8,7,3.5);ctx.fillStyle=NIGHT?'#6B6E7C':CREAM;ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.stroke();
     ctx.fillStyle=NIGHT?CREAM:INK;ctx.globalAlpha=.55;row.forEach(t=>{ctx.beginPath();ctx.arc(t.x,y,1.5,0,TAU);ctx.fill()});ctx.restore()}
   for(let i=ripples.length-1;i>=0;i--){const r=ripples[i];r.r+=2.4;r.life-=.045;if(r.life<=0){ripples.splice(i,1);continue}
@@ -541,7 +541,7 @@ function buildGrain(){const g=document.createElement('canvas');g.width=g.height=
   for(let i=0;i<id.data.length;i+=4){const v=222+Math.random()*33;id.data[i]=v;id.data[i+1]=v-2;id.data[i+2]=v-6;id.data[i+3]=255}gx.putImageData(id,0,0);grainPat=ctx.createPattern(g,'repeat')}
 
 // ───────── engine ─────────
-/* THE THUMB PADS (Jackie, Nov 27: sideways, "score with something else not a kalimbasizer that works with that hand position but
+/* THE THUMB PADS (Nov 27: sideways, "score with something else not a kalimbasizer that works with that hand position but
    still enables a good view of the movie ... an intuitive touch based pad that sparks and reacts and swishes to your touch and
    movement and notes are kind of intuitively found"; asked one pad or two: "i want two thumbs"). With the phone sideways and a film
    chosen, the film is in the middle and a tall pad stands at each side, one under each thumb. Up and down a pad is the note, low
@@ -565,7 +565,7 @@ function padDown(e){const P=padAt(e.clientX,e.clientY),nid=++uid;if(!P){pointers
 function padMove(e){const p=pointers.get(e.pointerId);if(!p||!p.pad)return;const P=p.pad,x=clamp(e.clientX,P.x,P.x+P.w),y=clamp(e.clientY,P.y,P.y+P.h),tn=performance.now(),dt=Math.max(1,tn-p.t),sp=Math.hypot(x-p.x,y-p.y)/dt; // pixels a millisecond
   const r=padRead(P,x,y);if(r.zone!==p.zone){const v=clamp(.45+sp*.5,.45,1);if(!(p.h&&p.h.mono))padOff(p.h,p.nid);p.h=padOn(P,r.zone,r.bright,v,p.nid);p.zone=r.zone;padSpark(x,y,5,1.6+sp*2.5)}
   p.x=x;p.y=y;p.t=tn}
-/* THE PADS ARE KEYS (Jackie, Nov 27: "For the horizontal, I love but actually lets turn those back into keys -- just like it is
+/* THE PADS ARE KEYS (Nov 27: "For the horizontal, I love but actually lets turn those back into keys -- just like it is
    but like keys"). Each side is a kalimba turned on its side: a rail down the outer edge and a tine for every note reaching in
    toward the film, long for the low notes at the bottom and shorter going up. A thumb plucks a tine by touching it and runs
    through them by sliding; where along the tine it lands still sets the tone. A plucked tine lights and throws a few sparks. */
@@ -612,7 +612,7 @@ const REC_MIME=(()=>{if(!window.MediaRecorder)return null;for(const m of['audio/
 function syncTakes(){$('bTakes').querySelector('.val').textContent=takes.length}
 function setRecUI(on){$('bRec').classList.toggle('recording',on);$('bRec').querySelector('.val').textContent=on?'0:00':'●'}
 function startRec(){if(!AC||REC_MIME===null||!masterOut)return;
-  const film=typeof KF!=='undefined'&&KF.arming,small=film?{audioBitsPerSecond:12000}:{}; /* a film's soundtrack is recorded very small: one channel at 12 kilobits a second, about 90 kilobytes a minute (Jackie, Nov 27: "the song files need to be really small, really small, and like poor quality is fine if they're dealing with these black and white movies"). A phone that cannot record that low uses the lowest it can. */
+  const film=typeof KF!=='undefined'&&KF.arming,small=film?{audioBitsPerSecond:12000}:{}; /* a film's soundtrack is recorded very small: one channel at 12 kilobits a second, about 90 kilobytes a minute (Nov 27: "the song files need to be really small, really small, and like poor quality is fine if they're dealing with these black and white movies"). A phone that cannot record that low uses the lowest it can. */
   if(!recDest){recDest=AC.createMediaStreamDestination();masterOut.connect(recDest)}
   if(film&&!recSmall){recSmall=AC.createMediaStreamDestination();try{recSmall.channelCount=1;recSmall.channelCountMode='explicit'}catch(e){}masterOut.connect(recSmall)}
   const dest=film?recSmall:recDest;recChunks=[];let r;try{r=REC_MIME?new MediaRecorder(dest.stream,{mimeType:REC_MIME,...small}):new MediaRecorder(dest.stream,small)}catch(e){say('rec not available');return}
@@ -674,9 +674,9 @@ function metTick(){if(!AC||!metOn)return;while(metNext<now()+.12){const t=Math.m
   const bi=metBeat%4;setTimeout(()=>{metFlash=performance.now();metShown=bi},Math.max(0,(t-now())*1000));metBeat++;metNext+=60/metBpm}}
 function setMet(bpm){clearInterval(metTimer);metOn=!!bpm&&!!AC;const el=$('bMet');el.querySelector('.val').textContent=metOn?bpm:'off';$('kMetV').textContent=metOn?bpm:'off';if(!metOn){el.classList.remove('on');applyShape();return}
   metBpm=bpm;if(!metGain){metGain=AC.createGain();metGain.gain.value=MET_VOLS[metVol][1];metGain.connect(AC.destination)}
-  /* the click changes nothing about the sound (Jackie, Nov 27: "the synth is pulsing with the metronome which isn't great"): the echo and the wobble used to take their time from it, so notes pulsed on the beat. They keep their own time now. The click itself goes straight to the speaker, past the recorder, so it is never in a recording. */
+  /* the click changes nothing about the sound (Nov 27: "the synth is pulsing with the metronome which isn't great"): the echo and the wobble used to take their time from it, so notes pulsed on the beat. They keep their own time now. The click itself goes straight to the speaker, past the recorder, so it is never in a recording. */
   metNext=now()+.1;metBeat=0;metTimer=setInterval(metTick,25)}
-/* THE METRONOME is beside the film too (Jackie, Nov 27: "we also need a metronome"): CLICK opens the same list of tempos and loudness. It is heard while you play and is never recorded. */
+/* THE METRONOME is beside the film too (Nov 27: "we also need a metronome"): CLICK opens the same list of tempos and loudness. It is heard while you play and is never recorded. */
 const metSheet=()=>openSheet('CLICK · not recorded',[{label:'off',sub:'silent',sel:!metOn,quiet:true,act:()=>setMet(0)}].concat(TEMPOS.map(b=>({label:b,sub:'bpm',sel:metOn&&b===metBpm,quiet:true,act:()=>setMet(b)})),MET_VOLS.map(([l,v],i)=>({label:l,sub:'volume',sel:i===metVol,quiet:true,act:()=>{metVol=i;if(metGain)metGain.gain.value=v}}))),76);press($('bMet'),metSheet);
 // ───────── SHAPE sheet: plain-word sliders, with the synth term underneath ─────────
 const KNOBS=[['echo','ECHO','tape delay','none','lots'],['verb','REVERB','room size','dry','cathedral'],
@@ -729,7 +729,7 @@ function unlockAudio(){
 $('start').addEventListener('click',e=>{e.preventDefault();unlockAudio();started=true;e.currentTarget.style.display='none';buzz(12);
   applyShape();setTimeout(preview,120)});
 
-/* INSIDE THE GAME THERE IS NO OPENING SCREEN (Jackie, Nov 27: "I don't even want an opening screen. I just want to get straight to
+/* INSIDE THE GAME THERE IS NO OPENING SCREEN (Nov 27: "I don't even want an opening screen. I just want to get straight to
    the kalimba"). The tap that opened this from the movie room's shelf is the gesture that lets sound start; where a phone still
    holds the sound back, the first touch here wakes it. Opened on its own, outside the game, the opening screen is still shown. */
 if(parent!==window){$('start').style.display='none';started=true;try{unlockAudio();applyShape()}catch(e){}
@@ -752,16 +752,16 @@ requestAnimationFrame(frame);
    read the room's list); opened on its own it has no films and is the plain instrument. */
 const KF={films:[],film:null,scoring:false,arming:false,count:0,parts:[],player:null,dirty:false,t0:0,loop:null,by:'',card:0};
 try{if(parent!==window&&parent.mvKalimbaFilms){KF.films=parent.mvKalimbaFilms().flatMap(sh=>sh.films.map(f=>({...f,shelf:sh.name})));
-  /* the films to score are listed shortest first (Jackie, Nov 27: "arrange the film library to score by length"), each once */
+  /* the films to score are listed shortest first (Nov 27: "arrange the film library to score by length"), each once */
   {const secs=f=>f.d||(/sec/.test(f.len||'')?parseFloat(f.len):(parseFloat(f.len)||99)*60),seen=new Set();KF.films=KF.films.filter(f=>{const k=f.id+'/'+(f.f||'');if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>secs(a)-secs(b));}KF.src=parent.mvKalimbaSrc;}}catch(e){}
 const kv=$('kv'),KCARDS=[['#1C1C1B','#FBF8F1','night'],['#F2B8A2','#1C1C1B','peach'],['#BFD8B8','#1C1C1B','moss'],['#C9C3E6','#1C1C1B','dusk']]; // title card colours: ground, lettering
-/* ALWAYS THE BIG SCREEN (Jackie, Nov 27: with the film small "it looks like a kalimba which isn't good. it should always be big
+/* ALWAYS THE BIG SCREEN (Nov 27: with the film small "it looks like a kalimba which isn't good. it should always be big
    screen AND you have options to set up"). Inside the game the film is always big, even before one is chosen (the screen then
    says to tap it to choose). SET UP no longer swaps to a different view: it opens the instrument's options (sound, key, scale,
    rows, shape, octave, glide, hold, takes) in a strip above the film, and DONE on the same button puts them away. */
 function kfView(){document.documentElement.classList.add('film','setup');resize();}
-function kfSetup(on){const d=document.documentElement;d.classList.toggle('setup',on===undefined?!d.classList.contains('setup'):!!on);$('kViewV').textContent=d.classList.contains('setup')?'close':'options'; /* was VIEW · set up, which did not say it sets up the kalimba (Jackie, Dec 2: "View: Set Up is kind of hard to understand as like setting up the kalimba") */resize();}
-/* A FILM'S SOUNDTRACK IS BUILT IN PARTS (Jackie, Nov 27: "you should be able to record in parts and record the parts easily that will
+function kfSetup(on){const d=document.documentElement;d.classList.toggle('setup',on===undefined?!d.classList.contains('setup'):!!on);$('kViewV').textContent=d.classList.contains('setup')?'close':'options'; /* was VIEW · set up, which did not say it sets up the kalimba (Dec 2: "View: Set Up is kind of hard to understand as like setting up the kalimba") */resize();}
+/* A FILM'S SOUNDTRACK IS BUILT IN PARTS (Nov 27: "you should be able to record in parts and record the parts easily that will
    assemble into a single recording you can save into a finished movie"; "and maybe easily loop something? or multi track lol").
    Move to any moment of the film and RECORD: it counts 3, 2, 1 and records a part from there until you stop. Parts show orange on
    the bar under the film. Record over a stretch you have already done and both are heard, one over the other. SAVE keeps all the
@@ -773,11 +773,11 @@ function kfBar(){const d=kv.duration||0,b=$('kbarP'),L=$('kbarL');b.innerHTML=''
 function kfSet(f){kfQuiet();KF.film=f;{const tip=$('knofilm');if(tip)tip.style.display=f?'none':''}KF.parts=[];KF.dirty=false;KF.loop=null;$('kLoopV').textContent='off';$('kName').textContent=f?f.t:'choose a film';if(f){kv.src=KF.src(f);kv.load();
     scoreGet(f).then(r=>{if(KF.film!==f||KF.dirty)return;KF.parts=scoreParts(r).map(p=>({t:p.t,dur:p.dur,blob:p.blob,mime:p.mime}));KF.by=(r&&r.by)||'';KF.card=(r&&r.card)||0;kfPlayerMake();}).catch(()=>{});}kfPlayerMake();kfView();}
 function kfPick(){if(!KF.films.length){say('open me from the movie room for films');return}if(KF.dirty){kfKeep();return}
-  /* listed by kind of film, each kind under its own heading and shortest first within it (Jackie, Dec 2: "when choosing films to score in the
+  /* listed by kind of film, each kind under its own heading and shortest first within it (Dec 2: "when choosing films to score in the
      scorimba, they should be listed by type ... so the composer has an idea of what kind of film it is"); the kinds are the film library's shelves */
   const kinds=[];KF.films.forEach(f=>{if(!kinds.includes(f.shelf))kinds.push(f.shelf)});const order=parent!==window&&parent.mvKalimbaFilms?parent.mvKalimbaFilms().map(sh=>sh.name):kinds;kinds.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
   openSheet('CHOOSE A FILM TO SCORE',kinds.flatMap(k=>[{head:k}].concat(KF.films.filter(f=>f.shelf===k).map(f=>({label:f.t,sub:f.len+' · '+f.by,sel:KF.film===f,quiet:true,act:()=>kfSet(f)})))),220)}
-/* MOVING ABOUT WHILE YOU PRACTISE (Jackie, Nov 27: "you should also be able to easily go back or forward when practicing during
+/* MOVING ABOUT WHILE YOU PRACTISE (Nov 27: "you should also be able to easily go back or forward when practicing during
    playback"). BACK and ON step ten seconds; dragging along the bar goes anywhere. LOOP: the first tap marks where a stretch starts,
    the second where it ends, and the film then goes round that stretch until a third tap lets it run on. */
 function kfPlayUI(){$('kPlayV').textContent=kv.paused?'▶ play':'❚❚';}
@@ -801,7 +801,7 @@ function kfGo(){if(kfBusy()){kfStop();return}if(!KF.film){kfPick();return}if(REC
   const tick=()=>{if(n>0){c.textContent=n;c.classList.add('on');say('recording in '+n);try{pop(note(n===1?12:0),0,.5)}catch(e){}n--;KF.count=setTimeout(tick,800);return}
     KF.count=0;c.classList.remove('on');KF.arming=true;startRec();if(!rec){kfQuiet();return}const p=kv.play();if(p&&p.catch)p.catch(()=>say('the film needs a connection'));KF.scoring=true;};tick();}
 kv.addEventListener('ended',()=>{if(KF.scoring)kfStop();});
-/* SAVING (Jackie, Nov 27: "we can elect to add it to our own film library"; "No song title, it's just the score"). SAVE shows the
+/* SAVING (Nov 27: "we can elect to add it to our own film library"; "No song title, it's just the score"). SAVE shows the
    parts, each with a button to take it out, and asks who scored it and for a card colour. "save to my films" keeps them all as
    the film's soundtrack; "undo changes" goes back to what was last saved; "keep working" just closes. */
 let kkCard=0;
@@ -812,7 +812,7 @@ function kfKeep(){if(!KF.film){say('choose a film first');return}kkCard=KF.card|
   $('kkCards').innerHTML=KCARDS.map((c,i)=>'<button data-i="'+i+'" style="background:'+c[0]+';color:'+c[1]+'"'+(i===kkCard?' class="on"':'')+'>'+c[2]+'</button>').join('');
   $('kkCards').querySelectorAll('button').forEach(b=>b.onclick=()=>{kkCard=+b.dataset.i;$('kkCards').querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b));});$('kkeep').classList.add('on');}
 function kfKeepEnd(){$('kkeep').classList.remove('on');}
-/* A SONG FROM THE SAMPLER, LAID UNDER THE FILM (Jackie, Nov 27: "yes we should build a way to work a sampler piece into a film score",
+/* A SONG FROM THE SAMPLER, LAID UNDER THE FILM (Nov 27: "yes we should build a way to work a sampler piece into a film score",
    "maybe you can like layer into kalimba", "i think for the sampler you can crop it or loop it but that's it"). In the soundtrack
    sheet, "add a song from the sampler" lists the songs finished in the sampler (the same store the radio plays from,
    js/cratesdb.js). Choosing one gives exactly two things to set: where it starts and ends (the crop), and whether it loops to
@@ -844,7 +844,7 @@ $('kkYes').onclick=()=>{const f=KF.film,P=KF.parts;if(!f)return;if(!P.length){$(
   try{localStorage.setItem('mp-scorer',by)}catch(e){}return scorePut(f,{parts:P,by,card:kkCard,meta:`${SOUNDS[soundI][0]} · ${TUNE()[0]}`}).then(()=>{KF.by=by;KF.card=kkCard;KF.dirty=false;kfPlayerMake();kfKeepEnd();say('saved to Locally scored films');try{parent.postMessage('mp-kalimba-score','*')}catch(e){}});}).catch(()=>{$('kkInfo').textContent='It could not be kept on this device.';});};
 $('kkeep').addEventListener('pointerdown',e=>e.stopPropagation());
 press($('kPick'),kfPick);press($('kPlay'),kfPlay);press($('kGo'),kfGo);press($('kRew'),()=>kfSeekTo(kv.currentTime-10));press($('kFwd'),()=>kfSeekTo(kv.currentTime+10));press($('kLoop'),kfLoop);press($('kMet'),metSheet);press($('kSave'),kfKeep);
-/* THE WAY OUT IS ALWAYS IN SIGHT (Jackie, Nov 27: "i also wasn't sure how to leave kalimba-score and freaked out"). A round ✕ sits on the top right corner of the film the whole time, and the last button reads LEAVE · ✕ close. Both go back to the movie room; with unsaved parts they ask about saving first. */
+/* THE WAY OUT IS ALWAYS IN SIGHT (Nov 27: "i also wasn't sure how to leave kalimba-score and freaked out"). A round ✕ sits on the top right corner of the film the whole time, and the last button reads LEAVE · ✕ close. Both go back to the movie room; with unsaved parts they ask about saving first. */
 function kfLeave(){if(kfBusy())kfStop();if(KF.dirty){kfKeep();say('save or undo first');return}kfQuiet();if(KF.player)KF.player.stop();try{parent.postMessage('mp-kalimba-close','*')}catch(e){}}
 press($('kView'),()=>kfSetup());press($('kBack'),kfLeave);press($('kx'),kfLeave);
 function kfIntro(on){$('kintro').classList.toggle('on',!!on);if(!on){try{localStorage.setItem('mp-kalimba-intro','1')}catch(e){}unlockAudio();}}

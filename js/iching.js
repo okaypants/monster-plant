@@ -1,5 +1,5 @@
 'use strict';
-/* THE MOON BOX: THE I CHING (Jackie, Nov 17: "then let's work on I Ching"). The third thing in the box (js/tarot.js has the
+/* THE MOON BOX: THE I CHING (Nov 17: "then let's work on I Ching"). The third thing in the box (js/tarot.js has the
    box and its menu). The I Ching, or Book of Changes (易經), is a Chinese book of 64 six-line figures called hexagrams, each
    with a short text, put together about 3,000 years ago.
    THE COIN METHOD, as it has been done in China for over a thousand years: toss three coins six times. The side with writing
@@ -22,13 +22,13 @@
 const ICHING_KEY='mp-iching';
 const TRIGRAM={'111':'heaven','000':'earth','100':'thunder','010':'water','001':'mountain','011':'wind','101':'fire','110':'lake'};
 // Legge's words are left off a page where they are rough (noses cut off, concubines, blood, prisoners, "a female who is bold"):
-// Jackie, Nov 17. The original Chinese still shows. His "there will be evil" stays; it is how he says bad luck (凶).
+// requested Nov 17. The original Chinese still shows. His "there will be evil" stays; it is how he says bad luck (凶).
 const ICH_HARSH=/\b(nose|noses|buttocks|concubine|blood|bloody|kill\w*|slay\w*|slain|death|die|dies|dying|dead|corpse\w*|robbers?|criminal|culprit\w*|punish\w*|branded|cut off|cutting off|shaving|wounded|wounds|captive\w*|prison\w*|fetter\w*|cangue|ghosts|pregnant|female|widow\w*|perish\w*|destroy\w*)\b/i;
 const ICH_ORD=['first','second','third','fourth','fifth','top'];
 let ICH=null,ichP=null,ich=null;
 function ichingLoad(){return ichP||(ichP=fetch('data/iching.json').then(r=>r.json()).then(j=>{ICH=j;return j}).catch(e=>{ichP=null;throw e}))}
 function ichingHex(bits){return ICH.find(h=>h.b===bits)}
-// today's hexagrams, one for each thing a reading can be about (Jackie, Nov 25; the tarot's topics, js/tarot.js). A save from when there was
+// today's hexagrams, one for each thing a reading can be about (Nov 25; the tarot's topics, js/tarot.js). A save from when there was
 // one hexagram a day is read as the one about everything.
 function ichingLog(){let s=null;try{s=JSON.parse(localStorage.getItem(ICHING_KEY)||'{}')}catch(e){}if(!s||s.day!==tarotToday())return {};
   const okL=l=>Array.isArray(l)&&l.length===6&&l.every(v=>v>=6&&v<=9),c={};if(okL(s.lines))c.all=s.lines;for(const t in (s.casts||{}))if(TOPICS[t]&&okL(s.casts[t]))c[t]=s.casts[t];return c}

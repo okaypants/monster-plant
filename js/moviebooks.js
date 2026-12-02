@@ -1,5 +1,5 @@
 'use strict';
-/* THE BOX SET'S THREE BOOKS (Jackie, Nov 26: the box set is "maybe just full of lord of the rings and tolkien knowledge", "can we
+/* THE BOX SET'S THREE BOOKS (Nov 26: the box set is "maybe just full of lord of the rings and tolkien knowledge", "can we
    have like an elvish language book"). Written for the game in plain words: facts about the books, the languages and the films.
    Nothing is quoted from J. R. R. Tolkien's own writing or from the films, which are still under copyright; single Elvish words
    are given with their meanings. The old poems and sagas named in the first book are all centuries old. */

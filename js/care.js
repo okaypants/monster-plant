@@ -9,10 +9,10 @@ function drawCarried(im,x,y,sc=CARRY_SC,flip){if(!ok(im))return;y+=(Math.floor(T
 const CARRY_OFF={x:-60,y:-75},SPOUT={x:69,y:35}; // spout = where the stream ends on carafe_pour.png (336,230 of 365x303), scaled by CARRY_SC, from its centre
 function rightHand(){return !st.leftHand;}
 function carafeAt(x,y){const r=rightHand();return {x:x+(r?CARRY_OFF.x:-CARRY_OFF.x),y:y+CARRY_OFF.y};}
-/* FACING (Jackie, Nov 4): the carafe faces the way it's moving: right = as drawn (spout on the right), left = mirrored. An instant flip, no
+/* FACING (Nov 4): the carafe faces the way it's moving: right = as drawn (spout on the right), left = mirrored. An instant flip, no
    turning (DS rule). It only turns after moving FACE_TURN px the new way, so a jiggling or resting finger doesn't flicker it, and it keeps
    its last facing while held still. Picked up, it starts facing away from your thumb (right-handed: left). */
-/* LESS JUMPY (Jackie, Dec 2: "make the left right drink thing less sensitive so its easier to pour"). The cup turned after 12 px of movement the
+/* LESS JUMPY (Dec 2: "make the left right drink thing less sensitive so its easier to pour"). The cup turned after 12 px of movement the
    other way, and each turn throws the spout to the cup's other side, about 140 px away, so a small wobble over a plant swung the water off it and
    the pour started over. Now it takes 48 px to turn it, it does not turn at all while its spout is over a plant and it is settling to pour, and a plant lost for
    less than CAN_GRACE ms keeps the pour it had coming. */
@@ -28,7 +28,7 @@ function pourOver(x,y,k){if(st.stage<0||behindCurtain())return false;const p=pou
 // Never call these inside eachPlant (they loop over the plants themselves).
 function holdK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(st.stage>=0&&pourOver(x,y,depthK(plantDepth())))d=plantDepth();});return depthK(d);}
 function overK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(onPlant(x,y))d=plantDepth();});return depthK(d);}
-/* WATERING WITHOUT AIMING (Jackie, Nov 28: her friends "find watering the plants really hard, like they don't always end up watering
+/* WATERING WITHOUT AIMING (Nov 28: friends who tried the game "find watering the plants really hard, like they don't always end up watering
    in it. I kind of do too ... it's hard to tell what you're doing. I almost feel like you should just like drag it over and then
    it'll water itself without having to tap anything"). Three changes:
    - The cup comes into your hand the moment you touch the water cooler, so one drag from the cooler to a plant does it.
@@ -44,7 +44,7 @@ function canPour(id,x,y){const i=(st.others||[]).findIndex(q=>q.id===id);if(st.i
 function canHover(x,y){if(held.tool!=='can')return;const now=performance.now();if(now-canSince>CAN_KEEP){held.tool=null;return;}if(canFrom){if(Math.hypot(x-canFrom.x,y-canFrom.y)<CAN_AWAY)return;canFrom=null;}const id=canTarget(x,y);if(id==null){if(canOn.id!=null){if(!canOn.lost)canOn.lost=now;else if(now-canOn.lost>CAN_GRACE)canOn={id:null,t:0};}return;}
  if(canOn.id!==id){canOn={id,t:now};return;}canOn.lost=0;if(now-canOn.t>=CAN_DWELL)canPour(id,x,y);}
 function drawCarafeHeld(x,y){faceAt(x);const c=carafeAt(x,y),k=holdK(x,y);let over=false;eachPlant(()=>{if(pourOver(x,y,k)||onPlant(x,y))over=true;}); /* tips to pour as soon as it is over a plant either way */drawCarried(over?CARRY.pour:CARRY.tilt,c.x,c.y,CARRY_SC*k,carryFace.dir<0);}
-const SNACKS=[ // Jackie's treats, good -> evil. Treats are optional; regular servings grow a cultivated trait (names are placeholders)
+const SNACKS=[ // the chosen treats, good -> evil. Treats are optional; regular servings grow a cultivated trait (names are placeholders)
  {id:'solar',name:'Solar gummies',ge:.10,s:'slurp',trait:'Orbiting sun'},
  {id:'peat',name:'Peat moss',ge:.06,s:'crunch',trait:'Moss sprout'},
  {id:'cotton',name:'Cotton candy',ge:.03,s:'slurp',trait:'Sugar crystal'},
@@ -53,11 +53,11 @@ const SNACKS=[ // Jackie's treats, good -> evil. Treats are optional; regular se
  {id:'fossil',name:'Dinosaur fossils',ge:-.08,s:'crunch',trait:'Dino-skull clip'},
  {id:'blood',name:'Blood',ge:-.14,s:'slurp',trait:'Heart-charm bow'}];
 const TRAIT_AT=5; // servings to grow a trait
-/* MASH (Jackie, Nov 23): food only for the young. A jar of green mash in the mini fridge, first on the tray, fed by dragging like a
+/* MASH (Nov 23): food only for the young. A jar of green mash in the mini fridge, first on the tray, fed by dragging like a
    treat. Only a kid eats it (a seed or sprout has no mouth yet; teens and adults are too big for it). It is plain food: it fills the
    kid up and pleases it, and changes nothing about who the kid grows into. A full kid dozes off, as a full monster does. */
 const MASH={id:'mash',name:'Mash',s:'slurp',young:true},MASH_FULL=.4;
-/* THE BOOKS (Jackie, Nov 15): twelve, each nudging a monster a little (ge: sweet + / spooky -, lc: tidy + / wiggly -). What's inside is in
+/* THE BOOKS (Nov 15): twelve, each nudging a monster a little (ge: sweet + / spooky -, lc: tidy + / wiggly -). What's inside is in
    js/stories.js; where each can be found is BOOK_ZONES below (four at a time, by where you tap). */
 const BOOKS=[{id:'fairy',name:'Fairy tales',ge:.08,lc:0},{id:'almanac',name:'Sloth’s Almanac',ge:0,lc:.08},{id:'nonsense',name:'Nonsense poems',ge:0,lc:-.08},{id:'grimoire',name:'Forbidden grimoire',ge:-.1,lc:-.02},
  {id:'songs',name:'Song book',ge:.06,lc:.02},{id:'stars',name:'The star book',ge:0,lc:-.03},{id:'riddles',name:'Cats',ge:0,lc:-.06},{id:'proverbs',name:'Proverbs',ge:.02,lc:.06},
@@ -69,7 +69,7 @@ const BOOK_SAY={fairy:'listens to the fairy tale, very still.',almanac:'nods alo
  songs:'sways along to the song.',stars:'gazes up, dreamy, at the star book.',riddles:'listens closely to the book about cats.',proverbs:'nods slowly at the old sayings.',
  letters:'listens to the old letter, cozy.',recipes:'smacks its lips at the recipe.',ghost:'shivers happily at the ghost story.',field:'peers closely at the field guide.',
  poems:'goes quiet for the poem.',small:'holds very still so as not to miss it.'};
-const READ_POT={fairy:'candy',almanac:'plaid',nonsense:'rainbow',grimoire:'eye'},READ_AT=10; // a pot after 10 reads of one of the first four books (Jackie, Nov 15); the new books count their reads from zero, no reward yet
+const READ_POT={fairy:'candy',almanac:'plaid',nonsense:'rainbow',grimoire:'eye'},READ_AT=10; // a pot after 10 reads of one of the first four books (Nov 15); the new books count their reads from zero, no reward yet
 function pet(){const b=plantBox();plantBoing(mx);if(bump('pets')>=25)earnPot('basket');if(st.stage<4){sfx('purr');burst('heart',b.x+b.w*.1,b.y-20,1);return;}
  st.pets=(st.pets||[]).filter(t=>T-t<1.3);st.pets.push(T);
  if(st.pets.length>=3){sfx('giggle');st.lc=clamp(st.lc-.04,-1,1);st.pets=[];logEv('tickles');tell('Tickle attack!',{kind:'teach',key:'tickle'});burst('heart',b.x+b.w*.15,b.y-20,2);}
@@ -91,9 +91,9 @@ function useTool(tx=mx,ty=my){const b=plantBox();const base=SPOT[spotKey()].y;
   else tell(W+' eats a spoonful of mash.',{kind:'info',who:st.id});
   save();return;}
  if(st.stage<4){tell(held.tool==='snack'?'This tyke\'s not eating whole food yet.':'Too little for that yet.',{kind:'info',who:st.id});held.tool=null;return;}
- if(held.tool==='snack'&&(st.full||0)>.6){ // full (Jackie): it won't eat; a little head-shake, treat stays in your hand
+ if(held.tool==='snack'&&(st.full||0)>.6){ // full (as requested): it won't eat; a little head-shake, treat stays in your hand
   BOING.vx+=6;sfx('hmm');tell(who()+' is full. Maybe later.',{kind:'info',who:st.id});return;}
- if(held.tool==='snack'&&((st.full||0)>.6||st.nap>0)){held.tool=null;sfx('hmm');plantBoing(b.x+b.w/2);tell(st.nap>0?'Shh... '+who()+' is sleeping off a snack.':who()+' is full. Maybe later.',{kind:'info',who:st.id});return;} // full: won't eat (Jackie)
+ if(held.tool==='snack'&&((st.full||0)>.6||st.nap>0)){held.tool=null;sfx('hmm');plantBoing(b.x+b.w/2);tell(st.nap>0?'Shh... '+who()+' is sleeping off a snack.':who()+' is full. Maybe later.',{kind:'info',who:st.id});return;} // full: won't eat (as requested)
  if(held.tool==='snack'){const s=held.item;sfx(s.s);burst('crumb',b.x+b.w/2,b.y+b.h*.5,8,s.ge<0?C.vio:C.coral);
   const P=pers(),love=(P.g==='good'&&s.ge>.05)||(P.g==='evil'&&s.ge<-.05)||(P.l==='lawful'&&st.lastTreat===s.id)||(P.l==='chaotic'&&st.lastTreat&&st.lastTreat!==s.id),
    meh=!love&&((P.g==='good'&&s.ge<-.05)||(P.g==='evil'&&s.ge>.05));
@@ -101,7 +101,7 @@ function useTool(tx=mx,ty=my){const b=plantBox();const base=SPOT[spotKey()].y;
   const W=who(),tn=s.name.toLowerCase(),rx=love?({sweet:W+' loves the '+tn+'!',dark:'Ooh, '+whose()+' favorite. Mwah-ha-hah!',usual:whose()+' usual!',novel:'Something new! '+W+' loves it.'})[why]:meh?W+' eats it… politely.':'Nom.';
   const qf=why?notice(why,QUIRK_TXT[why]):false;st.lastTreat=s.id;if(love)st.fav=s.id; // the journal draws the last treat it lovedif(love)st.needs.attention=Math.max(0,st.needs.attention-.1);
   setTimeout(()=>{plantBoing(b.x+b.w/2);sfx('pop');burst('heart',b.x+b.w*.15,b.y-20,love?4:meh?1:2);if(love)setTimeout(()=>doMove(),300);},350); // the happy 'pop' after it eats
-  if((st.full||0)+.35>.6){setTimeout(()=>{sfx('burp');st.nap=60;},900);tell('Burp! '+who()+' is so full it\'s dozing off.',{kind:'info',who:st.id});} // full = a full-minute nap (Jackie)
+  if((st.full||0)+.35>.6){setTimeout(()=>{sfx('burp');st.nap=60;},900);tell('Burp! '+who()+' is so full it\'s dozing off.',{kind:'info',who:st.id});} // full = a full-minute nap (as requested)
   else tell('Treats aren\'t food. They help monsters grow into themselves.',{kind:'teach',key:'snack'});
   st.full=clamp((st.full||0)+.35,0,1);st.ge=clamp(st.ge+s.ge,-1,1);
   st.treats=st.treats||{};st.traits=st.traits||[];st.treats[s.id]=(st.treats[s.id]||0)+1;st.tLast=st.tLast||{};st.tLast[s.id]=st.day;
@@ -111,7 +111,7 @@ function useTool(tx=mx,ty=my){const b=plantBox();const base=SPOT[spotKey()].y;
  if(held.tool==='book'){const bk=held.item;sfx('paper');st.listen=4;const was=st.needs.attention;st.needs.attention=Math.max(0,was-.6);if(was>.6)met('attention');
   st.ge=clamp(st.ge+bk.ge,-1,1);st.lc=clamp(st.lc+bk.lc,-1,1);held.tool=null;logEv(bk.name);if(bump('read_'+bk.id)>=READ_AT&&READ_POT[bk.id])earnPot(READ_POT[bk.id]);
   tell(who()+' '+BOOK_SAY[bk.id],{kind:'info',who:st.id});}}
-/* FEEDING (Jackie, Nov 4): simple and satisfying with a finger or a mouse.
+/* FEEDING (Nov 4): simple and satisfying with a finger or a mouse.
    Tap the SNACKS cabinet: a small cream tray beside it holds the seven treats in a row (thumb-sized, no words).
    Press a treat and drag: it follows the finger, drawn a little above and to the side so the thumb doesn't hide it.
    Over a monster that can eat (teen or adult, awake, not full) that monster opens its mouth (mouthB_02); the drop area is its
@@ -125,7 +125,7 @@ function openSnacks(){sfx('tick');if(!trayEl){trayEl=document.createElement('div
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();grabTreat(s,e);});trayEl.appendChild(b);}
   trayEl.addEventListener('pointerdown',e=>e.stopPropagation());trayEl.addEventListener('click',e=>e.stopPropagation());ui.appendChild(trayEl);}
  placeTray();trayKeep();}
-// trays sit well clear of the bottom edge: on a phone, a drag that starts near the bottom can swipe the whole app away (Jackie, Nov 10)
+// trays sit well clear of the bottom edge: on a phone, a drag that starts near the bottom can swipe the whole app away (Nov 10)
 function trayTop(h){return H*S-h-Math.max(48,H*S*.14);}
 function placeTray(){if(!trayEl)return;const w=trayEl.offsetWidth,h=trayEl.offsetHeight; // along the bottom, ending under the cabinet: over the rug and pots, never a face
  trayEl.style.left=Math.round(clamp((JAR.x+JAR.w)*S-w,4,W*S-w-4))+'px';trayEl.style.top=Math.round(trayTop(h))+'px';}
@@ -156,13 +156,13 @@ function chompDip(){const t=CHOMP.get(st.id);if(t==null)return 0;const f=Math.fl
 function drawFeed(){if(trayEl&&!feed.item&&performance.now()-feed.trayT>TRAY_HIDE)closeTray();if(!feed.item)return;const im=TREAT_IMG[feed.item.id];if(!ok(im))return;
  const k=.4*overK(feed.x,feed.y),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);g.drawImage(im,Math.round(feed.x-w/2),Math.round(feed.y-h/2),w,h);}
 addEventListener('resize',()=>setTimeout(placeTray,50));
-/* READING (Jackie, Nov 7): touch any book on either bookshelf and a small cream tray slides out with four of the twelve books (which four depends on where you touched; BOOK_ZONES)
+/* READING (Nov 7): touch any book on either bookshelf and a small cream tray slides out with four of the twelve books (which four depends on where you touched; BOOK_ZONES)
    (pixel covers drawn here, each its own color and little emblem). Press one and drag it to a monster that's awake and has its
    eyes open (kid, teen or adult); let go there and it reads in the room: an open book in front of it, a page flipping every
    moment (a 2-frame swap), a few tiny symbols from that book rising on whole pixels, for about 8 s. Then the book closes and
    hops back to the shelf. Let go anywhere else and the book just goes back to the tray. Same feel as the treat tray. */
 // tap areas: the rows of books on both bookcases, kept clear of the cat's framed picture, the jar, the lockbox, the floor lamp, the crystal ball and the moon trunk
-// Each place holds its own four books (Jackie, Nov 15: only four at a time, depending on where you tap): every book can be found in three or four places.
+// Each place holds its own four books (Nov 15: only four at a time, depending on where you tap): every book can be found in three or four places.
 const BOOK_ZONES=[ /* fourteen books, still four to a place: the wide rows are each two places, left half and right half (Nov 27) */
  {x:4,y:140,w:104,h:86,books:['fairy','almanac','nonsense','grimoire']}/* left bookcase, top row, left half */,{x:108,y:140,w:104,h:86,books:['poems','small','songs','stars']}/* and right half */,
  {x:4,y:246,w:67,h:86,books:['songs','stars','letters','field']},{x:71,y:246,w:67,h:86,books:['poems','small','letters','proverbs']},
@@ -180,7 +180,7 @@ const BOOK_LOOK={fairy:{c:C.coral,d:C.brick,e:['.y.','yyy','.y.']},almanac:{c:C.
  ghost:{c:'#6b7888',d:'#3c4652',e:['.i.','iii','i.i']}/* a little ghost */,field:{c:C.g2,d:C.g1,e:['..i','.ii','i..']}/* a leaf */,
  poems:{c:'#c9566b',d:'#7f2f43',e:['i..','ii.','i..','ii.']}/* short lines */,small:{c:'#e0a23c',d:'#9a6417',e:['...','.i.','...']}/* one dot */};
 const BPAL={y:C.fl3,v:C.vio,w:C.lav,i:C.ivory,s:C.sand,o:C.out};
-/* THE COVERS (Jackie, Nov 17): each book has its own illustrated cover, cut from Jackie's sheet (books/, 42 x 60). The tray, the
+/* THE COVERS (Nov 17): each book has its own illustrated cover, cut from the art sheet (books/, 42 x 60). The tray, the
    journal's favorite story and the book hopping home show it at its own size; the book in your hand is twice that. Whole pixels,
    a dark outline. Until a cover's picture has loaded, the old drawn book stands in. */
 const BOOK_COVER={};for(const b of BOOKS)BOOK_COVER[b.id]=img('books/'+b.id+'.png');
@@ -199,7 +199,7 @@ const READ=new Map(),BOOK_HOP=.6; // id -> {bk,from,page}; flights: closed books
 const bookHops=[];
 function openBooks(ids=BOOK_ZONES[0].books){sfx('paper');if(btrayEl&&btrayEl.dataset.ids!==ids.join())closeBookTray();if(!btrayEl){btrayEl=document.createElement('div');btrayEl.className='ttray btray tsb';btrayEl.dataset.ids=ids.join();
   for(const bk of ids.map(BOOK_BY)){const b=document.createElement('button');b.type='button';b.className='ttreat tbook';b.dataset.id=bk.id;b.setAttribute('aria-label',bk.name);
-   const c=bookPix(bk.id,3);c.className='jpix';b.appendChild(c);const nm=document.createElement('span');nm.className='tbname';nm.textContent=bk.name;b.appendChild(nm); // what kind of book it is, under its cover (Jackie, Nov 17)
+   const c=bookPix(bk.id,3);c.className='jpix';b.appendChild(c);const nm=document.createElement('span');nm.className='tbname';nm.textContent=bk.name;b.appendChild(nm); // what kind of book it is, under its cover (Nov 17)
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();grabBook(bk,e);});btrayEl.appendChild(b);}
   btrayEl.addEventListener('pointerdown',e=>e.stopPropagation());btrayEl.addEventListener('click',e=>e.stopPropagation());ui.appendChild(btrayEl);}
  placeBookTray();bookDrag.trayT=performance.now();}
@@ -219,11 +219,11 @@ function bookOver(){let best=null,by=-1;const x=bookDrag.x,y=bookDrag.y;eachPlan
   if(x>=b.x-m&&x<=b.x+b.w+m&&y>=b.y-m&&y<=baseY()+m*.5&&baseY()>by){by=baseY();best=canRead()?st.id:null;}});bookDrag.over=best;}
 function bookUp(){removeEventListener('pointermove',bookMove);removeEventListener('pointerup',bookUp);removeEventListener('pointercancel',bookUp);
  const bk=bookDrag.item,id=bookDrag.over,tap=!bookDrag.moved,from=bookDrag.btn;bookDrag.item=null;bookDrag.over=null;bookDrag.trayT=performance.now();if(!bk)return;
- if(tap){const L=listener();if(L==null){closeBookTray();startReading(0,bk,from);tell('Nobody is awake to listen, so you read it to yourself.',{kind:'info',now:true});return;} /* you can read whenever you want (Jackie, Nov 25): with no listener the book just opens for you, and nothing is counted for any monster */const i=(st.others||[]).findIndex(q=>q.id===L);if(i>=0){swapIn(i);ACT=st.id;}closeBookTray();startReading(L,bk,from);return;} // a tap: you read it to the monster you're tending
+ if(tap){const L=listener();if(L==null){closeBookTray();startReading(0,bk,from);tell('Nobody is awake to listen, so you read it to yourself.',{kind:'info',now:true});return;} /* you can read whenever you want (Nov 25): with no listener the book just opens for you, and nothing is counted for any monster */const i=(st.others||[]).findIndex(q=>q.id===L);if(i>=0){swapIn(i);ACT=st.id;}closeBookTray();startReading(L,bk,from);return;} // a tap: you read it to the monster you're tending
  if(id==null){sfx('tick');return;} // back to the tray
  const i=(st.others||[]).findIndex(q=>q.id===id);if(i>=0){swapIn(i);ACT=st.id;} // the one you read to becomes the one you're tending
  closeBookTray();startReading(id,bk);}
-/* THE STORY (Jackie, Nov 7): the monster hops cozy into the armchair (if nobody's there; otherwise it reads where it is), and a
+/* THE STORY (Nov 7): the monster hops cozy into the armchair (if nobody's there; otherwise it reads where it is), and a
    small open book faces us with the story (js/stories.js), two pages at a time, small enough to still see the monster in the chair.
    Tap the book to turn the page (a 2-frame flip); after the last page the book closes, hops back to the shelf, and the monster
    goes back to where it was. Tap the room to close it early. */
@@ -249,17 +249,17 @@ addEventListener('resize',()=>setTimeout(placeStory,50));
 function showStory(){if(!storyEl)return;const r=READ.get(+storyEl.dataset.id);if(!r)return;const P=readPages(r.s);songButton(r);
  storyPage(storyEl.querySelector('.sl'),P[r.page],r.page);storyPage(storyEl.querySelector('.sr'),P[r.page+1],r.page+1);}
 // one page: words (poems keep their lines), or the title page: the title with who wrote it, or where it's told, underneath
-/* A page can carry the words in their original script (Jackie, Nov 16): {o: the original, l: its language code, e: the English}.
+/* A page can carry the words in their original script (Nov 16): {o: the original, l: its language code, e: the English}.
    The original has the left page to itself, in its own script, with its language named under it, and the English faces it on the
-   right (Jackie, Nov 27; readPages in js/stories.js lays the pages out). Only where a real source text exists. */
-/* LINES THAT RUN OVER (Jackie, Nov 27: "review how all the books are set when you open them some are bad"). A page is narrow, so a
+   right (Nov 27; readPages in js/stories.js lays the pages out). Only where a real source text exists. */
+/* LINES THAT RUN OVER (Nov 27: "review how all the books are set when you open them some are bad"). A page is narrow, so a
    line of a poem often runs over, and the run-over used to start at the margin like a new line: nobody could tell where a
    line really ended. Now every written line is set as its own line with its run-over indented, as a printed book of poems does.
    A page that begins with a heading in capitals (A DOG. / LE PAPILLON) has that heading set bold, with its text under it as an
    ordinary paragraph. The words in another language are set the same way, at the left, when they have more than one line. */
-/* EVERY PAGE SET CLEANLY (Jackie, Nov 27: "reformat all of the books so they are clean and readable and wonderful"). Four things, in
+/* EVERY PAGE SET CLEANLY (Nov 27: "reformat all of the books so they are clean and readable and wonderful"). Four things, in
    every book: (1) lines on a page come out near the same length, with no single word left alone on the last line (the browser's
-   own line balancing); (2) the words stay left-aligned, as she chose on Nov 15, but the block of words is measured and set in
+   own line balancing); (2) the words stay left-aligned, as chosen on Nov 15, but the block of words is measured and set in
    the middle of the page, so the margins match; (3) a page of the read carries its page number at the foot; (4) a closing line
    that says where something is from ("— Japan") is set smaller, to the right. Title pages get a small rule under the title. */
 function storyBlock(box,text){const s=document.createElement('span');s.className='stext';s.textContent=text;box.appendChild(s);storyTight(s);return s;}
@@ -272,14 +272,14 @@ el.classList.toggle('sleft',!!(pg&&pg.o));el.classList.toggle('sornp',!!(pg&&pg.
  if(pg.orn){const o=document.createElement('span');o.className='sorn';o.textContent='❦';o.setAttribute('aria-hidden','true');el.appendChild(o);return;} // a printer's flower on a page left open before a facing pair
  if(!pg.t){const box=document.createElement('span');box.className='sbi';if(pg.o){const o=document.createElement('span');o.className='sorig';o.lang=pg.l||'';o.dir='auto';if(storyLines(o,pg.o))el.classList.add('spoem');box.appendChild(o);const n=typeof LANG_NAMES!=='undefined'&&LANG_NAMES[pg.l];if(n){const f=document.createElement('span');f.className='slang';f.textContent=n;box.appendChild(f);}}if(pg.e){const e=document.createElement('span');storyLines(e,pg.e);box.appendChild(e);}el.appendChild(box);return;}
  const t=document.createElement('b');t.textContent=pg.t;el.appendChild(t);if(pg.by){const by=document.createElement('span');by.className='sby';by.textContent=pg.by;el.appendChild(by);}}
-/* THE SONG BOOK (Jackie, Nov 17): a read about a real song carries its record from the crates (rec, js/stories.js). The open
+/* THE SONG BOOK (Nov 17): a read about a real song carries its record from the crates (rec, js/stories.js). The open
    book then has a Play the record button: it streams the old record, and a caption says who is playing. Tap it again or close
    the book to stop; it keeps playing while you turn the pages. The radio pauses while it plays and comes back after.
-   (Tried first and dropped, Jackie: "that looks bad": chords over the words and a tune played by the game.) */
+   (Tried first and dropped, comment: "that looks bad": chords over the words and a tune played by the game.) */
 let song=null; // the record that's playing: {el, s}
 function isSong(s){return !!(s&&s.rec);}
 /* A record that is playing keeps playing when the pages move on to another song: it stops when it ends, when you stop it, when
-   you play another, or when the book is closed (Jackie, Dec 2: "the song goes away"). The button always belongs to the song on the page. */
+   you play another, or when the book is closed (Dec 2: "the song goes away"). The button always belongs to the song on the page. */
 function songButton(r){let b=storyEl.querySelector('.splay');if(!isSong(r.s)){if(b)b.remove();return;}
  if(!b){b=document.createElement('button');b.type='button';b.className='splay tsb';storyEl.appendChild(b);
   b.addEventListener('click',e=>{e.stopPropagation();const q=READ.get(+storyEl.dataset.id),mine=song&&q&&song.s===q.s;if(song)songStop();if(!mine)songPlay();});}
@@ -292,7 +292,7 @@ function songPlay(){if(!storyEl)return;const r=READ.get(+storyEl.dataset.id);if(
  a.onended=()=>{if(song===me)songStop();};a.onerror=fail;const p=a.play();if(p&&p.catch)p.catch(fail);
  tell('Playing “'+r.s.t+'”, '+rec.by+'.',{kind:'info'});songButton(r);}
 function turnStory(){if(!storyEl||storyEl.dataset.turning)return;const id=+storyEl.dataset.id,r=READ.get(id);if(!r)return closeStory();
- /* THE BOOK DOES NOT SHUT AFTER THE LAST PAGE (Jackie, Dec 2: "I don't like that the songbook books just abriptly close when you click forward bcs the
+ /* THE BOOK DOES NOT SHUT AFTER THE LAST PAGE (Dec 2: "I don't like that the songbook books just abriptly close when you click forward bcs the
     song goes away - I don't like that for any of the ooks actually"). Turning on from the last page opens the next read in the same book at its
     title, the way turning back from a title opens the one before. The book closes when you tap the room. */
  let to=null;if(r.page+2>=readPages(r.s).length){const s=nextRead(r.bk.id);if(!s||s===r.s){sfx('tick');return;}to={page:0,s};save();}else to={page:r.page+2};
@@ -301,7 +301,7 @@ function turnStory(){if(!storyEl||storyEl.dataset.turning)return;const id=+story
  const f=document.createElement('div');f.className='sturn sturn1 jstep';storyEl.querySelector('.scover').appendChild(f); // the right page lifts
  setTimeout(()=>{f.className='sturn sturn2 jstep';},90); // and lands on the left
  setTimeout(()=>{f.remove();Object.assign(r,to);delete storyEl.dataset.turning;showStory();},180);}
-/* Flipping back (Jackie, Nov 15): tap the left page. It turns back two pages (the same 2-frame flip, the other way); from the title
+/* Flipping back (Nov 15): tap the left page. It turns back two pages (the same 2-frame flip, the other way); from the title
    page it goes back to the read before this one in the same book, opened at its title. At the very first read there's nothing
    before, so nothing happens. */
 function backStory(){if(!storyEl||storyEl.dataset.turning)return;const id=+storyEl.dataset.id,r=READ.get(id);if(!r)return closeStory();

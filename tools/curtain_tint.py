@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """movieroom/room_curtains.png: only the tied-back curtains that are painted into the movie room's picture, cut out so a chosen
-curtain colour can be laid over them and nothing else (Jackie, Nov 27: "switching curtain colors also colors things around it":
+curtain colour can be laid over them and nothing else (Nov 27: "switching curtain colors also colors things around it":
 the colour had been laid over the whole rectangle the curtains hang in, rail, screen frame and shelf edges included).
 The curtains are the two big red shapes inside that rectangle; their dark fold lines are kept with them. Nothing is drawn.
 Run: python3 tools/curtain_tint.py"""
@@ -17,7 +17,7 @@ def main():
     Image.fromarray(out,'RGBA').save(os.path.join(ROOT,'movieroom','room_curtains.png'),optimize=True);ys,xs=np.where(m);print('curtain pixels',int(m.sum()),'from',xs.min(),ys.min(),'to',xs.max(),ys.max(),'sizes',sorted(sz)[-3:])
 def closed():
     """movieroom/curtain_cloth.png: the cloth of the closed curtains alone, without the orange frame at their edges, so the chosen
-    colour is laid over the cloth and not the frame (Jackie, Nov 27: "The bleeding colors in the curtain are srill a problem with
+    colour is laid over the cloth and not the frame (Nov 27: "The bleeding colors in the curtain are srill a problem with
     they are closed"). Everything inside the outline of the red cloth is kept; nothing is drawn."""
     a=np.asarray(Image.open(os.path.join(ROOT,'movieroom','curtain_closed.png')).convert('RGBA'));r,g,b,al=[a[...,i].astype(int) for i in range(4)]
     red=(al>0)&(r>70)&(g<r*.42)&(b<r*.42);lab,n=nd.label(nd.binary_closing(red,iterations=3));sz=nd.sum(red,lab,range(1,n+1));keep=np.isin(lab,[i+1 for i,s in enumerate(sz) if s>5000])

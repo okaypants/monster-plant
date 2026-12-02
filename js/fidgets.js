@@ -1,6 +1,6 @@
 'use strict';
 /* Fidgets: springy room props, snow globe, vines, book spines, bouncing treats, plant boing, and one small thing of its own for each doodad (fidgetDo). */
-/* ---------- FIDGETS (Jackie: squishy, bouncy, endlessly repeatable; visual only, sound slots for Garry later) ---------- */
+/* ---------- FIDGETS (request: squishy, bouncy, endlessly repeatable; visual only, sound slots for Garry later) ---------- */
 // Springy props cut from the current room picture. Fixed 60fps physics; drawn on whole pixels (DS rule).
 // 'thing' = the room thing (js/room.js THINGS) this box belongs to: while it bounces, its own picture is drawn moved, never a copy over it
 const FP=[
@@ -25,10 +25,10 @@ const FP=[
 FP.forEach(p=>{p.ox=0;p.oy=0;p.vx=0;p.vy=0;p.hops=0;p.dust=10;});
 const FSPINE_ROWS=[[140,86,4,212],[246,86,4,212],[354,84,4,50],[456,90,4,92],[558,88,4,212],[664,76,138,212]];
 let fSpines=[],fBits=[];
-const FVINES=[];const VT=16; // finer leaf grid (Jackie): small tiles, and only leaf pixels move
+const FVINES=[];const VT=16; // finer leaf grid (as requested): small tiles, and only leaf pixels move
 for(let x=0;x<300;x+=VT)for(let y=10;y<290;y+=VT)FVINES.push({x,y,w:VT,h:VT,ox:0,vx:0});
 for(let x=1414;x<1665;x+=VT)for(let y=60;y<366;y+=VT)FVINES.push({x,y,w:VT,h:VT,ox:0,vx:0});
-// the plant on the trinket shelf rustles like the vines (Jackie, Nov 4): its leaves are small tiles too, instead of the whole plant bouncing
+// the plant on the trinket shelf rustles like the vines (Nov 4): its leaves are small tiles too, instead of the whole plant bouncing
 const SHELF_PLANT={x:1166,y:268,w:132,h:214};
 const SHELF_POT={x:1214,y:318,w:60,h:50}; // its pot's green diamonds look like leaves: the pot stays still
 for(let x=SHELF_PLANT.x;x<SHELF_PLANT.x+SHELF_PLANT.w;x+=VT)for(let y=SHELF_PLANT.y;y<SHELF_PLANT.y+SHELF_PLANT.h;y+=VT)if(x+VT<=SHELF_POT.x||x>=SHELF_POT.x+SHELF_POT.w||y+VT<=SHELF_POT.y||y>=SHELF_POT.y+SHELF_POT.h)FVINES.push({x,y,w:VT,h:VT,ox:0,vx:0,shelf:true});
@@ -48,7 +48,7 @@ function fidgetPoke(x,y){
   fplay(p.n);return true;}
  for(const s of FSPINE_ROWS)if(y>=s[0]&&y<s[0]+s[1]&&x>=s[2]&&x<s[3]){fSpines.push({x:Math.max(s[2],Math.round(x)-12),y:s[0],w:24,h:s[1],oy:0,vy:-6});if(fSpines.length>30)fSpines.shift();fplay('book_slide');return true;}
  return false;}
-/* EVERYTHING YOU CAN TOUCH DOES SOMETHING OF ITS OWN (Jackie, Nov 17 and 18). Beyond its bounce, each of these has one small
+/* EVERYTHING YOU CAN TOUCH DOES SOMETHING OF ITS OWN (Nov 17 and 18). Beyond its bounce, each of these has one small
    thing that is its own:
      the lidded jar on the left bookcase   its lid lifts and gold coins spill out along the shelf
      the lockbox                           opens, and the journal opens at Keep it safe
@@ -63,20 +63,20 @@ function fidgetPoke(x,y){
      the big picture                       a few gold stars
      the framed cat in the bookcase        it tips for a moment; left alone, the cat in it blinks once in a long while
    The shell puffs dust; the pillow, the cat bed and the desk chair wobble like the other furniture. */
-/* THE FRAMED CAT (Jackie, Nov 25: "i kind of want to replace the wind up toy with a framed image of the cat", then "I would like it to
+/* THE FRAMED CAT (Nov 25: "i kind of want to replace the wind up toy with a framed image of the cat", then "I would like it to
    blink every once in awhile", "like very infrequently"). It stands in the bookcase where the wind-up cat was. A tap tips it for a
    moment. Left alone, the cat in the picture blinks once every one to three minutes. Frame swaps only. */
-const FRAME_TIP=350,FRAME_BLINK=180,FRAME_GLOW=700,FRAME_GLOW_ODDS=.25,FRAME_GAP=[60000,180000]; // one time in four the eyes glow green for a moment instead of blinking (Jackie, Nov 25: "with glowing eyes sometime")
+const FRAME_TIP=350,FRAME_BLINK=180,FRAME_GLOW=700,FRAME_GLOW_ODDS=.25,FRAME_GAP=[60000,180000]; // one time in four the eyes glow green for a moment instead of blinking (Nov 25: "with glowing eyes sometime")
 let frameTipT=-1e9,frameBlinkAt=0,frameGlow=false;
 function frameTap(){frameTipT=performance.now();sfx('tick');}
 function framePic(){const now=performance.now();if(now-frameTipT<FRAME_TIP)return 'frame_tilt';
  const next=()=>{frameBlinkAt=now+rnd(FRAME_GAP[0],FRAME_GAP[1]);frameGlow=Math.random()<FRAME_GLOW_ODDS;};if(!frameBlinkAt)next();
  if(now>=frameBlinkAt){if(now<frameBlinkAt+(frameGlow?FRAME_GLOW:FRAME_BLINK))return frameGlow?'frame_glow':'frame_blink';next();}
  return 'frame';}
-const COIN_COLORS=['#ffd23f','#ffdf6b','#f7c21e']; // gold coins (Jackie, Nov 17: "I think lidded jar should be coins")
+const COIN_COLORS=['#ffd23f','#ffdf6b','#f7c21e']; // gold coins (Nov 17: "I think lidded jar should be coins")
 /* THE CRYSTAL BALL. Tap it and it fills with mist that cuts from colour to colour, and then it delivers one of its visions
    (js/visions.js): a real thing with a real date that is yet to come. Now and then a pair of green cat's eyes looks out of the mist.
-   It used to give yes and no answers by the colour of the mist, after John Melville's 1910 book on crystal gazing; Jackie had those
+   It used to give yes and no answers by the colour of the mist, after John Melville's 1910 book on crystal gazing; those were
    replaced (Nov 25). What it says is kept with the day's other readings (the moon box's Today page, js/tarot.js). */
 const BALL_TINT={white:[236,236,242],dark:[74,72,92],green:[70,186,112],blue:[66,140,232],red:[226,70,74],yellow:[242,206,62]},BALL_KEY='mp-ball2',BALL_BAG='mp-ball-bag';
 const BALL_MS=4400,BALL_EYES=.25; /* eight clouds of 550 ms each */let ballT=-1e9,ballCur=null; /* what the ball is doing now: {i: which vision, tints: the mist's colour in each of its eight steps (a hard cut from one to the next), eyes: whether a pair of cat's eyes shows in the middle of it} */
@@ -84,7 +84,7 @@ function ballStep(){const d=performance.now()-ballT;return d<0||d>=BALL_MS?-1:Ma
 function ballFrame(){const k=ballStep();return k<0?1:[2,3,4,5,5,4,3,2][k]||1;}
 function ballTint(){const k=ballStep();return k<0||!ballCur?null:ballCur.tints[k];} // the colour of the mist at this step (js/room.js ballPic)
 function ballEyesOn(){const k=ballStep();return !!ballCur&&ballCur.eyes&&(k===3||k===4);} // the two fullest steps
-// the ball full of dark mist with a pair of green cat's eyes in it (Jackie, Nov 25: "with glowing eyes sometime"): made once from the dark mist picture
+// the ball full of dark mist with a pair of green cat's eyes in it (Nov 25: "with glowing eyes sometime"): made once from the dark mist picture
 function ballEyesPic(){const base=OBJ[ballTinted(5,'dark')];if(OBJ.ball_eyes)return 'ball_eyes';if(!base||!(base.naturalWidth||base.width))return ballTinted(5,'dark');
  const c=document.createElement('canvas');c.width=base.naturalWidth||base.width;c.height=base.naturalHeight||base.height;const x=c.getContext('2d');x.drawImage(base,0,0);
  const cx=Math.round(c.width/2),cy=Math.round(c.height*.36);for(const dx of[-12,5]){x.fillStyle='#96ff46';x.fillRect(cx+dx,cy,8,5);x.fillRect(cx+dx+1,cy-1,6,7);x.fillStyle='#14091c';x.fillRect(cx+dx+3,cy-1,2,7);}
@@ -99,15 +99,15 @@ function ballToday(){return ballLog().looks.filter(l=>BALL_VISIONS[l[1]]).map(l=
 // which vision comes next: each is said once before any comes round again (the ones still to come are kept, shuffled, in localStorage)
 function ballNext(){let bag=[];try{bag=JSON.parse(localStorage.getItem(BALL_BAG)||'[]')}catch(e){}bag=Array.isArray(bag)?bag.filter(i=>Number.isInteger(i)&&i>=0&&i<BALL_VISIONS.length):[];
  if(!bag.length)bag=BALL_VISIONS.map((_,i)=>i);const k=Math.floor(Math.random()*bag.length),i=bag.splice(k,1)[0];try{localStorage.setItem(BALL_BAG,JSON.stringify(bag))}catch(e){}return i;}
-/* THE SPELL (Jackie, Nov 26: "maybe whenever we use the crystal ball, his eyes turn green and things float, but only once every like
+/* THE SPELL (Nov 26: "maybe whenever we use the crystal ball, his eyes turn green and things float, but only once every like
    minute"). Every time the ball is used, for as long as its vision lasts, the cat sits up with its eyes glowing green, whatever it was
    doing (its glowing pose, js/cat.js). At most once a minute the things in the room also lift a few pixels and bob (whole pixels), and a few green
    motes drift up. Then everything settles back on its own spring. */
-/* THE ORDER OF IT (Jackie, Nov 27: "i want the crystal ball to cloud then after a couple clouds the cat's eyes to glow then after a
+/* THE ORDER OF IT (Nov 27: "i want the crystal ball to cloud then after a couple clouds the cat's eyes to glow then after a
    couple beats the stuff to bounce and THEN the prophecy and after its all done his eyes will go back to normal").
    The tap starts the clouds: eight of them, one every 550 ms. After two clouds (BALL_EYES_AT) the cat's eyes light. A couple of
    beats later (BALL_FLOAT_AT) the things in the room lift and bob, when it is their turn: at most once a minute. The things settle and the
-   clouds clear, and only then (BALL_SAY_AT; Jackie, later the same day: "the prediction ... should come after everything") is the prophecy spoken. The eyes stay lit until the prophecy has
+   clouds clear, and only then (BALL_SAY_AT; later the same day: "the prediction ... should come after everything") is the prophecy spoken. The eyes stay lit until the prophecy has
    been read and its words have gone, and only then go back to normal. */
 const SPELL_GAP=60000,SPELL_LIFT=5,BALL_EYES_AT=1100,BALL_FLOAT_AT=2000,BALL_SAY_AT=5700,BALL_FLOAT_END=4200,BALL_EYES_MAX=25000;let spellT=-1e9,eyesT=-1e9;
 function spellOn(){const d=performance.now()-spellT;return d>=0&&d<BALL_FLOAT_END-BALL_FLOAT_AT;}
@@ -126,11 +126,11 @@ function ballGaze(){const now=performance.now();if(now-ballT<BALL_MS||typeof BAL
 /* THE MOON DIAL: its face shows tonight's moon, and a tap opens the moon page (js/moonpage.js), one card about tonight's moon. */
 function moonDialAt(){return null;} // the dial always shows tonight
 function moonDialTap(){sfx('chime');if(st.started&&typeof openMoonPage==='function')setTimeout(()=>{if(!document.querySelector('.screen'))openMoonPage();},160);}
-/* WHERE A SPILLED COIN LANDS (Jackie, Nov 25: "Gold coins don't bounce on regular surfaces", then "all the coins should hit the floor"). The coins
+/* WHERE A SPILLED COIN LANDS (Nov 25: "Gold coins don't bounce on regular surfaces", then "all the coins should hit the floor"). The coins
    used to bounce on one line at the height of the jar's shelf, right across the room, so they bounced in mid-air. Now every coin falls out of
    the jar, past the shelves, and lands on the floor, where it bounces and comes to rest. Each coin has its own bit of floor, a little nearer
    or further, so they do not all stop on one line. */
-const COIN_FLOOR=[902,930]; /* Jackie, Nov 25: "the coins bounce around the pumpkin weird", "they will do that with any object". Coins are drawn over everything, so one that landed further back than a thing on the floor looked as if it bounced on that thing. They now land on the front strip of floor, nearer than anything that stands on it, and are thrown to the right, clear of the name tag */
+const COIN_FLOOR=[902,930]; /* Nov 25: "the coins bounce around the pumpkin weird", "they will do that with any object". Coins are drawn over everything, so one that landed further back than a thing on the floor looked as if it bounced on that thing. They now land on the front strip of floor, nearer than anything that stands on it, and are thrown to the right, clear of the name tag */
 function coinFloor(b){return b.fz;}
 function fidgetDo(p,x,y){const cx=p.x+p.w/2,add=o=>{fBits.push(o);if(fBits.length>160)fBits.shift();};
  if(p.does==='coins'){openThing('jar',900);for(let i=0;i<6;i++)add({x:cx+rnd(-14,14),y:p.y+6,vx:rnd(.6,4.6),vy:rnd(-4.2,-2),life:rnd(420,500),c:COIN_COLORS[Math.floor(Math.random()*COIN_COLORS.length)],big:true,coin:true,fz:rnd(COIN_FLOOR[0],COIN_FLOOR[1])});sfx('pop');}
@@ -168,7 +168,7 @@ const leafPx=(r,g2,b)=>(g2>r+8&&g2>b+20)||(g2>110&&b<g2-70&&r<g2+70&&r>g2-10); /
 let vineChecked=null;function vineFilter(src){src=fgDay(src);if(vineChecked===src.src)return;vineChecked=src.src;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(src,0,0);let D;try{D=x.getImageData(0,0,W,H).data;}catch(e){return;}
  for(const v of FVINES){let n=0,t=0;for(let y=v.y;y<v.y+v.h;y+=2)for(let xx=v.x;xx<v.x+v.w;xx+=2){const i=(y*W+xx)*4;t++;if(leafPx(D[i],D[i+1],D[i+2]))n++;}v.on=n/t>.5;}}
 const fgCache=new Map();
-/* WHICH PIXELS ARE THE THING (Jackie, Nov 25: "at night with lights off some of the imagery is offset"). A thing that bounces or wiggles is cut
+/* WHICH PIXELS ARE THE THING (Nov 25: "at night with lights off some of the imagery is offset"). A thing that bounces or wiggles is cut
    out of the room by colour: what matches the wall around it is left behind. That was judged on the room as lit right now, and in a dark
    room every colour is nearly the same dark blue, so bits of wall moved with the thing and bits of the thing stayed. The shape is now always
    judged on the room in daylight, and only the colours come from the room as it is lit. */
@@ -197,13 +197,13 @@ function fidgetDrawTop(){const U=ART_PX;for(const b of fBits){const x=Math.round
   if(b.petal||b.drop){g.fillRect(x,y,2*U,2*U);continue;}
   const s2=b.big?6:3;g.fillRect(Math.round(b.x),Math.round(b.y),s2,s2);}}
 
-/* ---------- IDLE WIGGLE (Jackie, Nov 3; RULES.md 10) ----------
+/* ---------- IDLE WIGGLE (Nov 3; RULES.md 10) ----------
    Now and then ONE thing you can use gives a tiny wiggle: one art pixel, a couple of frames, one item every 10 s,
    never two at once, never while you're touching something (or while anything else is moving). It's not a hint about needs.
    Only usable things: the carafe, the SNACKS cabinet, both lamps, the desk drawers (journal), the armchair, the doodad fidgets
    and seasonal items. Books: ONLY the four special readable books (not placed in the room yet), never any other books
    (the shelves, the book stack, the crate book). 'obj' = only the item's own pixels move; 'plain' = a part inside the item (the lamp shade, the chair's back cushion, the cabinet door, the drawers). */
-/* Jackie, Nov 4: for now ONLY these wiggle, one item every 10 s, one at a time, under half a second each (4 frames x 110 ms):
+/* Nov 4: for now ONLY these wiggle, one item every 10 s, one at a time, under half a second each (4 frames x 110 ms):
    both lamps, the snow globe, the journal drawers, the SNACKS cupboard, the carafe and the readable books (the shelf the book menu opens from).
    Nov 16: the sampler on the top shelf joined them when its app was built. */
 const IDLE_ITEMS=[{n:'mini fridge',x:772,y:580,w:124,h:176,k:'plain'},
@@ -213,7 +213,7 @@ const IDLE_ITEMS=[{n:'mini fridge',x:772,y:580,w:124,h:176,k:'plain'},
  {n:'crystal ball',x:59,y:353,w:76,h:86,k:'obj'},
  {n:'pumpkin',k:'sprite',when:()=>seasonItem()==='pumpkin'},{n:'tree',k:'sprite',when:()=>seasonItem()==='tree'}]; // seasonal items (js/seasonal.js) nudge their own sprite, only while they're out
 const IDLE_GAP=[10,10],IDLE_FRAMES=[1,0,1,0],IDLE_MS=110,ART_PX=5; // seconds between tries; ONE ART PIXEL on two frames.
-// ART_PX: the room art's own pixels are ~5 room units wide, so a 1-unit nudge was invisible (on a phone, under half a screen dot). Jackie: "the little items still don't wiggle".
+// ART_PX: the room art's own pixels are ~5 room units wide, so a 1-unit nudge was invisible (on a phone, under half a screen dot). Comment: "the little items still don't wiggle".
 let idleNext=0,idleOn=null,pointerHeld=false;const idleLog=[];
 cv.addEventListener('pointerdown',()=>{pointerHeld=true;});addEventListener('pointerup',()=>{pointerHeld=false;});addEventListener('pointercancel',()=>{pointerHeld=false;});
 function touching(){return pointerHeld||drag.down||drag.on||!!held.tool||!!feed.item||!!bookDrag.item||!!bubble||!!document.querySelector('.screen');}

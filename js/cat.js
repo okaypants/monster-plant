@@ -1,19 +1,19 @@
 'use strict';
 /* Cat: naps, walks, trust, petting. */
-/* ---------- CAT (Jackie): naps all over the room, wanders now and then, can be petted. Frame swaps + whole-pixel moves only. ---------- */
+/* ---------- CAT (as requested): naps all over the room, wanders now and then, can be petted. Frame swaps + whole-pixel moves only. ---------- */
 // New cat (Nov 3 redesign; old frames in old_cat/). Extras wait for the jump, play and "had enough" moments: leaps, play bow, crouches, grooming, stand, annoyed, back turned.
 const CATF={};['curl1','curl2','loaf1','loaf2','side1','side2','sit1','sit2','pet1','pet2','walk1','walk2','walkL1','walkL2','yawn','belly','scratcher1','scratcher2',
  'leap_r','leap_l','playbow','pounce','stalk','groom1','groom2','stand_side','stand_front','annoyed','back'].forEach(n=>{CATF[n]=img('cat_'+n+'.png');CATF[n].catName=n;});
-// OLD CAT (Jackie, Nov 4: "I miss the old cat for now"): true draws the pre-redesign frames from old_cat/ at their own size (they were drawn at room scale).
-// The new cat's PNGs stay as they are; set OLD_CAT=false to bring him back. Since Nov 18 the old cat has his own drawing for every pose
+// OLD CAT (Nov 4: "I miss the old cat for now"): true draws the pre-redesign frames from old_cat/ at their own size (they were drawn at room scale).
+// The new cat's PNGs stay as they are; set OLD_CAT=false to bring that cat back. Since Nov 18 the old cat has his own drawing for every pose
 // the new cat had except the back-scratcher; walking left mirrors his walk (as the old cat always did).
 const OLD_CAT=true;
-/* THE WHITE CAT (Jackie, Nov 26: "now lets make the cat from house"): a white long-haired cat after the one in the film House, cut from
-   Jackie's sheet (tools/house_cat_cut.py) pose for pose at the old cat's size, so it uses the old cat's code. CAT_DIR='old_cat' brings the
+/* THE WHITE CAT (Nov 26: "now lets make the cat from house"): a white long-haired cat after the one in the film House, cut from
+   the art sheet (tools/house_cat_cut.py) pose for pose at the old cat's size, so it uses the old cat's code. CAT_DIR='old_cat' brings the
    orange cat back. The white cat's petted frames have no back-scratcher drawn in, and there is a frame with glowing green eyes for the crystal ball's spell. */
 const CAT_DIR='house_cat';
 if(OLD_CAT){const OLD=['curl1','curl2','loaf1','loaf2','side1','side2','sit1','sit2','pet1','pet2','walk1','walk2','yawn',
-  'stand_side','stalk','pounce','playbow','leap_r','leap_l','groom1','groom2','annoyed','back','belly','eat']; // the second row: Jackie's extra poses in the old cat's style (Nov 18; tools/tofu_cut.py)
+  'stand_side','stalk','pounce','playbow','leap_r','leap_l','groom1','groom2','annoyed','back','belly','eat']; // the second row: the extra poses in the old cat's style (Nov 18; tools/tofu_cut.py)
  for(const n of OLD){CATF[n]=img(CAT_DIR+'/cat_'+n+'.png');CATF[n].catName=n;CATF[n].old=true;}
  if(CAT_DIR==='house_cat'){CATF.glow=img(CAT_DIR+'/cat_glow.png');CATF.glow.catName='glow';CATF.glow.old=true;}
  Object.assign(CATF,{walkL1:CATF.walk1,walkL2:CATF.walk2,stand_front:CATF.sit1});} // walking left mirrors his walk; standing to face you is his sit
@@ -29,7 +29,7 @@ const CAT_BASE=.62,catSc=d=>CAT_BASE*depthK(d);
 const CAT_SPOTS={bed:{x:1562,y:SURFACE.bed,sc:catSc(DEPTH.bed),poses:['curl','loaf']},rug:{x:760,y:SURFACE.floor,sc:catSc(DEPTH.floor),poses:['side','loaf','curl']},
  chair:{x:620,y:SURFACE.chair,sc:catSc(DEPTH.chair),poses:['curl','loaf']},sill:{x:405,y:SURFACE.sill,sc:catSc(DEPTH.sill),poses:['loaf','curl']},crate:{x:336,y:SURFACE.crate,sc:catSc(DEPTH.crate),poses:['loaf','curl']},books:{x:832,y:SURFACE.books,sc:catSc(DEPTH.books),poses:['loaf','curl']}};
 const cat={spot:'bed',x:1562,y:SURFACE.bed,sc:CAT_SPOTS.bed.sc,state:'sleep',pose:'curl',t:0,nap:rnd(50,110),dir:1,path:null,pets:0,pat:1,touchT:99};
-/* PATIENCE (Jackie, Nov 10): a real cat's short-term patience, hidden and separate from trust. It lives only on this in-memory cat (never saved,
+/* PATIENCE (Nov 10): a real cat's short-term patience, hidden and separate from trust. It lives only on this in-memory cat (never saved,
    never shown, never changes trust). Full each morning and after every nap. It goes down when you pet past what the cat likes right now, touch
    it while it's walking and didn't want to stop, touch it while it's winding down, or a monster spooks it or bounces near it. Left alone it
    comes back slowly (faster while it naps). How many pets in a row it enjoys depends on trust: shy none (it only sniffs your hand while awake),
@@ -45,7 +45,7 @@ function patTick(dt){cat.touchT=(cat.touchT||0)+dt;
  if(cat.touchT>PAT.quiet)cat.pat=Math.min(1,(cat.pat??1)+dt*(cat.state==='sleep'?PAT.napRefill:PAT.refill)); // left alone: it comes back slowly
  if(cat.touchT>PAT.alone)cat.pets=0;
  if(allRaw().some(q=>q.float&&q.free&&Math.abs(q.free.x-cat.x)<PAT.bounce))cat.pat=Math.max(0,(cat.pat??1)-dt*.08);} // a monster bouncing about nearby
-// NEVER HIDDEN BEHIND A PLANT (Jackie): how much of his picture a spot would leave covered by the plants drawn in front of him, in real pixels (0..1).
+// NEVER HIDDEN BEHIND A PLANT (as requested): how much of his picture a spot would leave covered by the plants drawn in front of him, in real pixels (0..1).
 // A plant is in front when the room draws it after him: its base line is lower on screen than his (room.js draw()).
 const COVER_MAX=.2,coverCv=document.createElement('canvas'),coverG=coverCv.getContext('2d',{willReadFrequently:true});
 function plantsInFront(y){const L=[];if(!st.started)return L;eachPlant(i=>{if(st.stage<0||baseY()<=y)return;const b=plantBox(),im=b.img||b.seed;if(ok(im))L.push({im,x:b.x,y:b.y,w:b.w,h:b.h});});return L;}
@@ -105,7 +105,7 @@ function catUpdate(dt){if(cat.hold)return; // held still by the debug Nudge tool
  if(cat.state==='sleep'&&st.started&&st.stage>=4&&!st.night){const b=plantBox();if(Math.abs(cat.x-(b.x+b.w/2))<b.w*.9+120&&Math.abs(cat.y-SPOT[spotKey()].y)<160)st.needs.attention=Math.max(0,st.needs.attention-dt*.002);}}
 function catFrame(){if(cat.state==='mad'&&!cat.force)return CATF.glow||CATF.sit1;const f=catFrame0();return CATF.glow&&typeof eyesOn==='function'&&eyesOn()&&!cat.force&&cat.state!=='away'?CATF.glow:f;} // the crystal ball: the cat sits up with glowing green eyes while the vision lasts, whatever it was doing (js/fidgets.js)
 function catFrame0(){if(cat.force&&CATF[cat.force])return CATF[cat.force]; // debug: hold any frame
- if(cat.state==='sleep')return CATF[{curl:'curl1',loaf:'loaf2',side:'side1'}[cat.pose]]; // asleep: ONE frame per pose (Jackie, calm-down); the breathing is done in code (catBreath)
+ if(cat.state==='sleep')return CATF[{curl:'curl1',loaf:'loaf2',side:'side1'}[cat.pose]]; // asleep: ONE frame per pose (as requested, calm-down); the breathing is done in code (catBreath)
  if(cat.state==='wake')return cat.t<1.2?CATF.yawn:CATF[T%2.4<.18?'sit2':'sit1']; // sit2 = a slow blink now and then
  if(cat.state==='sniff')return CATF.sit1;if(cat.state==='look')return CATF[T%3.4<.3?'sit2':'sit1'];
  if(cat.state==='annoyed'||cat.state==='fedup'||cat.state==='present')return CATF[cat.state==='present'&&T%3.4<.3?'sit2':'sit1']; // only the existing frames: sit, never an expression
@@ -117,7 +117,7 @@ function catFrame0(){if(cat.force&&CATF[cat.force])return CATF[cat.force]; // de
  if(cat.state==='walk'&&(cat.stutter||0)>0)return CATF[(cat.dir<0?'walkL':'walk')+(cat.stF||1)]; // mid-stride, held a moment
  if(cat.state==='walk')return CATF[(cat.dir<0?'walkL':'walk')+(Math.floor(T*6)%2+1)];return CATF.sit1;}
 const catPetF=()=>Math.floor(T*4)%2; // petted frame; the back-scratcher rocks with it
-// BREATHING (Jackie, calm-down): almost completely still. Once every ~4.6 s the body (not the paws) rises 1 px for about 1.8 s, then settles back.
+// BREATHING (as requested, calm-down): almost completely still. Once every ~4.6 s the body (not the paws) rises 1 px for about 1.8 s, then settles back.
 // Whole pixels only; never more than 1 px. Drawn by repeating one row low in the body, so he stays on his surface.
 const BREATH=4.6;const catBreath=()=>{const u=(T%BREATH)/BREATH;return u>.3&&u<.7?1:0;};
 function catBox(){const f=catFrame();if(!ok(f))return null;const k=cat.sc*catK(f),w=Math.round(f.naturalWidth*k),h=Math.round(f.naturalHeight*k);const [nx,ny]=catNudge(),s1=CATF.sit1,shift=f.old&&CAT_DIR==='old_cat'&&cat.state==='pet'&&ok(s1)?Math.round((f.naturalWidth-s1.naturalWidth)/2*k):0; /* the old petted frames line up with his sitting body */return {f,k,x:Math.round(cat.x-w/2+shift)+nx,y:Math.round(cat.y-h+bottomPad(f)*k)+ny,w,h};} // paws/body on the surface line
@@ -142,7 +142,7 @@ function drawCat(){const b=catBox();if(!b)return;catLit=lightAt(b.x+b.w/2,b.y+b.
  g.restore();
  if(cat.state==='sleep')sleepZ('cat',b.x+b.w*.15,b.y-6,.3);if(cat.state==='play')drawCubToy(b);}
 function catHit(x,y){const b=catBox();return b&&x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;}
-// Trust (Jackie: earn the cat's affection). 0..1, saved, never goes down (grace); a little per day so it takes a few days.
+// Trust (request: earn the cat's affection). 0..1, saved, never goes down (grace); a little per day so it takes a few days.
 const TRUST_SHY=.3,TRUST_FOND=.65,TRUST_BFF=.9;
 function catTrust(){return st.catTrust||0;}
 // the cat's quirks, for his journal page: each stamp fills in the first time you see it
@@ -156,7 +156,7 @@ function trustGain(v){if(st.catDayN!==st.day){st.catDayN=st.day;st.catGain=0;}co
  if(before<TRUST_SHY&&a>=TRUST_SHY&&!st.taught.trust1){st.taught.trust1=1;tell(catName()+' lets you give pets now.',{kind:'important',who:'cat'});}
  else if(before<TRUST_FOND&&a>=TRUST_FOND&&!st.taught.trust2){st.taught.trust2=1;tell(catName()+' might nap by '+plantsWord()+' now.',{kind:'important',who:'cat'});}
  else if(before<TRUST_BFF&&a>=TRUST_BFF&&!st.taught.trust3){st.taught.trust3=1;tell(catName()+' adores you.',{kind:'important',who:'cat'});}}
-// HAD ENOUGH (Jackie; patience, Nov 10): when it isn't into being touched it leaves like a real cat, calmly, never swatting or hissing, never
+// HAD ENOUGH (as requested; patience, Nov 10): when it isn't into being touched it leaves like a real cat, calmly, never swatting or hissing, never
 // out of the room, never costing trust. It gets up and walks off at its normal pace to a spot away from where you touched it, preferring a spot
 // it likes (where it naps most), not next to a monster. There it winds down: sits awake facing a little away, "grooming" (a slow 1 px head bob),
 // then loafs with its eyes open, then curls up and naps; patience refills during the nap. Touch it while it winds down and it simply moves
@@ -170,7 +170,7 @@ function huffSpot(){const from=cat.huffFrom??cat.x,pl=[];if(st.started)eachPlant
  const naps=st.catNaps||{},bag=ks.flatMap(k=>Array(1+Math.min(3,naps[k]||0)).fill(k)); // a spot it likes is likelier
  if(bag.length)return bag[Math.floor(Math.random()*bag.length)];
  const r=CAT_SPOTS.rug,fx=from<835?FLOOR_X1:FLOOR_X0,x=floorX({...r,x:fx}); r.x=x??fx; return 'rug';} // nowhere else: the far end of the rug
-/* OUT OF THE ROOM (Jackie, Nov 25: "the cat never leaves when you boop him a billion times, I mean leave the scene entirely"). Bothered into
+/* OUT OF THE ROOM (Nov 25: "the cat never leaves when you boop him a billion times, I mean leave the scene entirely"). Bothered into
    getting up and moving a third time in a row, the cat does not look for another spot: it walks off the nearer side of the room and is gone
    for a minute or two. Then it walks back in, patience full again, and settles somewhere. It still never scolds, and trust is not touched. */
 const CAT_OUT_AT=3,CAT_OUT_X=170,CAT_AWAY=[60,120];

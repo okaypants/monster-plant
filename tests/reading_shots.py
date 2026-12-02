@@ -86,7 +86,7 @@ async def main():
         await pg.wait_for_timeout(300)
         await pg.screenshot(path=os.path.join(OUT, "7_kid_reading_grimoire.png"))
         await pg.evaluate("()=>{closeStory(true);st.stage=8;st.perch=null;__step(1);capClear();}")
-        # many reads per book (Jackie, Nov 15): every read comes round once before any repeats, never the same one twice running; saved
+        # many reads per book (Nov 15): every read comes round once before any repeats, never the same one twice running; saved
         r = await pg.evaluate("""()=>{st.shelf={};st.shelfLast={};const out={};for(const bk of BOOKS){const n=STORIES[bk.id].length,seen=[];for(let i=0;i<n*3;i++)seen.push(STORIES[bk.id].indexOf(nextRead(bk.id)));
           out[bk.id]={n,seen};}save();const saved=JSON.parse(localStorage.getItem(KEY));out.saved=!!(saved.shelf&&saved.shelfLast);return out;}""")
         check = lambda ok, msg: None if ok else fails.append(msg)
@@ -104,7 +104,7 @@ async def main():
             for(const n of el.querySelectorAll('*'))if(parseFloat(getComputedStyle(n).fontSize)<14)bad.push(s.t+': words under 14px');if(parseFloat(getComputedStyle(el).fontSize)<16)bad.push(s.t+': page words under 16px');}}}
           closeStory(true);return bad;}""")
         fails += bad
-        # twelve books, four at a time by where you tap (Jackie, Nov 15): each place has its own four, every book is in three places or more
+        # twelve books, four at a time by where you tap (Nov 15): each place has its own four, every book is in three places or more
         r = await pg.evaluate("""()=>{const ids=BOOKS.map(b=>b.id),bad=[],where={};if(ids.length!==14)bad.push('books: '+ids.length);
           for(const id of ids){if(!BOOK_LOOK[id])bad.push(id+': no cover');if(!BOOK_SAY[id])bad.push(id+': no caption');if((STORIES[id]||[]).length<3)bad.push(id+': fewer than 3 reads');where[id]=0;}
           const f0=st.free,c0=cat.x;st.perch=null;st.free={x:700,y:918};cat.x=-999;__step(.1); // nothing sitting in front of a book
@@ -119,7 +119,7 @@ async def main():
             await pg.wait_for_timeout(150)
             await pg.screenshot(path=os.path.join(OUT, f"tray_{i + 1}_{zx}_{zy}.png"))
         await pg.evaluate("()=>closeBookTray()")
-        # flipping back (Jackie, Nov 15): tap the left page to go back two pages; from the title page, back to the read before
+        # flipping back (Nov 15): tap the left page to go back two pages; from the title page, back to the read before
         await pg.evaluate("()=>{closeStory(true);capClear();st.shelf={};st.shelfLast={};st.shelfHist={};startReading(st.id,BOOKS[0]);__step(.4);}")
         sb = await pg.locator(".story").bounding_box()
         left, right, my = sb["x"] + sb["width"] * .25, sb["x"] + sb["width"] * .75, sb["y"] + sb["height"] / 2

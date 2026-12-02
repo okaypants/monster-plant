@@ -60,23 +60,23 @@ CASES = [
     # name, save (None = brand-new game), js after the start screen, minutes, check (js returning true or a reason)
     ("new_game", None, "", 1,
      "(st.started&&st.stage===1&&st.nge!=null&&!!st.name&&__open[4]===st.name&&__open[0]===.3&&__open[1]===false&&__open[2]===false&&__open[3]==='open'&&__open[5].startsWith('Hello, '+st.name+'! Your little seed')&&CAP.log.some(l=>l.t==='A sprout!'))||'new game: stage '+st.stage+', name '+st.name+', opening '+JSON.stringify(__open)"),
-    # Tamagotchi time (Jackie, Nov 8): a cared-for kid near the end of its day grows into a teen on the clock, no Good morning needed.
+    # Tamagotchi time (Nov 8): a cared-for kid near the end of its day grows into a teen on the clock, no Good morning needed.
     # Growing up is a moment (Nov 10): once its time is up it waits for a calm room, then grows (tests/grow_up_shots.py has the details)
     ("grows_on_the_clock", "s.stage=4;s.species=6;s.timer=GROW_FOR[4]-60;s.free={x:1250,y:918};s.giftSeed=1;s.needs={thirst:0,hunger:0,attention:0};", "", 0.75,
      "(st.stage===6&&!st.night&&!grow&&CAP.log.some(l=>l.t===firstName()+' is a teen now!'))||'clock growth: stage '+st.stage+', timer '+st.timer+', log '+CAP.log.map(l=>l.t).join(' | ')"),
-    # the archive (Jackie, Nov 8): moving out saves a frozen journal in the desk; an old save opens an empty drawer with its note
+    # the archive (Nov 8): moving out saves a frozen journal in the desk; an old save opens an empty drawer with its note
     ("archive_moves_out", "s.stage=8;s.species=3;s.giftSeed=1;s.free={x:300,y:918};s.name='Tuffet Mossmuffin';delete s.archive;",
      "const p=freshPlant();p.species=7;p.stage=8;p.name='Mortie Gloomsnack';p.free={x:1250,y:918};addPlant(p);swapIn(0);window.__empty=(openArchive(),__step(.3),document.querySelectorAll('.jarchnote').length);closeJournal();moveOut(p.id,'Off to see the ocean');openArchive();", 0.2,
      "(__empty===ARCHIVE_NOTE.length&&plantCount()===1&&st.archive.length===1&&st.archive[0].name==='Mortie Gloomsnack'&&document.querySelectorAll('.jarchbook').length===1&&!document.querySelector('.jarchnote')&&!JSON.parse(localStorage.getItem(KEY)).others.length&&JSON.parse(localStorage.getItem(KEY)).archive.length===1&&CAP.log.some(l=>l.t===\"Mortie's journal is tucked safely in the desk.\"))||'archive: empty '+__empty+', plants '+plantCount()+', archive '+JSON.stringify((st.archive||[]).map(e=>e.name))"),
-    # asking to go (Jackie, Nov 8): yes, and the next morning the monster has moved out to where it wanted to go
+    # asking to go (Nov 8): yes, and the next morning the monster has moved out to where it wanted to go
     ("go_ask_yes_then_gone", "s.stage=8;s.species=3;s.giftSeed=1;s.day=9;s.free={x:300,y:918};s.name='Tuffet Mossmuffin';s.ge=s.nge=0;s.lc=s.nlc=-.6;",
      "const p=freshPlant();p.species=7;p.stage=8;p.name='Mortie Gloomsnack';p.free={x:1250,y:918};addPlant(p);swapIn(0);capClear();goAsk(1);window.__ask=bubble.textContent;document.querySelector('.bubble [data-k=y]').click();window.__said=st.goDest;st.night=true;wake();", 0.2,
      "(/Tuffet .+\\. May Tuffet go\\?/.test(__ask)&&plantCount()===1&&st.archive.length===1&&st.archive[0].name==='Tuffet Mossmuffin'&&st.archive[0].dest===__said&&!!__said&&CAP.log.some(l=>l.t==='Tuffet will set off in the morning.'))||'go: ask '+__ask+', plants '+plantCount()+', archive '+JSON.stringify(st.archive)"),
-    # Sloth's letter (Jackie, Nov 8): it lands on the sill, the letter names the monster, yes means staying with Sloth, PhD the next morning
+    # Sloth's letter (Nov 8): it lands on the sill, the letter names the monster, yes means staying with Sloth, PhD the next morning
     ("letter_yes_then_gone", "s.stage=8;s.species=3;s.giftSeed=1;s.day=9;s.free={x:300,y:918};s.name='Tuffet Mossmuffin';",
      "const p=freshPlant();p.species=7;p.stage=8;p.name='Mortie Gloomsnack';p.free={x:1250,y:918};addPlant(p);swapIn(0);letterLand(1);window.__sill=letterOnSill();openLetter();window.__l=document.querySelector('.jletter').textContent;document.querySelector('.jletter [data-k=y]').click();st.night=true;wake();", 0.2,
      "(__sill&&/Dear friend, .*Tuffet.*May Tuffet come\\?/.test(__l)&&plantCount()===1&&st.archive[0].name==='Tuffet Mossmuffin'&&st.archive[0].dest==='Staying with Sloth, PhD'&&!letterWaiting())||'letter: '+__l+', plants '+plantCount()+', archive '+JSON.stringify(st.archive)"),
-    # the second plant is opt-in (Jackie, Nov 4): Sloth's note lands on the sill when the only plant is a late teen; tap it to be asked
+    # the second plant is opt-in (Nov 4): Sloth's note lands on the sill when the only plant is a late teen; tap it to be asked
     ("old_save_gift_seed", "s.stage=8;s.species=3;s.day=4;s.dayT=.3;s.place={grown:'rugC'};delete s.others;delete s.id;",
      "window.__yes=setInterval(()=>{if(slothOnSill()&&!bubble)slothAsk();const y=document.querySelector('.bubble [data-k=y]');if(y)y.click();},200);", 1,  # taps the note, says yes
      "(st.nge!=null&&plantCount()===1&&st.slothSend===st.day+1&&!slothOnSill())||'old save: nature '+st.nge+', plants '+plantCount()+', send day '+st.slothSend"),
@@ -93,7 +93,7 @@ CASES = [
      "(!slothOnSill()&&!st.slothNote)||'a brand-new teen already got the note'"),
     ("late_teen_note", "s.stage=6;s.species=4;s.credit=.4;s.day=4;s.dayT=.3;s.free={x:1250,y:918};s.nge=s.nlc=s.ge=s.lc=0;", "", 1,
      "slothOnSill()||'no note for a late teen'"),
-    # never more than two plants (Jackie, Nov 4): two adults making a seed never adds a third on the spot; a bubble asks where it goes (Nov 8), and the window gift doesn't ask when the room is full
+    # never more than two plants (Nov 4): two adults making a seed never adds a third on the spot; a bubble asks where it goes (Nov 8), and the window gift doesn't ask when the room is full
     ("no_third_plant", "s.stage=8;s.species=3;s.free={x:300,y:918};s.breedDay=0;s.day=4;delete s.giftSeed;",
      "const q=freshPlant();q.species=6;q.stage=8;q.free={x:1250,y:918};addPlant(q);eachPlant(()=>{st.needs={thirst:0,hunger:0,attention:0};});"
      "setTimeout(()=>{const A=allRaw().filter(q=>q.stage>=8);crossPollinate(A[0],A[1]);},1000);", 1,
@@ -102,7 +102,7 @@ CASES = [
     ("floor_light_seek", "s.stage=8;s.species=3;s.pref='night';s.free={x:400,y:918};s.giftSeed=1;",
      "const q=freshPlant();q.species=6;q.stage=8;q.free={x:1250,y:918};addPlant(q);swapIn(0);st.lightBad=500;st.lightState='hi';", 1,
      "!document.getElementById('errbox')||'error box: '+document.getElementById('errbox').textContent"),
-    # the journal is a keepsake book (Jackie, Nov 4): it opens, the ribbons switch pages, a charm can be worn and taken off
+    # the journal is a keepsake book (Nov 4): it opens, the ribbons switch pages, a charm can be worn and taken off
     ("journal_one_plant", "s.stage=8;s.species=3;s.giftSeed=1;s.free={x:1250,y:918};s.traits=['Pizza bow','Moss sprout'];s.titles=['evil'];s.quirks={bonk:'x',boo:'x'};s.fav='blood';s.catNaps={bed:3,sill:1};s.catSeen={purr:1};",
      "openJournal();", 0.2,
      "(()=>{const q=s=>document.querySelector(s),R=()=>[...document.querySelectorAll('.jrib:not([data-page=safe])')];if(!q('.jbook'))return 'no book';if(R().length!==2)return 'ribbons: '+R().length;"
@@ -119,7 +119,7 @@ CASES = [
     ("journal_old_save", "s.stage=6;s.species=4;s.place={grown:'rugC'};delete s.others;delete s.id;delete s.quirks;delete s.titles;delete s.traits;delete s.catNaps;delete s.catSeen;s.giftSeed=1;",
      "openJournal();", 0.2,
      "(()=>{const R=[...document.querySelectorAll('.jrib:not([data-page=safe])')];if(R.length!==2)return 'ribbons: '+R.length;R[1].click();__step(.5);return jPage==='cat'||'cat page';})()"),
-    # names (Jackie, Nov 4): a name when its eyes open, with one hello; old saves get named; two plants never share a first name; rename in the journal
+    # names (Nov 4): a name when its eyes open, with one hello; old saves get named; two plants never share a first name; rename in the journal
     ("names_eyes_open", "s.stage=1;s.species=2;s.timer=GROW_FOR[1]-1;s.nge=.5;s.nlc=0;s.giftSeed=1;", "", 0.75,
      "(st.stage===4&&!!st.name&&NAME_FIRST.good.includes(firstName())&&CAP.log.filter(l=>l.t==='Hello, '+st.name+'! Its eyes are open.').length===1)||'name '+st.name+', stage '+st.stage+', log '+CAP.log.map(l=>l.t).join(' | ')"),
     ("names_old_save", "s.stage=8;s.species=3;s.free={x:300,y:918};s.giftSeed=1;delete s.name;",
@@ -131,7 +131,7 @@ CASES = [
      "q('.jrename').click();let i=q('.jnameinput');i.value='Sir Leafington the Third';enter(i);if(st.name!=='Sir Leafington t')return 'renamed to '+st.name;"
      "q('.jrename').click();i=q('.jnameinput');i.value='   ';enter(i);if(st.name!=='Sir Leafington t')return 'cleared name changed it to '+st.name;"
      "return CAP.q.concat(CAP.cur||[]).some(c=>c.t==='Back to Sir Leafington t.')||'no gentle back-to caption';})()"),
-    # with the cat and two monsters around, a caption never starts with a bare "it": it names the monster (Jackie, Nov 4)
+    # with the cat and two monsters around, a caption never starts with a bare "it": it names the monster (Nov 4)
     ("names_in_captions_two", "s.stage=8;s.species=3;s.name='Pip Wobblebean';s.free={x:300,y:918};s.giftSeed=1;",
      "const p=freshPlant();p.species=6;p.stage=8;p.name='Mortie Gloomsnack';p.free={x:1250,y:918};addPlant(p);"
      "held.tool='book';held.item=BOOKS[0];useTool();st.full=.9;held.tool='snack';held.item=SNACKS[3];useTool();"
@@ -149,7 +149,7 @@ CASES = [
      "(()=>{const n=st.catName;if(!CAT_NAMES.includes(n))return 'no cat name: '+n;const q=s=>document.querySelector(s);if(q('.jrename').textContent!==n)return 'cat page shows '+q('.jrename').textContent;"
      "q('.jrename').click();const i=q('.jnameinput');i.value='Sir Whiskers';i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));if(st.catName!=='Sir Whiskers')return 'rename: '+st.catName;"
      "closeJournal();capClear();CAP.seen.clear();st.taught={};cat.state='wake';cat.shyT=0;petCat();return CAP.q.concat(CAP.cur||[]).some(c=>c.t==='Sir Whiskers sniffs your hand. A start.')||'caption: '+CAP.q.map(c=>c.t).join('|');})()"),
-    # feeding (Jackie, Nov 4): drag a treat from the tray to an adult (open mouth, it eats) and to the floor (it goes back to the tray)
+    # feeding (Nov 4): drag a treat from the tray to an adult (open mouth, it eats) and to the floor (it goes back to the tray)
     ("feed_drag", "s.stage=8;s.species=3;s.free={x:1250,y:918};s.giftSeed=1;s.dayT=.3;s.nap=0;s.full=0;", "", 0.1,
      "(()=>{st.nap=0;st.full=0;st.night=false;openSnacks();const r=cv.getBoundingClientRect(),cl=(x,y)=>({clientX:r.left+x*S,clientY:r.top+y*S,bubbles:true,pointerId:1,isPrimary:true});"
      "const b=plantBox(),fx=b.x+b.w/2-(rightHand()?-30:30)/S,fy=b.y+b.h/2+46/S;if(document.querySelectorAll('.ttray .ttreat').length!==8)return 'tray has '+document.querySelectorAll('.ttray .ttreat').length;"
@@ -159,7 +159,7 @@ CASES = [
      "document.querySelector('.ttreat[data-id=solar]').dispatchEvent(new PointerEvent('pointerdown',cl(300,700)));dispatchEvent(new PointerEvent('pointermove',cl(300,880)));if(feed.over!=null)return 'the floor counted as a monster';"
      "dispatchEvent(new PointerEvent('pointerup',cl(300,880)));__step(.5);if(((st.treats||{}).solar||0)!==0)return 'a treat dropped on the floor got eaten';if(feed.item)return 'still holding';"
      "if(!document.querySelector('.ttray'))return 'tray closed too soon';__step(5);return !document.querySelector('.ttray')||'tray did not hide after a few seconds';})()"),
-    # reading (Jackie, Nov 7): touch any book (bookcases, crate book, book stack) -> a tray of the four books; drag one to a monster -> it hops into the armchair, the story opens facing us, tap to turn, it goes back
+    # reading (Nov 7): touch any book (bookcases, crate book, book stack) -> a tray of the four books; drag one to a monster -> it hops into the armchair, the story opens facing us, tap to turn, it goes back
     ("read_drag", "s.stage=8;s.species=3;s.name='Pip Wobblebean';s.free={x:1250,y:918};s.giftSeed=1;s.dayT=.3;s.nap=0;s.needs={thirst:0,hunger:0,attention:.8};", "", 0.1,
      "(()=>{const logs=()=>(st.log||[]);st.needs.attention=.8;st.nap=0;st.night=false;closeBookTray();const r=cv.getBoundingClientRect(),cl=(x,y)=>({clientX:r.left+x*S,clientY:r.top+y*S,bubbles:true,pointerId:1,isPrimary:true});"
      "for(const [x,y] of [[100,190],[1560,360],[60,600],[1590,530]]){closeBookTray();cv.dispatchEvent(new MouseEvent('click',cl(x,y)));if(document.querySelectorAll('.btray .tbook').length!==4)return 'tapping the book at '+x+','+y+' did not open the book tray';}"
@@ -172,18 +172,18 @@ CASES = [
      "for(let i=0,n=Math.ceil(readPages(READ.get(st.id).s).length/2);i<n;i++){if(!document.querySelector('.story'))return 'the story closed before its last page';sb.click();__step(.3);}if(!document.querySelector('.story')||READ.get(st.id).page!==0)return 'after the last page the book should stay open at the next read';closeStory();__step(.3);if(document.querySelector('.story'))return 'story still open after closing';if(READ.has(st.id))return 'still reading';if(spotKey()!=='free'||Math.abs(st.free.x-1250)>1)return 'did not go back to its spot: '+spotKey()+' '+JSON.stringify(st.free);"
      "cv.dispatchEvent(new MouseEvent('click',cl(100,190)));document.querySelector('.tbook[data-id=almanac]').dispatchEvent(new PointerEvent('pointerdown',cl(300,700)));dispatchEvent(new PointerEvent('pointermove',cl(300,880)));"
      "dispatchEvent(new PointerEvent('pointerup',cl(300,880)));__step(.3);if(READ.size)return 'a book dropped on the floor got read';return !bookDrag.item||'still holding';})()"),
-    # a kid offered big monster food says why it can't (Jackie, Nov 7)
+    # a kid offered big monster food says why it can't (Nov 7)
     ("kid_food_caption", "s.stage=4;s.species=2;s.name='Pip Wobblebean';s.perch=null;s.free={x:1250,y:918};s.giftSeed=1;s.dayT=.3;", "", 0.1,
      "(()=>{capClear();CAP.seen.clear();openSnacks();const r=cv.getBoundingClientRect(),cl=(x,y)=>({clientX:r.left+x*S,clientY:r.top+y*S,bubbles:true,pointerId:1,isPrimary:true});const b=plantBox(),fx=b.x+b.w/2-(rightHand()?-30:30)/S,fy=b.y+b.h/2+46/S;"
      "document.querySelector('.ttreat[data-id=pizza]').dispatchEvent(new PointerEvent('pointerdown',cl(fx,fy-200)));dispatchEvent(new PointerEvent('pointermove',cl(fx,fy)));dispatchEvent(new PointerEvent('pointerup',cl(fx,fy)));"
      "return CAP.q.concat(CAP.cur||[]).some(c=>c.t==='Pip is too little for big monster food. Try the mash.')||'caption: '+CAP.q.map(c=>c.t).join('|');})()"),
-    # a kid sits in the bassinet, eats the mash, and a teen won't (Jackie, Nov 23)
+    # a kid sits in the bassinet, eats the mash, and a teen won't (Nov 23)
     ("kid_mash_bassinet", "s.stage=4;s.species=2;s.name='Pip Wobblebean';s.perch='crate';s.giftSeed=1;s.dayT=.3;", "", 0.1,
      "(()=>{if(!bassinetOut())return 'no bassinet for a kid';if(thingBy('bass').pic()!=='bass')return 'bassinet picture: '+thingBy('bass').pic();capClear();CAP.seen.clear();openSnacks();const r=cv.getBoundingClientRect(),cl=(x,y)=>({clientX:r.left+x*S,clientY:r.top+y*S,bubbles:true,pointerId:1,isPrimary:true});const b=plantBox(),fx=b.x+b.w/2-(rightHand()?-30:30)/S,fy=b.y+b.h/2+46/S;"
      "const give=()=>{document.querySelector('.ttreat[data-id=mash]').dispatchEvent(new PointerEvent('pointerdown',cl(fx,fy-200)));dispatchEvent(new PointerEvent('pointermove',cl(fx,fy)));dispatchEvent(new PointerEvent('pointerup',cl(fx,fy)));};"
      "give();__step(.6);if(!(st.full>.3))return 'the kid did not eat: full '+st.full;give();__step(1.6);if(!(st.nap>0))return 'a full kid did not doze off';__step(.2);if(thingBy('bass').pic()!=='bass_bed')return 'no blanket for a sleeping kid';"
      "st.stage=6;st.nap=0;st.full=0;if(bassinetOut())return 'bassinet still out for a teen';return true;})()"),
-    # you can read whenever you want: at night nobody listens, the book still opens and a line says so (Jackie, Nov 25)
+    # you can read whenever you want: at night nobody listens, the book still opens and a line says so (Nov 25)
     ("read_any_time", TEEN + "s.night=true;", "", 0.1,
      "(()=>{capClear();st.night=true;if(listener()!=null)return 'somebody can listen';const n0=st.needs.attention;startReading(0,BOOKS[0],null);if(!storyEl)return 'no book opened';"
      "__step(.5);if(!storyEl)return 'the book closed by itself';const t0=storyEl.textContent;turnStory();__step(.5);if(!storyEl||storyEl.textContent===t0)return 'page did not turn';"
@@ -193,20 +193,20 @@ CASES = [
      "(async()=>{for(let i=0;i<16;i++)artWake(i);await Promise.all(BABY_EAT0.map(i=>i.decode().catch(()=>{})));if(BABY_EAT.length!==16||!BABY_EAT.every(i=>i.naturalWidth>50))return 'missing open-mouth pictures';st.nap=0;st.night=false;"
      "if(kidEating())return 'mouth open with no food';feed.item={id:'solar'};feed.over=st.id;const on=kidEating();draw();feed.item=null;feed.over=null;if(!on)return 'the kid did not open its mouth';if(kidEating())return 'the mouth stayed open';st.stage=5;feed.item={id:'solar'};feed.over=st.id;const on5=kidEating();feed.item=null;feed.over=null;if(!on5)return 'the older kid did not open its mouth';"
      "st.stage=6;feed.item={id:'solar'};feed.over=st.id;const t=mouthNow();st.stage=8;const a=mouthNow();feed.item=null;feed.over=null;return (t===2&&a===2&&mouthNow()!==2)||'teen or adult mouth: '+t+' '+a;})()"),
-    # bothered into moving three times in a row, the cat leaves the room, stays away a while and walks back in (Jackie, Nov 25)
+    # bothered into moving three times in a row, the cat leaves the room, stays away a while and walks back in (Nov 25)
     ("cat_leaves_room", TEEN + "s.catTrust=.7;", "", 0.1,
      "(()=>{capClear();cat.hold=false;cat.pester=3;huffWalk();if(cat.state!=='mad'||!tantrumOn()||catFrame().catName!=='glow')return 'did not sit and glare with green eyes: '+cat.state;__step(TANTRUM_CAT_SIT+.5);if(cat.to!=='out'||!cat.sulk)return 'not heading out: '+cat.to;for(let i=0;i<900&&cat.state!=='away';i++)__step(.05);if(cat.state!=='away')return 'never left: '+cat.state+' x'+Math.round(cat.x);"
      "if(cat.x>-60&&cat.x<W+60)return 'still on screen at x'+Math.round(cat.x);if(!CAP.log.some(l=>/has left the room/.test(l.t))&&!CAP.q.concat(CAP.cur||[]).some(c=>/has left the room/.test(c.t)))return 'did not say it left';"
      "cat.t=cat.awayT+1;__step(.1);if(cat.state!=='walk')return 'did not come back: '+cat.state;for(let i=0;i<1200&&cat.state==='walk';i++)__step(.05);return (cat.state==='sleep'&&cat.x>0&&cat.x<W&&!cat.pester)||'did not settle: '+cat.state+' x'+Math.round(cat.x);})()"),
-    # the cat answers a touch even while he's walking: he stops for a moment (Jackie, Nov 7)
+    # the cat answers a touch even while he's walking: he stops for a moment (Nov 7)
     ("cat_touch_walking", "s.stage=8;s.species=3;s.free={x:1250,y:918};s.giftSeed=1;s.catTrust=.5;", "", 0.1,
      "(()=>{catGo(catPick());if(cat.state!=='walk')return 'cat not walking: '+cat.state;const x0=cat.x;petCat();if(!(cat.pauseT>0))return 'no pause';__step(.5);if(Math.abs(cat.x-x0)>1)return 'he kept walking';__step(1);return cat.state!=='walk'||Math.abs(cat.x-x0)>0||cat.path.length===0||'he never went on';})()"),
-    # any monster can be dragged into the armchair, dropped anywhere over it (Jackie, Nov 7)
+    # any monster can be dragged into the armchair, dropped anywhere over it (Nov 7)
     ("chair_drop_kid", "s.stage=4;s.species=2;s.perch=null;s.free={x:1250,y:918};s.giftSeed=1;s.dayT=.3;", "", 0.1,
      "(()=>{cat.x=-999;const r=cv.getBoundingClientRect(),cl=(x,y)=>({clientX:r.left+x*S,clientY:r.top+y*S,bubbles:true,pointerId:1,isPrimary:true});const b=plantBox(),c=[b.x+b.w/2,b.y+b.h*.6];"
      "cv.dispatchEvent(new PointerEvent('pointerdown',cl(...c)));cv.dispatchEvent(new PointerEvent('pointermove',cl(c[0]-200,c[1]-100)));cv.dispatchEvent(new PointerEvent('pointermove',cl(600,520)));dispatchEvent(new PointerEvent('pointerup',cl(600,520)));__step(.3);"
      "return spotKey()==='chair'||'kid not in the armchair: '+spotKey();})()"),
-    # its nature on screen (Jackie, Nov 7): a very chaotic monster bounces in moon gravity until dragged back down; bonk hops; boo pulls a spooky face
+    # its nature on screen (Nov 7): a very chaotic monster bounces in moon gravity until dragged back down; bonk hops; boo pulls a spooky face
     ("moon_bounce", "s.stage=8;s.species=3;s.name='Penny Flapdoodle';s.lc=-.8;s.nlc=-.6;s.ge=0;s.nge=0;s.free={x:700,y:918};s.giftSeed=1;s.dayT=.3;s.quirkT=999;", "", 0.1,
      "(()=>{cat.x=-999;st.quirkT=999;const x0=st.free.x;st.float={h:0,vh:300,vx:60};let top=0;for(let i=0;i<40;i++){__step(.25);top=Math.max(top,st.float?st.float.h:0);}"
      "if(!st.float)return 'stopped floating by itself';if(top<200)return 'never got high: '+top;if(Math.abs(st.free.x-x0)<50)return 'did not drift';if(plantBox().y>=plantBoxRaw().y)return 'not drawn in the air';"
@@ -214,20 +214,20 @@ CASES = [
      "cv.dispatchEvent(new PointerEvent('pointerdown',cl(...c)));cv.dispatchEvent(new PointerEvent('pointermove',cl(c[0],c[1]+60)));__step(.05);cv.dispatchEvent(new PointerEvent('pointermove',cl(800,900)));dispatchEvent(new PointerEvent('pointerup',cl(800,900)));__step(5);"
      "if(st.float)return 'still floating after being dragged down';"
      "st.bonkT=.5;st.bonkDir=1;const bx=plantBoxRaw().x;__step(.15);const hop=plantBox().x-bx;__step(.5);if(hop<=0)return 'bonk did not hop';st.spookT=1.8;return mouthNow()===11||'no spooky face';})()"),
-    # tap a book in the tray: the story zooms open right away, read to the monster you're tending (Jackie, Nov 7)
+    # tap a book in the tray: the story zooms open right away, read to the monster you're tending (Nov 7)
     ("read_tap", "s.stage=8;s.species=3;s.name='Pip Wobblebean';s.free={x:1250,y:918};s.giftSeed=1;s.dayT=.3;", "", 0.1,
      "(()=>{st.nap=0;st.night=false;const r=cv.getBoundingClientRect(),cl=(x,y)=>({clientX:r.left+x*S,clientY:r.top+y*S,bubbles:true,pointerId:1,isPrimary:true});cv.dispatchEvent(new MouseEvent('click',cl(100,190)));"
      "const b=document.querySelector('.tbook[data-id=nonsense]'),br=b.getBoundingClientRect(),c={clientX:br.left+br.width/2,clientY:br.top+br.height/2,bubbles:true,pointerId:1,isPrimary:true};"
      "b.dispatchEvent(new PointerEvent('pointerdown',c));dispatchEvent(new PointerEvent('pointerup',c));const sb=document.querySelector('.story');if(!sb)return 'tapping a book did not open the story';"
      "if(!/scale/.test(sb.style.transform))return 'no zoom';__step(.3);if(sb.style.transform)return 'zoom did not finish';if(!STORIES.nonsense.includes(READ.get(st.id).s)||sb.querySelector('.sl b').textContent!==READ.get(st.id).s.t)return 'wrong story';"
      "return (spotKey()==='chair'&&READ.has(st.id))||'the tended monster is not listening in the armchair';})()"),
-    # each relationship has its own spread in the journal, reached with the little arrows (Jackie, Nov 7)
+    # each relationship has its own spread in the journal, reached with the little arrows (Nov 7)
     ("journal_relationships", "s.stage=8;s.species=3;s.name='Pip Wobblebean';s.free={x:300,y:918};s.giftSeed=1;s.catName='Tofu';",
      "const p=freshPlant();p.species=7;p.stage=8;p.name='Mortie Gloomsnack';p.free={x:1250,y:918};addPlant(p);swapIn(0);openJournal('p'+allRaw().find(q=>q.name==='Pip Wobblebean').id);", 0.2,
      "(()=>{const t=()=>document.querySelector('.jl .jname').textContent,want=['Pip & you','Pip & Mortie','Pip & Tofu'];for(const w of want){document.querySelector('.jarrow.jnext').click();__step(.3);if(t()!==w)return 'expected '+w+', got '+t();}"
      "if(document.querySelector('.jarrow.jnext'))return 'an arrow past the last spread';document.querySelector('.jarrow.jprev').click();__step(.3);if(t()!=='Pip & Mortie')return 'back arrow';"
      "document.querySelector('.jrib[data-page=cat]').click();__step(.3);if(t()!=='Tofu')return 'cat ribbon did not open the cat main page';document.querySelector('.jarrow.jnext').click();__step(.3);return t()==='Tofu & you'||'cat & you: '+t();})()"),
-    # welcome back (Jackie, Nov 7): what it says happened while you were away is really there in the room
+    # welcome back (Nov 7): what it says happened while you were away is really there in the room
     ("welcome_friends", "s.stage=8;s.species=3;s.name='Pip Wobblebean';s.ge=.6;s.lc=.6;s.free={x:300,y:918};s.giftSeed=1;s.lastSeen=Date.now()-3*3600e3;"
      "s.others=[Object.assign((()=>{const f=fresh(),q={};for(const k in f)if(!GLOBAL.has(k))q[k]=f[k];return q;})(),{id:2,stage:8,species:7,name:'Mortie Gloomsnack',ge:.6,lc:.6,free:{x:1350,y:918}})];s.id=1;s.nextId=3;", "", 0.05,
      "(()=>{const L=CAP.log.concat(CAP.q).concat(CAP.cur||[]).map(l=>l.t).join('|');if(!/Pip and Mortie scooted close together/.test(L))return 'caption: '+L;const [a,b]=allRaw();const d=Math.abs(a.free.x-b.free.x);return (d<650&&d>200)||'not side by side: '+a.free.x+' '+b.free.x;})()"),
@@ -238,7 +238,7 @@ CASES = [
      "(()=>{const L=CAP.log.concat(CAP.q).concat(CAP.cur||[]).map(l=>l.t).join('|');if(!/Penny is bouncing around in moon gravity/.test(L))return 'caption: '+L;return !!st.float||'not floating';})()"),
     ("welcome_cat_far_from_spooky", "s.stage=8;s.species=3;s.name='Mortie Gloomsnack';s.ge=-.7;s.nge=-.5;s.lc=0;s.nlc=0;s.free={x:1300,y:918};s.giftSeed=1;s.catTrust=.2;s.lastSeen=Date.now()-3*3600e3;", "", 0.03,
      "(()=>{const L=CAP.log.concat(CAP.q).concat(CAP.cur||[]).map(l=>l.t).join('|');if(!/napping as far from Mortie as possible/.test(L))return 'caption: '+L;return Math.abs(cat.x-1300)>700||'cat not far: '+cat.x;})()"),
-    # every chatter line comes with something you can see right then (Jackie, Nov 7)
+    # every chatter line comes with something you can see right then (Nov 7)
     ("voice_lines_visible", "s.stage=8;s.species=3;s.name='Pip Wobblebean';s.free={x:900,y:918};s.giftSeed=1;", "", 0.05,
      "(()=>{cat.state='sleep';const bad=[];for(const [g,l] of [[.6,0],[-.6,0],[0,.6],[0,-.6],[0,0]]){st.ge=g;st.lc=l;for(const ev of ['pet','water','idle'])for(let i=0;i<6;i++){"
      "Object.assign(st,{bonkT:0,spookT:0,nodT:0,tidyT:0,listen:0});const p0=parts.length,b0=BOING.vy||0,b0x=BOING.vx||0;CAP.seen.clear();LINE_HIST[ev]=[];const t=line(ev);if(!t)continue;"

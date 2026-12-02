@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The movie room's television channels (Jackie, Nov 27: "research and pull a lot more random videos to turn into playlists for
+"""The movie room's television channels (Nov 27: "research and pull a lot more random videos to turn into playlists for
 channels as well as actual channels that we can do an up down button to randomly tune into and maybe an onscreen tv guide").
 Asks the Internet Archive for films in a few collections that are marked public domain there, keeps the well-watched ones of a
 sensible length that have a small video file, drops titles with words that suggest something unsuitable, and writes

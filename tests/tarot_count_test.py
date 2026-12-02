@@ -1,4 +1,4 @@
-"""The numbered tarot cards show the right number of things (Jackie, Dec 2: "Not all of the tarot cards have the correct
+"""The numbered tarot cards show the right number of things (Dec 2: "Not all of the tarot cards have the correct
 representation of numbered things"). Counts the suit objects on the ten cards tools/tarot_counts.py puts right, straight from
 the card pictures in tarot/: the wall of swords as separate swords, standing
 swords by their blades across one row, wands by their round heads.

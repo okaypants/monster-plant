@@ -1,5 +1,5 @@
 'use strict';
-/* THE MOON BOX: A TAROT READING (Jackie, Nov 16). Tap the little box with the moon on the right-hand bookcase and it opens
+/* THE MOON BOX: A TAROT READING (Nov 16). Tap the little box with the moon on the right-hand bookcase and it opens
    over the room on a menu of what is inside (tarot, charts, the I Ching in js/iching.js; Nov 17). The tarot: a velvet cloth and a real deck, the Rider-Waite-Smith tarot (Pamela Colman Smith's pictures, 1909, made into
    the room's pixel style), with meanings in plain words written from A. E. Waite's own (1910; js/tarotdata.js).
    Three spreads, picked on the cloth:
@@ -9,16 +9,16 @@
                        what crosses you, crowns you, is beneath you, behind you, before you) and four in a column beside it
                        (yourself, your house, your hopes or fears, what will come). Waite's "him" is "you" here; his
                        Significator (a card picked to stand for the one asking) is left out, as most readers do today.
-   A reading (no question is asked; Jackie, Nov 17: "I don't want them to be question related"): tap the deck to shuffle, cut it into three piles and pick one, then turn the cards over one
+   A reading (no question is asked; Nov 17: "I don't want them to be question related"): tap the deck to shuffle, cut it into three piles and pick one, then turn the cards over one
    by one. About one in three comes up reversed (upside down), which changes its meaning, as in Waite's book. Once a card is
    turned, its name, its place in the spread in parentheses and its meaning are written under it ("The Star (the past)"); the
    Celtic Cross shows a small map of the cross and one card at a time beside it. Tap a turned card for the zoom: the card big,
-   with the details for the curious (js/tarotlore.js). Once all are turned, the reading is summed up under the spread (Jackie, Nov 17): each card's short meaning in its
+   with the details for the curious (js/tarotlore.js). Once all are turned, the reading is summed up under the spread (Nov 17): each card's short meaning in its
    place, then the traditional count (how many Major Arcana, which suit leads, whether several are reversed). It shows three
-   lines at most; "Read all of it" opens the whole summary with every card listed. The card's page (Jackie, Nov 17) has, in order: how readers read the card today (the main meaning everywhere); Waite's own 1910
+   lines at most; "Read all of it" opens the whole summary with every card listed. The card's page (Nov 17) has, in order: how readers read the card today (the main meaning everywhere); Waite's own 1910
    words for it and the same in plain words; what it would mean the other way up; for court cards and Aces, how that kind of
    card is read; anything special to that one card; then the picture, the deck, the astrology and the artist.
-   ONCE A DAY (Jackie: "you should not be able to re-do it in the same calendar day", by the phone's clock): each spread can be
+   ONCE A DAY (request: "you should not be able to re-do it in the same calendar day", by the phone's clock): each spread can be
    read once per calendar day. The cards are kept (localStorage 'mp-tarot', today's date and today's cards per spread), so
    opening the box again that day shows the same cards face up to read again; a new one comes tomorrow.
    The pictures load only when the box is opened (the back) and when cards are dealt, so the game starts no slower. */
@@ -39,7 +39,7 @@ const SPREADS={
     {t:'Your hopes or fears',in:'Your hopes or fears'},
     {t:'What will come',in:'What will come, how it all turns out'}]}};
 const SUIT={W:{n:'Wands',m:'energy, work and new ventures'},C:{n:'Cups',m:'feelings, love and friendship'},S:{n:'Swords',m:'thoughts, troubles and hard choices'},P:{n:'Pentacles',m:'money, home and everyday things'}};
-// WHAT THE READING IS ABOUT (Jackie, Nov 17: a focal point, "just 1 per category and maybe no love"). No question is asked;
+// WHAT THE READING IS ABOUT (Nov 17: a focal point, "just 1 per category and maybe no love"). No question is asked;
 // before shuffling you may pick one part of life. There are four, one for each suit of the deck, since each suit already
 // speaks for one part of life: Wands for work (what you make and do), Cups for people (the ones in your life), Swords for
 // the mind (thoughts, worries, decisions), Pentacles for home (the place, money and everyday things). "Everything" is no
@@ -52,7 +52,7 @@ function tarotImg(id){const i=new Image();i.src='tarot/'+id+'.png';i.alt='';i.dr
 function tarotRand(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
 // today, by the phone's own calendar
 function tarotToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-/* TODAY'S READINGS (Jackie, Nov 25: "you should be able to get readings on everything and go back and view them for that day in the tarot
+/* TODAY'S READINGS (Nov 25: "you should be able to get readings on everything and go back and view them for that day in the tarot
    and iching etc"). A reading is kept for each spread and each thing it can be about (Everything, Work, People, Mind, Home), so in one day
    you can have all of them, and each can be opened again until midnight. Before this there was one reading a day for each spread, whatever
    it was about; a save from then is read as that. */
@@ -67,11 +67,11 @@ function openTarot(){if(tarotEl)return;sfx('tick');
   tarotEl.innerHTML='<div class="tbox tsb tspop"><button type="button" class="tsb tx" aria-label="Close">×</button><button type="button" class="tsb tbk" aria-label="Back">‹</button><div class="tpick"></div><div class="tstage"></div><div class="tsay"></div></div>';
   tarotEl.addEventListener('click',e=>{if(e.target===tarotEl)closeTarot()});
   tarotEl.querySelector('.tx').addEventListener('click',e=>{e.stopPropagation();closeTarot()});
-  // BACK (Jackie, Nov 17: "a back button more similar to the x button not like a bubble menu"): a square button beside the close
+  // BACK (Nov 17: "a back button more similar to the x button not like a bubble menu"): a square button beside the close
   // button. It closes a card's or hexagram's page if one is open; otherwise it goes back to the box's menu. Hidden on the menu.
   tarotEl.querySelector('.tbk').addEventListener('click',e=>{e.stopPropagation();const pg=tarotEl.querySelector('.tread');if(pg){sfx('tick');pg.remove();return}if(!tr||tr.step==='shuffling'||tr.k==='menu')return;sfx('tick');if(SPREADS[tr.k]){if(tr.step==='deck')tarotChoose();else tarotDeck(tr.k)} /* from a reading, back to what this spread can be about; from there, back to the spreads */else if(tr.k==='iching'&&typeof ichingBack==='function'&&ichingBack())return;else tarotMenu()});
   ui.appendChild(tarotEl);tarotMenu()}
-// THE BOX'S MENU (Jackie, Nov 17: "when you open the box you can select from tarot, charts, or I Ching"): the box opens on its
+// THE BOX'S MENU (Nov 17: "when you open the box you can select from tarot, charts, or I Ching"): the box opens on its
 // choices, each a big button with a picture, its name and one line. The back button beside the close button comes back here.
 const BOX_MENU=[{k:'tarot',n:'Tarot',d:'A card reading with the deck of 1909.'},{k:'charts',n:'Charts',d:'Birth charts and today’s sky.'},{k:'iching',n:'I Ching',d:'Toss three coins for one of 64 hexagrams.'}];
 function tarotMenuIcon(k){const d=document.createElement('div');d.className='tmicon';
@@ -89,15 +89,15 @@ function tarotMenu(){tr={k:'menu',step:'menu',cards:[],open:[]};tarotEl.querySel
 function closeTarot(){if(tarotEl){tarotEl.remove();tarotEl=null;tr=null}}
 function tStage(){return tarotEl&&tarotEl.querySelector('.tstage')}
 function tSay(t){const s=tarotEl&&tarotEl.querySelector('.tsay');if(s)s.textContent=t}
-// a line of words with a smaller note under it (the one place the tarot's artist and the I Ching's age are told: Jackie, Nov 17)
+// a line of words with a smaller note under it (the one place the tarot's artist and the I Ching's age are told: requested Nov 17)
 function tSayNote(t,note){const s=tarotEl&&tarotEl.querySelector('.tsay');if(!s)return;s.innerHTML='';if(t){const m=document.createElement('span');m.className='tsaymain';m.textContent=t;s.appendChild(m)}
   const n=document.createElement('div');n.className='tnote';n.textContent=note;s.appendChild(n)}
 function tBack(cls){const b=tarotImg('back');b.className='tcard '+(cls||'');return b}
-// which layout the box is in (Jackie, Nov 17: no big empty gaps): the card of the day sits large beside its words ('tone1');
+// which layout the box is in (Nov 17: no big empty gaps): the card of the day sits large beside its words ('tone1');
 // the Celtic Cross and the charts fill the whole height ('tfull'); everything else is one group in the middle of the box
 function tBoxMode(){if(!tarotEl||!tr)return;const b=tarotEl.querySelector('.tbox'),st=tStage();tarotEl.querySelector('.tbk').hidden=tr.k==='menu';b.classList.toggle('tone1',tr.k==='one'&&tr.cards.length>0);
   st.classList.toggle('tfull',tr.k==='charts'||(tr.k==='cross'&&tr.cards.length>0))}
-// CHOOSE A SPREAD (Jackie, Nov 17: "there should be no other tarot spreads in that menu since ppl can go back"): Tarot on the
+// CHOOSE A SPREAD (Nov 17: "there should be no other tarot spreads in that menu since ppl can go back"): Tarot on the
 // box's menu opens this screen of three big buttons, one for each spread, ticked if it's been read today. The back button
 // comes back here from a spread, and goes from here to the box's menu.
 const SPREAD_SAY={one:'One card for today.',three:'The past, the present and the future.',cross:'Ten cards, the full reading.'};
@@ -116,7 +116,7 @@ function tarotTabs(){const p=tarotEl.querySelector('.tpick');p.innerHTML='';tBox
   if(next>=0)mk('Turn card '+(next+1),()=>{const btn=tarotEl.querySelectorAll('.tcross .tflip')[next];if(btn&&!tr.open[next])tarotFlip(next,btn)});
   else for(const [d,label] of [[-1,'‹ Previous card'],[1,'Next card ›']])mk(label,()=>{sfx('tick');tarotFocus(((tr.focus<0?0:tr.focus)+d+10)%10)})}
 function tarotStart(k){if(k==='charts'){chartsShow();return}tarotPick=k;tarotDeck(k)}
-// 1. the deck, waiting (no question is asked: Jackie, Nov 17)
+// 1. the deck, waiting (no question is asked: requested Nov 17)
 function tarotDeck(k){const S=SPREADS[k];tr={k,step:'deck',deck:null,cards:[],open:S.pos.map(()=>false)};tarotTabs();const st0=tStage();st0.innerHTML='';
   const d=document.createElement('button');d.type='button';d.className='tdeck';d.setAttribute('aria-label','Shuffle the deck');
   for(let i=0;i<4;i++){const b=tBack();b.style.setProperty('--i',i);d.appendChild(b)}
@@ -134,7 +134,7 @@ function tarotShuffle(d){if(tr.step!=='deck'||(tr.k&&(!tr.topic||tarotDone(tr.k,
   const ids=TAROT.map((c,i)=>i);for(let i=ids.length-1;i>0;i--){const j=tarotRand(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}
   tr.deck=ids.map(i=>({c:TAROT[i],rev:tarotRand(1000)<TAROT_REV*1000}));
   d.classList.add('tshuf');tSay('Shuffling…');setTimeout(()=>{if(!tarotEl||tr.step!=='shuffling')return;tarotCut()},tsCalm()?60:900)}
-/* THE CUT, AS AT A TABLE (Jackie, Dec 2: "the deck tapping for single card and celtic etc shoud all represent how you would cut the
+/* THE CUT, AS AT A TABLE (Dec 2: "the deck tapping for single card and celtic etc shoud all represent how you would cut the
    deck for each irl"). Each spread is cut the way a reader would cut for it. Card of the day: the deck is cut once, and the card
    cut to is the card. Three cards: the deck is cut into three piles, and the top card of each pile is the past, the present and
    the future, left to right. The Celtic Cross: the deck is cut into three piles, the one you pick goes on top, and ten cards are
@@ -162,16 +162,16 @@ function tarotDeal(p){if(tr.step!=='cut')return;tr.step='dealt';sfx('paper');con
   for(let q=0;q<2;q++){const d=document.createElement('div');d.className='tpile';for(let i=0;i<(q?3:2);i++){const c=tBack();c.style.setProperty('--i',i);d.appendChild(c)}row.appendChild(d)}
   st0.appendChild(row);tSay('');const cards=tr.cards;setTimeout(()=>{if(tarotEl&&tr&&tr.step==='dealt'&&tr.cards===cards)lay()},650)}
 // what's written under a card: its name, then its place in the spread in parentheses ("The Star (the past)"); the card of
-// the day has no place to name (Jackie, Nov 16)
+// the day has no place to name (Nov 16)
 function tarotRole(i){if(tr.k==='one')return '';const t=SPREADS[tr.k].pos[i].t;return t[0].toLowerCase()+t.slice(1)}
 function tarotTitle(i){const x=tr.cards[i],r=tarotRole(i);return x.c.n+(x.rev?', reversed':'')+(r?' ('+r+')':'')}
-function tarotMean(i){const x=tr.cards[i];return (x.rev?TAROT_MR[x.c.id]:TAROT_M[x.c.id])||(x.rev?x.c.r:x.c.u)} // the modern reading leads (Jackie, Nov 17)
+function tarotMean(i){const x=tr.cards[i];return (x.rev?TAROT_MR[x.c.id]:TAROT_M[x.c.id])||(x.rev?x.c.r:x.c.u)} // the modern reading leads (Nov 17)
 // lay the spread out: face down (a new reading) or face up (today's, opened again). One card and three cards: each card
 // with its name, place and meaning written beneath it once it's turned. The Celtic Cross: the ten cards as a small map of
 // the cross on the left, and on the right the card you're on, larger, with its name, place and meaning (ten cards with
 // their readings don't fit side by side on a phone, and a reader goes through them one at a time anyway). The three
-// parts are the same height and sit in three columns (Jackie, Nov 17: "beautifully balanced"): the map, the card, the words;
-// once all ten are turned the reading's summary is at the foot of the words column. FEWER BUTTONS (Jackie, Nov 17: "Some pages have
+// parts are the same height and sit in three columns (Nov 17: "beautifully balanced"): the map, the card, the words;
+// once all ten are turned the reading's summary is at the foot of the words column. FEWER BUTTONS (Nov 17: "Some pages have
 // too many buttons like the Celtic cross"): Previous card and Next card are the top row (tarotTabs), and tapping a card on the map shows it too; "Read all of it"
 // is a plain underlined link everywhere; the five things a reading can be about are plain words, with the picked one filled in.
 function tarotLay(up){const k=tr.k,S=SPREADS[k],st0=tStage();st0.innerHTML='';tBoxMode();const row=document.createElement('div');row.className='tspread t'+k;tr.focus=-1;
@@ -249,7 +249,7 @@ function tarotRead(i){const x=tr.cards[i],s=SPREADS[tr.k].pos[i],old=tarotEl.que
   const h=document.createElement('div');h.className='tname';h.textContent=tarotTitle(i);
   const m=document.createElement('div');m.className='tmean';m.textContent=tarotMean(i);txt.append(h,m);
   if(tr.k!=='one'){const w=document.createElement('div');w.className='tlore';w.textContent=s.in.replace(/^[^,]*, /,'This place in the spread shows ')+(s.in.includes(',')?'.':'');if(s.in.includes(','))txt.appendChild(w)}
-  // Waite's own words (1910), how readers read it today, and what it would mean the other way up (Jackie, Nov 17)
+  // Waite's own words (1910), how readers read it today, and what it would mean the other way up (Nov 17)
   const say=(k,v,cls)=>{const d=document.createElement('div');d.className='tlore'+(cls?' '+cls:'');const b=document.createElement('b');b.textContent=k+' ';d.append(b,document.createTextNode(v));txt.appendChild(d)};
   const w=x.rev?x.c.wr:x.c.wu;
   if(w)say('A. E. Waite, 1910.','“'+w+'”','twaite');else say('A. E. Waite, 1910.','Waite gives no reversed meaning for this card. Upright he writes “'+x.c.wu+'”','twaite');
@@ -263,7 +263,7 @@ function tarotRead(i){const x=tr.cards[i],s=SPREADS[tr.k].pos[i],old=tarotEl.que
   r.append(big,txt);r.addEventListener('click',e=>e.stopPropagation());
   tarotEl.querySelector('.tbox').appendChild(r)}
 
-/* There was a Today page here for one afternoon (Nov 25), listing the day's readings. Jackie: "remove the 'today' part of the tarot box and
+/* There was a Today page here for one afternoon (Nov 25), listing the day's readings. Request: "remove the 'today' part of the tarot box and
    instead just make it easy to get a reading for all your options (everything, work etc) and go back and look at them for the day".
    That is what the deck screen does: each thing a reading can be about has its own reading every day, and one you have had is ticked
    and opens again at a tap. The I Ching works the same way. */

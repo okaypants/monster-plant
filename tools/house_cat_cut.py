@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the white long-haired cat (art_src/house_cat.png: Jackie's sheet of 26 poses on magenta, in the same order as the old
+"""Cuts the white long-haired cat (art_src/house_cat.png: the art sheet of 26 poses on magenta, in the same order as the old
 cat's poses, seven to a row) into house_cat/cat_<pose>.png, at the old cat's own size (the sitting pose is 218 px tall).
 Background removal and sizing only. Run: python3 tools/house_cat_cut.py"""
 import os

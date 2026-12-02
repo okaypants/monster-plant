@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The film library's second helping (Jackie, Nov 27: "I want a much bigger film library", "including film and tv that have fallen
+"""The film library's second helping (Nov 27: "I want a much bigger film library", "including film and tv that have fallen
 into public domain before their time and other ephemera as good as what you've already found", "a larger quantity of viewing
 options"). Every title here was researched in research_notes/movieroom/strange_collections.md (films published in 1930 or
 earlier, US government films, Prelinger) or lapsed_films.md (American films whose copyright was not renewed), and only titles

@@ -1,14 +1,14 @@
 'use strict';
-/* BIRTH CHARTS AND HOROSCOPES (Jackie, Nov 16): a real birth chart for everyone in the room (you, the cat, each monster),
+/* BIRTH CHARTS AND HOROSCOPES (Nov 16): a real birth chart for everyone in the room (you, the cat, each monster),
    a horoscope for each of them every day, and how each pair gets along, today and always. The CHARTS button in the moon box.
    - Birth moments: a monster's is the minute it sprouted (st.bornAt, kept from Nov 16; older monsters get an estimate from
-     their age, marked "about"); the cat is about 1.34 years old when the game starts (Jackie, Nov 16), so its birth is 1.34
+     their age, marked "about"); the cat is about 1.34 years old when the game starts (Nov 16), so its birth is 1.34
      years before the moment the game began (st.catBornAt, the moment you met; for older games, an estimate
      from the first monster's); yours is the birthday you enter (st.you: date, and if you know them a birth time and the city
      you were born in, picked from a list of the world's cities, data/cities.json).
    - Places: your rising sign needs your birth city and time. The cat and the monsters were born where you play, worked out
      from the phone's time zone (its biggest city), so they have rising signs too.
-   - The sky is real (js/sky.js). The meanings are the traditional ones, written as plain sentences (Jackie, Nov 16: no
+   - The sky is real (js/sky.js). The meanings are the traditional ones, written as plain sentences (Nov 16: no
      clever paired lines, just straightforward prose): each body is about one part of a personality and each sign has a
      character, for example "The moon is about feelings, and Leo is a warm, confident sign."
    - Today's horoscope: the strongest one or two angles today's sky makes to someone's sun, moon or rising sign, each as
@@ -81,7 +81,7 @@ function together(p1,p2,now){const c1=chartOf(p1),c2=chartOf(p2);if(!c1||!c2)ret
   const always=P(p1,1)+' sun and '+P(p2)+' sun are '+(sf==='same'?'both in '+c1.sun.element+' signs, which usually makes for an easy friendship.':'in '+c1.sun.element+' and '+c2.sun.element+' signs, which '+(sf==='pair'?'usually get along well.':'are quite different, so '+two+' may see things differently.'))
     +' The two moons are in '+(mf==='diff'?'different kinds of signs, so '+two+' may react to things differently.':'compatible signs, so '+two+' tend to feel things in similar ways.');
   return {today,always}}
-/* THE LITTLE ROUND ICONS (Jackie, Nov 25: the sign icons should be "cuter and more even in size in relation to each other, and spacing
+/* THE LITTLE ROUND ICONS (Nov 25: the sign icons should be "cuter and more even in size in relation to each other, and spacing
    in relation with the text"). The signs used to be the font's own zodiac characters, which every phone draws at a different size and
    weight. Each sign and each body is now a small drawing made here, all on the same 24 by 24 grid with the same round line, set in a
    round chip the height of the text beside it. A sign's chip is coloured by its element: fire pink, earth green, air lilac, water blue. */
@@ -99,7 +99,7 @@ function bodyChip(b){return chip(BODY_ART[b],'zbody',BODY_NAME[b])}
 /* ---------- the CHARTS page in the moon box ---------- */
 let chartSel='cat';
 function chartsShow(){tr={k:'charts',step:'charts',cards:[],open:[]};tarotTabs();const st0=tStage();st0.innerHTML='<div class="chwrap"><div class="chcard"></div></div>';tSay('');
-  // FEWER BOXES (Jackie, Nov 17: "too many buttons ... the charts page (with the sun moon boxes plus the selection menu)"): the people
+  // FEWER BOXES (Nov 17: "too many buttons ... the charts page (with the sun moon boxes plus the selection menu)"): the people
   // are plain names along the top row, the picked one filled in; sun, moon and rising are one plain row with no boxes; the
   // note about where the charts come from is the last line of the chart, not a strip along the bottom
   const pk=tarotEl.querySelector('.tpick');pk.innerHTML='<div class="chpeople"></div>';tStage().querySelector('.chcard').textContent='Loading the sky…';
@@ -120,7 +120,7 @@ function chartsDraw(){const P=chartPeople(),pe=tarotEl.querySelector('.chpeople'
   if(p.noTime){const m0=skySign(skyLon('moon',p.t-12*36e5)),m1=skySign(skyLon('moon',p.t+12*36e5));if(m0.i!==m1.i)add('chnote','Without a birth time, the moon could be in '+m0.name+' or '+m1.name+' (it changed signs that day).')}
   if(!c.asc)add('chnote',p.k==='you'?'Add your birth time and city to see your rising sign.':'');
   add('chh','Today');add('chtoday',horoscope(p,now));
-  // your own tab is about you and nobody else (Jackie, Nov 25: "i don't want my horoscope page to say anything about the other guys on my individual tab only theirs"): how you get on with the cat or a monster is on their tab
+  // your own tab is about you and nobody else (Nov 25: "i don't want my horoscope page to say anything about the other guys on my individual tab only theirs"): how you get on with the cat or a monster is on their tab
   const others=p.k==='you'?[]:chartPeople().filter(q=>q.k!==p.k&&q.t);if(others.length){add('chh','Together');for(const q of others){const tg=together(p,q,now);if(!tg)continue;const d=add('chtog','');
     const h=document.createElement('b');h.textContent=(p.k==='you'?'You':p.name)+' & '+(q.k==='you'?'you':q.name)+'. ';d.append(h,document.createTextNode(tg.today+' '+tg.always))}}
   add('chh','The whole chart');

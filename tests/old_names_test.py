@@ -1,4 +1,4 @@
-"""The paper-airplane character is Sloth, PhD everywhere (Jackie, Nov 10). Before that: Doctor Bug, then Slowmallow.
+"""The paper-airplane character is Sloth, PhD everywhere (Nov 10). Before that: Doctor Bug, then Slowmallow.
 
 Run from the repository root:  python3 tests/old_names_test.py
 Checks:

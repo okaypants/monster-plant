@@ -46,7 +46,7 @@ async def main():
             await pg.evaluate("()=>__step(.25)")
             await pg.screenshot(path=os.path.join(OUT, n + ".png"), clip=await pg.evaluate("(n)=>{const p=FP.find(p=>p.n===n),r=cv.getBoundingClientRect();return {x:r.left+(p.x-90)*S,y:r.top+Math.max(0,p.y-110)*S,width:(p.w+180)*S,height:(p.h+200)*S}}", n))
             await pg.evaluate("()=>__step(4)")
-        # every coin falls to the floor and comes to rest there (Jackie, Nov 25): never a line in mid-air, never the shelf
+        # every coin falls to the floor and comes to rest there (Nov 25): never a line in mid-air, never the shelf
         await pg.evaluate("()=>{fBits.length=0}")
         await pg.evaluate(TAP, "box1")
         await pg.evaluate("()=>__step(5.5,16)")  # small frames: the coins' fall is worked out sixty times a second; they last 7 s at least

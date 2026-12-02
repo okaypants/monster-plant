@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""More programmes and commercials for every channel (Jackie, Dec 2: "deep dive to find even more selections for every single channel
+"""More programmes and commercials for every channel (Dec 2: "deep dive to find even more selections for every single channel
 from commercials to content and mix them in with all the same rules").
 Reads tools/tv_more.json, a list of finds from the Internet Archive ({ch, id, f, t, y, d, by, why, and for a commercial: for}), and adds
 each one to its channel in movieroom/channels.json if it passes the same rules as the rest of the lineup:

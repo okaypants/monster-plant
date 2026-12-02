@@ -122,7 +122,7 @@ async def main():
         await until(pg, "cat.state==='settle'")
         a2 = await pg.evaluate("()=>cat.awake")
         if a2 < a1 + 10 - .01:
-            fails.append(f"after a second move he sits awake {a2:.0f} s, expected at least 10 s longer than {a1:.0f} s")
+            fails.append(f"after a second move the cat sits awake {a2:.0f} s, expected at least 10 s longer than {a1:.0f} s")
         print(f"touched while settling: moved again; awake {a1:.0f} s then {a2:.0f} s (longer each time)")
         fails += errs
         await ctx.close()

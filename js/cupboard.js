@@ -1,5 +1,5 @@
 'use strict';
-/* TOFU'S CUPBOARD (Jackie, Nov 18: the star door at the bottom of the right bookcase is "Tofu's cupboard"; the toys are Jackie's sheet,
+/* TOFU'S CUPBOARD (Nov 18: the star door at the bottom of the right bookcase is "Tofu's cupboard"; the toys are from the art sheet,
    Nov 23). A tap opens it (the star door is out of the way and a couple of the toys show inside) and a small tray holds what is kept inside: a ball of yarn, a felt mouse, a feather wand, a jingle
    ball and a tin of cat treats. Press one and drag it to the cat, as a treat is dragged to a monster. What the cat does is posture
    only, from its own drawn poses (play bow, pounce, stalk, leap, eating): never an expression.
@@ -17,7 +17,7 @@ const CUB_TOYS=[
 const CUB_IMG={};['yarn','mouse','wand','bell','tin','tin_open'].forEach(n=>CUB_IMG[n]=img('cub_'+n+'.png'));
 const cub={item:null,x:0,y:0,over:false,t:0};let cubEl=null;const CUB_HIDE=4000;
 function cubIsOpen(){return !!cubEl||!!cub.item;}
-/* The cupboard keeps two kinds of thing (Jackie, Nov 25: "in the cabinet we can choose cat stuff or decorations"). A tap on the star door
+/* The cupboard keeps two kinds of thing (Nov 25: "in the cabinet we can choose cat stuff or decorations"). A tap on the star door
    asks which; Cat toys shows the toys to drag to the cat, as before, and Decorations lists what the room can be decorated for (js/decor.js). */
 function cubTray(){if(cubEl){cubEl.remove();}cubEl=document.createElement('div');cubEl.className='ttray tsb';
  cubEl.addEventListener('pointerdown',e=>e.stopPropagation());cubEl.addEventListener('click',e=>e.stopPropagation());ui.appendChild(cubEl);return cubEl;}
@@ -28,7 +28,7 @@ function cubToys(){const el=cubTray();el.dataset.k='toys';
    const im=document.createElement('img');im.src=CUB_IMG[s.id].src;im.alt='';im.draggable=false;b.appendChild(im);
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();cubGrab(s,e);});el.appendChild(b);}
  cubPlace();cub.t=performance.now();}
-/* STRING LIGHTS have their own list (Jackie, Nov 27: "string lights should be a separate menu in the cabinet"): take them down or hang
+/* STRING LIGHTS have their own list (Nov 27: "string lights should be a separate menu in the cabinet"): take them down or hang
    them, turn them off or on, and choose the strand. "Seasonal" is the strand that goes with whatever the room is
    decorated for, and with the time of year when it is not; any other choice stays up whatever the occasion. */
 function cubLights(){const el=cubTray();el.dataset.k='lights';el.classList.add('cubdecor','cublightsmenu');
@@ -36,7 +36,7 @@ function cubLights(){const el=cubTray();el.dataset.k='lights';el.classList.add('
  if(!st.noLights)el.appendChild(cubBtn(st.lightsDark?'Turn them on':'Turn them off',()=>{lightsTap();cubClose();},'cubdown'));
  for(const [id,name] of [['','Seasonal']].concat(LIGHTS_KINDS)){const b=cubBtn(name,()=>{lightsPick(id);cubClose();},(st.lightsKind||'')===id?'on':'');b.dataset.id=id||'auto';el.appendChild(b);}
  cubPlace();cub.t=performance.now();}
-// the list of what to decorate for. Taking things down comes first, where it is seen without scrolling (Jackie, Nov 27: "I need the
+// the list of what to decorate for. Taking things down comes first, where it is seen without scrolling (Nov 27: "I need the
 // option to remove decorations"; it had been the last of thirty-one buttons); the set that is up is marked
 function cubPic(b,src){const im=document.createElement('img');im.src=src;im.alt='';im.draggable=false;b.prepend(im);return b;} // each choice shows its own picture beside its name
 function cubDecor(){const el=cubTray();el.dataset.k='decor';el.classList.add('cubdecor','cubpics');
@@ -53,7 +53,7 @@ addEventListener('resize',()=>setTimeout(cubPlace,50));
 function cubPos(e){const [x,y]=toGame(e);cub.x=x+(rightHand()?-30:30)/S;cub.y=y-46/S;cub.over=catHit(cub.x,cub.y)||catHit(x,y);}
 function cubGrab(s,e){cub.item=s;cubPos(e);cub.t=performance.now();sfx('pop');addEventListener('pointermove',cubMove);addEventListener('pointerup',cubUp);addEventListener('pointercancel',cubUp);}
 function cubMove(e){if(cub.item){cubPos(e);chaseStart();}}
-/* THE CAT CHASES THE FEATHER (Jackie, Nov 28: "we should make the feather tool play time a little more fun too, like maybe you can like
+/* THE CAT CHASES THE FEATHER (Nov 28: "we should make the feather tool play time a little more fun too, like maybe you can like
    follow the feather as you like drag it around or something, and if it catches it then you know what you tell me"). While the
    feather wand is in your hand and the cat is willing, the cat comes down to the floor and runs after it wherever you drag
    it, turning to face it. Bring the feather within reach and the cat pounces, or leaps if it is high, and catches it: a pop,
@@ -77,7 +77,7 @@ function chaseFrame(){return cat.chaseF==='walk'?CATF['walk'+(Math.floor(T*8)%2+
 function cubUp(){removeEventListener('pointermove',cubMove);removeEventListener('pointerup',cubUp);removeEventListener('pointercancel',cubUp);
  const s=cub.item,over=cub.over;cub.item=null;cub.over=false;cub.t=performance.now();if(!s)return;if(over)cubGive(s);else sfx('tick');}
 // the cat is offered a toy
-/* A TREAT ALWAYS MAKES IT UP (Jackie, Nov 28: her friend "is trying to play with a cat, but she thinks it's mad at her because it like won't
+/* A TREAT ALWAYS MAKES IT UP (Nov 28: a friend who tried the game "is trying to play with a cat, but she thinks it's mad at her because it like won't
    play with anything and it won't let her pet it, so how does she get it back to normal"). Two different cats look like that: a
    new, shy cat that does not trust you yet, and a cat that has been petted or pestered past its patience. Neither said what
    to do. Now the tin of treats works on both, whatever mood the cat is in: a shy cat creeps over, eats, and trusts you a

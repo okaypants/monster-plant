@@ -1,5 +1,5 @@
 'use strict';
-/* THE CHEAT SHEET (Jackie, Nov 27: "maybe we should have a little cheat sheet help tab thing that pops up for everything that does
+/* THE CHEAT SHEET (Nov 27: "maybe we should have a little cheat sheet help tab thing that pops up for everything that does
    something and says what", "like a translucent little ? in a circle you can click"). A small see-through ? in a circle sits
    at the top left of every room, just before the Rooms button. A tap opens a sheet that lists everything in that room that does something, with
    what it does, in plain words. A tap on the ×, outside the sheet or on the ? again puts it away.
@@ -10,16 +10,16 @@ const HELP={main:{title:'The study',rows:[
   ['🏷️','A name tag','Tap to open that monster’s journal. Goodnight is in the journal.'],
   ['💧','Water cooler','Drag the cup from the cooler and hold it over a monster. It pours by itself.'],
   ['🧊','Mini fridge','Snacks. Drag one to a monster.'],
-  ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Jackie, Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
+  ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
   ['⭐','Star cupboard','Cat toys, decorations and string lights.'],
   ['💡','Lamps and string lights','Tap to turn them on or off.'],
   ['🪟','Window','Tap to open or close the curtains.'],
   ['🗄️','Desk drawers','The files of your past monsters.'],
-  ['📻','Radio','Tap to turn it on or off.'], /* the milk crate's line is out: Jackie, Nov 27, "milk crate does not put a record on the radio" (the code means it to, when no bassinet stands there, but it does not for her) */
+  ['📻','Radio','Tap to turn it on or off.'], /* the milk crate's line is out: Nov 27, "milk crate does not put a record on the radio" (the code means it to, when no bassinet stands there, but it does not in play) */
   ['🎛️','Sampler on the top shelf','The Crates: make songs from old records.'],
   ['🔮','Crystal ball','Tap for a prophecy.'],
   ['🌗','Moon dial','Tells you about tonight’s moon.'],
-  ['🃏','Moon box','Birth charts, tarot and I Ching readings.'], /* Jackie, Nov 27: "Moon box has birth charts, tarot, and i ching readings" */
+  ['🃏','Moon box','Birth charts, tarot and I Ching readings.'], /* Nov 27: "Moon box has birth charts, tarot, and i ching readings" */
   ['🖼️','Picture viewer','Old pictures to look through.'],
   ['🔒','Lockbox','Keep your game safe with a backup.'],
   ['🐈','The cat','Tap to pet. Drag the feather wand and it chases. If it walks off, a treat from the tin makes up.'],
@@ -47,12 +47,12 @@ function helpOpen(){if(helpEl){helpClose();return;}if(typeof sfx==='function')sf
  const R=helpEl.querySelector('.helprows');R.style.gridTemplateRows='repeat('+Math.ceil(H.rows.length/2)+',auto)'; /* two columns read downwards, left then right */for(const [ic,name,what] of H.rows){const d=document.createElement('div');d.className='helprow';const i=document.createElement('i');i.textContent=ic;i.setAttribute('aria-hidden','true');const b=document.createElement('b');b.textContent=name;const s=document.createElement('span');s.textContent=what;d.append(i,b,s);R.appendChild(d);}
  helpEl.querySelector('.helpx').onclick=helpClose;helpEl.addEventListener('click',e=>{if(e.target===helpEl)helpClose();});helpEl.addEventListener('pointerdown',e=>e.stopPropagation());ui.appendChild(helpEl);}
 helpBtn.addEventListener('click',e=>{e.stopPropagation();helpOpen();});helpBtn.addEventListener('pointerdown',e=>e.stopPropagation());
-/* It stands first at the top left, 18 pixels in, with the Rooms button straight after it (Jackie, Nov 27: "put the ? before ...
+/* It stands first at the top left, 18 pixels in, with the Rooms button straight after it (Nov 27: "put the ? before ...
    rooms"). The style sheet places both; this only hides the ? while the game has not begun or a full page such as the journal,
    the sampler or Scorimba is open. */
 function helpPlace(){helpBtn.hidden=!st.started||[...document.querySelectorAll('.screen')].some(e=>!e.matches('.movieroom,.helpsheet'));}
 /* No timer: it finds its place only when something that could move or hide it happens (the window changes size, or a page is
-   opened or closed over the room), which costs a phone nothing while you simply play (Jackie, Nov 27: "do whatever is best also
+   opened or closed over the room), which costs a phone nothing while you simply play (Nov 27: "do whatever is best also
    for the phone battery throughout all this and memory"). */
 let helpDue=0;function helpSoon(){if(helpDue)return;helpDue=requestAnimationFrame(()=>{helpDue=0;helpPlace();});}
 addEventListener('resize',helpSoon);new MutationObserver(helpSoon).observe(ui,{childList:true});new MutationObserver(helpSoon).observe(document.body,{childList:true});helpSoon();

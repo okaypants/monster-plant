@@ -1,6 +1,6 @@
 'use strict';
 /* Light: the window's sun patch, lamp glows (every lamp is a grow light) and soft room light. One list of light sources for what the player sees and what plants feel. */
-/* ---------- light zones (Jackie, Nov 3) ----------
+/* ---------- light zones (Nov 3) ----------
    window: a sun patch on the rug + the windowsill, then window light fading across the room. Time of day and curtains set how strong (closed = soft and dim).
    lamps: every lamp that's on is a grow light with a soft circle around its pool, so sun-lovers can grow with the curtains closed or after dark.
           Add a lamp to LAMPS and it lights plants too (key = its on/off field in the save).
@@ -33,7 +33,7 @@ function lightSources(t=st.dayT,open=st.curtain==='open'){const dl=daylight(t),p
  return [{kind:'patch',id:'window',x:p.x,y:p.y,rx:p.rx,ry:p.ry,strength:dl*(open?1:.35),harsh:open&&phase(t)==='midday'}]
   .concat(LAMPS.filter(lampOn).map(q=>({kind:'glow',id:q.key,name:q.name,x:q.x,y:q.y,r:q.r,core:q.r*LAMP_CORE,strength:.35})));}
 
-/* ---------- things in the room are lit like the room (Jackie, Nov 16) ----------
+/* ---------- things in the room are lit like the room (Nov 16) ----------
    The monsters, the cat, Sloth's paw and what it brings, and the pumpkin or tree used to be drawn at full daylight
    all the time. Now each is tinted by the room picture where it stands: the room's colour just below its feet right
    now, against the daytime room. So they dim at golden hour and night, stay warm under a lamp, and darken a little with

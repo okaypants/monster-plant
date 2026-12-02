@@ -1,7 +1,7 @@
 """Add the News channel (its own number 20; 11 on the dial) to movieroom/channels.json: old Universal newsreels.
 
 Run from the repository root:  python3 tools/news_build.py
-(Jackie, Dec 2: "I've noticed we don't have a news channel".) Universal's newsreels, 1929 to 1967, were given to the public
+(Dec 2: "I've noticed we don't have a news channel".) Universal's newsreels, 1929 to 1967, were given to the public
 domain by the studio and are kept on the Internet Archive (collection universal_newsreels). The lighter stories are taken:
 anything about war, killing, disasters or executions is left out by its title, since this is a cozy room. Each item needs a
 playable file and a known length. Running it again replaces the channel."""

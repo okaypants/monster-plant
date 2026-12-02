@@ -1,5 +1,5 @@
 'use strict';
-/* THE MOON IN THE WINDOW (Jackie, Nov 16): at night the moon outside the window shows tonight's real phase, worked out from
+/* THE MOON IN THE WINDOW (Nov 16): at night the moon outside the window shows tonight's real phase, worked out from
    the phone's date (no internet, no new pictures, nothing extra to load). Each season's night window picture has its own
    painted moon (a crescent in spring, a full moon in summer and autumn, none in winter); at night that one is painted over
    with the sky around it and a pixel moon is drawn in its place, lit like the real one. Seen from the northern half of the

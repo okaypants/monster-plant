@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The string lights along the top of the wall (Jackie, Nov 26: "string lights all the way across the top very small"), from her sheet
+"""The string lights along the top of the wall (Nov 26: "string lights all the way across the top very small"), from the art sheet
 art_src/decor/string_lights.png: six strands on magenta, each drawn lit and, under it, dark.
 Writes decor/lights_<name>_on.png and decor/lights_<name>_off.png, the dark strand moved to lie exactly under the lit one (they
 were drawn a pixel or two apart), decor/lights.json with where each strand's bulbs are (so single bulbs can be swapped to their
@@ -10,7 +10,7 @@ from PIL import Image
 import numpy as np
 from scipy import ndimage as nd
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OUT=os.environ.get('LIGHTS_OUT') or os.path.join(ROOT,'decor')
-NAMES=['warm','blossom','sunshine','leaves','snow','rainbow','redgold','orange','bluewhite','lantern'] # the second sheet (Jackie, Nov 27): ten strands; the first sheet's six are gone
+NAMES=['warm','blossom','sunshine','leaves','snow','rainbow','redgold','orange','bluewhite','lantern'] # the second sheet (Nov 27): ten strands; the first sheet's six are gone
 SHEET='string_lights2.png';TOP_BOX=(0,30,1670,112) # the strip of wall the lights hang in
 def strands():
     """Every strand on the sheet, top to bottom: lit, dark, lit, dark... A strand is one joined piece running the width of the sheet

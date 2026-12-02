@@ -1,4 +1,4 @@
-"""Sloth's paw (Jackie, Nov 10): Sloth, PhD delivers by paw through the window instead of paper airplane.
+"""Sloth's paw (Nov 10): Sloth, PhD delivers by paw through the window instead of paper airplane.
 
 Run from the repository root:  python3 tests/paw_shots.py
 Checks:

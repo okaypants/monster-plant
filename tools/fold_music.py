@@ -1,7 +1,7 @@
 """Fold the Music channel (its own number 9) into Culture (17) in movieroom/channels.json.
 
 Run from the repository root after tools/tv_lineup.py, with tools/no_kids.py and tools/news_build.py:  python3 tools/fold_music.py
-(Jackie, Dec 2: "Fold Music into Culture or make it like PBS or something".) Culture becomes the public-television kind of
+(Dec 2: "Fold Music into Culture or make it like PBS or something".) Culture becomes the public-television kind of
 station: whole music shows beside the ballet, opera and dance. Items Culture already has are not added twice. Music Videos is a
 separate channel and is not touched. Running it again when there is no channel 9 changes nothing."""
 import json

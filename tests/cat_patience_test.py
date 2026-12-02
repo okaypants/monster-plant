@@ -1,4 +1,4 @@
-"""The cat's patience (Jackie, Nov 10): a real cat's short-term patience, hidden and separate from trust.
+"""The cat's patience (Nov 10): a real cat's short-term patience, hidden and separate from trust.
 
 Run from the repository root:  python3 tests/cat_patience_test.py
 Checks:

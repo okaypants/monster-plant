@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts Jackie's second sheet of book covers (books/covers_sheet2.png, Nov 27: the five new books and a cat for the Cats book) into
+"""Cuts the second sheet of book covers (books/covers_sheet2.png, Nov 27: the five new books and a cat for the Cats book) into
 one picture per book, 42 x 60 pixels and 24 colours each, the same as the first twelve. Each cover is found as one of the six
 shapes on the magenta sheet, in reading order. Any magenta left at a rounded corner takes the cover's own border colour.
 Run: python3 tools/covers_cut.py"""

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The white cat's two pictures (Jackie, Nov 26: "a portrait painting and one of him just in the room somewhere, maybe a screenshot
+"""The white cat's two pictures (Nov 26: "a portrait painting and one of him just in the room somewhere, maybe a screenshot
 for both").
   The bookcase frame (obj_frame*.png): a close portrait, the white cat's sitting pose from the chest up (eyes open, shut for the
   blink, glowing for the glow). The frame and its navy card are kept from the picture as it was (art_src/frame_tabby/); the tipped

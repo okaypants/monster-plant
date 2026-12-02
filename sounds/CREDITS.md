@@ -2,7 +2,7 @@
 
 Real recordings, all CC0 (free to use, no credit needed) from Freesound. Each one is trimmed to the sound itself,
 faded at both ends and evened out to the same peak; the game sets how loud each one plays (REC in js/audio.js).
-Jackie picked them on Nov 16.
+They were picked on Nov 16.
 
 | File | Plays when | Source |
 |---|---|---|

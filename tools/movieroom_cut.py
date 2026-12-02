@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the movie room's accessories (art_src/movieroom/accessories.png: Jackie's sheet of 24 pieces on magenta, six to a row) into
+"""Cuts the movie room's accessories (art_src/movieroom/accessories.png: the art sheet of 24 pieces on magenta, six to a row) into
 movieroom/acc_<name>.png. Background removal only; each piece keeps the size it was drawn at. The glow drawn round the lit dimmer
 is left out (light is added in the game). Run: python3 tools/movieroom_cut.py"""
 import os

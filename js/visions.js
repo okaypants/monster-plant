@@ -1,14 +1,14 @@
 'use strict';
-/* THE CRYSTAL BALL'S VISIONS (Jackie, Nov 25: the ball should "offer famous predictions yet to come on specific dates with attributions
+/* THE CRYSTAL BALL'S VISIONS (Nov 25: the ball should "offer famous predictions yet to come on specific dates with attributions
    almost like it's possessed with visions from the other side"; asked whether they should replace its yes and no answers: "Replace
    them"). Every one is a REAL PREDICTION: something a named person, or a named tradition, foretold, wagered or dreamed for a stated
    year that is still to come. A first version also had things astronomers have calculated and things people have scheduled;
-   Jackie: "For the crystal ball I want REAL predictions though", so those are out.
+   Request: "For the crystal ball I want REAL predictions though", so those are out.
    Each is given the way a quotation is: t is the prediction, said plainly in the game's own words, and by is who foretold it, where
-   and when (Jackie, Nov 25: "In the predictions, I prefer a more classic approach to attribution"). The ball shows the prediction
+   and when (Nov 25: "In the predictions, I prefer a more classic approach to attribution"). The ball shows the prediction
    and then a dash and the attribution. A first version had every one begin "I predict!" with the name worked into the sentence.
    Sources are in research_notes/visions/ (prophets.md, set_in_motion.md for the bets, and more_predictions.md for the 35 added when
-   Jackie asked for "a lot more predictions"). Some are dates named in a story, like the Verne and Mercier ones. Left out on purpose: anything credited to Baba Vanga, Mother Shipton or Saint Malachy
+   the request was for "a lot more predictions"). Some are dates named in a story, like the Verne and Mercier ones. Left out on purpose: anything credited to Baba Vanga, Mother Shipton or Saint Malachy
    (forged or never said), and predictions of particular disasters.
    A vision whose date has passed should be taken out: the earliest here is in 2029. */
 const BALL_VISIONS=[

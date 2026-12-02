@@ -1,11 +1,11 @@
 'use strict';
-/* THE MOON PAGE (Jackie, Nov 25: "Let's redo the moon thing", then a page "plus the evening's astrological significance or features in
+/* THE MOON PAGE (Nov 25: "Let's redo the moon thing", then a page "plus the evening's astrological significance or features in
    different cultures"). A tap on the moon dial opens one card about tonight's moon: its picture (the same little moon that hangs in
    the window, drawn large), its phase and how lit it is, what that does tonight, and then what tonight's moon
    is in several traditions, Western astrology among them, each on the same footing (js/moonlore.js). A festival is listed only on its own night. Nothing is sent anywhere:
    it is all worked out on the phone from the date. */
 let moonEl=null;
-/* THE MOON'S PICTURE (Jackie, Nov 25: "find images to represent the moon from classic public domain", "to replace the shitty one of for
+/* THE MOON'S PICTURE (Nov 25: "find images to represent the moon from classic public domain", "to replace the shitty one of for
    instance a waning gibbous"; shown the candidates: "Yes, Hevelius"). Johannes Hevelius watched the moon from a rooftop in Danzig and
    engraved it night by night through a whole month for the book Selenographia (1647). The 28 plates are kept with the game, each cut
    to the moon and otherwise untouched (moon/hNN.jpg, tools/moon_plates.py; scans from the Bibliothèque nationale de France, public
@@ -14,11 +14,11 @@ let moonEl=null;
 const MOON_PLATE_AGE=[0.0, 1.09, 2.18, 3.28, 4.37, 5.46, 6.55, 7.65, 8.74, 9.83, 10.92, 12.02, 13.11, 14.2, 15.3, 16.25, 17.19, 18.14, 19.08, 20.03, 20.98, 21.92, 22.87, 23.82, 24.76, 25.71, 26.65, 27.6];
 function moonPlate(t){const a=moonAge(t);let best=0,bd=99;MOON_PLATE_AGE.forEach((p,i)=>{const d=Math.min(Math.abs(p-a),MOON_MONTH-Math.abs(p-a));if(d<bd){bd=d;best=i;}});return 'moon/h'+String(best+1).padStart(2,'0')+'.jpg';}
 function moonSouth(){try{const h=typeof homePlace==='function'?homePlace():null;return !!h&&h.lat<0;}catch(e){return false;}}
-// Only tonight (Jackie, Nov 25: "stay in the present and skip any reference to tomorrow's moon unless it explicitly affects today's reading"):
+// Only tonight (Nov 25: "stay in the present and skip any reference to tomorrow's moon unless it explicitly affects today's reading"):
 // no countdown to the next full or new moon, and no word on when the moon changes sign.
 function moonPhaseLines(t){const name=moonName(t),lit=Math.round(moonLit(t)*100);
  return [name==='new moon'?'Tonight is the new moon, when the sky is dark.':name==='full moon'?'Tonight is the full moon.':/quarter/.test(name)?'Tonight the moon is at its '+name+', half lit.':'Tonight the moon is a '+name+', '+lit+'% lit.'];}
-/* WHAT TONIGHT'S MOON DOES (Jackie, Nov 25: "I love significance -- I need to care ... what does that affect? tides? moods?"). Three plain
+/* WHAT TONIGHT'S MOON DOES (Nov 25: "I love significance -- I need to care ... what does that affect? tides? moods?"). Three plain
    lines for tonight's phase: the tides (the sun and moon pull together at new and full moon and against each other at the half moons),
    when the moon is up and how dark the night is, and what Western astrologers hold the phase to be good for, said as their view. */
 const MOON_DOES={
@@ -39,7 +39,7 @@ function openMoonPage(){if(moonEl)return;const t=Date.now(),el=document.createEl
  const fig=add(top,'div','mpfig'),im=add(fig,'img','mppic');im.alt='';im.draggable=false;im.src=moonPlate(t);if(moonSouth())im.classList.add('mpsouth');add(fig,'div','mpcredit','Johannes Hevelius, 1647');
  const tt=add(top,'div','mptt');const nm=moonName(t);add(tt,'h2','mph',nm[0].toUpperCase()+nm.slice(1));
  for(const s of moonPhaseLines(t))add(tt,'p','',s);
- /* Each line sits in its own little rounded box with a coloured tag saying what it is about (Jackie, Nov 25: "each little thing ... in its
+ /* Each line sits in its own little rounded box with a coloured tag saying what it is about (Nov 25: "each little thing ... in its
     own cute little rounded box like on its own card in that card ... a lot more kawaii AND cool"). The colours are flat pastels with the
     game's dark outline; a tag's colour goes with its box. */
  const box=(grid,tag,text,tint)=>{const b=add(grid,'div','mpitem mp'+tint);add(b,'span','mpchip',tag);add(b,'p','',text);return b;};
@@ -47,7 +47,7 @@ function openMoonPage(){if(moonEl)return;const t=Date.now(),el=document.createEl
  const D=MOON_DOES[nm]||[],g1=sect('What it does tonight');[['Tides','aqua'],['Sky','lilac'],['Astrologers say','pink']].forEach(([tag,tint],k)=>{if(D[k])box(g1,tag,D[k],tint);});
  if(typeof moonTraditions==='function'){const E=moonTraditions(t);
   if(E.fest.length){const g=sect('Tonight');for(const s of E.fest)box(g,'Festival',s,'gold');}
-  const g2=sect('Tonight’s moon in different traditions'),cal=E.lines.filter(l=>l.where==='Calendars'),trad=E.lines.filter(l=>l.where!=='Calendars'); /* no tradition is the default one and the rest "elsewhere" (Jackie, Nov 25): Western astrology is one box among the others, in A to Z order of where each comes from */
+  const g2=sect('Tonight’s moon in different traditions'),cal=E.lines.filter(l=>l.where==='Calendars'),trad=E.lines.filter(l=>l.where!=='Calendars'); /* no tradition is the default one and the rest "elsewhere" (Nov 25): Western astrology is one box among the others, in A to Z order of where each comes from */
   for(const s of moonSignLines(t))trad.push({where:'Western',say:s});trad.sort((a,b)=>a.where.localeCompare(b.where));
   const TAG={Arabic:['Arabic','sand'],'Hawaiʻi':['Hawaiian','mint'],India:['Indian','peach'],Japan:['Japanese','pink'],Western:['Western','lilac']};
   for(const l of trad){const[tag,tint]=TAG[l.where]||[l.where,'sand'];box(g2,tag,l.say,tint);}

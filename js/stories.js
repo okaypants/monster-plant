@@ -1,6 +1,6 @@
 'use strict';
-/* THE BOOKS (Jackie, Nov 15): each of the twelve books holds many reads, and all of them are real.
-   THE BAR (Jackie, Nov 17): for clever older kids through adults. No nursery material and nothing a Western reader already
+/* THE BOOKS (Nov 15): each of the twelve books holds many reads, and all of them are real.
+   THE BAR (Nov 17): for clever older kids through adults. No nursery material and nothing a Western reader already
    knows. Uncommon, real, and short: cut hard, but keep the voice and the heart of the thing. Words in another language appear
    only as the original text, copied from a named source, with English made from that original (never from another translation).
    Poems and old texts are word for word (spelling and punctuation as printed), free to use (published before 1931).
@@ -13,7 +13,7 @@
      t    the title, shown on the first page          by   the author and year, or where it's told (shown under the title)
      p    the pages, in order: about 12 words each so they fit on a phone; \n starts a new line (poems keep their lines)
      src  for facts and folklore: where to check it (never shown in the game)
-   A page can also be {o, l, e} (Jackie, Nov 16): o = the words in their original script, l = the language, e = the English.
+   A page can also be {o, l, e} (Nov 16): o = the words in their original script, l = the language, e = the English.
    The book shows these as facing pages, the original on the left and the English on the right (readPages below).
    Only where a real source text exists, copied exactly; the comment by the read says where it is from.
    A read can carry rec, a real record to play: see THE SONG BOOK below.
@@ -173,7 +173,7 @@ const STORIES={
    'So people said the root was alive, and that it screamed when it was pulled up.',
    'The scream was supposed to kill whoever heard it.',
    'Old books give the method. Stop your ears with wax, tie a hungry dog to the plant, and throw the dog some food from far away.']}],
- /* THE SONG BOOK (Jackie, Nov 17): the true story of a real song, told in plain words, and the song itself. Every one is a record
+ /* THE SONG BOOK (Nov 17): the true story of a real song, told in plain words, and the song itself. Every one is a record
     in the crates (the same library of old free 78s the radio and the sampler use), so the open book has a Play the record
     button that streams it (js/care.js). rec = {id: the record at archive.org, f: its sound file, by: who plays it and the year}.
     Only songs with a record there, published 101 or more years ago, go in this book. */
@@ -264,7 +264,7 @@ const STORIES={
    'People look at how bright each star is to guess how the year’s food will grow.',
    'In Japan, the cluster is Subaru. It is the six stars on the front of the cars.',
    'Most people can count six or seven stars there. Astronomers have counted more than a thousand.']}],
- /* CATS (Jackie, Nov 17: "replace riddles with something else entirely, maybe more nonfiction", "fun facts related to something
+ /* CATS (Nov 17: "replace riddles with something else entirely, maybe more nonfiction", "fun facts related to something
     specific -- a book", "cats but like all cat history and facts"). One subject, like a real nonfiction book. Every read is true,
     told in plain words, and src says where to check it. Old texts are in their original language, copied from the printed
     source named beside them. The book keeps the id 'riddles' so old saves and its place on the shelves still work. */
@@ -556,7 +556,7 @@ const STORIES={
    'A mother carries her eggs in a pouch on her belly, like a kangaroo.',
    'Once in a while you may find a bright blue one. It has caught a virus that forms tiny crystals under the shell.',
    'Turn over a stone or a log, and put it back the way you found it.']}],
- /* TWO MORE BOOKS, New poems and Small strange things. Five were made; three (The moderns, Detective stories, Odd novels) were taken out the same day: "forget most of the new books. they are formatted poorly and they don't read very well", "i like the old ones better". They were excerpts from longer works; these two hold whole short pieces. (Jackie, Nov 27: "i feel like our library is missing sooo much good stuff esp stuff that's recently public domain
+ /* TWO MORE BOOKS, New poems and Small strange things. Five were made; three (The moderns, Detective stories, Odd novels) were taken out the same day: "forget most of the new books. they are formatted poorly and they don't read very well", "i like the old ones better". They were excerpts from longer works; these two hold whole short pieces. (Nov 27: "i feel like our library is missing sooo much good stuff esp stuff that's recently public domain
     the modernists and detective stories virginia woolf and stuff i don't even know about"; shown a list of six, "All six").
     These are well-known writers, which the first twelve books avoid; she asked for them. Every quoted page is word for word from
     the edition named in src (a Project Gutenberg transcription of it, read on Nov 27, 2026), with the printer's italics dropped.
@@ -631,7 +631,7 @@ const STORIES={
    'It cannot really be translated. Read the left-hand page aloud: smey, smey, smey. It sounds like what it is about.']}]};
 
 // the pages of a read as the open book shows them: the title page first
-/* FACING PAGES (Jackie, Nov 27: "for books we read; have translations be like, the original language on the left page and the
+/* FACING PAGES (Nov 27: "for books we read; have translations be like, the original language on the left page and the
    translation on the right"). The open book shows two pages at a time, the title on the first left page. A page that carries
    its original words becomes two: the original alone on a left page, with the name of its language at the foot, and the English
    alone on the right page facing it. Where that would start on a right page, a printer's flower fills the right page first,

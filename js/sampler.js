@@ -1,5 +1,5 @@
 'use strict';
-/* The sampler on the top shelf (Jackie, Nov 16): tap it and its own app, sampler.html, opens over the room.
+/* The sampler on the top shelf (Nov 16): tap it and its own app, sampler.html, opens over the room.
    The app is a separate page in a frame, so nothing of it loads until it is opened, and closing it throws
    the whole thing away (the record that was playing, the pads, its audio). The game keeps none of it. */
 const SAMPLER={x:1220,y:140,w:186,h:88}; // the same box as the 'drum' fidget in js/fidgets.js

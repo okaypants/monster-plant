@@ -1,5 +1,5 @@
 'use strict';
-/* WHAT TONIGHT'S MOON IS CALLED IN DIFFERENT TRADITIONS (Jackie, Nov 25: the moon card should carry "the evening's astrological significance or
+/* WHAT TONIGHT'S MOON IS CALLED IN DIFFERENT TRADITIONS (Nov 25: the moon card should carry "the evening's astrological significance or
    features in different cultures"). Everything here is worked out from the date and where the moon is, and every line only
    describes: it names the night and says what a tradition holds about it. Nothing is predicted and nobody is told what to do.
 

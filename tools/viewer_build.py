@@ -32,7 +32,7 @@ def stereo(path):
             else:bx,by=locals().get('bx',dx),locals().get('by',dy)
     return [x0,y0,hw+x0+bx,y0+by,x1-x0,y1-y0],round(c,3)
 def whole(path,s):
-    """Widens the matched window to the whole photograph (Jackie, Nov 26: "the image in the viewfinder ... is still zoomed in weird";
+    """Widens the matched window to the whole photograph (Nov 26: "the image in the viewfinder ... is still zoomed in weird";
     the window was the middle of each half, which cut the picture's edges off). Two photographs side by side can each be no wider
     than the distance between them, so the window is opened to that width about its own middle and to the card's full height,
     and then rows and columns that are nothing but mount are taken off its edges. The mount's colour is read from the card's top
@@ -48,7 +48,7 @@ def whole(path,s):
     while b>ly+h and both(b-1,b,L,R):b-=1
     while L<lx and both(t,b,L,L+1):L+=1
     while R>lx+w and both(t,b,R-1,R):R-=1
-    # Better, where the card allows it: the photograph found directly (Jackie, Nov 26, with screenshots: the window sat off the
+    # Better, where the card allows it: the photograph found directly (Nov 26, with screenshots: the window sat off the
     # photograph and showed mount and captions). A pixel counts as picture if it is not the mount's colour or has detail in it,
     # and only where the matching pixel of the other photograph counts too, which drops lettering printed on the mount beside or
     # under one photograph. The photograph is the unbroken run of columns, then rows, that are mostly picture.

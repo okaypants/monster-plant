@@ -1,4 +1,4 @@
-"""One text style for every word (Jackie, Nov 10): pictures of each piece and the built-in accessibility checks.
+"""One text style for every word (Nov 10): pictures of each piece and the built-in accessibility checks.
 
 Run from the repository root:  python3 tests/textstyle_shots.py
 On an iPhone 13 held sideways, day and night: the start menu, a caption pill, a monster's and the cat's speech bubbles, a choice

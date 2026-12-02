@@ -14,7 +14,7 @@ function update(dt){const sp=gameSpeed();T+=dt;catUpdate(PAUSED?0:dt);
 let lastWall=Date.now();
 function awayInTab(){const w=Date.now(),gap=(w-lastWall)/1000;lastWall=w;if(gap<60||!st.started||plantCount()===0)return;
  const said=catchUp(gap);said.forEach((x,i)=>tell((i===0?'While you were away: ':'')+x,{kind:'important',key:'tabaway'+i}));if(said.length)save();}
-/* THIRTY FRAMES A SECOND, AND NO DRAWING UNDER A COVER (Jackie, Dec 2, after the phone review: "A, B and D"). The room was repainted
+/* THIRTY FRAMES A SECOND, AND NO DRAWING UNDER A COVER (Dec 2, after the phone review: "A, B and D"). The room was repainted
    at the screen's own rate, 60 to 120 times a second, though its pictures change a few times a second; and it was repainted while
    the movie room or the sampler covered every bit of it. The loop now takes at most 30 frames a second, and while one of those
    screens is open the room is still updated but not painted. */
@@ -26,7 +26,7 @@ function loop(now){requestAnimationFrame(loop);if(now-last<FRAME_MS-2)return; //
 // ask for every weight of the lettering right away, not on first use, so pages are laid out with the real letters (the journal re-lays itself if one arrives late)
 if(document.fonts&&document.fonts.load)[500,600,700,800].forEach(w=>document.fonts.load(w+' 16px Nunito').catch(()=>{}));
 whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame(loop);if(window.MP_BOOT_OK)MP_BOOT_OK(); /* the room is up: the page stops watching itself start (index.html) */
- /* SAVING WHEN IT IS NEEDED (Jackie, Dec 2, after the phone review: "A, B and D"). The whole save was written twice a second for as
+ /* SAVING WHEN IT IS NEEDED (Dec 2, after the phone review: "A, B and D"). The whole save was written twice a second for as
     long as the game was open, about 7,200 writes an hour. Everything that changes the game already saves when it happens, so the
     timer now writes every 15 seconds, and the game also saves when it is hidden or closed, which is when a phone is about to
     put it away. */

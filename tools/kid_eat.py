@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes baby_NN_eat.png from baby_NN.png: the same kid with its mouth open, for when it is fed (Jackie, Nov 25: "make the kid's mouth
+"""Makes baby_NN_eat.png from baby_NN.png: the same kid with its mouth open, for when it is fed (Nov 25: "make the kid's mouth
 open when it eats"). Every kid is drawn with two dot eyes and a small w-shaped mouth between and just below them. The mouth is found
 (the small dark mark between the eyes), painted over in the green beside it, and an open mouth is drawn in its place: a dark round
 shape with a pink tongue in its lower half, in the same dark outline colour. Nothing else in the drawing changes.

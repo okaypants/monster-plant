@@ -1,4 +1,4 @@
-"""Growing up is a moment (Jackie, Nov 10): sprout -> kid, kid -> teen, teen -> adult. No new art.
+"""Growing up is a moment (Nov 10): sprout -> kid, kid -> teen, teen -> adult. No new art.
 
 Run from the repository root:  python3 tests/grow_up_shots.py
 Checks:

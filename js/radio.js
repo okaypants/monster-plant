@@ -1,9 +1,9 @@
 'use strict';
-/* The radio on the desk (Jackie, Nov 16). Tap it: it switches on and its dial opens. Two bands:
+/* The radio on the desk (Nov 16). Tap it: it switches on and its dial opens. Two bands:
    CRATES: old records that are free for everyone (the same library as the sampler: digitized 78s published 101 or more
      years ago), and now and then one of the songs you finished in the sampler and sent to the radio. Your song gets a
      caption, and the monsters bop along. The songs come from js/cratesdb.js.
-   WORLD: 71 live stations Jackie asked for (cool, weird, arty, underground or just fun, Art Bell reruns and UFO talk, a lot
+   WORLD: 71 live stations that were asked for (cool, weird, arty, underground or just fun, Art Bell reruns and UFO talk, a lot
      from Asia, Africa, the Middle East and Central Asia, plus jazz, folk, tango, fado, classical and lo-fi), hand-picked and checked, laid along the dial west to east, Seattle to
      New Caledonia, then the ones that live only online. Drag the dial or
      tap the arrows; between stations you hear a real recording of a radio being tuned (sounds/tune.m4a). Live radio is
@@ -13,7 +13,7 @@
 const RADIO={x:1073,y:478,w:124,h:64}; // the same box as the 'radio' fidget in js/fidgets.js
 const RADIO_VOL=.55,RADIO_MINE=.35; // how loud; the chance one of your songs is next (it comes after two records at the latest)
 const radio={on:false,el:null,src:null,gain:null,tok:0,since:0,last:null,fails:0,hold:false,band:'world',wi:0,panel:null,hiss:null,pre:[null,null,null,null,null]};
-try{const r=JSON.parse(localStorage.getItem('mp-radio')||'{}');radio.chose=r.chose?1:0;if(r.chose&&r.band==='crates')radio.band='crates'; /* the real radio is what you get first (Jackie, Nov 27: "i want the radio to be the default (as radio not world)"); the Crates only if you have chosen them since */if(r.wi>=0)radio.wi=r.wi;if(Array.isArray(r.pre))radio.pre=[0,1,2,3,4].map(k=>r.pre[k]||null)}catch(e){}
+try{const r=JSON.parse(localStorage.getItem('mp-radio')||'{}');radio.chose=r.chose?1:0;if(r.chose&&r.band==='crates')radio.band='crates'; /* the real radio is what you get first (Nov 27: "i want the radio to be the default (as radio not world)"); the Crates only if you have chosen them since */if(r.wi>=0)radio.wi=r.wi;if(Array.isArray(r.pre))radio.pre=[0,1,2,3,4].map(k=>r.pre[k]||null)}catch(e){}
 function radioKeep(){try{localStorage.setItem('mp-radio',JSON.stringify({band:radio.band,wi:radio.wi,pre:radio.pre,chose:radio.chose||0}))}catch(e){}}
 function radioTap(){if(radio.panel){radioPanelClose();return}if(!radio.on)radioOn(true);radioPanel()}
 function radioOn(quiet){if(!AC)audioInit();radio.on=true;radio.fails=0;wakeOn();if(!quiet)tell('The radio is on.',{kind:'info',key:'radioOn'});if(radio.band==='world')worldPlay(radio.wi);else radioNext();radioPanelShow()}
@@ -64,7 +64,7 @@ async function radioRecord(tok){
 // quiet while the sampler is open, and while the game is in the background
 function radioHold(on){if(on){radioPanelClose();radio.hold=radio.on;if(radio.on)radioOff(false)}else if(radio.hold){radio.hold=false;radioOn(true)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&radio.on)wakeOn();if(radio.el&&radio.on&&!radio.src){if(document.hidden)radio.el.pause();else radio.el.play().catch(()=>{})}});
-// the screen stays awake while the radio is on (Jackie, Nov 16: Garry's phone went to sleep and the music stopped). Uses the
+// the screen stays awake while the radio is on (Nov 16: Garry's phone went to sleep and the music stopped). Uses the
 // browser's Screen Wake Lock where it has one (iPhone Safari 16.4 and up, Chrome on Android); elsewhere nothing changes.
 // The phone lets go of it by itself whenever the game is in the background, so it is asked for again on coming back.
 let WAKE=null;
@@ -73,12 +73,12 @@ function wakeOff(){const w=WAKE;WAKE=null;if(w)w.release().catch(()=>{})}
 
 /* ---------- WORLD: live stations ----------
    n name, k what it plays, p where, u the stream (https, plain MP3 or AAC so it plays everywhere), g its type, c its country.
-   The dial runs by type and then by country, A to Z (Jackie, Nov 25: "radio station order by type (talk, misc, and music) and
+   The dial runs by type and then by country, A to Z (Nov 25: "radio station order by type (talk, misc, and music) and
    country"): talk first, then stations that play a bit of everything, then music; the ones that live only online come last in
    their type. Until then it ran west to east round the world. All checked Nov 16, in a browser too
    (SomaFM was left out: it refuses to stream to web pages). The two Art Bell reruns come from an unofficial relay that
-   may vanish (Jackie: keep it, just skip it if it disappears; a dead station already skips to the next).
-   One station for each city, and one for each kind of music from a place (Jackie, Nov 25: "only one per city to kind of narrow things
+   may vanish (request: keep it, just skip it if it disappears; a dead station already skips to the next).
+   One station for each city, and one for each kind of music from a place (Nov 25: "only one per city to kind of narrow things
    down and maybe only one classical and like one argentinian music"): where two shared a city, or a country and a kind, one was dropped.
    Freeform and DJ stations talk between records now and then, and anything can come on: that's the fun of them. */
 const WORLD=[
@@ -222,14 +222,14 @@ function radioPanelShow(msg){const el=radio.panel;if(!el)return;
   if(msg==='…')return radioPanelName(null);
   if(!radio.on)return radioPanelName(null,'Off. Tap ON, or pick a band.');
   if(radio.band==='world')return radioPanelName(WORLD[radio.wi],msg);
-  /* what you are about to hear, in plain words (Jackie, Nov 26: "I don't like that it says sent from the sampler ... it should have a slightly
+  /* what you are about to hear, in plain words (Nov 26: "I don't like that it says sent from the sampler ... it should have a slightly
      better description, just telling people like what they're about to listen to"). With nothing named yet: what the band plays. With a
      record or a song of yours playing: its name, and under it which of the two it is. */
   const mine=!!msg&&/, by you!$/.test(msg),rec=!!msg&&msg.startsWith('“');
   el.querySelector('.rname b').textContent='The Crates';el.querySelector('.rname span').textContent=msg||'Old records from '+RADIO_CUT+' and earlier';
   el.querySelector('.rname em').textContent=mine?'A song you made':rec?'An old 78 record':msg?'':'And now and then a song you made'}
 
-/* ---------- five presets, like an old car radio (Jackie, Nov 16) ----------
+/* ---------- five presets, like an old car radio (Nov 16) ----------
    Tap a number to jump to the station kept on it; hold it (half a second or more) to keep the station you're on there.
    A preset remembers the station by name, so it still works when the dial gains or loses stations; CRATES can be kept too. */
 const PRESET_HOLD=500;

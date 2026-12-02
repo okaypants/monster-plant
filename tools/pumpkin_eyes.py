@@ -1,8 +1,8 @@
-"""Sleepy closed eyes on the pumpkin (Jackie, Nov 16: she didn't like it with its eyes open).
+"""Sleepy closed eyes on the pumpkin (Nov 16: it looked wrong with its eyes open).
 Run from the repository root:  python3 tools/pumpkin_eyes.py   (reads the cut frames as they came from tools/season_cut.py, from git)
 Only the eyes change. Frames 1-3: each eye arc is turned upside down in place (a closed, sleepy curve), with its own pixels;
 the spot it leaves (and the see-through pinholes the keying left along it) is filled from the pumpkin just above and below it. Everything else is untouched.
-(The lit night frame isn't used: Jackie likes only the closed eyes and the black mouth, so the pumpkin wears this face at night too.)
+(The lit night frame isn't used: the pumpkin looked right only with closed eyes and the black mouth, so it wears this face at night too.)
 """
 import io, subprocess
 import numpy as np

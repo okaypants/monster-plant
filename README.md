@@ -209,7 +209,7 @@ Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a tee
 - Five ages: internal stage numbers `0` seed, `1` sprout, `4` kid, `6` teen, `8` adult (`NEXT`, `AGES`). File names still say `baby_` (kid) and `elder_` (old stand-ins).
 - Spots: seed = windowsill or desk; kid = milk crate or the floor by the fridge; teen/adult = anywhere on the rug (`st.free`, depth-scaled).
 - Room scenes: `ROOMS` (day/golden/night base), `MIX` (exact lamp/curtain pictures), `LOFF` lamp-off cut-outs, `CURTS` curtain layers, `WIN_SEASON` window pieces.
-- **Text style** (Jackie, Nov 10): every word uses one look, set in `css/textstyle.css` (shapes, sizes) and `js/textstyle.js` (the palette `TS`, each monster's `LOOKS` entry: tint, name color, ribbon color and pixel symbol, given at birth by `looksTick`; names in color with their symbol via `tsNamify`; choice buttons via `tsChoices`, with their words in `CHOICES` in js/names.js).
+- **Text style** (Nov 10): every word uses one look, set in `css/textstyle.css` (shapes, sizes) and `js/textstyle.js` (the palette `TS`, each monster's `LOOKS` entry: tint, name color, ribbon color and pixel symbol, given at birth by `looksTick`; names in color with their symbol via `tsNamify`; choice buttons via `tsChoices`, with their words in `CHOICES` in js/names.js).
 - Sound: `sfx(...)` plays the real recordings in `sounds/` (page turn, letter, tap, pop, hungry tummy; sources in `sounds/CREDITS.md`); every other sound is silent for now. `fplay(...)` slots are ready for Garry's sounds.
 
 ### File map

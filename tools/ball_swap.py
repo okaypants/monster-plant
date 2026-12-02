@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The crystal ball and the framed cat trade places (Jackie, Nov 27: "i do want the crystal ball and framed cat to trade places").
+"""The crystal ball and the framed cat trade places (Nov 27: "i do want the crystal ball and framed cat to trade places").
 The ball was painted into the room's picture on the right-hand bookcase's top shelf, with only its mist drawn over it. This lifts
 it out as a picture of its own (obj_ball1.png, the same size and place as the mist pictures obj_ball2..5.png) and leaves the
 shelf bare behind it: each row of the bare shelf is carried across from an empty column of the same shelf. Nothing is drawn.

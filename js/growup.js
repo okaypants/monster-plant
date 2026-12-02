@@ -1,5 +1,5 @@
 'use strict';
-/* GROWING UP IS A MOMENT (Jackie, Nov 10): sprout -> kid, kid -> teen and teen -> adult no longer just happen. No new art.
+/* GROWING UP IS A MOMENT (Nov 10): sprout -> kid, kid -> teen and teen -> adult no longer just happen. No new art.
    It waits for you. When a monster's time is up (growReady) it stays as it is, however long: while the game is closed, while you're
    dragging, carrying, feeding, reading a story, in the journal or a menu, while a card is open or the paw is reaching in, while the
    monster naps, floats, reads or is hidden behind the curtains, and all night. It grows when you tap it, or by itself GROW_CALM seconds

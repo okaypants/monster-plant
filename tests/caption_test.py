@@ -89,7 +89,7 @@ async def main():
                       const c=cap.getBoundingClientRect(),cv0=cv.getBoundingClientRect(),r={x0:(c.left-cv0.left)/S,y0:(c.top-cv0.top)/S,x1:(c.right-cv0.left)/S,y1:(c.bottom-cv0.top)/S};
                       return capFaces().some(f=>f.x1>r.x0&&f.x0<r.x1&&f.y0<r.y1&&f.y1>r.y0);}""")
                     check(not r, "the bubble covers the face of a plant in the middle of the room")
-                    # no fade: it pops in, in stepped frames (Jackie, Nov 10: one text style)
+                    # no fade: it pops in, in stepped frames (Nov 10: one text style)
                     an = await pg.evaluate("()=>getComputedStyle(cap.querySelector('.ci')).animationName")
                     check(an == "tspop", f"the caption should pop in ({an})")
                 fails += errs

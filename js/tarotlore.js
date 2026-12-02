@@ -1,5 +1,5 @@
 'use strict';
-/* Details for the tarot zoom (js/tarot.js): for each of the 78 cards, what is in the card's picture (p: Jackie's deck of Nov 25, animals in place of the people of Pamela Colman Smith's 1909 pictures), its sign,
+/* Details for the tarot zoom (js/tarot.js): for each of the 78 cards, what is in the card's picture (p: the game's own deck of Nov 25, animals in place of the people of Pamela Colman Smith's 1909 pictures), its sign,
    planet or element in the Golden Dawn's system (s), which Waite and Smith both knew as members of that order, and for
    some cards a note on how it was made or how it differs from older decks (n). Written for the game as plain sentences.
    The astrology: each Major Arcana card has a sign, a planet or an element; the suits are fire (Wands), water (Cups), air

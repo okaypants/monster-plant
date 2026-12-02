@@ -1,7 +1,7 @@
-/* TEXT STYLE (Jackie, Nov 10; rounded Nov 15): one look for every word in the game; the colors are also in js/textstyle.js (TS, LOOKS).
+/* TEXT STYLE (Nov 10; rounded Nov 15): one look for every word in the game; the colors are also in js/textstyle.js (TS, LOOKS).
    Cream paper, cocoa ink (never pure black or white), rust headings and small icons, sage Yes, mint paper for Sloth, PhD,
    brass for the FILES placard. Shape (cute, rounded, chunky): big round corners, a 3px cocoa outline, and a hard cocoa shadow
-   set down and to the right with no blur. Lettering: Nunito (clean and round; Jackie, Nov 15), reading text 600, names, titles and buttons 800. Reading pages are left-aligned.
+   set down and to the right with no blur. Lettering: Nunito (clean and round; chosen Nov 15), reading text 600, names, titles and buttons 800. Reading pages are left-aligned.
    Sizes on screen: headings 23-25, bubbles and captions 18, notes and the journal 16, small print 14, never smaller. */
 :root{--ts-paper:#FFF4E0;--ts-ink:#5B3A2E;--ts-rust:#A84B26;--ts-sage:#CFE3C2;--ts-mint:#E4F4EA;--ts-mintink:#2F6B57;--ts-toffee:#B98C66;--ts-brass:#E2B04A;--ts-brassink:#3A2406;--ts-shade:#F3E2C6;
  --ts-r:16px;--ts-sx:3px;--ts-sy:4px}
@@ -61,8 +61,8 @@
 .screen .tsscreen .tssmall{font-size:14px;color:var(--ts-rust);font-weight:700}
 .tsscreen .opts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .screen:not(.journal) .tsscreen button{font:inherit;font-size:18px;font-weight:800;padding:9px 22px 10px;min-width:150px;cursor:pointer;transition:none;transform:none}
-/* OPENING SCREENS (Jackie, Nov 17: the brown page with a paper card was "very bland"): the loading screen and the turn-your-phone
-   screen are the night outside the room. Dark plum (the page's own color), a small sprout in its pot (still; Jackie, Nov 17), the name
+/* OPENING SCREENS (Nov 17: the brown page with a paper card was "very bland"): the loading screen and the turn-your-phone
+   screen are the night outside the room. Dark plum (the page's own color), a small sprout in its pot (still; requested Nov 17), the name
    in the monsters' green, cream words with no card, and a few square stars, some of which blink. No fades. */
 #rot,#loading{color:#fdebc9}
 .open{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
@@ -76,7 +76,7 @@
 .ostars.o2{box-shadow:13vw 20vh 0 1px #fdebc9,4vw 84vh 0 0 #fdebc9,26vw 7vh 0 1px #6c61a4,90vw 14vh 0 1px #fdebc9,90vw 93vh 0 0 #fdebc9,66vw 4vh 0 1px #6c61a4,30vw 95vh 0 1px #fdebc9,97vw 34vh 0 0 #fdebc9;animation:ost 2.4s step-end infinite}
 @keyframes ost{0%{visibility:visible}70%{visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.ostars.o2{animation:none}}
-/* THE DARK ENDS OF A WIDE SCREEN (Jackie, Nov 26: "maybe we can put the little glimmering dots kind of like on the opening screen, so it looks like space or something back there"; Nov 27: "i would like the blinking background for the empty space around the game to be constellations and smaller and all small pixels so that small amounts of the image aren't just empty and black"). A wide sky of thirty constellations and single-pixel stars (tools/sky_build.py; 960 by 600, shown at twice that) lies over the whole page behind the room, so even a thin strip past the room's edges has stars in it. Half the constellation stars blink at one pace and half at another. */
+/* THE DARK ENDS OF A WIDE SCREEN (Nov 26: "maybe we can put the little glimmering dots kind of like on the opening screen, so it looks like space or something back there"; Nov 27: "i would like the blinking background for the empty space around the game to be constellations and smaller and all small pixels so that small amounts of the image aren't just empty and black"). A wide sky of thirty constellations and single-pixel stars (tools/sky_build.py; 960 by 600, shown at twice that) lies over the whole page behind the room, so even a thin strip past the room's edges has stars in it. Half the constellation stars blink at one pace and half at another. */
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:url(../sky_a.png) 0 0/1920px 1200px;image-rendering:pixelated}
 #sky i{position:absolute;inset:0;background-size:1920px 1200px;image-rendering:pixelated}
 #sky i:nth-child(1){background-image:url(../sky_b.png);animation:ost 3.1s step-end infinite}
@@ -133,7 +133,7 @@
 .story{color:var(--ts-ink);font-size:max(16px,calc(var(--S)*27px))}
 .story .scover{outline-color:var(--ts-ink)}
 .story .spage{background:var(--ts-paper);text-align:left;white-space:pre-line;padding-left:max(14px,calc(var(--S)*40px));padding-right:max(14px,calc(var(--S)*40px))} /* poems keep their lines */
-.story .stitle{flex-direction:column;align-items:center;justify-content:center;gap:.5em;text-align:center} /* the title page is centered (Jackie, Nov 15); the reading pages stay left-aligned */.story .stitle b{font-weight:800;color:var(--ts-rust);font-size:1.15em;line-height:1.2}
+.story .stitle{flex-direction:column;align-items:center;justify-content:center;gap:.5em;text-align:center} /* the title page is centered (Nov 15); the reading pages stay left-aligned */.story .stitle b{font-weight:800;color:var(--ts-rust);font-size:1.15em;line-height:1.2}
 .story .sbi{display:block;min-width:0;width:100%} /* a page with its original script: the original, then the English, stacked */
 .story .spage{justify-content:center;position:relative;text-wrap:balance;line-height:1.32;padding:max(5px,calc(var(--S)*14px)) max(12px,calc(var(--S)*34px)) max(12px,calc(var(--S)*24px))}
 .story .stext{display:inline-block;max-width:100%;text-align:left;text-wrap:balance}
@@ -142,7 +142,7 @@
 .story .sline.sattr{padding-left:0;text-indent:0;text-align:right;font-size:max(14px,.84em);opacity:.72;margin-top:.3em}
 .story .sbi .stext{display:block;width:auto!important}.story .sleft:not(.spoem) .stext{text-align:center}.story .sverse{text-wrap:wrap}
 .story .sverse{display:block;width:fit-content;max-width:100%;margin:0 auto;text-align:left}.story .sline{display:block;padding-left:1.3em;text-indent:-1.3em}.story .sline.shead{font-weight:800;padding-left:0;text-indent:0;margin-bottom:.25em}.story .sline.spara{padding-left:0;text-indent:0}.story .sleft.spoem{text-align:left}.story .sleft.spoem .sorig{font-size:1em}.story .sleft.spoem .sbi{width:100%}.story .sleft .slang{border-top:1px solid currentColor;padding-top:.45em;display:inline-block;margin-top:.8em}
-.story .sorig{display:block;color:var(--ts-rust);font-weight:700;line-height:1.35}.story .sleft{text-align:center}.story .sleft .sorig{font-size:1.08em}.story .slang{display:block;margin-top:.7em;font-size:max(14px,.62em);letter-spacing:.08em;text-transform:uppercase;opacity:.6}.story .sornp{justify-content:center;text-align:center}.story .sfig{justify-content:center;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;font-weight:700}.story .sorn{display:block;width:100%;text-align:center;font-size:1.6em;color:var(--ts-rust);opacity:.55} /* the words in their original script, above the English (Jackie, Nov 16) */
+.story .sorig{display:block;color:var(--ts-rust);font-weight:700;line-height:1.35}.story .sleft{text-align:center}.story .sleft .sorig{font-size:1.08em}.story .slang{display:block;margin-top:.7em;font-size:max(14px,.62em);letter-spacing:.08em;text-transform:uppercase;opacity:.6}.story .sornp{justify-content:center;text-align:center}.story .sfig{justify-content:center;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;font-weight:700}.story .sorn{display:block;width:100%;text-align:center;font-size:1.6em;color:var(--ts-rust);opacity:.55} /* the words in their original script, above the English (Nov 16) */
 .story .sbook{position:absolute;left:0;bottom:calc(100% + 6px);font-weight:800;font-size:max(14px,.8em);padding:.3em .8em;white-space:nowrap;cursor:default}
 .story .splay{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);font:inherit;font-weight:800;font-size:max(14px,.8em);padding:.3em .9em;cursor:pointer;white-space:nowrap;--bg:var(--ts-sage)}
 .story .sby{font-size:max(14px,.8em);line-height:1.25}
@@ -158,7 +158,7 @@
 .tsemo::before{content:attr(data-e)}
 .journal .tsname img.tssym{display:none}
 .journal .tsname .tsemo{font-size:.8em;margin-right:.18em}
-/* names in the journal are the name alone, with no sign in front (Jackie, Dec 2: "in the journal, they don't need emojis next to their names") */
+/* names in the journal are the name alone, with no sign in front (Dec 2: "in the journal, they don't need emojis next to their names") */
 .journal .jname .tsemo,.journal .jname .tssym{display:none}
 .journal .jlab .tslabicon.tsemo{width:auto;height:auto;font-size:1.05em}
 .journal .jrib .tssym.tsemo{width:auto;height:auto;font-size:22px;margin:0}

@@ -129,7 +129,7 @@ async def main():
         await pg.click(".tmitem[data-k=tarot]")
         tick = await pg.evaluate("()=>document.querySelector('.tmitem[data-k=three] b').textContent")
         await pg.click(".tmitem[data-k=three]")
-        # a reading for each thing it can be about (Jackie, Nov 25): the spread opens on the deck, Work is ticked, the others can still be dealt
+        # a reading for each thing it can be about (Nov 25): the spread opens on the deck, Work is ticked, the others can still be dealt
         tp = await pg.evaluate("()=>({deck:!!document.querySelector('.tdeck'),work:document.querySelector('.ttopic[data-t=work]').textContent,home:document.querySelector('.ttopic[data-t=home]').textContent,on:tr.topic})")
         check(tp["deck"] and "✓" in tp["work"] and "✓" not in tp["home"] and tp["on"] != "work" and "✓" in tick, f"the same day the spread should offer the deck again, with Work ticked and another topic picked: {tp} {tick}")
         await pg.click(".ttopic[data-t=work]")

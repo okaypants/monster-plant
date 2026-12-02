@@ -69,7 +69,7 @@ async def main():
 
         where = lambda pid: pg.evaluate("id=>{let o;withPlant(id,()=>{o={spot:spotKey(),perch:st.perch,inChair:inChair(),nap:st.nap,stage:st.stage,free:st.free,chairId};});return o;}", pid)
 
-        async def no_overlap(label):  # Jackie: "I never want them sharing a space or on top of each other"
+        async def no_overlap(label):  # request: "I never want them sharing a space or on top of each other"
             r = await pg.evaluate("""()=>{const B=[];eachPlant(()=>{if(st.stage>=0)B.push({id:st.id,k:spotKey(),b:plantBoxRaw()});});const o=[];
               for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i].k!=='free'&&B[i].k===B[j].k)o.push(B[i].id+'&'+B[j].id+' share '+B[i].k);else if(boxesOverlap(B[i].b,B[j].b))o.push(B[i].id+'&'+B[j].id+' overlap');}return o;}""")
             check(not r, f"{label}: {r}")
@@ -128,7 +128,7 @@ async def main():
         w2, w1 = await where(2), await where(1)
         check(w2["spot"] == "free" and w1["inChair"], f"the teen displaced the napping kid: teen {w2}, kid {w1}")
 
-        # 5b. a kid in the bassinet naps there, under its blanket, and the armchair stays free (Jackie, Nov 23)
+        # 5b. a kid in the bassinet naps there, under its blanket, and the armchair stays free (Nov 23)
         await load([{"id": 1, "stage": 4, "species": 6, "place": {"baby": "crate"}, "nap": 999},
                     {"id": 2, "stage": 6, "species": 2, "free": {"x": 1200, "y": 900}}])
         w1 = await where(1)

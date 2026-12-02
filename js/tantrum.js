@@ -1,5 +1,5 @@
 'use strict';
-/* TANTRUMS (Jackie, Nov 27: "i think after you have two adults one should ask to move out", "and when you say no they should get mad
+/* TANTRUMS (Nov 27: "i think after you have two adults one should ask to move out", "and when you say no they should get mad
    and things should disappear and move and everything should be disrupted when monsters are mad", "like decorations bounce
    around or go crazy whatever", "remember we also have old image files like a fire and stuff", "same thing with the cat -- when
    it gets mad, things go nuts and its eyes go green then it leaves"; asked how long, "Ends by itself").
@@ -13,7 +13,7 @@
      - now and then the small things lift and bob, as they do for the crystal ball;
      - half the string lights go dark and change every instant;
      - a few seconds in, the mess is made, and it stays made: the decorations go back in the cupboard, and the string lights
-       and every lamp go off. Jackie: "i think we have to put things back". Nothing comes back by itself: you take the
+       and every lamp go off. Request: "i think we have to put things back". Nothing comes back by itself: you take the
        decorations out of the cupboard again and tap the lights and lamps on.
    When it is over a line says who has calmed down and what needs putting back. With reduced motion (tsCalm) nothing is thrown
    about, but the mess is still made. Everything here is a kick to something that already moves or a switch you can already
@@ -25,7 +25,7 @@ function tantrumMad(id){return tantrumOn()&&tantrum.who===id;} // is this monste
 function tantrumMess(){const was={decor:st.decor||null,dark:!!st.lightsDark,lamp:!!st.lamp,desk:st.desk,wall:st.wall},had=!!st.decor,lit=!st.lightsDark&&!st.noLights||st.lamp||st.desk!==false||st.wall!==false;
  st.decor=null;st.lightsDark=true;st.lamp=false;st.desk=false;st.wall=false;if(typeof save==='function')save();tantrum.was=was;
  return [had?'The decorations are back in the cupboard':'',lit?'the lights are off':''].filter(Boolean);}
-/* WHO PUTS IT BACK (Jackie, Nov 27: "i think we have to put things back", then "or if you have a tidy monster nearby it can do it or if
+/* WHO PUTS IT BACK (Nov 27: "i think we have to put things back", then "or if you have a tidy monster nearby it can do it or if
    your monster cools off and feels bad lol"). You can always do it yourself. If another monster in the room is the tidy kind
    (lawful, js/plants.js pers), it puts everything back about a quarter of a minute after the tantrum. Otherwise the monster
    that had the tantrum may cool off and feel bad, one time in two, and put it back itself after about a minute. Only what you

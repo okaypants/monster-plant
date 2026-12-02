@@ -1,9 +1,9 @@
 'use strict';
 /* Plants: ages, sprites, faces, charms, pots (paused), needs and light, scooting, personality, friends, titles, seeds and breeding. */
 const BABY0=[],ELDER0=[];for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');BABY0.push(imgLater('baby_'+n+'.png'));ELDER0.push(imgLater('elder_'+n+'.png'));}const BABY=lazyPics(BABY0),ELDER=lazyPics(ELDER0); // each kind's drawings are fetched when first wanted (js/core.js)
-// seedling pot (Jackie's sheet, 2 frames per stage): soil, first sprout, then the bigger sprout halfway through the sprout stage.
+// seedling pot (the art sheet, 2 frames per stage): soil, first sprout, then the bigger sprout halfway through the sprout stage.
 // Drawn at half size in code (never resized): the sheet's pot is 238 px across, baby_01's is 140, so it lands a bit smaller, and halving stays crisp.
-const SEEDLING={soil:[img('seedling_soil1.png'),img('seedling_soil2.png')],sprout:[img('seedling_sprout1.png'),img('seedling_sprout2.png')],bigsprout:[img('seedling_bigsprout1.png'),img('seedling_bigsprout2.png')]},SEED_K=.42,SEED_SIT={sill:-8,desk:-10,crate:-20}; /* the small pot sits back on its surface, not at the front edge: the middle of the window ledge, the back of the desk top (clear of the chair in front of the desk), up on the bassinet's mattress (Jackie, Nov 25) */ // at the front of the rug; depthK makes it ~.43 on the desk
+const SEEDLING={soil:[img('seedling_soil1.png'),img('seedling_soil2.png')],sprout:[img('seedling_sprout1.png'),img('seedling_sprout2.png')],bigsprout:[img('seedling_bigsprout1.png'),img('seedling_bigsprout2.png')]},SEED_K=.42,SEED_SIT={sill:-8,desk:-10,crate:-20}; /* the small pot sits back on its surface, not at the front edge: the middle of the window ledge, the back of the desk top (clear of the chair in front of the desk), up on the bassinet's mattress (Nov 25) */ // at the front of the rug; depthK makes it ~.43 on the desk
 function seedFrame(){const k=st.stage<1?'soil':st.timer<GROW_FOR[1]/2?'sprout':'bigsprout';return SEEDLING[k][Math.floor(T*.6)%2];} // slow 2-frame swap
 const BABY_SLEEP0=[];for(let i=1;i<=16;i++)BABY_SLEEP0.push(imgLater('baby_'+String(i).padStart(2,'0')+'_sleep.png'));const BABY_SLEEP=lazyPics(BABY_SLEEP0);
 const BABY_EAT0=[];for(let i=1;i<=16;i++)BABY_EAT0.push(imgLater('baby_'+String(i).padStart(2,'0')+'_eat.png'));const BABY_EAT=lazyPics(BABY_EAT0); // the same kid with its mouth open (tools/kid_eat.py)
@@ -17,13 +17,13 @@ const STAGES=['seed','sprout','sprout','sprout','kid','teen','teen','adult','adu
 const TEACH={thirst:'Someone\'s thirsty -- try bringing over a cup of water from the cooler or enjoy your new living rock sculptures.',attention:'A little frown: it\'s lonely. Pet it or read to it.'};
 /* ---------- plant sprite ---------- */
 // returns {img|null, x, y, w, h, scale} in room coords for the current stage
-// FEWER AGES (Jackie): seed -> sprout -> baby -> teen -> adult, each clearly bigger. Internal stage numbers kept: 0 seed, 1 sprout, 4 baby, 6 teen, 8 elder
+// FEWER AGES (as requested): seed -> sprout -> baby -> teen -> adult, each clearly bigger. Internal stage numbers kept: 0 seed, 1 sprout, 4 baby, 6 teen, 8 elder
 const NEXT={0:1,1:4,4:6,6:8},AGES=[0,1,4,6,8];
-const ELDER_SCALE={6:.62,7:.62,8:.82}; // shown smaller so elder pixels match the room's (Jackie OK'd); swap to 1 when finer-pixel redraws arrive
+const ELDER_SCALE={6:.62,7:.62,8:.82}; // shown smaller so elder pixels match the room's (approved); swap to 1 when finer-pixel redraws arrive
 const FACE=[[0.531, 0.511], [0.505, 0.403], [0.487, 0.493], [0.509, 0.409], [0.525, 0.47], [0.508, 0.377], [0.536, 0.435], [0.503, 0.364], [0.51, 0.461], [0.417, 0.516], [0.5, 0.488], [0.497, 0.375], [0.505, 0.376], [0.5, 0.413], [0.506, 0.406], [0.494, 0.456]]; // per-elder face point (fraction of sprite), from blank body area
 function plantBox(){const pb=plantBoxRaw();if(drag.on&&mx>-50&&st.id===drag.id){ /* only the plant you grabbed follows your finger */const dx=mx-(pb.x+pb.w/2),dy=my-(pb.y+pb.h*.85);return {...pb,x:pb.x+dx,y:pb.y+dy};}
  const q=quirkOff(),go=growOff();q[0]+=go[0];q[1]+=go[1];return q[0]||q[1]?{...pb,x:pb.x+q[0],y:pb.y+q[1]}:pb;} // growOff: the hop before it grows up (js/growup.js)
-/* SEEING ITS NATURE (Jackie, Nov 7): the quirks happen on screen, not just in a caption. All moves are whole steps of 5 (one art pixel).
+/* SEEING ITS NATURE (Nov 7): the quirks happen on screen, not just in a caption. All moves are whole steps of 5 (one art pixel).
    moon  : a really chaotic monster (lawful-chaotic at -0.6 or wilder) sometimes floats up and bounces slowly around the room in
            moon gravity, and keeps at it until you drag it back down to earth.
    bonk  : it hops over toward the thing it bonks, then back.   tidy: a quick, neat little shuffle in place.
@@ -39,7 +39,7 @@ function quirkMotion(dt){if(st.bonkT>0)st.bonkT-=dt;if(st.nodT>0)st.nodT-=dt;if(
   f.vh=rnd(250,330);sfx('boing');}
  st.free=st.free||{x:SPOT.rugC.x,y:SPOT.rugC.y};st.free.x+=f.vx*dt;
  if(st.free.x<FLOOR_X0+60){st.free.x=FLOOR_X0+60;f.vx=Math.abs(f.vx);}if(st.free.x>FLOOR_X1-60){st.free.x=FLOOR_X1-60;f.vx=-Math.abs(f.vx);}}
-// NEW teen/adult art per species (from Jackie), shown at target heights: teen 45%, adult 60% of the room
+// NEW teen/adult art per species (from the art sheets), shown at target heights: teen 45%, adult 60% of the room
 const NEWART0={1:{teen:imgLater('teen_01.png'),adult:imgLater('adult_01.png'),face:{teen:[0.494, 0.398],adult:[0.491, 0.511]}},2:{teen:imgLater('teen_02.png'),adult:imgLater('adult_02.png'),face:{teen:[0.499, 0.363],adult:[0.493, 0.375]}},3:{teen:imgLater('teen_03.png'),adult:imgLater('adult_03.png'),face:{teen:[0.493, 0.477],adult:[0.498, 0.532]}},4:{teen:imgLater('teen_04.png'),adult:imgLater('adult_04.png'),face:{teen:[0.5, 0.503],adult:[0.486, 0.523]}},5:{teen:imgLater('teen_05.png'),adult:imgLater('adult_05.png'),face:{teen:[0.494, 0.414],adult:[0.503, 0.497]}},6:{teen:imgLater('teen_06.png'),adult:imgLater('adult_06.png'),face:{teen:[0.492, 0.401],adult:[0.507, 0.364]}},7:{teen:imgLater('teen_07.png'),adult:imgLater('adult_07.png'),face:{teen:[0.501, 0.445],adult:[0.5, 0.491]}},8:{teen:imgLater('teen_08.png'),adult:imgLater('adult_08.png'),face:{teen:[0.497, 0.352],adult:[0.499, 0.414]}},9:{teen:imgLater('teen_09.png'),adult:imgLater('adult_09.png'),face:{teen:[0.495, 0.42],adult:[0.509, 0.465]}},10:{teen:imgLater('teen_10.png'),adult:imgLater('adult_10.png'),face:{teen:[0.542, 0.48],adult:[0.491, 0.532]}},11:{teen:imgLater('teen_11.png'),adult:imgLater('adult_11.png'),face:{teen:[0.491, 0.53],adult:[0.469, 0.528]}},12:{teen:imgLater('teen_12.png'),adult:imgLater('adult_12.png'),face:{teen:[0.503, 0.431],adult:[0.495, 0.385]}},13:{teen:imgLater('teen_13.png'),adult:imgLater('adult_13.png'),face:{teen:[0.499, 0.242],adult:[0.505, 0.267]}},14:{teen:imgLater('teen_14.png'),adult:imgLater('adult_14.png'),face:{teen:[0.499, 0.289],adult:[0.503, 0.318]}},15:{teen:imgLater('teen_15.png'),adult:imgLater('adult_15.png'),face:{teen:[0.499, 0.368],adult:[0.499, 0.419]}},16:{teen:imgLater('teen_16.png'),adult:imgLater('adult_16.png'),face:{teen:[0.5, 0.419],adult:[0.498, 0.422]}}};
 const NEWART=new Proxy(NEWART0,{get(t,k){const v=t[k];if(v&&v.teen&&(v.teen._src||v.adult._src)){imgWake(v.teen);imgWake(v.adult);}return v;}});
 // the drawings for the monsters in the save are fetched now, so they are in before the room shows; a kind that arrives later is fetched when it is first drawn
@@ -50,10 +50,10 @@ function artReady(sp){return sp==null||sp<0||sp>15||artPics(sp).every(i=>!i._src
 function artThen(sp,f){if(artReady(sp))return;artWake(sp);const P=artPics(sp).filter(i=>!i.complete);let n=P.length;if(!n){f();return;}const d=()=>{if(--n===0)f();};P.forEach(i=>{i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});});}
 if(/[?&]test\b/.test(location.search))for(let i=0;i<16;i++)artWake(i); // the tests change a monster's kind on the spot and look at once, so they have every kind ready
 else if(st.started)for(const q of [st].concat(st.others||[]))artWake(q.species);
-// AGE SIZES at the front of the rug (100%); depthK shrinks them farther back. A teen is 1.45x a kid, an adult 1.9x (adult = 60% of the room, as Jackie set).
+// AGE SIZES at the front of the rug (100%); depthK shrinks them farther back. A teen is 1.45x a kid, an adult 1.9x (adult = 60% of the room, as was set).
 // Every kid is the same height (they only ever sit around 2/3 depth, so none is drawn bigger than its PNG). A teen or adult drawing
-// shorter than AGE_REF isn't blown up to full height (squat ones stay squat, as Jackie decided), so those come out a little under 1.45x / 1.9x.
-const KID_DIV=2.9,TEEN_X=1.5; /* Jackie, later on Nov 25: "the kid is a little too big", then "Shrink the teen too". A tenth smaller again, and the teen is one and a half kids as before */ /* Jackie, Nov 25: "kids should be smaller, and teens relative to them". A kid was the adult's height over 1.9 and is now over 2.4 (about a fifth smaller); a teen is one and a half kids, so it shrank with them. Adults are unchanged. */
+// shorter than AGE_REF isn't blown up to full height (squat ones stay squat, as was decided), so those come out a little under 1.45x / 1.9x.
+const KID_DIV=2.9,TEEN_X=1.5; /* Later on Nov 25: "the kid is a little too big", then "Shrink the teen too". A tenth smaller again, and the teen is one and a half kids as before */ /* Nov 25: "kids should be smaller, and teens relative to them". A kid was the adult's height over 1.9 and is now over 2.4 (about a fifth smaller); a teen is one and a half kids, so it shrank with them. Adults are unchanged. */
 const AGE_H={kid:.60*942/KID_DIV,teen:.60*942*TEEN_X/KID_DIV,adult:.60*942},AGE_REF={kid:229,teen:460,adult:740},TARGET_H={teen:AGE_H.teen,adult:AGE_H.adult};
 function plantDepth(){return onChair()?DEPTH.chair:spotDepth(spotKey());}
 function ageArt(){const n=NEWART[st.species+1];if(!n||st.stage<6)return null;const k=st.stage>=8?'adult':'teen';return ok(n[k])?{im:n[k],k,face:n.face[k]}:null;}
@@ -67,15 +67,15 @@ function plantBoxRaw(){const sp=SPOT[spotKey()];
 function ageName(s=st.stage){return s<1?'seed':s<4?'sprout':s<6?'kid':s<8?'teen':'adult';}
 function plantSpotName(){if(onChair())return 'chair';const k=spotKey();return k==='free'?'rug':k;}
 function plantNudge(){return NUDGE.plant[(st.species+1)+'|'+ageName()+'|'+plantSpotName()]||[0,0];}
-// SLEEPING IN THE ARMCHAIR (Jackie): asleep plants sit on the seat, sized by the chair's depth like any spot
+// SLEEPING IN THE ARMCHAIR (as requested): asleep plants sit on the seat, sized by the chair's depth like any spot
 const CHAIR_SEAT={x:628,y:SURFACE.chair}; // on the clear part of the seat, right of the throw
 // the chair's arms and seat front are redrawn over the sleeping plant so it nestles INTO the seat
-const CHAIR_FRONT=[[440,598,84,160],[686,598,76,160],[520,650,170,104]]; /* the arms, and the seat from its front lip down: a pot sits back on the seat, so the lip hides its bottom edge (Jackie, Nov 25: "the kid should sit on the chair better") */
+const CHAIR_FRONT=[[440,598,84,160],[686,598,76,160],[520,650,170,104]]; /* the arms, and the seat from its front lip down: a pot sits back on the seat, so the lip hides its bottom edge (Nov 25: "the kid should sit on the chair better") */
 let chairId=null,ACT=null;function onChair(){return st.stage>=4&&(st.nap>0||st.night)&&!(drag.on&&st.id===drag.id)&&st.id===chairId;} // only the plant you're dragging leaves the chair
 function inChair(){return onChair()||(!(drag.on&&st.id===drag.id)&&st.stage>=4&&spotKey()==='chair');} // napping there, or sitting there awake
 function pickChair(){const p=allRaw().find(q=>q.perch==='chair'&&q.stage>=6&&q.stage>=0);if(p){chairId=p.id;return;} /* someone sits in it awake: it's theirs */const c=allRaw().filter(p=>p.stage>=4&&(p.nap>0||st.night)&&!(p.perch==='crate'&&bassinetOut()));/* a kid in the bassinet sleeps there */c.sort((a,b)=>(b.nap>0)-(a.nap>0)||a.id-b.id);chairId=c.length?c[0].id:null;}
 function baseY(){return onChair()?CHAIR_SEAT.y:SPOT[spotKey()].y;}
-// NEEDS SHOW ONLY ON THE PLANT (Jackie, Nov 3; RULES.md 10): never on tools, curtains or the room. Each in a few clear steps, and back in steps once the need is met.
+// NEEDS SHOW ONLY ON THE PLANT (Nov 3; RULES.md 10): never on tools, curtains or the room. Each in a few clear steps, and back in steps once the need is met.
 //  not enough water: fades to gray (dryLv 0-4, gradually: 16 tiny levels)            too much water: sits in a puddle, a bit soggy and droopy (puddleLv 0-3, dries over time)
 //  not enough light: withers (witherLv 0-3: droops, hunches, curls in, colors a little dull)
 //  too much light: burns (burnLv 0-3: squints, leans away, toasty scorched edges and tips; the tiny flame only in the extreme case)
@@ -96,7 +96,7 @@ function needLook(im,k,burn){if(k<=0&&burn<=0)return im;const key=im.src+'|'+k.t
  const W2=im.naturalWidth,H2=im.naturalHeight;c=document.createElement('canvas');c.width=W2;c.height=H2;const x=c.getContext('2d');x.drawImage(im,0,0);
  let d;try{d=x.getImageData(0,0,W2,H2);}catch(e){return im;}const a=d.data,tipY=H2*.45,R=Math.max(2,Math.round(H2*.008*burn)),Rt=Math.round(R*1.6),t=toastK(burn);
  let edge=null;if(burn>0){edge=new Uint8Array(W2*H2).fill(255);const q=[],N=W2*H2,dark=p=>a[p*4+3]>40&&a[p*4]+a[p*4+1]+a[p*4+2]<170;for(let p=0;p<N;p++)if(a[p*4+3]<=40){edge[p]=0;q.push(p);} // steps in from the outside and from the outline, so leaf edges toast inside the black line
-  // the outline is the dark line that touches the outside. Dark marks inside the body (a baby's eyes and mouth are part of its drawing) are not outline: they used to toast a brown ring round themselves (Jackie, Nov 27: the baby in the bassinet "looks weird")
+  // the outline is the dark line that touches the outside. Dark marks inside the body (a baby's eyes and mouth are part of its drawing) are not outline: they used to toast a brown ring round themselves (Nov 27: the baby in the bassinet "looks weird")
   for(let h=0;h<q.length;h++){const p=q[h],px=p%W2;for(const n of[px>0?p-1:-1,px<W2-1?p+1:-1,p-W2,p+W2])if(n>=0&&n<N&&edge[n]===255&&dark(n)){edge[n]=0;q.push(n);}}
   for(let h=0;h<q.length;h++){const p=q[h],dd=edge[p];if(dd>=Rt)continue;const px=p%W2;for(const n of[px>0?p-1:-1,px<W2-1?p+1:-1,p-W2,p+W2])if(n>=0&&n<W2*H2&&edge[n]>dd+1){edge[n]=dd+1;q.push(n);}}}
  for(let p=0,i=0;p<W2*H2;p++,i+=4){if(a[i+3]===0)continue;const r=a[i],g=a[i+1],b=a[i+2];if(r+g+b<170)continue; // black outlines stay black
@@ -120,8 +120,8 @@ function drawCracks(b){const p=st.parch,W2=tintCv.width,H2=tintCv.height,body=H2
    const r=R();if(r<.45)y+=U;else if(r<.8)x+=dx*U;else{x+=dx*U;y+=U;}if(R()<.12)dx=-dx;}}
  tg.restore();}
 const tintCv=document.createElement('canvas'),tg=tintCv.getContext('2d');
-// TOPPERS = traits earned from treats (Jackie: cute, not scary). Worn on top of the head; journal lets you switch.
-const TOPPER_IMG={'Orbiting sun':img('charm_sun.png'),'Moss sprout':img('charm_moss.png'),'Sugar crystal':img('charm_crystal.png'),'Pizza bow':img('charm_pizza.png'),'Lily-of-the-valley':img('charm_lily.png'),'Dino-skull clip':img('charm_skull.png'),'Heart-charm bow':img('charm_heart.png')}; // treat charms (Jackie's sheet)
+// TOPPERS = traits earned from treats (request: cute, not scary). Worn on top of the head; journal lets you switch.
+const TOPPER_IMG={'Orbiting sun':img('charm_sun.png'),'Moss sprout':img('charm_moss.png'),'Sugar crystal':img('charm_crystal.png'),'Pizza bow':img('charm_pizza.png'),'Lily-of-the-valley':img('charm_lily.png'),'Dino-skull clip':img('charm_skull.png'),'Heart-charm bow':img('charm_heart.png')}; // treat charms (the art sheet)
 const headCache=new Map();
 // head top = climb straight up from the face until the body ends (so toppers sit on the head, not on leaf tips or curls)
 function headTop(im,fu,fv){const key=im.src+'|'+fu+'|'+fv;let h=headCache.get(key);if(h)return h;const W2=im.naturalWidth,H2=im.naturalHeight;
@@ -130,7 +130,7 @@ function headTop(im,fu,fv){const key=im.src+'|'+fu+'|'+fv;let h=headCache.get(ke
 function drawTopper(b,bob){const t=st.wear||((st.traits||[]).slice(-1)[0]);const ti=TOPPER_IMG[t];if(!ti||!ok(ti)||!b.img||st.stage<4)return;
  const aa=ageArt(),fp=st.stage>=6?(aa?aa.face:FACE[st.species]):[.5,.6],ht=headTop(b.img,fp[0],fp[1]),w=Math.round(b.w*(st.stage>=6?.26:.34)),h=Math.round(ti.naturalHeight*w/ti.naturalWidth);
  const x=Math.round(b.x+b.w*(ht.u+.14)-w/2),y=Math.round(b.y+b.h*ht.v-h*.45+bob);g.drawImage(ti,x,y,w,h);}
-// POTS (Jackie): earned by doing things; swap in the journal. A new pot replaces only the old pot's pixels, so leaves draped over the rim stay in front.
+// POTS (as requested): earned by doing things; swap in the journal. A new pot replaces only the old pot's pixels, so leaves draped over the rim stay in front.
 const POTS=[
  {id:'drip',name:'Sunny drip pot',how:'grow up to a teen'},
  {id:'speckle',name:'Speckled stoneware',how:'grow up to an adult'},
@@ -144,7 +144,7 @@ const POTS=[
  {id:'kintsugi',name:'Mended pot',how:'nurse it back after it got very thirsty'},
  {id:'basket',name:'Basket pot',how:'pet it 25 times'},
  {id:'lavender',name:'Lavender scallop pot',how:'give it 10 treats'}];
-const POTS_ON=false; // pots paused (Jackie, Nov 3): every plant keeps its own starter pot
+const POTS_ON=false; // pots paused (Nov 3): every plant keeps its own starter pot
 const POT_IMG={};POTS.forEach(p=>POT_IMG[p.id]=img('pot_'+p.id+'.png'));
 function earnPot(id){if(!POTS_ON)return;st.pots=st.pots||[];if(st.pots.includes(id))return;st.pots.push(id);st.potOn=id;const p=POTS.find(q=>q.id===id);setTimeout(()=>{sfx('chime');burst('heart',plantBox().x+plantBox().w/2,plantBox().y+plantBox().h-40,3);say('A new pot: '+p.name+'! It\'s in the journal.',5);},700);save();}
 function bump(k,n=1){st.cnt=st.cnt||{};st.cnt[k]=(st.cnt[k]||0)+n;return st.cnt[k];}
@@ -158,7 +158,7 @@ function potShape(D,W,H){const sb=lastRow(D,W,H);const [l0,r0]=rowSpan(D,W,Math.
   if(r-l+1>=best.w){best={w:r-l+1,y,l,r};}}
  return {sb,rimY:best.y,l:best.l,r:best.r};}
 function firstRow(D,W,H){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(D[(y*W+x)*4+3]>40)return y;return 0;}
-// POT AS ITS OWN PIECE (Jackie): split the sprite into plant (above the rim top), the old pot (dropped), and leaves draping below the rim top (kept in front).
+// POT AS ITS OWN PIECE (as requested): split the sprite into plant (above the rim top), the old pot (dropped), and leaves draping below the rim top (kept in front).
 // New pot: scaled evenly to the old rim width, its rim top on the old rim top; then everything shifts so the new pot's bottom sits on the floor.
 function rimTop(D,W,o){let best=o.rimY;for(const x0 of[o.l+3,o.l+8,o.r-3,o.r-8]){let y=o.rimY;while(y>0&&D[((y-1)*W+x0)*4+3]>40&&!isLeaf(D,((y-1)*W+x0)*4))y--;best=Math.min(best,y);}return best;}
 function potted(im,pim){const key=im.src+'|'+pim.src;let c=potCache.get(key);if(c)return c;
@@ -192,8 +192,8 @@ function potted(im,pim){const key=im.src+'|'+pim.src;let c=potCache.get(key);if(
  const tgt=y<rt?plant:(isPlant(i,xx,y)?drape:null);if(tgt){tgt[i]=D0[i];tgt[i+1]=D0[i+1];tgt[i+2]=D0[i+2];tgt[i+3]=D0[i+3];}}
  const lay=a=>{const t=document.createElement('canvas');t.width=W2;t.height=H2;t.getContext('2d').putImageData(new ImageData(a,W2,H2),0,0);return t;};
  const py=down; // plant/drape offset inside the canvas (shifted down if the new pot is shorter)
- const sink=sink0; // plant sits a bit higher, on top of the rim (Jackie) // settle the plant down into the new pot so no gap shows under its base
- // pot sits BEHIND the monster (Jackie): pot first, then the plant, then draping leaves
+ const sink=sink0; // plant sits a bit higher, on top of the rim (as requested) // settle the plant down into the new pot so no gap shows under its base
+ // pot sits BEHIND the monster (as requested): pot first, then the plant, then draping leaves
  // pot downscale: averaged (not nearest-neighbor) so stripes, wicker and cracks don't stair-step; edges hardened after
  const sp=document.createElement('canvas');sp.width=pw;sp.height=ph;const spx=sp.getContext('2d');spx.imageSmoothingEnabled=true;spx.imageSmoothingQuality='high';
  let tmp=pc,tw=pc.width,th=pc.height;while(tw/2>pw){const h2=document.createElement('canvas');h2.width=Math.round(tw/2);h2.height=Math.round(th/2);const hx=h2.getContext('2d');hx.imageSmoothingEnabled=true;hx.imageSmoothingQuality='high';hx.drawImage(tmp,0,0,h2.width,h2.height);tmp=h2;tw=h2.width;th=h2.height;}
@@ -206,7 +206,7 @@ function drawPlant(){let b=plantBox();const MO=moveOff();b={...b,x:b.x+(st.id===
  if(!ok(b.img)||b.w<1||b.h<1)return b; // still loading
  const asleep=st.nap>0||st.night;
  if(asleep&&st.stage>=4&&st.stage<=5&&ok(BABY_SLEEP[st.species])){const si=BABY_SLEEP[st.species],o=SLEEP_OFF[st.species];const k=b.scale||1,line=b.y+b.h-padPx(b.img,b.h),h2=si.naturalHeight*k;b={...b,img:si,x:b.x+o[0]*k,y:line-h2+padPx(si,h2),w:si.naturalWidth*k,h:h2};} // sleeping picture: same pot line, its own real bottom
- else if(kidEating())b={...b,img:BABY_EAT[st.species]}; /* a kid opens its mouth for food, as teens and adults do: while a treat or the mash is held over it, and on the bite (Jackie, Nov 25: "make the kid's mouth open when it eats ... then everyone") */
+ else if(kidEating())b={...b,img:BABY_EAT[st.species]}; /* a kid opens its mouth for food, as teens and adults do: while a treat or the mash is held over it, and on the bite (Nov 25: "make the kid's mouth open when it eats ... then everyone") */
  const nk=needK();
  const pim=POTS_ON&&st.potOn&&POT_IMG[st.potOn],src=(pim&&ok(pim))?potted(b.img,pim):b.img;
  const sY=b.h/b.img.naturalHeight,floorY=b.y+b.h,cH=Math.round(src.naturalHeight*sY),drawY=floorY-cH;
@@ -216,7 +216,7 @@ function drawPlant(){let b=plantBox();const MO=moveOff();b={...b,x:b.x+(st.id===
  const evil=clamp(-st.ge,0,1),good=clamp(st.ge,0,1);
  if(evil>.05||good>.05){tg.globalCompositeOperation='source-atop';const fadeK=1-nk;tg.fillStyle=evil>good?`rgba(108,97,164,${evil*.38*fadeK})`:`rgba(245,171,107,${good*.18*fadeK})`;tg.fillRect(0,0,tintCv.width,tintCv.height);tg.globalCompositeOperation='source-over';} // a parched plant is fully gray, personality tint too
  litOver(tg,tintCv.width,tintCv.height,lightAt(b.x+b.w/2,floorY)); // lit like the room where it stands (js/light.js)
- // petrifying cracks removed (Jackie: too scary); thirst = fading to gray only
+ // petrifying cracks removed (request: too scary); thirst = fading to gray only
  const lean=leanOff(),droop=droopOff();if(!lean&&!droop)g.drawImage(tintCv,Math.round(b.x),Math.round(drawY)+bob);
  else{const tw=tintCv.width,th=tintCv.height,cut=Math.round(th*.72),X=Math.round(b.x),Y=Math.round(drawY)+bob; // leaning or drooping: the pot stays, the body shifts in whole-pixel steps, most at the top
   g.drawImage(tintCv,0,cut,tw,th-cut,X,Y+cut,tw,th-cut);for(let s=2;s>=0;s--){const y0=Math.round(cut*s/3),y1=Math.round(cut*(s+1)/3),f=(3-s)/3;g.drawImage(tintCv,0,y0,tw,y1-y0,X+Math.round(lean*f),Y+y0+Math.round(droop*f),tw,y1-y0);}
@@ -224,11 +224,11 @@ function drawPlant(){let b=plantBox();const MO=moveOff();b={...b,x:b.x+(st.id===
  if(st.stage>=6)drawElderFace(b,bob);
  drawTopper(b,bob);
  return b;}
-// mouth set B (Jackie's second sheet): 1 w,2 big open+tongue,3 blep,4 sly fang smirk,5 blushing smile,6 small cat w,7 fang grin+tongue,8 flat line,9 blushing frown,10 w+fang,11 shark grin,12 heart tongue
+// mouth set B (the second art sheet): 1 w,2 big open+tongue,3 blep,4 sly fang smirk,5 blushing smile,6 small cat w,7 fang grin+tongue,8 flat line,9 blushing frown,10 w+fang,11 shark grin,12 heart tongue
 const MOUTH_BY={'Lawful Good':5,'Neutral Good':1,'Chaotic Good':12,'Lawful Neutral':8,'True Neutral':6,'Chaotic Neutral':3,'Lawful Evil':4,'Neutral Evil':10,'Chaotic Evil':11};
 function mouthNow(){const fm=feedMouth();if(fm)return fm;if(st.spookT>0)return 11; /* the spooky face */if(st.grump>0)return 9;if(grinning())return 10;const sad=st.lightState!=='ok'||st.needs.thirst>.8||st.needs.attention>.6;if(sad)return 9;return MOUTH_BY[align()]||6;}
 function drawElderFace(b,bob){ // face kit: eyes = gene, mouth = disposition/mood. drawn at the same scale as the body
- const aa=ageArt(),f=aa?aa.face:FACE[st.species],sc=TARGET_H[st.stage>=8?'adult':'teen']/601*.54*(b.dk||1); /* 10% smaller again (Jackie) *//* faces 40% smaller (Jackie) */const cx=b.x+b.w*f[0],cy=b.y+b.h*f[1]+bob;
+ const aa=ageArt(),f=aa?aa.face:FACE[st.species],sc=TARGET_H[st.stage>=8?'adult':'teen']/601*.54*(b.dk||1); /* 10% smaller again (as requested) *//* faces 40% smaller (as requested) */const cx=b.x+b.w*f[0],cy=b.y+b.h*f[1]+bob;
  const closed=st.nap>0||st.night||blink>0||st.listen>0||squinting();
  const e=(st.eye|0)%16,eo=EYE_O[e],ec=EYE_C[e],m=MOUTH[mouthNow()-1];
  if(!ok(eo)||!ok(ec)||!ok(m))return;
@@ -236,8 +236,8 @@ function drawElderFace(b,bob){ // face kit: eyes = gene, mouth = disposition/moo
  if(closed){const w=ec.naturalWidth*sc,h=ec.naturalHeight*sc;g.drawImage(ec,Math.round(cx-w/2),Math.round(ey+eh/2-h/2),Math.round(w),Math.round(h));}
  else g.drawImage(eo,Math.round(cx-ew/2),Math.round(ey),Math.round(ew),Math.round(eh));
  const mw=m.naturalWidth*sc,mh=m.naturalHeight*sc;g.drawImage(m,Math.round(cx-mw/2),Math.round(ey+eh+8*sc),Math.round(mw),Math.round(mh));}
-function drawSeedPot(b){ // Jackie's seedling frames; thirst grays and sun toasts them like any plant (needLook), and a leaning sprout shifts its top while the pot stays
- const im=litPic(needLook(b.seed,needK(),st.burnLv||0),lightAt(b.x+b.w/2,b.y+b.h)),X=Math.round(b.x), /* lit like the room where it stands, as every other plant is (Jackie, Nov 25) */Y=Math.round(b.y),w=Math.round(b.w),h=Math.round(b.h),lean=st.stage>=1?Math.round(leanOff()/2):0,dip=growDip();g.save();g.imageSmoothingEnabled=false;
+function drawSeedPot(b){ // the art sheet's seedling frames; thirst grays and sun toasts them like any plant (needLook), and a leaning sprout shifts its top while the pot stays
+ const im=litPic(needLook(b.seed,needK(),st.burnLv||0),lightAt(b.x+b.w/2,b.y+b.h)),X=Math.round(b.x), /* lit like the room where it stands, as every other plant is (Nov 25) */Y=Math.round(b.y),w=Math.round(b.w),h=Math.round(b.h),lean=st.stage>=1?Math.round(leanOff()/2):0,dip=growDip();g.save();g.imageSmoothingEnabled=false;
  if(!lean&&!dip)g.drawImage(im,X,Y,w,h);
  else if(dip){const nh=b.seed.naturalHeight,cut=nh-172,ch=Math.round(cut*b.seedK); // crouching before it grows up: the sprout sinks a few pixels into the pot, the pot stays
   g.drawImage(im,0,0,b.seed.naturalWidth,cut,X+lean,Y+dip,w,ch);g.drawImage(im,0,cut,b.seed.naturalWidth,nh-cut,X,Y+ch,w,h-ch);}
@@ -272,11 +272,11 @@ function plantUpdate(dt){const sp=gameSpeed();quirkMotion(dt);
  growTick(dt); // growing goes on while it sleeps
  if(st.night)return;
  if(!(grow&&grow.id===st.id)){scootTick(dt);quirkTick(dt);} /* mid grow-up it stays put */if(Math.random()<dt*.2)titleCheck();
- if(phase(st.dayT)==='golden hour'&&st.goldenSaid!==st.day){ /* only in golden hour itself: it used to say so at dusk, at night and before sunrise too (Jackie, Nov 17) */st.goldenSaid=st.day;tell('Get out your cameras, it\'s golden hour.',{kind:'teach',key:'golden'});}
+ if(phase(st.dayT)==='golden hour'&&st.goldenSaid!==st.day){ /* only in golden hour itself: it used to say so at dusk, at night and before sunrise too (Nov 17) */st.goldenSaid=st.day;tell('Get out your cameras, it\'s golden hour.',{kind:'teach',key:'golden'});}
  const k=dt*sp/60;
- st.needs.thirst=clamp(st.needs.thirst+k*.11/3*(st.glare===2?2:1),0,1); // a third as fast as the calm-down rate (Jackie, Nov 4): at normal speed, gray starts after ~6 min, thirsty ~8 min, fully gray ~12 min; only the little-flame case dries it twice as fast
+ st.needs.thirst=clamp(st.needs.thirst+k*.11/3*(st.glare===2?2:1),0,1); // a third as fast as the calm-down rate (Nov 4): at normal speed, gray starts after ~6 min, thirsty ~8 min, fully gray ~12 min; only the little-flame case dries it twice as fast
  if(st.needs.thirst>=.95)st.wasParched=1;if(st.wasParched&&st.needs.thirst<.1&&st.stage>=4){st.wasParched=0;earnPot('kintsugi');}
- if(st.stage>=4){st.parch=st.needs.thirst>=.95?clamp((st.parch||0)+k*.35,0,1):st.needs.thirst<.5?clamp((st.parch||0)-dt*.08,0,1):(st.parch||0);} // petrifying cracks (Jackie): slow to form, heal after watering
+ if(st.stage>=4){st.parch=st.needs.thirst>=.95?clamp((st.parch||0)+k*.35,0,1):st.needs.thirst<.5?clamp((st.parch||0)-dt*.08,0,1):(st.parch||0);} // petrifying cracks (as requested): slow to form, heal after watering
  if(st.stage>=4){st.full=clamp((st.full||0)-k*.25,0,1);st.needs.hunger=0;st.needs.attention=clamp(st.needs.attention+k*.26,0,1);}
  const li=spotInfo(spotKey());st.light=li.L;
  let ls=st.stage<1?'ok':lightFeel(li,st.pref);if(ls==='lo'&&!brightHours())ls='ok'; // evening and night are dim for everyone: nobody withers for it
@@ -292,7 +292,7 @@ function plantUpdate(dt){const sp=gameSpeed();quirkMotion(dt);
  if(st.lightState!=='ok'){if(Math.random()<dt*.05)sfx('hmm');}
  // no hints on objects (RULES.md 10): no carafe wobble or sparkle, curtain sway, window wobble, bouncing book or jar
 }
-/* ---------- it moves itself (Jackie: "sit back in the room if it wants to") ----------
+/* ---------- it moves itself (request: "sit back in the room if it wants to") ----------
    A grown plant that's been in the wrong light for a while shuffles, in whole-pixel steps, to the nearest floor spot that suits it. */
 function squinting(){return st.lightState==='hi'&&Math.floor(T*1.5)%3!==0;} // eyes shut against the light, peeking now and then (frame swap)
 function leanOff(){if(st.lightState!=='hi')return 0;const s=SPOT[spotKey()],i=spotInfo(spotKey()),from=i.sun?WINDOW_LIGHT.x:i.under?i.under.x:WINDOW_LIGHT.x;const n=Math.max(4,Math.round(plantBoxRaw().h*.025));return s.x<from?-n:n;} // whole pixels, away from the light; bigger plants lean further
@@ -304,12 +304,12 @@ function scootTick(dt){if(st.float||stageGroup()==='seed'||spotKey()!=='free'||s
  for(let x=FLOOR_X0;x<=FLOOR_X1;x+=40)for(const y of [FLOOR_FRONT,860,FLOOR_BACK]){if(lightFeel(lightInfo(x,y),st.pref)!=='ok'||!freeClear(x,y))continue;const d=Math.abs(x-st.free.x)+Math.abs(y-st.free.y);if(d<bd){bd=d;best={x,y};}}
  if(best){st.walk={...best,why:st.lightState};st.lightBad=0;}}
 
-/* ---------- PERSONALITY that does things (Jackie: "make it more fun") ----------
+/* ---------- PERSONALITY that does things (request: "make it more fun") ----------
    Research notes: Animal Crossing personalities change what villagers say, do and how they treat others; Black & White creatures
    change with alignment; Cult of the Lamb traits flip reactions (what one hates, another loves); Petz used a fixed personality
    sheet + "constrained randomness", never punished the player, and aimed for every interaction to give you a story to tell. */
 function pers(){return {g:st.ge>.33?'good':st.ge<-.33?'evil':'',l:st.lc>.33?'lawful':st.lc<-.33?'chaotic':''};}
-/* NAMES IN CAPTIONS (Jackie, Nov 4): with the cat and often two monsters in the room, a caption never says a bare "it" about a monster:
+/* NAMES IN CAPTIONS (Nov 4): with the cat and often two monsters in the room, a caption never says a bare "it" about a monster:
    it names the monster first ("Pip's full. Maybe later.", "Pip loves it."). Seeds and sprouts have no name yet: "The seed", "The sprout". */
 function who(){return nameOf(st,true);} // the monster this caption is about
 function nameOf(q,cap){const n=firstName(q)||((q.stage<1?'the seed':q.stage<4?'the sprout':'the '+NAMES[q.species]));return cap?n.charAt(0).toUpperCase()+n.slice(1):n;}
@@ -317,7 +317,7 @@ function whose(){const w=who();return w+(w.endsWith('s')?'\'':'\'s');} // Pip's,
 // every monster in the room, named: "Pip", "Pip and Mortie"; plural = more than one
 function allNames(cap){const P=allRaw().filter(q=>q.stage>=0),n=P.map((q,i)=>nameOf(q,cap&&i===0));return {text:n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0]||'',plural:n.length>1};}
 function plantsWord(){const P=allRaw().filter(q=>q.stage>=4);return P.length===1&&firstName(P[0])?firstName(P[0]):P.length>1?'your plants':'your plant';}
-/* VOICE (Jackie, Nov 7): every line says something you can SEE right then. Each line is 'text|action': the action happens the moment
+/* VOICE (Nov 7): every line says something you can SEE right then. Each line is 'text|action': the action happens the moment
    the line is picked (nod, wiggle, grin, hop toward someone, hearts, drops on the floor...). Lines with nothing visible behind them were cut.
    Personality lines are unchanged in spirit: sweet, mischievous, tidy, wiggly, easygoing. */
 const VOICE={
@@ -361,7 +361,7 @@ function quirkTick(dt){if(st.stage<4||st.nap>0||st.night||st.float)return;st.qui
  if(!opts.length){if(ambientOK()&&Math.random()<.35)tell(line('idle'),{kind:'ambient',who:st.id});return;}
  const q=opts[Math.floor(Math.random()*opts.length)];let t='';doMove();
  if(q==='bonk'){let best=null,bd=480;for(const f of FP){const d=Math.hypot(f.x+f.w/2-cx,f.y+f.h/2-(b.y+b.h*.4));if(d<bd){bd=d;best=f;}}
-  st.bonkT=.5;st.bonkDir=best&&best.x+best.w/2<cx?-1:1;if(best){const bb=best;setTimeout(()=>fidgetPoke(bb.x+bb.w/2,bb.y+bb.h/2),250);t=who()+' bonked the '+({ammonite:'fossil shell',moondial:'moon dial',viewer:'viewfinder',catpic:'cat picture',bigpic:'tree picture',drum:'drum machine',forks:'cup of forks',box1:'coin jar',lockbox:'little purple box',moonbox:'moon box',ball:'crystal ball',crate:bassinetOut()?'bassinet':'milk crate'/* the bassinet stands over the crate while a young one is about (Jackie, Nov 27: "it should refer to bassinet not crate") */,deskchair:'desk chair',petbed:'cat bed',pillow:'pillow',radio:'radio',shelfplant:'shelf plant',frame:'cat’s picture'}[best.n]||'something')+'. Just because.';}else t=line('idle');}
+  st.bonkT=.5;st.bonkDir=best&&best.x+best.w/2<cx?-1:1;if(best){const bb=best;setTimeout(()=>fidgetPoke(bb.x+bb.w/2,bb.y+bb.h/2),250);t=who()+' bonked the '+({ammonite:'fossil shell',moondial:'moon dial',viewer:'viewfinder',catpic:'cat picture',bigpic:'tree picture',drum:'drum machine',forks:'cup of forks',box1:'coin jar',lockbox:'little purple box',moonbox:'moon box',ball:'crystal ball',crate:bassinetOut()?'bassinet':'milk crate'/* the bassinet stands over the crate while a young one is about (Nov 27: "it should refer to bassinet not crate") */,deskchair:'desk chair',petbed:'cat bed',pillow:'pillow',radio:'radio',shelfplant:'shelf plant',frame:'cat’s picture'}[best.n]||'something')+'. Just because.';}else t=line('idle');}
  else if(q==='wander'){const c=[];for(let x=FLOOR_X0;x<=FLOOR_X1;x+=60)for(const y of [FLOOR_FRONT,850,FLOOR_BACK]){if(lightFeel(lightInfo(x,y),st.pref)==='ok'&&freeClear(x,y)&&Math.abs(x-st.free.x)>150)c.push({x,y});}
   if(c.length){st.walk={...c[Math.floor(Math.random()*c.length)],why:'bored'};t=who()+' got bored and wandered off somewhere new.';}else{plantBoing(cx);t=line('idle');}}
  else if(q==='tidy'){st.listen=1.6;st.tidyT=1.2;t=who()+' tidies its leaves into neat rows.';}
@@ -369,7 +369,7 @@ function quirkTick(dt){if(st.stage<4||st.nap>0||st.night||st.float)return;st.qui
  else if(q==='share'){const o=allRaw().find(q2=>q2.id!==st.id&&q2.stage>=4&&q2.needs.attention>.3);o.needs.attention=Math.max(0,o.needs.attention-.2);msSet(st,'share:'+o.id);if(o._pos)for(let i=0;i<3;i++)setTimeout(()=>burst('heart',cx+(o._pos.x-cx)*(i+1)/4,b.y,1),i*200);t=who()+' is'+' cheering up '+nameOf(o)+'.';}
  else if(q==='boo'){st.spookT=1.8;st.bonkT=.5;st.bonkDir=cat.x<cx?-1:1;sfx('hmm');catFeel(st.id,'hmph');patHit(.4);cat.state='wake';cat.t=1.2;t=who()+' made a spooky face at '+catName()+'. '+catName()+' is unimpressed and leaves.';}
  else if(q==='moon'){st.walk=null;st.float={h:0,vh:rnd(260,320),vx:(Math.random()<.5?-1:1)*rnd(40,70)};sfx('boing');t=who()+' is feeling extra bouncy. Drag '+who()+' back down to earth.';}
- const first=notice(q,QUIRK_TXT[q]);if(t)tell(t,q==='moon'?{kind:'important',key:'quirk:moon:'+st.id,who:st.id}:first?{kind:'teach',key:'quirk_'+q,who:st.id}:{kind:'ambient',key:'quirk:'+q+':'+st.id,who:st.id});} /* the moon bounce is said every time it starts (Jackie, Dec 2), since it goes on until the monster is dragged down; before, only the first one was sure to be said */ // a new quirk is explained once ever; after that it's chatter
+ const first=notice(q,QUIRK_TXT[q]);if(t)tell(t,q==='moon'?{kind:'important',key:'quirk:moon:'+st.id,who:st.id}:first?{kind:'teach',key:'quirk_'+q,who:st.id}:{kind:'ambient',key:'quirk:'+q+':'+st.id,who:st.id});} /* the moon bounce is said every time it starts (Dec 2), since it goes on until the monster is dragged down; before, only the first one was sure to be said */ // a new quirk is explained once ever; after that it's chatter
 
 /* ---------- born with a nature; visible moves; friends and bickering; titles (Nov 3, no new art) ---------- */
 function temperament(){const g=st.nge||0,l=st.nlc||0,a=[];if(g>.15)a.push('sweet');if(g<-.15)a.push('a little mischievous');if(l>.15)a.push('tidy');if(l<-.15)a.push('wiggly');return a.length?'It seems '+a.join(' and ')+'.':'It seems easygoing.';}
@@ -404,7 +404,7 @@ function titleCheck(){const out=[];if(st.ge>.85)out.push('good');if(st.ge<-.85)o
  st.titles=st.titles||[];const id=st.id;for(const t of out)if(!st.titles.includes(t)){st.titles.push(t);setTimeout(()=>withPlant(id,()=>{const b=plantBox();doMove();burst('heart',b.x+b.w/2,b.y-30,4);sfx('chime');tell(who()+' is officially a '+TITLES[t]+'!',{kind:'important',who:id});}),2500);}}
 /* ---------- a second seed, and breeding ---------- */
 function addPlant(p){st.others=st.others||[];st.others.push(p);swapIn(st.others.length-1);ACT=st.id;} // the new one becomes the one you're tending
-/* A SEED FROM TWO ADULTS (Jackie, Nov 8): nothing appears out of nowhere. The bubble names both parents and asks where the seed goes:
+/* A SEED FROM TWO ADULTS (Nov 8): nothing appears out of nowhere. The bubble names both parents and asks where the seed goes:
      Send it to Sloth, PhD: the seed packet goes on the windowsill, the paw comes for it (js/paw.js), and both parents stay.
      Keep it here: both parents head off the next morning (moveOut) and the seed is planted on the windowsill.
    Tapping away doesn't decide anything: the bubble comes back a little later. Waiting offers live in the save (st.seedOffer). */
@@ -413,7 +413,7 @@ function offerTick(){const o=st.seedOffer;if(!o||bubble||T<offerAt||capBusy()||s
  const [a,b]=o.ids.map(id=>allRaw().find(q=>q.id===id));if(!a||!b){st.seedOffer=null;return;} // a parent is gone (debug): nothing to decide
  offerAt=T+SEED_REASK;sfx('chime');openBubble(SPOT.sill.x-150,SPOT.sill.y-250,esc(nameOf(a,true))+' and '+esc(nameOf(b,true))+' made a seed together!'+tsChoices(CHOICES.seed),
   {s:()=>{closeBubble();seedSend();},k:()=>{closeBubble();seedKeep();}});}
-// PAYMENT ISN'T DECIDED (Jackie): whatever Sloth, PhD gives for a seed goes here
+// PAYMENT ISN'T DECIDED (not yet chosen): whatever Sloth, PhD gives for a seed goes here
 function seedSentHook(seed){st.seedsSent=(st.seedsSent||0)+1;}
 function seedSend(){const o=st.seedOffer;st.seedOffer=null;st.sendSeed=o.seed;st.sillItem='send';st.pawWait='take';sfx('paper');save();} // the packet waits on the sill for the paw; seedSentHook when it's taken
 const KEEP_DEST='Out living their own lives';
@@ -421,13 +421,13 @@ function seedKeep(){const o=st.seedOffer;st.seedOffer=null;st.seedKeep=o.seed;co
  sfx('chime');tell(nameOf(P[0],true)+' and '+nameOf(P[1],true)+' will head off in the morning to live their own lives.',{kind:'important'});save();}
 // the morning after "Keep it here": the seed takes over the windowsill, with its own name and the usual hello
 function seedKeptArrives(){const c=st.seedKeep;st.seedKeep=null;if(plantCount()===0)Object.assign(st,c);else addPlant(c);ACT=st.id;pickChair();st.curtain='open';sfx('soil');tell(seedHello(st.name),{kind:'important',who:st.id});}
-/* SLOTH'S NOTE (Jackie, Nov 4; renamed Nov 7): Sloth, PhD is a cute sloth who only reaches in by paw (js/paw.js) and
+/* SLOTH'S NOTE (Nov 4; renamed Nov 7): Sloth, PhD is a cute sloth who only reaches in by paw (js/paw.js) and
    helps monsters become good members of society (named Sloth, PhD on Nov 10; the old names are in DECISIONS.md).  the second plant is opt-in. When your only plant is a late teen (at least one night as a teen,
    or already grown), the paw sets an envelope from Sloth, PhD on the windowsill once and it sits there (nothing loops or blinks).
    Tap it: "I have a seedling in need of a home. May I send it over?"
      Yes, please -> the next morning the paw brings a seed packet; tap it to plant it in the little pot (wakeRoom in start.js, js/paw.js).
      Not yet     -> the note goes into the journal (accept it there anytime); Sloth, PhD asks again in a few days.
-   Never with two plants. This is the only way a second plant comes (Jackie, Nov 7: no "Plant another seed" on the start screen). */
+   Never with two plants. This is the only way a second plant comes (Nov 7: no "Plant another seed" on the start screen). */
 const SLOTH_ASK='I have a seedling in need of a home. May I send it over?';
 function slothReady(){if(plantCount()!==1||st.giftSeed||st.slothSend||st.sillItem==='seed'||st.sillItem==='send'||st.pawWait==='seed'||st.pawWait==='take'||allRaw().some(q=>q.goDest))return false;const q=allRaw().find(p=>p.stage>=0);return !!q&&(q.stage>=8||(q.stage===6&&(q.timer||0)>=GROW_FOR[6]/2));}
 function slothOnSill(){return st.slothNote==='sill'&&slothReady();}
@@ -437,7 +437,7 @@ function slothYes(){st.slothSend=st.day+1;st.slothNote=null;st.slothJournal=0;sf
 function slothNotYet(){st.slothNote=null;st.slothJournal=1;st.giftAskDay=st.day+3;sfx('paper');save();}
 function slothArrive(){ // the next morning: the paw brings the seed packet (js/paw.js); tapping it plants the seed (plantGift)
  if(!st.slothSend||st.day<st.slothSend)return;st.slothSend=0;if(plantCount()>=MAX_PLANTS)return;st.pawWait='seed';save();}
-/* ASKING TO GO (Jackie, Nov 8): a content adult may ask, now and then, to go somewhere that fits its nature (GO_REASONS in names.js).
+/* ASKING TO GO (Nov 8): a content adult may ask, now and then, to go somewhere that fits its nature (GO_REASONS in names.js).
    At most one roll a day, after things have been calm for a little while; never while another ask, note or seed is waiting; never a kid or teen.
    Yes: it sets off the next morning (moveOut). Not yet: it has a tantrum (js/tantrum.js) and asks again in 3 days. Tapping away costs nothing. */
 const GO_CHANCE=.2,GO_CALM=20,GO_AGAIN=3,GO_SETTLED=3;let goCalm=0; // chance per day; seconds of calm first; days until it asks again; days an adult settles in before it can ask
@@ -448,7 +448,7 @@ function goTick(dt){if(!quiet())return; // a caption only pauses the calm
  if(st.night||T<8||goWaiting()||(st.goNext||0)>st.day||st.goRolled===st.day||drag.down||held.tool||storyEl||trayEl||btrayEl||document.querySelector('.screen')){goCalm=0;return;}
  const ids=[];eachPlant(()=>{if(goContent())ids.push(st.id);});if(!ids.length){goCalm=0;return;}goCalm+=dt;if(goCalm<GO_CALM)return;goCalm=0;st.goRolled=st.day;
  const due=ids.filter(id=>allRaw().find(q=>q.id===id).goAgain);if(due.length){goAsk(due[0]);return;} // it said it would ask again
- const adults=allRaw().filter(q=>q.stage>=8).length; /* with two adults in the room one of them asks the same day, no dice (Jackie, Nov 27: "i think after you have two adults one should ask to move out") */
+ const adults=allRaw().filter(q=>q.stage>=8).length; /* with two adults in the room one of them asks the same day, no dice (Nov 27: "i think after you have two adults one should ask to move out") */
  if(adults>=2||Math.random()<GO_CHANCE)goAsk(ids[Math.floor(Math.random()*ids.length)]);else save();}
 function goAsk(id){withPlant(id,()=>{const p=pers(),R=[p.g,p.l].filter(Boolean).flatMap(k=>GO_REASONS[k]),L=R.length?R:GO_REASONS.neutral,r=L[Math.floor(Math.random()*L.length)],b=plantBox(),N=esc(who());
   st.goAgain=st.day+GO_AGAIN;st.goNext=st.day+GO_AGAIN;sfx('paper');const right=b.x+b.w+390<W;
@@ -461,11 +461,11 @@ function goMorning(){const L=allRaw().filter(q=>q.goDest&&st.day>=q.goDay),go=L.
  if(st.seedKeep)seedKeptArrives();
  if(plantCount()===0)setTimeout(()=>{if(plantCount()===0&&!document.querySelector('.screen'))startFlow();},GO_EMPTY_MS);}
 const GO_EMPTY_MS=10000;
-/* A LETTER FROM SLOTH, PhD (Jackie, Nov 8): now and then Sloth's paw sets an envelope on the windowsill asking to have an adult come stay.
+/* A LETTER FROM SLOTH, PhD (Nov 8): now and then Sloth's paw sets an envelope on the windowsill asking to have an adult come stay.
    A little more often for one with an evil lean. One roll a day, after things have been calm; never while another note, ask or seed choice is waiting.
    Tap it for the letter (the words are in names.js). Yes: it sets off the next morning (moveOut). Not yet: the letter waits in the journal,
    where you can accept it anytime, and lands again in 3 days, exactly like the seedling note. No penalty. Tapping away leaves it on the sill.
-   In the corner: a paw-print stamp (Jackie, Nov 10). Signed "— Sloth, PhD". */
+   In the corner: a paw-print stamp (Nov 10). Signed "— Sloth, PhD". */
 const LETTER_CHANCE=.08,LETTER_EVIL=.2,LETTER_CALM=20,LETTER_DEST='Staying with Sloth, PhD';let letterCalm=0,letterEl=null,letterFrom=false;
 function letterQ(){const q=allRaw().find(x=>x.id===st.letterFor);return q&&q.stage>=8&&!q.goDest?q:null;}
 function letterOnSill(){return st.letterNote==='sill'&&!!letterQ();}
@@ -497,7 +497,7 @@ function seedTick(dt){
  if((st.giftAskDay||0)>st.day)return; // you said not yet: ask again in a few days
  st.slothNote='sill';st.pawWait='envelope';save();} // the paw brings it (js/paw.js)
 const BREED_CHANCE=.25,BREED_FRIENDS=.4; // two content adults may make a seed: rolled once a day at most, and never in the 3 days after any ask
-function breedTick(dt){ // MAX_PLANTS is 2, so the room being full of two adults is the one case that's allowed (Jackie, Nov 8)
+function breedTick(dt){ // MAX_PLANTS is 2, so the room being full of two adults is the one case that's allowed (Nov 8)
  if(st.night||st.breedDay===st.day||goWaiting()||(st.goNext||0)>st.day||st.seedKeep){st.bloomT=0;return;}const A=allRaw().filter(q=>q.stage>=8&&q.nap<=0&&q.needs.thirst<.5&&q.needs.attention<.5&&q.lightState==='ok'&&(q.adultDay==null||st.day>=q.adultDay+GO_SETTLED));
  if(A.length<2){st.bloomT=0;return;}const R=rel(A[0],A[1]);st.bloomT=(st.bloomT||0)+dt*gameSpeed();if(st.bloomT<(R==='friends'?25:R==='bicker'?70:40))return; // friends pollinate sooner
  st.bloomT=0;st.breedDay=st.day;if(Math.random()<(R==='friends'?BREED_FRIENDS:BREED_CHANCE)){const [a,b]=A;crossPollinate(a,b);}else save();}

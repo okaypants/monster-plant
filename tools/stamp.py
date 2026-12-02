@@ -2,12 +2,12 @@
 """Stamps the game with a new version and joins its scripts into one file.
 Run before every push: python3 tools/stamp.py
 
-THE VERSION (Jackie, Nov 27: on her phone "none of the new microactions work", because it was still running a saved copy of the
+THE VERSION (Nov 27: on a phone "none of the new microactions work", because it was still running a saved copy of the
 scripts). The stamp goes to version.txt, to MP_VERSION at the top of index.html, and onto every local script and stylesheet
 address in index.html as ?v=<stamp>, which makes each one a new address the phone has not saved. When the game starts it reads
 version.txt fresh; if that differs from the page's own stamp, the page is old and it reloads itself at a new address.
 
-ONE FILE (Jackie, Nov 28: "Yes, join them"). index.html lists the game's scripts, in the order they run, between /*FILES*/ and
+ONE FILE (Nov 28: "Yes, join them"). index.html lists the game's scripts, in the order they run, between /*FILES*/ and
 /*END*/. This joins them in that order into game.js, which is what a published copy of the game fetches. game.js is made here
 and nowhere else: never edit it by hand. If two people's changes collide in game.js, keep either copy and run this again.
 A plain <script src="js/name.js"> tag found in index.html is moved into the list (at the end, with a note printed), so a script

@@ -1,5 +1,5 @@
 'use strict';
-/* THE SKY (Jackie, Nov 16): where the sun, the moon and the five planets you can see by eye (Mercury, Venus, Mars, Jupiter,
+/* THE SKY (Nov 16): where the sun, the moon and the five planets you can see by eye (Mercury, Venus, Mars, Jupiter,
    Saturn) are in the zodiac at any moment, and the rising sign for a place, worked out on the phone with no internet.
    The method is Paul Schlyter's "How to compute planetary positions" (orbital elements of date, the moon's twelve biggest
    wobbles, Jupiter's and Saturn's pull on each other); good to well under a degree, plenty for signs and aspects.

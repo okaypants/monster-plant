@@ -1,7 +1,7 @@
 'use strict';
-/* HOLIDAY DECORATIONS (Jackie, Nov 25). They are kept in the cupboard at the bottom of the right bookcase: open it, choose
+/* HOLIDAY DECORATIONS (Nov 25). They are kept in the cupboard at the bottom of the right bookcase: open it, choose
    Decorations, and pick what to decorate for. Any set can go up on any day, one at a time, and it is remembered.
-   After a first round of art that had no fixed places, Jackie had it started over: "we start over completely with decorations with a
+   After a first round of art that had no fixed places, it was started over: "we start over completely with decorations with a
    fresh prompt and all new categories based on fit", for four spaces: "Desk, window hanging, shelves, and floor where pumpkin is".
    Every occasion has one thing for each (art_src/decor/, cut and sized by tools/decor_build.py into decor/<id>_<space>.png):
      w  the window: a garland with little lights, hung across the top of the window, in front of the glass and behind the curtains
@@ -11,7 +11,7 @@
         Christmas's is the tree, which rock and sway when tapped (js/seasonal.js)
    The garland's lights blink now and then. Nothing else here can be tapped or played with: several of these things are sacred to
    the people who keep the day, so they are shown plainly. */
-/* SECOND ROUND (Jackie, Nov 27: "let's start completely over with decorations and string lights", after "maybe get chat to make a
+/* SECOND ROUND (Nov 27: "let's start completely over with decorations and string lights", after "maybe get chat to make a
    beach ball? and then rethink everything in that way -- like things that indicate a season or holiday or fun event", and
    "WHEN WE ARE CONSIDERING DECORATIONS WE SHOULD CONSIDER MORE REASONS TO DECORATE THAN HOLIDAYS"). The thirty sets are gone.
    A set is now one object standing on the floor (decor/t_<id>.png, cut by tools/decor2_build.py), chosen from four
@@ -27,10 +27,10 @@ const DECOR_GROUPS=[['Seasons and weather',[['boots','Rain boots'],['beachball',
   ['eidlantern','Eid'],['irises','Children’s Day'],['lotus','Vesak'],['hibiscus','Juneteenth'],['midsummer','Midsummer'],['pride','Pride'],['tanabata','Tanabata'],['morningglory','Summer festival']]],
  ['Holidays, August to December',[['pampas','Mid-Autumn'],['bojagi','Chuseok'],['rangoli','Diwali'],['jackolantern','Halloween'],['marigolds','Day of the Dead'],['dreidel','Hanukkah'],['winterlantern','Winter lights'],['smalltree','Christmas'],['tree','The big tree'],
   ['kwanzaa','Kwanzaa'],['applepie','Harvest'],['snowglobe','Snow globe'],['poinsettia','Poinsettia'],['presents','Presents'],['paperlantern','Paper lantern'],['mandarins','Mandarins'],['skates','Ice skates']]]];
-/* Jackie, seeing the cut sheet, Nov 27: "no telescope, guitar, globe". Those three are out of the list and their pictures are not kept.
+/* On seeing the cut sheet, Nov 27: "no telescope, guitar, globe". Those three are out of the list and their pictures are not kept.
    Two pieces were first held back, the morning glory (its bamboo frame ends in two small crosses) and the moon garland (a star
-   beside each crescent); asked about them she said "all are fine", so both are in. */
-/* SETS, NOT SEPARATE PICKS (Jackie, Nov 27, after a first build where the garland had its own list: "No I don't want them separate, I
+   beside each crescent); the answer about them was "all are fine", so both are in. */
+/* SETS, NOT SEPARATE PICKS (Nov 27, after a first build where the garland had its own list: "No I don't want them separate, I
    want sets lol"). Every decoration is a set again: its thing for the floor and the garland that goes with it, put out and put
    away together by one choice. Thirteen garlands serve the sixty-two sets, so related sets share one. */
 const DECOR_GARLAND={boots:'rain',beachball:'citrus',leaves:'leaves',sledge:'snow',umbrellas:'rain',stormlamp:'rain',fan:'citrus',pinwheels:'bunting',moonlamp:'moons',seedlings:'blossom',squash:'leaves',pumpkin:'leaves',sunflower:'citrus',firewood:'evergreen',sandbucket:'citrus',picnic:'citrus',
@@ -51,38 +51,38 @@ function decorFloor(){const s=decorNow();return s?s.floor:null;}
 function decorInCubby(){return false;} // the framed cat keeps its place
 function drawDecor(){}
 function garlandNow(){const d=decorNow();return d?d.garland:'';} // the garland of the set that is out
-// the garland's little lights blink now and then (Jackie: "1 light animation for every occasion"): every 6 to 16 seconds they go dim and
+// the garland's little lights blink now and then (request: "1 light animation for every occasion"): every 6 to 16 seconds they go dim and
 // bright three times, a frame swap between the garland's two pictures. Not with reduced motion.
 const LIGHTS_GAP=[6000,16000],LIGHTS_STEP=160;let lightsAt=0;
 function lightsDim(){const now=performance.now();if(!lightsAt)lightsAt=now+rnd(LIGHTS_GAP[0],LIGHTS_GAP[1]);if(now<lightsAt)return false;const k=Math.floor((now-lightsAt)/LIGHTS_STEP);if(k>=6){lightsAt=now+rnd(LIGHTS_GAP[0],LIGHTS_GAP[1]);return false;}return k%2===0;}
-/* INSIDE THE WINDOW (Jackie: "garland and stuff should go behind the curtains, but in front of the windows ... they're like inside").
+/* INSIDE THE WINDOW (request: "garland and stuff should go behind the curtains, but in front of the windows ... they're like inside").
    The garland is drawn only through the shape of the window's opening between the open curtains (decor/winmask.png), and before the
    closed curtains are drawn, so cloth always covers it. */
 const WIN_AT={x:240,y:118,cx:444,top:150,lx:444,ly:560},WIN_MASK=img('decor/winmask.png');
-/* STRING LIGHTS ALONG THE TOP OF THE WALL (Jackie, Nov 26: "we could have string lights all the way across the top very small";
+/* STRING LIGHTS ALONG THE TOP OF THE WALL (Nov 26: "we could have string lights all the way across the top very small";
    asked which, "Across"). One strand runs the width of the room just under the ceiling, drawn only through the bare wallpaper there
    (decor/topmask.png), so it passes behind the hanging plants and covers nothing. It replaces the garland that hung on the
-   right-hand wall; the occasion's garland stays in the window. Her sheet has six strands, each drawn lit and dark
+   right-hand wall; the occasion's garland stays in the window. The art sheet has six strands, each drawn lit and dark
    (tools/lights_build.py): warm white on ordinary days, and one of the others while the room is decorated for an occasion.
    While lit, two bulbs at a time show their dark picture for a
    moment, a twinkle made of whole frame swaps; with reduced motion they hold still. */
 const WALL_AT={x:1040,y:34,cx:1240,top:40},WALL_MASK=img('decor/wallmask.png'); // the right-hand wall's shape, kept for anything hung there later
 const LIGHTS_AT={x:35,y:38},TOP_AT={x:0,y:30},TOP_MASK=img('decor/topmask.png'),LIGHTS_TWINK=1700,LIGHTS_OUT=2;
-const LIGHTS_KINDS_IDS=['warm','blossom','sunshine','leaves','snow','rainbow','redgold','orange','bluewhite','lantern'],LIGHTS_OLD={multi:'rainbow',star:'warm',pastel:'blossom',ember:'orange'}; /* the second sheet's ten strands (Jackie, Nov 27); a save that names one of the first six gets the nearest of these */
+const LIGHTS_KINDS_IDS=['warm','blossom','sunshine','leaves','snow','rainbow','redgold','orange','bluewhite','lantern'],LIGHTS_OLD={multi:'rainbow',star:'warm',pastel:'blossom',ember:'orange'}; /* the second sheet's ten strands (Nov 27); a save that names one of the first six gets the nearest of these */
 const LIGHTS_IMG={};let LIGHTS_META=null;LIGHTS_KINDS_IDS.forEach(n=>{LIGHTS_IMG[n+'_on']=img('decor/lights_'+n+'_on.png');LIGHTS_IMG[n+'_off']=img('decor/lights_'+n+'_off.png');});
 fetch('decor/lights.json').then(r=>r.json()).then(j=>{LIGHTS_META=j;}).catch(()=>{});
 const lightsCv=document.createElement('canvas');
 const LIGHTS_KINDS=[['warm','Warm white'],['blossom','Blossom'],['sunshine','Sunshine'],['leaves','Falling leaves'],['snow','Snow day'],['rainbow','Rainbow'],['redgold','Red and gold'],['orange','Orange and purple'],['bluewhite','Blue and white'],['lantern','Paper lanterns']];
-/* SEASONS AND HOLIDAYS (Jackie, Nov 27: "for the string lights choose seasonal for the general seasonal choice and then break up the
+/* SEASONS AND HOLIDAYS (Nov 27: "for the string lights choose seasonal for the general seasonal choice and then break up the
    decoration categories into seasonal (spring summer fall winter), and then specific holidays"). Four of the thirty sets are the
    seasons' own; the rest are holidays. The lights' "Seasonal" choice goes with whatever is up, and with the time of year when
    nothing is: pastel in spring, many colours in summer, orange and purple in autumn, gold stars in winter. */
-/* STRING LIGHTS ARE NOT PART OF A SET (Jackie, Nov 27: "string lights aren't included in decoration packages"). Putting decorations out never changes the strand. "Seasonal" goes by the time of year alone: blossom in spring, sunshine in summer, falling leaves in autumn, snow day in winter. */
+/* STRING LIGHTS ARE NOT PART OF A SET (Nov 27: "string lights aren't included in decoration packages"). Putting decorations out never changes the strand. "Seasonal" goes by the time of year alone: blossom in spring, sunshine in summer, falling leaves in autumn, snow day in winter. */
 const LIGHTS_SEASON={spring:'blossom',summer:'sunshine',autumn:'leaves',winter:'snow'};
 function lightsAuto(){return LIGHTS_SEASON[typeof seasonNow==='function'?seasonNow():'winter']||'warm';}
 function lightsStrand(){if(LIGHTS_OLD[st.lightsKind])st.lightsKind=LIGHTS_OLD[st.lightsKind];if(st.lightsKind&&LIGHTS_IMG[st.lightsKind+'_on'])return st.lightsKind;return lightsAuto();} // a strand you chose yourself stays up; otherwise it follows the decorations
 function lightsPick(id){st.lightsKind=id||'';if(st.noLights)st.noLights=false;st.lightsDark=false;sfx('chime');const n=(LIGHTS_KINDS.find(q=>q[0]===id)||[])[1];tell(n?'The string lights are '+n.toLowerCase()+'.':'The string lights follow the season.',{kind:'info',key:'decor',now:true});save();}
-/* Always lit, day and night, unless you turn them off by tapping them; tap again and they are lit again (Jackie, Nov 27: "I want the
+/* Always lit, day and night, unless you turn them off by tapping them; tap again and they are lit again (Nov 27: "I want the
    string lights to always be lit up and twinkles here and there or you can turn them off i guess if you click them"). Off, the
    strand hangs dark; taking it down altogether is still in the cupboard. */
 const LIGHTS_TAP={x:250,y:36,w:1170,h:60}; // the stretch of strand between the two hanging plants
@@ -92,7 +92,7 @@ function lightsOut(n){if(n&&typeof tantrumWild==='function'&&tantrumWild()){cons
   // which bulbs are dark this moment: a few, chosen afresh every LIGHTS_TWINK ms, the same ones for the whole of that time
  if((typeof tsCalm==='function'&&tsCalm())||!n)return [];const k=Math.floor(performance.now()/LIGHTS_TWINK),out=[];let h=(k*2654435761)>>>0;
  for(let i=0;i<LIGHTS_OUT;i++){h=(Math.imul(h^(h>>>15),2246822519)+i*374761393)>>>0;out.push(h%n);}return out;}
-function lightsSet(on){st.noLights=!on;sfx('tick');tell(on?'The string lights are up.':'The string lights are back in the cupboard.',{kind:'info',key:'decor',now:true});save();} // they can be taken down like the other decorations (Jackie, Nov 27: "we also need to be able to turn off the decorations")
+function lightsSet(on){st.noLights=!on;sfx('tick');tell(on?'The string lights are up.':'The string lights are back in the cupboard.',{kind:'info',key:'decor',now:true});save();} // they can be taken down like the other decorations (Nov 27: "we also need to be able to turn off the decorations")
 function drawStringLights(){if(!st.started||st.noLights||!ok(TOP_MASK))return;const n=lightsStrand(),on=LIGHTS_IMG[n+'_on'],off=LIGHTS_IMG[n+'_off'];if(!ok(on)||!ok(off))return;
  const cv=lightsCv;if(cv.width!==TOP_MASK.naturalWidth){cv.width=TOP_MASK.naturalWidth;cv.height=TOP_MASK.naturalHeight;}const x=cv.getContext('2d'),ox=LIGHTS_AT.x-TOP_AT.x,oy=LIGHTS_AT.y-TOP_AT.y;
  x.globalCompositeOperation='source-over';x.clearRect(0,0,cv.width,cv.height);const dark=litPic(off,lightAt(W/2,LIGHTS_AT.y+40));

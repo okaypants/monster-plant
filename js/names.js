@@ -1,9 +1,9 @@
 'use strict';
-/* NAMES (Jackie, Nov 4): every monster gets a silly, cute two-part name when its eyes open (when it becomes a kid).
+/* NAMES (Nov 4): every monster gets a silly, cute two-part name when its eyes open (when it becomes a kid).
    Edit these lists freely: short first names, silly last names, all easy to say out loud, nothing mean, no real brands or characters.
    The plant's nature flavors the sound (its strongest lean: good / evil / lawful / chaotic); an easygoing plant mixes them all.
    Two plants never share a first name. You can rename a plant by tapping its name in the journal. */
-/* WHERE A GROWN MONSTER MIGHT WANT TO GO (Jackie, Nov 8): edit freely. Each line: [how the ask reads after the monster's name, what its keepsake says on "Out in the world"].
+/* WHERE A GROWN MONSTER MIGHT WANT TO GO (Nov 8): edit freely. Each line: [how the ask reads after the monster's name, what its keepsake says on "Out in the world"].
    The monster picks from its own nature (both, if it's two things); an easygoing one uses neutral. */
 const GO_REASONS={
  good:[["wants to help out at a friend's garden down the road","Helping out at a friend's garden down the road"],["has heard the community garden needs a welcoming committee","Welcoming everyone at the community garden"],["has a friend by the pond who could use some company","Keeping a friend company by the pond"]],
@@ -11,7 +11,7 @@ const GO_REASONS={
  chaotic:[["wants to see the ocean","Off to see the ocean"],["has heard about a kite festival by the sea","Following a kite festival by the sea"],["has spotted a parade that could use one more","Marching with a parade"]],
  evil:[["has heard a big spooky conservatory needs a new resident","Living in a big spooky conservatory"],["has been invited to a very old, very drafty castle greenhouse","Lurking in a drafty castle greenhouse"]],
  neutral:[["is curious what's out there","Finding out what's out there"],["has been wondering what's over the next hill","Somewhere over the next hill"]]};
-// Sloth's letter asking to have a monster come stay (Jackie, Nov 8): placeholder wording, edit freely. n = the monster's name.
+// Sloth's letter asking to have a monster come stay (Nov 8): placeholder wording, edit freely. n = the monster's name.
 const slothLetter=n=>'Dear friend, I would love to have '+n+' come stay with me for a while. May '+n+' come?';
 const NAME_FIRST={
  good:['Pip','Mallow','Bun','Lulu','Honey','Posy','Tuffet','Mimi'],
@@ -43,7 +43,7 @@ function nameTagsDraw(){const el=document.getElementById('nameTags');if(!el)retu
   b.appendChild(tsGlyph(lk.sym,lk.name));b.appendChild(document.createTextNode(q.name));b.addEventListener('click',e=>{e.stopPropagation();openJournal('p'+q.id);});el.appendChild(b);}}
 function namesTick(){looksTick();nameTagsDraw();if(st.started)catName();eachPlant(()=>{if(st.stage>=4&&!st.name)st.name=makeName(st);});}
 
-/* THE CHOICES (Jackie, Nov 10): every two-way choice in the room, in one place to edit: [key, button word, one short line under it
+/* THE CHOICES (Nov 10): every two-way choice in the room, in one place to edit: [key, button word, one short line under it
    saying what happens, 'yes' (sage, check) or 'wait' (cream, hourglass), and a different icon when an hourglass doesn't fit] */
 const CHOICES={
  sloth:[['y','Yes, please','arrives in the morning','yes'],['n','Not yet','waits in the journal','wait']],
@@ -53,7 +53,7 @@ const CHOICES={
  night:[['y','Goodnight','sleep until morning','yes'],['n','Not yet','stay up a while','wait']],
  wake:[['y','Good morning','start a new day','yes'],['n','Let it sleep','stay in the night','wait','moon']]};
 const SLOTH_CHOICES=CHOICES.sloth;
-/* THE JOURNAL'S GROWTH LINE AND DAY (Jackie, Nov 10): edit freely; never a number. {name} = the monster's first name, {age} = its next age with "a"/"an".
+/* THE JOURNAL'S GROWTH LINE AND DAY (Nov 10): edit freely; never a number. {name} = the monster's first name, {age} = its next age with "a"/"an".
    The time words go by when it will really grow (at full speed): soon = within a quarter of an hour, today = later today, tomorrow = tomorrow, days = after that.
    A reason line shows instead while something is slowing its growing (the same reasons the debug drawer shows). */
 const GROW_WORDS={

@@ -1,5 +1,5 @@
 'use strict';
-/* What the sampler keeps on purpose (Jackie, Nov 16), shared by sampler.html and the radio (js/radio.js).
+/* What the sampler keeps on purpose (Nov 16), shared by sampler.html and the radio (js/radio.js).
    It lives in this site's own storage on the phone (IndexedDB 'mp-crates'), never in the game's save. Stores:
    work    - the one work in progress, key 'wip': the pads (sound, title, pitch), tempo, bars, LOCK and the loop
    songs   - finished songs: {id, n, name, made, bpm, bars, secs, radio}; radio = sent to the radio

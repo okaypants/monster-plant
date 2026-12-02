@@ -1,5 +1,5 @@
-"""The right number of suit objects on ten numbered cards (Jackie, Dec 2: "Not all of the tarot cards have the correct
-representation of numbered things"). ChatGPT drew these ten with too few or too many: Nine of Cups 7, Six of Pentacles 5,
+"""The right number of suit objects on ten numbered cards (Dec 2: "Not all of the tarot cards have the correct
+representation of numbered things"). These ten were drawn with too few or too many: Nine of Cups 7, Six of Pentacles 5,
 Seven of Pentacles 6, Nine of Pentacles 5, Ten of Pentacles 9, Six of Swords 5, Eight of Swords 6, Nine of Swords 8,
 Ten of Swords 9, Seven of Wands 8. Each is put right with the card's own pixels: an object already drawn on the card is
 copied to make up the number (re-spaced where the row or ring needs it), or one is painted out with the colours beside it.

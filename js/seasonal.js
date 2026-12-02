@@ -1,8 +1,8 @@
 'use strict';
-/* Seasonal items (Jackie, Nov 15), cut from her season sheets (magenta keyed out only; tools/season_cut.py).
+/* Seasonal items (Nov 15), cut from the season art sheets (magenta keyed out only; tools/season_cut.py).
    Autumn: now and then a single leaf drifts down outside the window, seen only through the glass (window_glass.png, tools/window_glass.py),
    in the daytime and at golden hour. The pumpkin sits on the milk crate: tap it and it rocks. It wears the same face day and night
-   (closed eyes, black mouth: Jackie, Nov 16; tools/pumpkin_eyes.py).
+   (closed eyes, black mouth: requested Nov 16; tools/pumpkin_eyes.py).
    Winter: the potted tree with its six ornaments sits there instead: tap it and it sways and the ornaments swing.
    The leaf pile waits for an outdoor space. While a plant sits on the crate the seasonal item makes room (it isn't drawn); the cat naps elsewhere while it's out. */
 const LEAVES=['maple','redmaple','ginkgo','oak','twig','round'].map(n=>img('leaf_'+n+'.png'));
@@ -13,16 +13,16 @@ const TREE=[img('tree1.png'),img('tree2.png')];
 const ORNAMENTS=[['star',70,55,60],['ball',128,57,56],['heart',40,112,56],['mushroom',152,112,57],['bell',65,180,56],['pot',135,182,54]]
  .map(([n,x,y,hx])=>({f:[img('ornament_'+n+'1.png'),img('ornament_'+n+'2.png')],x,y,hx,swing:0}));
 const LEAF_SC=.2,PUMPKIN_SC=.3,TREE_SC=.56,ORN_SC=.15; // sizes set here, never by resizing the art
-const STACK_TOP={x:336,y:660}; // the middle of the milk crate's top (room art), where the item's bottom row rests (Jackie, Nov 18: the book stack is gone, so they sit on the crate)
-/* While the bassinet stands in the crate's place (Jackie, Nov 23: "Find them a spot") the item stands on the floor in the front left
+const STACK_TOP={x:336,y:660}; // the middle of the milk crate's top (room art), where the item's bottom row rests (Nov 18: the book stack is gone, so they sit on the crate)
+/* While the bassinet stands in the crate's place (Nov 23: "Find them a spot") the item stands on the floor in the front left
    corner, in front of the bookcase. That is the front of the room, so it is drawn larger there, by the same rule as everything else. */
 const SEASON_FLOOR={x:100,y:886,k:1.4}; // clear of the name tag in the bottom left corner
-function seasonAt(){return SEASON_FLOOR;} /* always on the floor, in the front left corner (Jackie, Nov 26: "i'm curious why the big decoration that's supposed to be on the floor is on the crate every time. which won't work if there's a baby there"). It used to stand on the milk crate and only move to the floor while the bassinet stood in the crate's place */
+function seasonAt(){return SEASON_FLOOR;} /* always on the floor, in the front left corner (Nov 26: "i'm curious why the big decoration that's supposed to be on the floor is on the crate every time. which won't work if there's a baby there"). It used to stand on the milk crate and only move to the floor while the bassinet stood in the crate's place */
 const SWAP_MS=150; // one frame of a rock, sway or swing
 let sLeaves=[],sLeafNext=0,sRock=0,sSway=0;const leafCv=document.createElement('canvas');leafCv.width=GLASS_W;leafCv.height=GLASS_H;const leafG=leafCv.getContext('2d');leafG.imageSmoothingEnabled=false;
 
 /* ---------- autumn: leaves drifting past the window ---------- */
-// one leaf at a time (two at most), every 5-12 s; it drifts slowly down in whole pixels (13-20 px a second, slowed for Jackie, Nov 17) and sways gently side to side
+// one leaf at a time (two at most), every 5-12 s; it drifts slowly down in whole pixels (13-20 px a second, slowed on request, Nov 17) and sways gently side to side
 function drawFallingLeaves(tk){const now=performance.now();
  if(seasonNow()!=='autumn'||tk==='night'||st.curtain==='closed'&&curK>.98||tsCalm()){sLeaves=[];sLeafNext=0;return;}
  if(!sLeafNext)sLeafNext=now+rnd(1,4)*1000;
@@ -43,7 +43,7 @@ function stackOff(){return {x:0,y:0};} // it no longer rides on the crate
 function seasonIdle(n){return idleOn&&idleOn.it.n===n?idleOffset(performance.now()):0;}
 function seasonBox(){const k=seasonItem();if(!k)return null;const f=k==='pumpkin'?PUMPKIN[0]:k==='tree'?TREE[0]:DECOR_IMG[k];if(!ok(f))return null;const at=seasonAt(),sc=(k==='pumpkin'?PUMPKIN_SC:k==='tree'?TREE_SC:1)*at.k,w=Math.round(f.naturalWidth*sc),h=Math.round(f.naturalHeight*sc);
  return {k,sc,osc:ORN_SC*at.k,x:at.x-Math.round(w/2),y:at.y-h,w,h};}
-/* its light is read from the floor just to its right. Under the piece itself the room's picture is nearly black by day (the corner by the lamp's foot), which made the reading useless and left the piece at full brightness in a dark room (Jackie, Nov 27: "The lighting is a little off") */
+/* its light is read from the floor just to its right. Under the piece itself the room's picture is nearly black by day (the corner by the lamp's foot), which made the reading useless and left the piece at full brightness in a dark room (Nov 27: "The lighting is a little off") */
 function drawSeasonItem(){const b=seasonBox();if(!b)return;const now=performance.now(),o=stackOff(),x0=b.x+o.x+seasonIdle(b.k),y0=b.y+o.y;
  const L=lightAt(b.x+b.w+60,b.y+b.h-20),put=(im,x,y,sc)=>{if(ok(im))g.drawImage(litPic(im,L),Math.round(x),Math.round(y),Math.round(im.naturalWidth*sc),Math.round(im.naturalHeight*sc));};
  if(b.k==='pumpkin'){const rock=now<sRock?1+Math.floor((sRock-now)/SWAP_MS)%2:0;put(PUMPKIN[rock],x0,y0,b.sc);return;}

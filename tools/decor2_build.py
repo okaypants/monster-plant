@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the second round of decorations (Jackie's sheets of Nov 27) out of their magenta sheets:
+"""Cuts the second round of decorations (the art sheets of Nov 27) out of their magenta sheets:
   art_src/decor/new_things1..4.png  four sheets of 16 single objects for the floor  -> decor/t_<id>.png
   art_src/decor/new_garlands.png    14 garlands, two to a row                        -> decor/g_<id>.png
   art_src/movieroom/blankets.png    6 throws for the movie room couch                -> movieroom/blanket_<id>.png
@@ -19,7 +19,7 @@ THINGS=[['boots','beachball','leaves','sledge','umbrellas','stormlamp','fan','pi
  ['pampas','bojagi','rangoli','jackolantern','marigolds','dreidel','winterlantern','smalltree','kwanzaa','applepie','snowglobe','poinsettia','presents','paperlantern','mandarins','skates']]
 GARLANDS=['blossom','citrus','leaves','snow','rain','moons','hearts','eggs','bats','evergreen','marigold','pennants','lanterns','bunting']
 BLANKETS=['check','daisy','knit','patch','cloud','moon']
-DROP={'telescope','guitar','globe'} # Jackie, Nov 27: "no telescope, guitar, globe"
+DROP={'telescope','guitar','globe'} # Nov 27: "no telescope, guitar, globe"
 FIT=(124,128);BASE=.5;G_W=236;TOL=110
 def cells(a,cols,rows,least=1500):
     """The bounding box of everything standing in each cell of the sheet's grid, in reading order."""

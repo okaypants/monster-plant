@@ -8,7 +8,7 @@ const alphaCache=new Map();function alphaAt(im,u,v){let a=alphaCache.get(im.src)
 // tap only on the plant's painted pixels (with a little slack), so things peeking out behind it stay clickable
 function onPlantPx(x,y){if(st.stage<0||behindCurtain())return false;const b=plantBox();if(!b.img||!ok(b.img))return onPlant(x,y);const sx=b.img.naturalWidth/b.w,sy=b.img.naturalHeight/b.h;for(const[dx,dy]of[[0,0],[10,0],[-10,0],[0,10],[0,-10]])if(alphaAt(b.img,(x+dx-b.x)*sx,(y+dy-b.y)*sy)>40)return true;return false;}
 function onPlant(x,y){if(st.stage<0||behindCurtain())return false;const b=plantBox();return x>=b.x-10&&x<=b.x+b.w+10&&y>=b.y-10&&y<=baseY()+4;}
-// over a book you can open, the cursor is a magnifying glass (Jackie, Nov 17); the same checks, in the same order, as the tap below
+// over a book you can open, the cursor is a magnifying glass (Nov 17); the same checks, in the same order, as the tap below
 function overBook(x,y){return st.started&&st.stage>=0&&!held.tool&&!onPlantPx(x,y)&&!sillHit(x,y)&&!catHit(x,y)&&!inR(x,y,DRAWERS)&&!inR(x,y,MOONBOX)&&onBookshelf(x,y);}
 cv.addEventListener('mousemove',e=>{[mx,my]=toGame(e);cv.style.cursor=held.tool?'none':overBook(mx,my)?'zoom-in':'pointer';});
 cv.addEventListener('mouseleave',()=>{mx=my=-99;});
@@ -34,7 +34,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){held.tool=null;closeBubble()
 cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;return;}if(!st.started||st.stage<0)return;const [x,y]=toGame(e);closeBubble();sfx('tick');
  if(!held.tool&&!onPlantPx(x,y)&&sillHit(x,y)){sillTap();return;} // what Sloth's paw left on the windowsill
  if(!held.tool&&!onPlantPx(x,y)&&catHit(x,y)){petCat(x);return;}
- if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,DRAWERS)){openArchive();return;} // the drawers hold the files of past monsters (Jackie, Nov 8); the journal opens from a name tag
+ if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,DRAWERS)){openArchive();return;} // the drawers hold the files of past monsters (Nov 8); the journal opens from a name tag
  if(!held.tool&&!onPlantPx(x,y)&&seasonPoke(x,y))return; // the pumpkin or the tree, sitting on the book stack (js/seasonal.js)
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,MOONBOX)){fidgetPoke(x,y);openTarot();return;} // the moon box on the right bookcase: a tarot reading (js/tarot.js), day or night
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,CUPBOARD)){cubOpen();return;} // the star door: Tofu's cupboard (js/cupboard.js)
@@ -42,13 +42,13 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
  if(!held.tool&&!st.noLights&&typeof lightsTap==='function'&&inR(x,y,LIGHTS_TAP)){lightsTap();return;} // the string lights along the top of the wall: a tap turns them off or on (js/decor.js)
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,SAMPLER)){openSampler();return;} // the sampler on the top shelf opens its own app (js/sampler.js), day or night
  if(!held.tool&&!onPlantPx(x,y)&&inR(x,y,RADIO)){radioTap();fidgetPoke(x,y);return;} // the radio on the desk: on or off (js/radio.js), day or night
- /* GOODNIGHT IS AT THE BASSINET (Jackie, Nov 27: "make clicking the bed a goodnight situation and then make clicking the journal a
-    goodnight potential too but never the couch"; the bed she meant was the monsters' bassinet, not the cat's bed, which had been
+ /* GOODNIGHT IS AT THE BASSINET (Nov 27: "make clicking the bed a goodnight situation and then make clicking the journal a
+    goodnight potential too but never the couch"; the bed that was meant was the monsters' bassinet, not the cat's bed, which had been
     given the question by mistake: "the pet bed shouldn't signal a goodnight it should bounce. only the bassinet and the chair
     when someone's in it"). By day a tap on the bassinet, anywhere the monster in it is not, asks whether to settle in for the
     night; the journal has a Goodnight button too (js/journal.js). The armchair asks only while someone is in it, a monster or
     the cat; empty, it does nothing. The cat's bed bounces like any other thing in the room. */
- /* goodnight is only in the journal now: a tap on the bassinet or the occupied armchair no longer asks (Jackie, Dec 2: "Change goodnight option to only if you click the journal not the bed or chair etc") */
+ /* goodnight is only in the journal now: a tap on the bassinet or the occupied armchair no longer asks (Dec 2: "Change goodnight option to only if you click the journal not the bed or chair etc") */
  if(!held.tool&&!onPlantPx(x,y)&&fidgetPoke(x,y))return; // doodads work day or night
  if(st.night){ // night: lights and curtains still work; wake only on purpose
   if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx(st.lamp?'chime':'sigh');save();return;}
@@ -65,7 +65,7 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
  if(held.tool){held.tool=null;return;}
  if(on){if(growTap())return; /* ready to grow up: it grows now (js/growup.js) */pet();return;}
  if(inR(x,y,CAN)||inR(x,y,COOLER)){canTake(x,y);canFresh=performance.now();return;} // the water cooler: you take the cup, filled, to water with
- // treats only come from the mini fridge (Jackie, Nov 18; it was the SNACKS cabinet)
+ // treats only come from the mini fridge (Nov 18; it was the SNACKS cabinet)
  if(inR(x,y,JAR)){openSnacks(x,y);return;}
  if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');return;}
  if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx('tick');sfx(st.lamp?'chime':'sigh');save();return;}
