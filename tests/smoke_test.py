@@ -190,7 +190,7 @@ CASES = [
      "if(st.needs.attention!==n0||st.listen>0)return 'a sleeping monster was counted as listening';closeStory();return (!storyEl&&!READ.has(0))||'did not close';})()"),
     # every age opens its mouth for food: a kid swaps to its open-mouth picture, a teen and an adult show the open mouth of the face kit
     ("mouths_open_to_eat", "s.stage=4;s.species=6;", "", 0.1,
-     "(()=>{if(BABY_EAT.length!==16||!BABY_EAT.every(i=>i.naturalWidth>50))return 'missing open-mouth pictures';st.nap=0;st.night=false;"
+     "(async()=>{for(let i=0;i<16;i++)artWake(i);await Promise.all(BABY_EAT0.map(i=>i.decode().catch(()=>{})));if(BABY_EAT.length!==16||!BABY_EAT.every(i=>i.naturalWidth>50))return 'missing open-mouth pictures';st.nap=0;st.night=false;"
      "if(kidEating())return 'mouth open with no food';feed.item={id:'solar'};feed.over=st.id;const on=kidEating();draw();feed.item=null;feed.over=null;if(!on)return 'the kid did not open its mouth';if(kidEating())return 'the mouth stayed open';st.stage=5;feed.item={id:'solar'};feed.over=st.id;const on5=kidEating();feed.item=null;feed.over=null;if(!on5)return 'the older kid did not open its mouth';"
      "st.stage=6;feed.item={id:'solar'};feed.over=st.id;const t=mouthNow();st.stage=8;const a=mouthNow();feed.item=null;feed.over=null;return (t===2&&a===2&&mouthNow()!==2)||'teen or adult mouth: '+t+' '+a;})()"),
     # bothered into moving three times in a row, the cat leaves the room, stays away a while and walks back in (Jackie, Nov 25)

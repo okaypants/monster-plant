@@ -56,7 +56,8 @@ function trimBox(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height
  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
  return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};}
 // the plant as it looks right now (age, face, worn charm, mood): drawn by the game itself on a cleared patch of the room canvas, copied out, then the room is put back
-function plantPortrait(id,bw,bh){let out=null;withPlant(id,()=>{if(st.stage<0)return;const b=plantBox();
+let jArtT=0;function jArtLater(){clearTimeout(jArtT);jArtT=setTimeout(()=>{if(jEl)try{renderJournal();}catch(e){}},80);} // the open page is drawn again once a monster's pictures are in
+function plantPortrait(id,bw,bh){let out=null;withPlant(id,()=>{if(st.stage<0)return;if(!artReady(st.species)){artThen(st.species,jArtLater);return;} /* this kind's drawings are still on their way (a monster that left long ago, say): an empty picture for now */const b=plantBox();
   const x0=clamp(Math.floor(b.x-b.w*.2),0,W-1),y0=clamp(Math.floor(b.y-b.h*.4),0,H-1),w=Math.min(W-x0,Math.ceil(b.w*1.4)),h=Math.min(H-y0,Math.ceil(b.h*1.45));
   const keep=g.getImageData(x0,y0,w,h);g.clearRect(x0,y0,w,h);try{drawPlant();const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(cv,x0,y0,w,h,0,0,w,h);
    const t=trimBox(c);if(t)out=fitCanvas(c,t.x,t.y,t.w,t.h,bw,bh);}finally{g.putImageData(keep,x0,y0);}});

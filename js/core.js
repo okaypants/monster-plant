@@ -48,7 +48,15 @@ function loadGiveUp(){if(!LOADED){LOAD_LEFT=0;loadDone();}}
 function loadWatch(){clearTimeout(LOAD_T);if(LOADED||!LOAD_GO||(typeof TESTING!=='undefined'&&TESTING))return;LOAD_T=setTimeout(loadGiveUp,Math.max(0,Math.min(LOAD_STALL_MS,LOAD_T0+LOAD_MAX_MS-performance.now())));}
 function loadShow(){const e=document.querySelector('#loading .lpct');if(e&&LOAD_ALL)e.textContent=Math.min(100,Math.round((LOAD_ALL-LOAD_LEFT)/LOAD_ALL*100))+'%';}
 function whenLoaded(go){LOAD_GO=go;LOAD_T0=performance.now();if(window.MP_BOOT_OK)MP_BOOT_OK();loadShow();loadDone();loadWatch();}
-function img(src){const i=new Image();if(!LOADED&&!LOAD_LAZY.test(src)){LOAD_LEFT++;LOAD_ALL++;const d=()=>{LOAD_LEFT--;loadShow();loadDone();loadWatch();};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});}i.onerror=()=>showErr('could not load '+src);i.src=src;return i;}
+function img(src){const i=new Image();i._src=src;imgWake(i);return i;}
+/* PICTURES FETCHED WHEN THEY ARE WANTED (Jackie, Dec 2, after the phone review: "Whatever is best"). The drawings of all sixteen kinds
+   of monster at every age, about 24 MB, were fetched before the game began, though a player has two monsters at most. imgLater
+   makes a picture that is not fetched until imgWake is called on it, and lazyPics wraps a list so that reading one of its
+   pictures wakes it. A picture woken while the game is still loading is waited for like any other. js/plants.js uses these for
+   the kid, teen, adult and elder drawings, and wakes the ones for the monsters in the save as it starts. */
+function imgLater(src){const i=new Image();i._src=src;return i;}
+function imgWake(i){if(!i||!i._src)return i;const src=i._src;i._src='';if(!LOADED&&!LOAD_LAZY.test(src)){LOAD_LEFT++;LOAD_ALL++;const d=()=>{LOAD_LEFT--;loadShow();loadDone();loadWatch();};i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true});}i.onerror=()=>showErr('could not load '+src);i.src=src;return i;}
+function lazyPics(a){return new Proxy(a,{get(t,k){const v=t[k];if(v&&v._src)imgWake(v);return v;}});}
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
 // REAL BOTTOM (Nov 3): empty rows under a picture's lowest solid pixel (the pot's bottom, the cat's paws), measured once per picture.
 // Plants and the cat are placed so that pixel sits exactly on the spot's surface line, not the picture's edge.

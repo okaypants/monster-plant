@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Five more fixes from the phone review (Dec 2)
+
+- Asked what the other fixes were and which to do, Jackie said "Whatever is best". C, E, G, K and L were done. H (the radio keeping the screen awake) changes a choice she made on purpose, F (smaller picture files) needs a look at each picture, and I and J are larger pieces of work, so those four wait for her to ask.
+- C: only the drawings for the kinds of monster in the room are fetched when the game starts. Another kind's drawings are fetched the first time something shows them: a new seed, a journal in the desk drawer. Measured in a desktop browser, a start with one monster went from 28.3 MB to 21.2 MB. A drawer journal's portrait is empty for a moment the first time, then fills in.
+
 ### Three fixes from the phone review: fewer saves, fewer frames, and a warning when a save fails (Dec 2)
 
 - Jackie asked for a review of "the entire game for its resource consumption and potential affect on a users smartphone", "especially with longterm feature use". The report is reports/Phone resource review.md. Of its twelve fixes she chose "A, B and D" first.
