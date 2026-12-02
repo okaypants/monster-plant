@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Text boxes keep up with what happens (Dec 2)
+
+- Jackie: "Sometimes text boxes lag behind the event - how can we correct that".
+- Cause: lines were shown strictly one after another, each for its full 3 to 8 seconds, so with a few waiting a line could come up long after the thing it was about.
+- A new line now hurries the one on screen: it is cut to a short minimum (about a second and a half; about three seconds for a teaching tip or an important line) and the next follows almost at once.
+- A reply to something just done goes to the front, ahead of older lines still waiting. The older lines follow after; nothing is thrown away.
+
 ### The popcorn a monster holds sits lower (Dec 2)
 
 - Jackie: "In the movie room, make the popcorn lower that the plant is holding".

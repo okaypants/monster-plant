@@ -97,19 +97,28 @@ function tell(t,o={}){if(!t)return false;const kind=o.kind||'info',now=performan
  const rk=kind==='teach'?t:(o.key||t);if(kind!=='important'&&(capRecent(rk)||capRecent(t)))return false;
  if(CAP.q.some(i=>i.t===t)||(CAP.cur&&CAP.cur.t===t))return false;
  if(kind==='ambient'){if(!ambientOK())return false;CAP.lastAmb=now;CAP.ambGap=rnd(45,90);}
- const item={t,rk,kind,who:o.who??null,dur:clamp(2+t.trim().split(/\s+/).length*.3,3,8)};
+ const item={t,rk,kind,who:o.who??null,at:now,dur:clamp(2+t.trim().split(/\s+/).length*.3,3,8)};
+ capHurry(now);
  if(kind==='important'){const i=CAP.q.findIndex(x=>x.kind!=='important');CAP.q.splice(i<0?CAP.q.length:i,0,item);if(CAP.cur&&CAP.cur.kind==='ambient')CAP.until=now;} // jumps the queue; a chatty line steps aside
- else{CAP.q=CAP.q.filter(x=>x.kind!=='ambient');CAP.q.push(item);if(CAP.q.length>4)CAP.q.splice(CAP.q.findIndex(x=>x.kind!=='important'),1);}
+ else{CAP.q=CAP.q.filter(x=>x.kind!=='ambient');let i=0;for(let j=0;j<CAP.q.length;j++)if(CAP.q[j].at!=null&&now-CAP.q[j].at<CAP_BURST)i=j+1;CAP.q.splice(i,0,item);if(CAP.q.length>4){let k=-1;for(let j=CAP.q.length-1;j>=0;j--)if(CAP.q[j].kind!=='important'&&CAP.q[j]!==item){k=j;break;}if(k>=0)CAP.q.splice(k,1);}} // the newest reply first; when too many wait, the one furthest back goes
  return true;}
+/* TEXT KEEPS UP WITH WHAT HAPPENS (Jackie, Dec 2: "Sometimes text boxes lag behind the event - how can we correct that"). Lines were shown
+   strictly one after another, each for its full 3 to 8 seconds, so with a few waiting a line could come up half a minute after the thing it
+   was about. Now a new line hurries the one on screen: the line showing is cut to a short minimum (CAP_MIN, longer for a teaching tip or an
+   important line, which are still given time to be read) and the next follows almost at once. And a reply to something you just did
+   goes to the front of the line, ahead of older lines still waiting (lines from the same moment, within CAP_BURST, keep their order).
+   Nothing is thrown away to do this: the older lines follow after. */
+const CAP_MIN={ambient:900,info:1500,teach:3200,important:3200},CAP_BURST=400;
+function capHurry(now){if(CAP.cur)CAP.until=Math.min(CAP.until,Math.max(now,(CAP.cur.shown||now)+(CAP_MIN[CAP.cur.kind]||1500)));}
 function ambientOK(){return !capBusy()&&!CAP.cur&&!CAP.q.length&&performance.now()-CAP.lastAmb>=CAP.ambGap*1000;}
 function say(t,sec,lock){return tell(t,{kind:lock?'important':'info'});} // older calls; new ones say what kind of line they are
 function quiet(){return !CAP.cur&&!CAP.q.length;}
 function capClear(){CAP.q=[];CAP.cur=null;cap.classList.remove('show');capText.textContent='';}
 const cardOpen=()=>!!bubble||!!document.querySelector('.screen.letter'); // a choice card or a letter: captions wait their turn
 function capTick(){const now=performance.now();
- if(CAP.cur&&now>=CAP.until){CAP.cur=null;cap.classList.remove('show');CAP.nextAt=now+450;}
+ if(CAP.cur&&now>=CAP.until){CAP.cur=null;cap.classList.remove('show');CAP.nextAt=now+(CAP.q.length?140:450);}
  if(CAP.cur&&cardOpen()){CAP.q.unshift(CAP.cur);CAP.cur=null;cap.classList.remove('show');} // it comes back once the card closes
- if(!CAP.cur&&CAP.q.length&&now>=CAP.nextAt&&!cardOpen()){const it=CAP.q.shift();CAP.cur=it;CAP.until=now+it.dur*1000;CAP.seen.set(it.t,now);CAP.seen.set(it.rk,now);CAP.log.push({t:it.t,kind:it.kind,at:now});if(CAP.log.length>200)CAP.log.shift();
+ if(!CAP.cur&&CAP.q.length&&now>=CAP.nextAt&&!cardOpen()){const it=CAP.q.shift();CAP.cur=it;it.shown=now;CAP.until=now+it.dur*1000;if(CAP.q.length)capHurry(now);CAP.seen.set(it.t,now);CAP.seen.set(it.rk,now);CAP.log.push({t:it.t,kind:it.kind,at:now});if(CAP.log.length>200)CAP.log.shift();
   capText.textContent=it.t;tsNamify(capText);const lk=it.who==null?null:it.who==='cat'?CAT_LOOK:lookOf(allRaw().find(q=>q.id===it.who));cap.style.setProperty('--tint',lk?lk.tint:TS.paper);
   cap.classList.toggle('talk',it.who!=null);cap.classList.add('show');capPlace(true);tsPop(cap.querySelector('.ci'));}
  if(CAP.cur)capPlace(false);}
