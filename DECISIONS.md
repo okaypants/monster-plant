@@ -2,6 +2,17 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Each film is on the one channel it fits best, and each commercial runs only where it suits (Dec 2)
+
+- Jackie: "Review all of the channels content including commercials and carefully consider how and where they best fit (research content if necessary) - if they do not easily fit in any category, set aside for something new or reconsideration", "for instance, told by a tooth should be in how to", "and a car commercial shouldn't be in the cartoon channel", "I also noticed a juggling video that was misidentified as a music video".
+- Until now a film could run on every channel it had something to do with, so about 210 films were on two to four channels. Every title was read against its description in the research notes and given one channel. No film is on two channels now.
+- The placements are a table in `tools/tv_places.py`, run last of the channel tools. A film that is not in the table stays where the earlier tools put it.
+- The larger moves: early trick films left Rerun TV, Nature, Food and Culture for Video Art; cartoons set to music left Music Videos for Cartoons; dance acts left Music Videos for Culture; hand crafts left Culture for How-to; cooking left How-to for Food; manners and good-habit films went to How-to; newsreel stories about inventions and new machines went to Nexterday; the other light newsreel stories went to News. One-Minute Films is unchanged, because the film library's one-minute shelf is made from it.
+- Odd Films is the channel for what fits nowhere, so the set-aside films are there and still on the air: the variety acts (the juggling, skating and trained-dog films and the vaudeville turns), the six circus films, the four fashion films and three silent comedies. The variety acts and circus films together would make a channel of their own if Jackie wants one.
+- One film is off the air for reconsideration: Chinese Food Safety (2008), a training film for restaurant kitchen staff.
+- How-to's line is now "Sewing, gardening, crafts, manners and how to do things", since cooking moved to Food and how things are made is Nexterday's subject. News's line is "Old newsreels: the lighter stories of the 1920s to the 1970s", since it now has stories up to 1980.
+- Commercials are sorted by what they sell, and each kind runs only on the channels it suits. Nothing runs "anywhere" any more. Cartoons has only cereal, toy and children's ads. Car ads run on Rerun TV, Nexterday and Travelogue.
+- Not done: nobody has watched these films through. The placements are from titles and the notes' descriptions.
 ### The water cup turns less readily, so it is easier to pour (Dec 2)
 
 - Jackie: "make the left right drink thing less sensitive so its easier to pour". Taken to mean the cup of water in the study, which faces left or right the way it is moved.
