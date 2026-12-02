@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The stay-tuned card waits four seconds (Dec 2)
+
+- Jackie: "Wait four seconds", after hearing that channel pictures usually take two to five seconds to arrive, so a two-second wait showed the card nearly every time.
+- The card comes up only after four seconds without a steady picture. Once up it still stays at least one second.
+
 ### Joining a channel 20 seconds in is made surer (Dec 2)
 
 - Jackie: "Now it seems to come up every time and not all content pops up 20 seconds into it".
