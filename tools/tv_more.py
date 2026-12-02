@@ -19,8 +19,11 @@ CUT = re.compile(r'cigar|tobacco|smok|army|navy|air force|marine corps|recruit|s
                  r'gospel|sermon|crusade|florida|nude|burlesque|striptease', re.I)
 BIG = 400e6
 def norm(t): t = unicodedata.normalize('NFKD', str(t).lower()); return re.sub(r'[^a-z0-9]', '', re.sub(r'\(.*?\)', '', t))
-def key(i): return i['id'] + '/' + i['f']
-def url(i): return 'https://archive.org/download/' + urllib.parse.quote(i['id']) + '/' + '/'.join(urllib.parse.quote(p) for p in i['f'].split('/'))
+def key(i): return i['src'].split('?')[0] if i.get('src') else i['id'] + '/' + i['f']
+def url(i):
+    if i.get('src'): return i['src'].split('?')[0]  # a Wikimedia Commons file: it has no Archive item, only its own address
+    return _url(i)
+def _url(i): return 'https://archive.org/download/' + urllib.parse.quote(i['id']) + '/' + '/'.join(urllib.parse.quote(p) for p in i['f'].split('/'))
 def ask(i):
     """[is it H.264 video, size in bytes] for one file; None for what could not be learned"""
     u = url(i)
@@ -30,6 +33,7 @@ def ask(i):
         size = int(m[-1]) if m and st and st[-1] == '200' else None
         head = subprocess.run(['curl', '-s', '-L', '-m', '40', '-A', 'Mozilla/5.0', '-r', '0-262143', u], capture_output=True, timeout=60).stdout
         v = True if b'avc1' in head else (False if b'moov' in head else None)
+        if u.lower().endswith('.webm'): v = head[:4] == b'\x1a\x45\xdf\xa3'  # WebM, as the Commons files already on the channels are
         if v is None and head and size:
             tail = subprocess.run(['curl', '-s', '-L', '-m', '40', '-A', 'Mozilla/5.0', '-r', '-1048576', u], capture_output=True, timeout=60).stdout
             v = True if b'avc1' in tail else (False if b'moov' in tail else None)
@@ -48,7 +52,7 @@ if __name__ == '__main__':
         for c in j['channels']:
             for x in c['list'] + (c.get('ads') or []):
                 ts.add(norm(x.get('t', '')))  # one Archive item can hold a whole series, so a repeat is the same file or the same title
-                if x.get('src'): ids.add(urllib.parse.unquote(x['src'].split('/download/')[-1]))
+                if x.get('src'): ids.add(urllib.parse.unquote(x['src'].split('/download/')[-1])); ids.add(x['src'])
                 else: ids.add(str(x.get('id')) + '/' + str(x.get('f')))
                 if str(x.get('id', '')).startswith('tv:'): ids.add(x['id'][3:])
         return ids, ts
@@ -57,7 +61,7 @@ if __name__ == '__main__':
         n = i.get('ch'); t = str(i.get('t', '')); d = i.get('d') or 0; r = None
         if not (i.get('id') and i.get('f') and t and d > 0): r = 'incomplete'
         elif n != 0 and n not in ch: r = 'no such channel'
-        elif key(i) in ids or i['f'].split('/')[-1] in ids or norm(t) in ts: r = 'already on a channel'
+        elif key(i) in ids or i['f'].split('/')[-1] in ids or url(i).rsplit('/', 1)[-1] in ids or norm(t) in ts: r = 'already on a channel'
         elif i['id'] in LIB_ID or norm(t) in LIB_T: r = 'in the film library'
         elif CUT.search(t + ' ' + str(i.get('why', '')) + ' ' + i['id']): r = 'names something the game leaves out'
         elif d > 3600 or (n == 0 and d > 180) or (n == 15 and not i.get('seg') and d > 300) or (i.get('seg') and d > 400): r = 'too long'
@@ -65,6 +69,17 @@ if __name__ == '__main__':
         if r: why[r] = why.get(r, 0) + 1
         else: ok.append(i); ids.add(key(i)); ts.add(norm(t))
     todo = [i for i in ok if url(i) not in checks]
+    com = [i for i in todo if i.get('src')]; todo = [i for i in todo if not i.get('src')]
+    for k in range(0, len(com), 40):  # Commons files are asked about through its catalogue, forty at a time, not file by file
+        part = com[k:k + 40]; q = urllib.parse.quote('|'.join('File:' + i['f'] for i in part))
+        out = subprocess.run(['curl', '-s', '-m', '60', '-A', 'tv-lineup-check/1.0', 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=size|mime|url&titles=' + q],
+                             capture_output=True, timeout=90).stdout
+        try: pages = json.loads(out)['query']['pages'].values()
+        except Exception: pages = []
+        info = {str((pg.get('imageinfo') or [{}])[0].get('url')).split('?')[0]: pg['imageinfo'][0] for pg in pages if pg.get('imageinfo')}
+        for i in part:
+            ii = info.get(url(i))
+            if ii and ii.get('size'): checks[url(i)] = [ii.get('mime') == 'video/webm', ii['size']]
     with ThreadPoolExecutor(3) as ex:
         for i, a in zip(todo, ex.map(ask, todo)):
             if a[0] is not None and a[1]: checks[url(i)] = a
@@ -75,7 +90,8 @@ if __name__ == '__main__':
         if not a[0]: why['not H.264 video'] = why.get('not H.264 video', 0) + 1; continue
         if a[1] > BIG: why['over 400 MB'] = why.get('over 400 MB', 0) + 1; continue
         e = {'id': i['id'], 'f': i['f'], 't': i['t'], 'y': str(i.get('y') or ''), 'd': int(round(float(i['d'])))}
-        if i.get('by'): e['by'] = i['by']
+        if i.get('src'): e = {'id': 'tv:' + url(i).rsplit('/', 1)[-1], 'src': url(i), 't': e['t'], 'y': e['y'], 'd': e['d']}
+        if i.get('by'): e['by'] = i['by'] + ('. Wikimedia Commons. Public domain.' if i.get('src') else '')
         if i.get('seg'): e['seg'] = 1
         if i['ch'] == 0:
             aim = [n for n in (i.get('for') or []) if n in ch and n not in (0, 13)] or [c['n'] for c in j['channels'] if c['n'] not in (0, 13, 20)]
