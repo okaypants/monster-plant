@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Music has the whole shows and Music Videos the single songs (Dec 2)
+
+- Jackie asked "What's the difference between the music and the music videos channel". There was little: both were old jukebox-style music, and Music Videos stopped at 1939. Offered a split or a merge, she chose "Shows vs songs".
+- 9 Music is whole programmes: variety shows, big bands, country barn dances, polka and concerts (122 pieces, about 48 hours, mostly 1950s television), with the music newsreels and shorts between them.
+- 15 Music Videos is one song at a time (219 songs, about 16 hours). A music piece under ten minutes counts as a song. The 1940s jukebox films and 1950s television songs moved here from Music, and it gained more of both, plus what could be found from 1960 to 1999 that is truly free to use: 25 pieces, among them Romanian television from the 1970s and 80s and small bands' own tapes. Free music video from those decades is scarce.
+- Fifteen 1940s jazz and blues jukebox films had been noted as unwatched. Twelve still frames of each were looked at and show the players simply performing, so they are in. Their sound has not been listened to.
+- Left out: two military band films, prints with a timecode burnt in, three 1960 and 1961 network specials whose public-domain standing is weakest, and a few pieces with staging nobody has looked at.
+
 ### The loading screen holds until the pictures are in (Dec 2)
 
 - Jackie: "I just loaded monster plant after deleting my temp files and cache and it was like blanking out while loading images so the load screen really didn't work".

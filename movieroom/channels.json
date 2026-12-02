@@ -14845,384 +14845,8 @@
   {
    "n": 9,
    "name": "Music",
-   "about": "Old music on television: swing, jazz, country and rock and roll",
+   "about": "Whole music shows: variety, big bands, jazz, country and concerts",
    "list": [
-    {
-     "id": "SoundieA",
-     "f": "SoundieA_512kb.mp4",
-     "t": "Juvenile Jubilee: I Don't Want to Walk Without You",
-     "y": "1942",
-     "d": 182,
-     "by": "Kay Lorraine, Merle Pitt's Five Shades of Blue"
-    },
-    {
-     "id": "SoundieB",
-     "f": "SoundieB_512kb.mp4",
-     "t": "Sweet Sue (Just You)",
-     "y": "1940s",
-     "d": 189,
-     "by": "Six Hits and a Miss, Lorraine Page Orchestra"
-    },
-    {
-     "id": "SoundieC",
-     "f": "SoundieC_512kb.mp4",
-     "t": "Row Row Row",
-     "y": "1940s",
-     "d": 156,
-     "by": "unknown cast"
-    },
-    {
-     "id": "SoundieD",
-     "f": "SoundieD_512kb.mp4",
-     "t": "Zig Me Baby with a Gentle Zag",
-     "y": "1941",
-     "d": 141,
-     "by": "Gae Moran, Danny Hoctor"
-    },
-    {
-     "id": "SoundieE",
-     "f": "SoundieE_512kb.mp4",
-     "t": "What This Country Needs",
-     "y": "1941",
-     "d": 155,
-     "by": "The Singing Powers Models, Jimmie Dodd"
-    },
-    {
-     "id": "SoundieF",
-     "f": "SoundieF_512kb.mp4",
-     "t": "Reg Kehoe and His Marimba Queens",
-     "y": "1940s",
-     "d": 144,
-     "by": "Reg Kehoe and His Marimba Queens"
-    },
-    {
-     "id": "SoundieG",
-     "f": "SoundieG_512kb.mp4",
-     "t": "Surrender",
-     "y": "1940s",
-     "d": 152,
-     "by": "unknown singer"
-    },
-    {
-     "id": "SoundieH",
-     "f": "SoundieH_512kb.mp4",
-     "t": "Beyond the Blue Horizon",
-     "y": "1944",
-     "d": 141,
-     "by": "The Three Suns"
-    },
-    {
-     "id": "SoundieI",
-     "f": "SoundieI_512kb.mp4",
-     "t": "In a Shanty in Old Shanty Town",
-     "y": "1940",
-     "d": 145,
-     "by": "unknown orchestra"
-    },
-    {
-     "id": "SoundieJ",
-     "f": "SoundieJ_512kb.mp4",
-     "t": "Stardust",
-     "y": "1940s",
-     "d": 167,
-     "by": "unknown singer"
-    },
-    {
-     "id": "SoundieK",
-     "f": "SoundieK_512kb.mp4",
-     "t": "It's Got to Be This or That",
-     "y": "1945",
-     "d": 145,
-     "by": "Emil Coleman and His Orchestra, June Barton"
-    },
-    {
-     "id": "SoundieL",
-     "f": "SoundieL_512kb.mp4",
-     "t": "Lullaby of Broadway",
-     "y": "1940s",
-     "d": 161,
-     "by": "The Mel-Tones"
-    },
-    {
-     "id": "SoundieM",
-     "f": "SoundieM_512kb.mp4",
-     "t": "Ten Pretty Girls / I'll Make You Mine",
-     "y": "1940s",
-     "d": 185,
-     "by": "unknown singer"
-    },
-    {
-     "id": "SoundieN",
-     "f": "SoundieN_512kb.mp4",
-     "t": "One Look at You",
-     "y": "1940",
-     "d": 149,
-     "by": "Del Casino and His Orchestra"
-    },
-    {
-     "id": "SoundieO",
-     "f": "SoundieO_512kb.mp4",
-     "t": "I Can't Give You Anything but Love",
-     "y": "1941",
-     "d": 162,
-     "by": "Carolyn Marsh, Ray Bloch and His Orchestra"
-    },
-    {
-     "id": "SoundieP",
-     "f": "SoundieP_512kb.mp4",
-     "t": "Once in a While",
-     "y": "1941",
-     "d": 172,
-     "by": "unknown crooner"
-    },
-    {
-     "id": "soundie_1",
-     "f": "soundie_1_512kb.mp4",
-     "t": "The Hut Sut Song",
-     "y": "1941",
-     "d": 165,
-     "by": "unknown cast"
-    },
-    {
-     "id": "soundie_2",
-     "f": "soundie_2_512kb.mp4",
-     "t": "Our Teacher",
-     "y": "1943",
-     "d": 162,
-     "by": "Henny Youngman"
-    },
-    {
-     "id": "soundie_4",
-     "f": "soundie_4_512kb.mp4",
-     "t": "Tica Ti Tica Ta",
-     "y": "1942",
-     "d": 177,
-     "by": "Ginger Harmon, the Mercer Brothers"
-    },
-    {
-     "id": "soundie_5",
-     "f": "soundie_5_512kb.mp4",
-     "t": "Hawaiian Hula Song (Ana Lani?)",
-     "y": "1940s",
-     "d": 111,
-     "by": "Ray Kinney? (Archive guess)"
-    },
-    {
-     "id": "soundie_6",
-     "f": "soundie_6_512kb.mp4",
-     "t": "Heaven Help a Sailor on a Night Like This",
-     "y": "1940",
-     "d": 155,
-     "by": "unknown singers"
-    },
-    {
-     "id": "soundie_7",
-     "f": "soundie_7_512kb.mp4",
-     "t": "A Little Robin Told Me So",
-     "y": "1940s",
-     "d": 117,
-     "by": "The Three Canadian Capers"
-    },
-    {
-     "id": "soundie_8",
-     "f": "soundie_8_512kb.mp4",
-     "t": "Daddy (Snader Telescription)",
-     "y": "1951",
-     "d": 161,
-     "by": "Bobby Troup Trio, Virginia Maxey"
-    },
-    {
-     "id": "soundie_9",
-     "f": "soundie_9_512kb.mp4",
-     "t": "Same Old Story",
-     "y": "1941",
-     "d": 142,
-     "by": "Del Casino (per a 16mm copy elsewhere)"
-    },
-    {
-     "id": "soundie_10",
-     "f": "soundie_10_512kb.mp4",
-     "t": "A Jazz Etude",
-     "y": "1941",
-     "d": 160,
-     "by": "Billy Burt (dancer)"
-    },
-    {
-     "id": "soundie_11",
-     "f": "soundie_11_512kb.mp4",
-     "t": "Jiveroo",
-     "y": "1940s",
-     "d": 156,
-     "by": "Harry Day and Della, the June Taylor Girls"
-    },
-    {
-     "id": "soundie_12",
-     "f": "soundie_12_512kb.mp4",
-     "t": "Hollywood Boogie",
-     "y": "1946",
-     "d": 152,
-     "by": "Thelma White and Her All-Girl Orchestra"
-    },
-    {
-     "id": "soundie_13",
-     "f": "soundie_13_512kb.mp4",
-     "t": "Rambling Wreck from Georgia Tech",
-     "y": "1940s",
-     "d": 126,
-     "by": "The Gordonairs of Fred Waring's Pennsylvanians"
-    },
-    {
-     "id": "LampOfMemory",
-     "f": "LampOfMemory_512kb.mp4",
-     "t": "Lamp of Memory",
-     "y": "1944",
-     "d": 167,
-     "by": "Yvonne De Carlo"
-    },
-    {
-     "id": "Havana-Madri_2",
-     "f": "Havana-Madri_2_512kb.mp4",
-     "t": "Havana-Madrid Show",
-     "y": "1941",
-     "d": 337,
-     "by": "Maya's Pan-American Orchestra, Carlos and Zedra"
-    },
-    {
-     "id": "HawaianSoundie",
-     "f": "HH2_512kb.mp4",
-     "t": "Hawaiian Soundie",
-     "y": "1940s",
-     "d": 190,
-     "by": "Hawaiian dancers"
-    },
-    {
-     "id": "ja-da",
-     "f": "Ja-Da.ia.mp4",
-     "t": "Ja-Da",
-     "y": "1942",
-     "d": 184,
-     "by": "Henry Levine and His Dixieland Jazz Band"
-    },
-    {
-     "id": "Mullinai1953",
-     "f": "Mullinai1953_512kb.mp4",
-     "t": "The Mullinaires",
-     "y": "1953",
-     "d": 142,
-     "by": "kitchen-sales chorus (Mullins Manufacturing)"
-    },
-    {
-     "id": "harry-brent-orchestra-i-hear-you-knocking-improved",
-     "f": "Harry Brent Orchestra - I Hear You Knocking IMPROVED.ia.mp4",
-     "t": "I Hear You Knocking",
-     "y": "1942",
-     "d": 154,
-     "by": "Harry Brent Orchestra"
-    },
-    {
-     "id": "Sandman_Your_Hit_Parade",
-     "f": "Sandman_512kb.mp4",
-     "t": "Mr. Sandman (Your Hit Parade)",
-     "y": "1954",
-     "d": 125,
-     "by": "Snooky Lanson"
-    },
-    {
-     "id": "Moonglow",
-     "f": "Moonglow_512kb.mp4",
-     "t": "Moonglow (Your Hit Parade)",
-     "y": "1956",
-     "d": 168,
-     "by": "Your Hit Parade Orchestra, Tad Tadlock (dance)"
-    },
-    {
-     "id": "Your_Hit_Parade_Cry",
-     "f": "cry-SnookyLanson_512kb.mp4",
-     "t": "Cry (Your Hit Parade)",
-     "y": "1952",
-     "d": 149,
-     "by": "Snooky Lanson"
-    },
-    {
-     "id": "Your_Hit_Parade_Casey_Jones",
-     "f": "Casey_Jones_512kb.mp4",
-     "t": "Casey Jones (Your Hit Parade)",
-     "y": "1950s",
-     "d": 177,
-     "by": "Your Hit Parade cast"
-    },
-    {
-     "id": "Jazz_Dorothy_Collins",
-     "f": "Dorothy_Collins_Jazz_512kb.mp4",
-     "t": "Singin' in the Rain (Your Hit Parade)",
-     "y": "1955",
-     "d": 141,
-     "by": "Dorothy Collins, Raymond Scott Quintet"
-    },
-    {
-     "id": "Standing_At_The_Corner_Jeice",
-     "f": "Standing_At_The_Corner_512kb.mp4",
-     "t": "Standing on the Corner (Your Hit Parade)",
-     "y": "1956",
-     "d": 155,
-     "by": "Snooky Lanson, Tad Tadlock"
-    },
-    {
-     "id": "Gisele_MacKenzie_Teach_Me_Tonight_1954",
-     "f": "Gisele_MacKenzie_Teach_Me_Tonight_1954_512kb.mp4",
-     "t": "Teach Me Tonight",
-     "y": "1954",
-     "d": 173,
-     "by": "Gisele MacKenzie"
-    },
-    {
-     "id": "Johnny_Cash_Carl_Perkins",
-     "f": "Johnny_Cash_Carl_Perkins_512kb.mp4",
-     "t": "Johnny Cash (?) and Carl Perkins on Ranch Party",
-     "y": "1950s",
-     "d": 317,
-     "by": "Johnny Cash?, Carl Perkins"
-    },
-    {
-     "id": "Fats_Domino_123",
-     "f": "Fats_Domino_512kb.mp4",
-     "t": "Fats Domino and Charlie Gracie TV excerpts",
-     "y": "1950s",
-     "d": 406,
-     "by": "Fats Domino, Charlie Gracie"
-    },
-    {
-     "id": "Bill_Haley_Rock",
-     "f": "Bill_Haley_512kb.mp4",
-     "t": "Rock Around the Clock (Ted Steele Show)",
-     "y": "1955",
-     "d": 116,
-     "by": "Bill Haley and His Comets"
-    },
-    {
-     "id": "OzzieAndHarrietMusicalExerpt1",
-     "f": "RickyNelson1_512kb.mp4",
-     "t": "Ricky Nelson song from Ozzie and Harriet",
-     "y": "1950s",
-     "d": 109,
-     "by": "Ricky Nelson"
-    },
-    {
-     "id": "RickyNelsonLive1957ByeByeLove",
-     "f": "RickyNelson-ByeByeLove1957.mp4",
-     "t": "Bye Bye Love (Ozzie and Harriet)",
-     "y": "1957",
-     "d": 134,
-     "by": "Ricky Nelson"
-    },
-    {
-     "id": "les_paul",
-     "f": "les_paul.mp4",
-     "t": "Big Eyed Girl / I'm Sitting on Top of the World",
-     "y": "1958",
-     "d": 279,
-     "by": "Les Paul and Mary Ford, Patti Page"
-    },
     {
      "id": "SteveAllenPlymouthIntro",
      "f": "Steve Allen Plymouth_KidShow.mp4",
@@ -15230,14 +14854,6 @@
      "y": "1960",
      "d": 72,
      "by": "Steve Allen, Tony Bennett, Erroll Garner and others"
-    },
-    {
-     "id": "Lbines-RetroVisionTheaterPresentsDinahShoreAnAmericanClassic253",
-     "f": "Lbines-RetroVisionTheaterPresentsDinahShoreAnAmericanClassic253_512kb.mp4",
-     "t": "Dinah Shore clip",
-     "y": "1950s",
-     "d": 117,
-     "by": "Dinah Shore"
     },
     {
      "id": "Promo_Hootenanny_ABC-TV_1963_Saturday_Night",
@@ -15256,60 +14872,12 @@
      "by": "Spike Jones and His City Slickers"
     },
     {
-     "id": "1960-10-31_Satchmo_Swings_In_Congo",
-     "f": "1960-10-31_Satchmo_Swings_In_Congo_512kb.mp4",
-     "t": "Satchmo Swings in Congo",
-     "y": "1960",
-     "d": 47,
-     "by": "Louis Armstrong"
-    },
-    {
-     "id": "1933-10-11_Farmer_Plays_Tune_With_Hands",
-     "f": "1933-10-11_Farmer_Plays_Tune_With_Hands_512kb.mp4",
-     "t": "Farmer Plays Tune with Hands",
-     "y": "1933",
-     "d": 94,
-     "by": "Cecil H. Dill"
-    },
-    {
-     "id": "1933-11-06_Ancient_Mexican_Dances_for_President",
-     "f": "1933-11-06_Ancient_Mexican_Dances_for_President_512kb.mp4",
-     "t": "Ancient Mexican Dances for President",
-     "y": "1933",
-     "d": 41,
-     "by": "dancers in Mexico"
-    },
-    {
-     "id": "gov.dod.dimoc.30138",
-     "f": "gov.dod.dimoc.30138_512kb.mp4",
-     "t": "The Army's Music Men",
-     "y": "1961",
-     "d": 1746,
-     "by": "U.S. Army Band, Fort Myer"
-    },
-    {
-     "id": "gov.dod.dimoc.25437",
-     "f": "gov.dod.dimoc.25437_512kb.mp4",
-     "t": "A Tradition in Music",
-     "y": "1969",
-     "d": 2078,
-     "by": "U.S. Navy Band"
-    },
-    {
      "id": "gov.archives.arc.49773",
      "f": "gov.archives.arc.49773_512kb.mp4",
      "t": "Dance Americana",
      "y": "1956",
      "d": 1432,
      "by": "dancers (after Rod Alexander's Dance Jubilee)"
-    },
-    {
-     "id": "Newport_Jazz_Festival_06_45_26_00",
-     "f": "0818_Newport_Jazz_Festival_06_45_26_00_3mb.mp4",
-     "t": "Newport Jazz Festival (USIA)",
-     "y": "1950s",
-     "d": 337,
-     "by": "festival bands"
     },
     {
      "id": "FrankSinatra1951",
@@ -15478,6 +15046,582 @@
      "y": "1946",
      "d": 1276,
      "by": "teen cast"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Boris%20Karloff.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowBorisKarloff/The%20Rosemary%20Clooney%20Show%20-%20Boris%20Karloff.mp4",
+     "t": "The Rosemary Clooney Show: Boris Karloff as guest",
+     "y": "1957",
+     "d": 1762,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Boris Karloff"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Judy%20Canova.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowJudyCanova/The%20Rosemary%20Clooney%20Show%20-%20Judy%20Canova.mp4",
+     "t": "The Rosemary Clooney Show: Judy Canova as guest",
+     "y": "1956",
+     "d": 1532,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Judy Canova"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Buster%20Keaton.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowBusterKeaton/The%20Rosemary%20Clooney%20Show%20-%20Buster%20Keaton.mp4",
+     "t": "The Rosemary Clooney Show: Buster Keaton as guest",
+     "y": "1956",
+     "d": 1547,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Buster Keaton, Gail Stone"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Tony%20Curtis.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowTonyCurtis/The%20Rosemary%20Clooney%20Show%20-%20Tony%20Curtis.mp4",
+     "t": "The Rosemary Clooney Show: Tony Curtis as guest",
+     "y": "1956",
+     "d": 1556,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Tony Curtis"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Johnny%20Mercer.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowJohnnyMercer/The%20Rosemary%20Clooney%20Show%20-%20Johnny%20Mercer.mp4",
+     "t": "The Rosemary Clooney Show: Johnny Mercer as guest",
+     "y": "1956",
+     "d": 1555,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Johnny Mercer"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Tennessee%20Ernie%20Fo",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowTennesseeErnieFord/The%20Rosemary%20Clooney%20Show%20-%20Tennessee%20Ernie%20Ford.mp4",
+     "t": "The Rosemary Clooney Show: Tennessee Ernie Ford as guest",
+     "y": "1956",
+     "d": 1542,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Tennessee Ernie Ford"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Dorothy%20Malone%20%26",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowDorothyMaloneBobbyTroup/The%20Rosemary%20Clooney%20Show%20-%20Dorothy%20Malone%20%26%20Bobby%20Troup.mp4",
+     "t": "The Rosemary Clooney Show: Bobby Troup as guest",
+     "y": "1956",
+     "d": 1436,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, Bobby Troup, Dorothy Malone, The Hi-Lo's"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Guy%20Mitchell.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowGuyMitchell/The%20Rosemary%20Clooney%20Show%20-%20Guy%20Mitchell.mp4",
+     "t": "The Rosemary Clooney Show: Guy Mitchell as guest",
+     "y": "1956",
+     "d": 1528,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Guy Mitchell"
+    },
+    {
+     "id": "tv:RosemaryClooneyShow.mp4",
+     "src": "https://archive.org/download/RosemaryClooneyShow/RosemaryClooneyShow.mp4",
+     "t": "The Rosemary Clooney Show: Matt Dennis as guest",
+     "y": "1956",
+     "d": 1529,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Matt Dennis, Frances Bergen"
+    },
+    {
+     "id": "tv:The%20Rosemary%20Clooney%20Show%20-%20Cesar%20Romero.mp4",
+     "src": "https://archive.org/download/TheRosemaryClooneyShowCesarRomero/The%20Rosemary%20Clooney%20Show%20-%20Cesar%20Romero.mp4",
+     "t": "The Rosemary Clooney Show: Cesar Romero as guest",
+     "y": "1956",
+     "d": 1549,
+     "by": "Rosemary Clooney, Nelson Riddle Orchestra, The Hi-Lo's, Cesar Romero"
+    },
+    {
+     "id": "tv:Lux_show_starring_RC_04_03_1958.ia.mp4",
+     "src": "https://archive.org/download/TheLuxShowStarringRosemaryClooney1958/Lux_show_starring_RC_04_03_1958.ia.mp4",
+     "t": "The Lux Show Starring Rosemary Clooney, Apr 3 1958",
+     "y": "1958",
+     "d": 1776,
+     "by": "Rosemary Clooney, John Raitt"
+    },
+    {
+     "id": "tv:The%20Patti%20Page%20Show.mp4",
+     "src": "https://archive.org/download/ThePattiPageShow_201501/The%20Patti%20Page%20Show.mp4",
+     "t": "The Patti Page Show (half-hour edition, 1)",
+     "y": "1955",
+     "d": 1576,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:The%20Patti%20Page%20Show%2C%202.mp4",
+     "src": "https://archive.org/download/ThePattiPageShow2/The%20Patti%20Page%20Show%2C%202.mp4",
+     "t": "The Patti Page Show (half-hour edition, 2)",
+     "y": "1955",
+     "d": 1557,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:Patti%20Page%20Show%2C%203.mp4",
+     "src": "https://archive.org/download/PattiPageShow3/Patti%20Page%20Show%2C%203.mp4",
+     "t": "The Patti Page Show (half-hour edition, 3)",
+     "y": "1955",
+     "d": 1522,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:patti4.mp4",
+     "src": "https://archive.org/download/patti4/patti4.mp4",
+     "t": "The Patti Page Show (half-hour edition, 4)",
+     "y": "1955",
+     "d": 1558,
+     "by": "Patti Page, Jack Rael Orchestra"
+    },
+    {
+     "id": "tv:Music%20Hall.mp4",
+     "src": "https://archive.org/download/MusicHall/Music%20Hall.mp4",
+     "t": "The Music Hall: William Tabbert as guest",
+     "y": "1952",
+     "d": 711,
+     "by": "Patti Page, William Tabbert"
+    },
+    {
+     "id": "tv:pattipage12november1958.mp4",
+     "src": "https://archive.org/download/PattiPage12November1958/pattipage12november1958.mp4",
+     "t": "The Patti Page Oldsmobile Show, Nov 12 1958",
+     "y": "1958",
+     "d": 1756,
+     "by": "Patti Page, Les Paul and Mary Ford, The Four Lads"
+    },
+    {
+     "id": "tv:pattipage15October1958.mp4",
+     "src": "https://archive.org/download/PattiPage15October1958/pattipage15October1958.mp4",
+     "t": "The Patti Page Oldsmobile Show, Oct 15 1958",
+     "y": "1958",
+     "d": 1635,
+     "by": "Patti Page, Steve Lawrence"
+    },
+    {
+     "id": "tv:ThePattiPageShow-23June1956.mp4",
+     "src": "https://archive.org/download/thePattiPageShow-23June1956/ThePattiPageShow-23June1956.mp4",
+     "t": "The Patti Page Show, Jun 23 1956",
+     "y": "1956",
+     "d": 3423,
+     "by": "Patti Page, Guy Mitchell, Bob Hope, Joe Maize and His Cordsmen"
+    },
+    {
+     "id": "tv:TheBigRecord.mp4",
+     "src": "https://archive.org/download/theBigRecord-27thNovember1957/TheBigRecord.mp4",
+     "t": "The Big Record, Nov 27 1957",
+     "y": "1957",
+     "d": 3514,
+     "by": "Patti Page, Erroll Garner, Johnnie Ray, Georgia Gibbs, The Shepherd Sisters"
+    },
+    {
+     "id": "tv:bigrecord.mp4",
+     "src": "https://archive.org/download/bigrecord/bigrecord.mp4",
+     "t": "The Big Record, Apr 23 1958",
+     "y": "1958",
+     "d": 1771,
+     "by": "Patti Page, The Treniers, Gracie Fields, Tony Pastor"
+    },
+    {
+     "id": "tv:liberace1954.ia.mp4",
+     "src": "https://archive.org/download/TheLiberaceShow-1954ChristmasEpisode/liberace1954.ia.mp4",
+     "t": "The Liberace Show: Christmas episode",
+     "y": "1954",
+     "d": 1584,
+     "by": "Liberace, George Liberace Orchestra"
+    },
+    {
+     "id": "tv:LiberaceShow-MusicOfTheDances1956.mp4",
+     "src": "https://archive.org/download/Liberace-MusicOfTheDances/LiberaceShow-MusicOfTheDances1956.mp4",
+     "t": "The Liberace Show: Music of the Dances",
+     "y": "1956",
+     "d": 1548,
+     "by": "Liberace, George Liberace Orchestra"
+    },
+    {
+     "id": "tv:TheLiberaceShow-GreatPersonalities.mp4",
+     "src": "https://archive.org/download/theLiberaceShow-GreatPersonalities/TheLiberaceShow-GreatPersonalities.mp4",
+     "t": "The Liberace Show: Great Personalities",
+     "y": "1954",
+     "d": 1599,
+     "by": "Liberace, Nick Lucas, Gilda Gray"
+    },
+    {
+     "id": "tv:liberacepersonal.mp4",
+     "src": "https://archive.org/download/LiberacePersonalHolidays/liberacepersonal.mp4",
+     "t": "The Liberace Show: Personal Holidays",
+     "y": "1956",
+     "d": 1745,
+     "by": "Liberace"
+    },
+    {
+     "id": "tv:FrankieLaine1954.mp4",
+     "src": "https://archive.org/download/FrankieLaineTime1954/FrankieLaine1954.mp4",
+     "t": "The Frankie Laine Show (1954 episode)",
+     "y": "1954",
+     "d": 1568,
+     "by": "Frankie Laine"
+    },
+    {
+     "id": "tv:Frankie%20Laine.mp4",
+     "src": "https://archive.org/download/FrankieLaine/Frankie%20Laine.mp4",
+     "t": "The Frankie Laine Show (unaired pilot)",
+     "y": "1950",
+     "d": 1662,
+     "by": "Frankie Laine, Patti Page, Tommy Dorsey"
+    },
+    {
+     "id": "tv:FrankieLaineTime5September1956.mp4",
+     "src": "https://archive.org/download/FrankieLaineTime1956/FrankieLaineTime5September1956.mp4",
+     "t": "Frankie Laine Time, Sep 5 1956",
+     "y": "1956",
+     "d": 3526,
+     "by": "Frankie Laine, Johnnie Ray, Eddie Heywood, Ann Gilbert"
+    },
+    {
+     "id": "tv:FrankieLaineTimePart2.mp4",
+     "src": "https://archive.org/download/FrankieLaineTimePart2/FrankieLaineTimePart2.mp4",
+     "t": "Frankie Laine Time, Sep 12 1956",
+     "y": "1956",
+     "d": 1777,
+     "by": "Frankie Laine, Ella Fitzgerald, The Four Lads, Elaine Dunn"
+    },
+    {
+     "id": "tv:eddyarnoldtime%20%28not%20watched%29.mp4",
+     "src": "https://archive.org/download/EddyarnoldtimenotWatched/eddyarnoldtime%20%28not%20watched%29.mp4",
+     "t": "Eddy Arnold Time (episode 1)",
+     "y": "1955",
+     "d": 1598,
+     "by": "Eddy Arnold, Betty Johnson, The Gordonaires, Hank Garland, Roy Wiggins"
+    },
+    {
+     "id": "tv:Eddy%20Arnold%20-%20Misc%20episode%202.mp4",
+     "src": "https://archive.org/download/EddyArnoldMiscEpisode2/Eddy%20Arnold%20-%20Misc%20episode%202.mp4",
+     "t": "Eddy Arnold Time (episode 2)",
+     "y": "1955",
+     "d": 1592,
+     "by": "Eddy Arnold, Betty Johnson, The Gordonaires"
+    },
+    {
+     "id": "tv:The%20Country%20Show.mp4",
+     "src": "https://archive.org/download/TheCountryShow/The%20Country%20Show.mp4",
+     "t": "The Country Show",
+     "y": "1955",
+     "d": 1571,
+     "by": "Grand Ole Opry cast (not listed)"
+    },
+    {
+     "id": "tv:1_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/1_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 1",
+     "y": "1953",
+     "d": 1667,
+     "by": "Bill Bailey (host), Kenny Roberts, Kay Brewer, Homer and Jethro, Doc Hopkins, The Candy Mountain Girls"
+    },
+    {
+     "id": "tv:2_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/2_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 2",
+     "y": "1953",
+     "d": 1617,
+     "by": "Bill Bailey (host), Johnny Bond, Patsy Montana, Wade Ray, Salty Holmes, Kenny Roberts"
+    },
+    {
+     "id": "tv:3_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/3_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 3",
+     "y": "1953",
+     "d": 1656,
+     "by": "Bill Bailey (host), Patsy Montana, Johnny Bond, Kenny Roberts, Johnny Carlson's square dancers"
+    },
+    {
+     "id": "tv:4_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/4_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 4",
+     "y": "1953",
+     "d": 1558,
+     "by": "Bill Bailey (host), Patsy Montana, Johnny Bond, Kenny Roberts, Salty Holmes"
+    },
+    {
+     "id": "tv:5_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/5_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 5",
+     "y": "1953",
+     "d": 1596,
+     "by": "Bill Bailey (host), Merle Travis, Pee Wee King, Johnny and Jack, The DeZurik Sisters"
+    },
+    {
+     "id": "tv:6_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/6_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 6",
+     "y": "1953",
+     "d": 1475,
+     "by": "Bill Bailey (host), Tex Williams, Kenny Roberts, Doc Hopkins, Old Kentucky Thoroughbreds"
+    },
+    {
+     "id": "tv:7_Old_american_barn_dance_1953.ia.mp4",
+     "src": "https://archive.org/download/theOldAmericanBarnDance1953/7_Old_american_barn_dance_1953.ia.mp4",
+     "t": "The Old American Barn Dance, show 7",
+     "y": "1953",
+     "d": 1427,
+     "by": "Bill Bailey (host), Pee Wee King, Tennessee Ernie Ford, The Chordmen, The Polk County Boys"
+    },
+    {
+     "id": "tv:Grand_ole_Opry_03_03_1956.mp4",
+     "src": "https://archive.org/download/GrandOleOpry03031956/Grand_ole_Opry_03_03_1956.mp4",
+     "t": "Grand Ole Opry, Mar 3 1956",
+     "y": "1956",
+     "d": 3579,
+     "by": "Roy Acuff (host), Marty Robbins, Kitty Wells, Chet Atkins, June Carter, Jimmy Dickens, Joni James"
+    },
+    {
+     "id": "tv:Grand_ole_Opry_07_21_1956.mp4",
+     "src": "https://archive.org/download/GrandOleOpry07211956/Grand_ole_Opry_07_21_1956.mp4",
+     "t": "Grand Ole Opry, Jul 21 1956",
+     "y": "1956",
+     "d": 3573,
+     "by": "Carl Smith (host), The Louvin Brothers, Marty Robbins, Grandpa Jones, Minnie Pearl"
+    },
+    {
+     "id": "tv:Grand%20Ole%20Opry%201955%20%28First%20Live%20Telecast%29.ia",
+     "src": "https://archive.org/download/grand-ole-opry-1955-first-live-telecast/Grand%20Ole%20Opry%201955%20%28First%20Live%20Telecast%29.ia.mp4",
+     "t": "Grand Ole Opry (1955 telecast)",
+     "y": "1955",
+     "d": 1787,
+     "by": "Carl Smith (host), Ernest Tubb, Faron Young, Martha Carson, Anita Carter, Chet Atkins, Lonzo and Oscar"
+    },
+    {
+     "id": "tv:DickSinclairsPolkaParade1957.mp4",
+     "src": "https://archive.org/download/DickSinclairsPolkaParade/DickSinclairsPolkaParade1957.mp4",
+     "t": "Dick Sinclair's Polka Parade (1957)",
+     "y": "1957",
+     "d": 1755,
+     "by": "Dick Sinclair (host) and polka bands"
+    },
+    {
+     "id": "tv:Dick%20Sinclair%27s%20Polka%20Parade.mp4",
+     "src": "https://archive.org/download/DickSinclairsPolkaParade_201504/Dick%20Sinclair%27s%20Polka%20Parade.mp4",
+     "t": "Dick Sinclair's Polka Parade (episode 2)",
+     "y": "1957",
+     "d": 1749,
+     "by": "Dick Sinclair (host) and polka bands"
+    },
+    {
+     "id": "tv:Bob_Crosby_show_11_30_53.ia.mp4",
+     "src": "https://archive.org/download/TheBobCrosbyShow1953/Bob_Crosby_show_11_30_53.ia.mp4",
+     "t": "The Bob Crosby Show, Nov 30 1953",
+     "y": "1953",
+     "d": 1769,
+     "by": "Bob Crosby and the Bob Cats, The Modernaires with Paula Kelly, Joanie O'Brien"
+    },
+    {
+     "id": "tv:Bob_Crosby_show_05_02_55.ia.mp4",
+     "src": "https://archive.org/download/TheBobCrosbyShow1955/Bob_Crosby_show_05_02_55.ia.mp4",
+     "t": "The Bob Crosby Show, May 2 1955",
+     "y": "1955",
+     "d": 1734,
+     "by": "Bob Crosby and the Bob Cats, The Modernaires, Johnny Mercer, Carol Richards"
+    },
+    {
+     "id": "tv:The%20Ray%20Anthony%20Show.mp4",
+     "src": "https://archive.org/download/TheRayAnthonyShow/The%20Ray%20Anthony%20Show.mp4",
+     "t": "The Ray Anthony Show, Mar 22 1957",
+     "y": "1957",
+     "d": 3534,
+     "by": "Ray Anthony and His Orchestra"
+    },
+    {
+     "id": "tv:guylombardo-newyearseve.mp4",
+     "src": "https://archive.org/download/GuyLombardo1957-1958TV/guylombardo-newyearseve.mp4",
+     "t": "Guy Lombardo's New Year's Eve Party, Dec 31 1957",
+     "y": "1957",
+     "d": 3565,
+     "by": "Guy Lombardo and His Royal Canadians"
+    },
+    {
+     "id": "tv:Make%20Mine%20Music.mp4",
+     "src": "https://archive.org/download/MakeMineMusic/Make%20Mine%20Music.mp4",
+     "t": "Make Mine Music (1949 episode)",
+     "y": "1949",
+     "d": 863,
+     "by": "Carole Coleman, Bill Skipper, Tony Mottola Trio"
+    },
+    {
+     "id": "tv:Dinah_Shore_Show_1952.ia.mp4",
+     "src": "https://archive.org/download/theDinahShoreShowc1952/Dinah_Shore_Show_1952.ia.mp4",
+     "t": "The Dinah Shore Show (about 1952): Sugar Bush",
+     "y": "1952",
+     "d": 865,
+     "by": "Dinah Shore, The Notables"
+    },
+    {
+     "id": "tv:TheDinahShoreShow%20-%20First%20song%20-%20You%27re%20Undeci",
+     "src": "https://archive.org/download/TheDinahShoreShowFirstSongYoureUndecidedNow/TheDinahShoreShow%20-%20First%20song%20-%20You%27re%20Undecided%20Now.mp4",
+     "t": "The Dinah Shore Show, Jan 8 1952",
+     "y": "1952",
+     "d": 887,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20%27s%20a",
+     "src": "https://archive.org/download/TheDinahShoreShowFirstSongsALovelyDayToday/The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20%27s%20a%20Lovely%20Day%20Today.mp4",
+     "t": "The Dinah Shore Show, Jan 10 1952",
+     "y": "1952",
+     "d": 890,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20Sunny%20Side%20of%20the%20S",
+     "src": "https://archive.org/download/TheDinahShoreShowSunnySideOfTheStreet/The%20Dinah%20Shore%20Show%20-%20Sunny%20Side%20of%20the%20Street.mp4",
+     "t": "The Dinah Shore Show, Jan 15 1952 (date uncertain)",
+     "y": "1952",
+     "d": 878,
+     "by": "Dinah Shore, Ziggy Elman"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20Just%20One%20of%20Those%20T",
+     "src": "https://archive.org/download/TheDinahShoreShowJustOneOfThoseThings/The%20Dinah%20Shore%20Show%20-%20Just%20One%20of%20Those%20Things.mp4",
+     "t": "The Dinah Shore Show, Apr 29 1952",
+     "y": "1952",
+     "d": 874,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%208%20October%201953.mp4",
+     "src": "https://archive.org/download/TheDinahShoreShow8October1953/The%20Dinah%20Shore%20Show%20-%208%20October%201953.mp4",
+     "t": "The Dinah Shore Show, Oct 8 1953 (date uncertain)",
+     "y": "1953",
+     "d": 875,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:dinahshore26november1953.mp4",
+     "src": "https://archive.org/download/dinahshore26november1953/dinahshore26november1953.mp4",
+     "t": "The Dinah Shore Show, Nov 26 1953",
+     "y": "1953",
+     "d": 874,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20Red%20Ca",
+     "src": "https://archive.org/download/TheDinahShoreShowFirstSongRedCanary/The%20Dinah%20Shore%20Show%20-%20first%20song%20-%20Red%20Canary.mp4",
+     "t": "The Dinah Shore Show (1953): Red Canary",
+     "y": "1953",
+     "d": 867,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%2012%20January%201958",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow12January1958/The%20Dinah%20Shore%20Chevy%20Show%20-%2012%20January%201958.mp4",
+     "t": "The Dinah Shore Chevy Show, Jan 12 1958",
+     "y": "1958",
+     "d": 3555,
+     "by": "Dinah Shore, Julie Andrews, Chita Rivera, Art Carney"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%2015%20February%20195",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow15February1959/The%20Dinah%20Shore%20Chevy%20Show%20-%2015%20February%201959.mp4",
+     "t": "The Dinah Shore Chevy Show, Feb 15 1959",
+     "y": "1959",
+     "d": 3561,
+     "by": "Dinah Shore, Andre Previn, Vera-Ellen, George Gobel"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%208%20March%20%201959",
+     "src": "https://archive.org/download/TheDinahShoreShow8March1959/The%20Dinah%20Shore%20Chevy%20Show%20-%208%20March%20%201959.mp4",
+     "t": "The Dinah Shore Chevy Show, Mar 8 1959",
+     "y": "1959",
+     "d": 3566,
+     "by": "Dinah Shore, Ella Fitzgerald, Betty Grable, Tony Randall"
+    },
+    {
+     "id": "tv:TheDinahShoreChevyShow-10May1959.mp4",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow10May1959/TheDinahShoreChevyShow-10May1959.mp4",
+     "t": "The Dinah Shore Chevy Show, May 10 1959",
+     "y": "1959",
+     "d": 3599,
+     "by": "Dinah Shore, Marge and Gower Champion, Steve Lawrence"
+    },
+    {
+     "id": "tv:The%20Dinah%20Shore%20Chevy%20Show%20-%201%20November%201959",
+     "src": "https://archive.org/download/TheDinahShoreChevyShow1November1959/The%20Dinah%20Shore%20Chevy%20Show%20-%201%20November%201959.mp4",
+     "t": "The Dinah Shore Chevy Show, Nov 1 1959",
+     "y": "1959",
+     "d": 3533,
+     "by": "Dinah Shore, Marcel Marceau, Liane Dayde and Michel Renault, Eddie Constantine"
+    },
+    {
+     "id": "tv:CokeTimeWinter.mp4",
+     "src": "https://archive.org/download/cokeTimeWithEddieFisher-20thJanuary1955EpisodeWithWinterTheme/CokeTimeWinter.mp4",
+     "t": "Coke Time, Jan 20 1955",
+     "y": "1955",
+     "d": 867,
+     "by": "Eddie Fisher"
+    },
+    {
+     "id": "tv:Aint%20She%20Sweet.ia.mp4",
+     "src": "https://archive.org/download/aint-she-sweet/Aint%20She%20Sweet.ia.mp4",
+     "t": "Coke Time: Ain't She Sweet",
+     "y": "1955",
+     "d": 826,
+     "by": "Eddie Fisher"
+    },
+    {
+     "id": "tv:The%20Pat%20Boone%20Chevy%20Showroom.mp4",
+     "src": "https://archive.org/download/ThePatBooneChevyShowroom/The%20Pat%20Boone%20Chevy%20Showroom.mp4",
+     "t": "The Pat Boone Chevy Showroom, Dec 5 1957",
+     "y": "1957",
+     "d": 1770,
+     "by": "Pat Boone, The Fontane Sisters, Stubby Kaye"
+    },
+    {
+     "id": "tv:ThePatBoone-ChevyShowroom13February1958.mp4",
+     "src": "https://archive.org/download/thePatBoone-chevyShowroom-13February1958/ThePatBoone-ChevyShowroom13February1958.mp4",
+     "t": "The Pat Boone Chevy Showroom, Feb 13 1958",
+     "y": "1958",
+     "d": 1546,
+     "by": "Pat Boone, Jimmy Dean, Gina Lollobrigida"
+    },
+    {
+     "id": "tv:TennesseeErnieFordShow-1959_CharlesLaughton_512kb.mp4",
+     "src": "https://archive.org/download/TennesseeErnieFordShow-1959_CharlesLaughton/TennesseeErnieFordShow-1959_CharlesLaughton_512kb.mp4",
+     "t": "The Ford Show with Tennessee Ernie Ford (1959)",
+     "y": "1959",
+     "d": 1319,
+     "by": "Tennessee Ernie Ford, Charles Laughton, The Top Twenty"
+    },
+    {
+     "id": "tv:to_hear_your_banjo_play.mp4",
+     "src": "https://archive.org/download/to_hear_your_banjo_play/to_hear_your_banjo_play.mp4",
+     "t": "To Hear Your Banjo Play",
+     "y": "1947",
+     "d": 966,
+     "by": "Pete Seeger, Woody Guthrie, Sonny Terry, Brownie McGhee, Texas Gladden; narration written by Alan Lomax"
+    },
+    {
+     "id": "tv:T4418_3_c.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_3_c.mp4",
+     "t": "Romanian Rhapsody No. 2 (Enescu)",
+     "y": "1973",
+     "d": 714,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:MGS3078_b.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/MGS3078_b.mp4",
+     "t": "Pagini alese din operete românești",
+     "y": "1984",
+     "d": 663,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:T4418_2_c.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_2_c.mp4",
+     "t": "Folk music from Mânăstirea Cașin",
+     "y": "1973",
+     "d": 695,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:B70555_c.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/12.februarie/B70555_c.mp4",
+     "t": "Folk songs",
+     "y": "1981",
+     "d": 635,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
     },
     {
      "id": "tv:51046.WEEKNUMMER290-HRE0000D6C1.mp4",
@@ -19399,8 +19543,1064 @@
   {
    "n": 15,
    "name": "Music Videos",
-   "about": "Songs back to back, from jukebox films to the 1990s",
+   "about": "Songs back to back, one at a time",
    "list": [
+    {
+     "id": "tv:1083_Soundie_Minnie_the_Moocher_Cab_Calloway.mp4",
+     "src": "https://archive.org/download/1083SoundieMinnieTheMoocherCabCalloway/1083_Soundie_Minnie_the_Moocher_Cab_Calloway.mp4",
+     "t": "Minnie the Moocher",
+     "y": "1942",
+     "d": 188,
+     "by": "Cab Calloway and His Orchestra"
+    },
+    {
+     "id": "tv:1083_Soundie_Continental_Connie_Haines.mp4",
+     "src": "https://archive.org/download/1083SoundieContinentalConnieHaines/1083_Soundie_Continental_Connie_Haines.mp4",
+     "t": "The Continental",
+     "y": "1942",
+     "d": 181,
+     "by": "Connie Haines"
+    },
+    {
+     "id": "tv:1083_Soundie_Good_Skates_The.mp4",
+     "src": "https://archive.org/download/1083SoundieGoodSkatesThe/1083_Soundie_Good_Skates_The.mp4",
+     "t": "The Good Skates",
+     "y": "1943",
+     "d": 195,
+     "by": "Unidentified roller-skating act"
+    },
+    {
+     "id": "tv:1083_Soundie_Handful_of_Clubs_A_The_Elgins_Juggling.mp4",
+     "src": "https://archive.org/download/1083SoundieHandfulOfClubsATheElginsJuggling/1083_Soundie_Handful_of_Clubs_A_The_Elgins_Juggling.mp4",
+     "t": "A Handful of Clubs",
+     "y": "1943",
+     "d": 173,
+     "by": "The Elgins"
+    },
+    {
+     "id": "tv:1083_Soundie_Begin_the_Beguine_Varios_And_Vida.mp4",
+     "src": "https://archive.org/download/1083SoundieBeginTheBeguineVariosAndVida/1083_Soundie_Begin_the_Beguine_Varios_And_Vida.mp4",
+     "t": "Begin the Beguine",
+     "y": "1946",
+     "d": 176,
+     "by": "Varios and Vida"
+    },
+    {
+     "id": "tv:1083_Soundie_Sailboat_in_the_Sky_Johnnie_Johnston.mp4",
+     "src": "https://archive.org/download/1083SoundieSailboatInTheSkyJohnnieJohnston/1083_Soundie_Sailboat_in_the_Sky_Johnnie_Johnston.mp4",
+     "t": "Sailboat in the Sky",
+     "y": "1941",
+     "d": 180,
+     "by": "Johnnie Johnston"
+    },
+    {
+     "id": "tv:1083_Soundie_Brandin_Time_Red_Rive_Dave.mp4",
+     "src": "https://archive.org/download/1083SoundieBrandinTimeRedRiveDave/1083_Soundie_Brandin_Time_Red_Rive_Dave.mp4",
+     "t": "Brandin' Time",
+     "y": "1946",
+     "d": 176,
+     "by": "Red River Dave"
+    },
+    {
+     "id": "tv:1083_Soundie_Canine_Capers_Max_and_His_Gang.mp4",
+     "src": "https://archive.org/download/1083SoundieCanineCapersMaxAndHisGang/1083_Soundie_Canine_Capers_Max_and_His_Gang.mp4",
+     "t": "Canine Capers",
+     "y": "1943",
+     "d": 176,
+     "by": "Max and His Gang"
+    },
+    {
+     "id": "tv:KingKamehameha.mp4",
+     "src": "https://archive.org/download/KingKamehameha/KingKamehameha.mp4",
+     "t": "King Kamehameha",
+     "y": "1947",
+     "d": 178,
+     "by": "Lani McIntire and His Aloha Islanders"
+    },
+    {
+     "id": "tv:HoloHoloKaa.mp4",
+     "src": "https://archive.org/download/HoloHoloKaa/HoloHoloKaa.mp4",
+     "t": "Holo Holo Kaa",
+     "y": "1947",
+     "d": 172,
+     "by": "Lani McIntire and His Aloha Islanders"
+    },
+    {
+     "id": "tv:201080_Soundies_Teddy_Powell_master.intros.mp4",
+     "src": "https://archive.org/download/201080_Soundies_Teddy_Powell/201080_Soundies_Teddy_Powell_master.intros.mp4",
+     "t": "My Little Cousin",
+     "y": "1942",
+     "d": 202,
+     "by": "Teddy Powell and His Orchestra with Tommy Taylor and Peggy Mann"
+    },
+    {
+     "id": "tv:Soundie%20-%20Three%20Winter%20Sisters%2000_00_25-00_02_44.m",
+     "src": "https://archive.org/download/SoundieThreeWinterSisters000025000244/Soundie%20-%20Three%20Winter%20Sisters%2000_00_25-00_02_44.mp4",
+     "t": "Three Winter Sisters (acrobatic dance)",
+     "y": "1942",
+     "d": 139,
+     "by": "The Three Winter Sisters"
+    },
+    {
+     "id": "tv:Caldonia__Louis_Jordan_soundie.mp4",
+     "src": "https://archive.org/download/SoundieCaldonia_279/Caldonia__Louis_Jordan_soundie.mp4",
+     "t": "Caldonia",
+     "y": "1945",
+     "d": 173,
+     "by": "Louis Jordan and His Tympany Five"
+    },
+    {
+     "id": "tv:0733_Soundies_Unidentified_All-Girls_Band_04_41_18_20_3mb.mp",
+     "src": "https://archive.org/download/0733_Soundies_Unidentified_All-Girls_Band_04_41_18_20/0733_Soundies_Unidentified_All-Girls_Band_04_41_18_20_3mb.mp4",
+     "t": "All-girl band number (title unidentified)",
+     "y": "1942",
+     "d": 157,
+     "by": "Unidentified all-girl orchestra"
+    },
+    {
+     "id": "tv:0733_Soundies_Raise_Raise_the_Steins_of_Dear_Old_Main_and_Sh",
+     "src": "https://archive.org/download/0733_Soundies_Raise_Raise_the_Steins_of_Dear_Old_Main_and_Shout_till_04_43_50_13/0733_Soundies_Raise_Raise_the_Steins_of_Dear_Old_Main_and_Shout_till_04_43_50_13_3mb.mp4",
+     "t": "Raise the Steins / Shout Till the Rafters Ring",
+     "y": "1942",
+     "d": 127,
+     "by": "Unidentified vocal group"
+    },
+    {
+     "id": "tv:0733_Soundies_Canadian_Capers_04_16_46_10_3mb.mp4",
+     "src": "https://archive.org/download/0733_Soundies_Canadian_Capers_04_16_46_10/0733_Soundies_Canadian_Capers_04_16_46_10_3mb.mp4",
+     "t": "Canadian Capers",
+     "y": "1942",
+     "d": 121,
+     "by": "Unidentified pianist and band"
+    },
+    {
+     "id": "tv:0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10_3mb.mp4",
+     "src": "https://archive.org/download/0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10/0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10_3mb.mp4",
+     "t": "You'll Have to Marry Me",
+     "y": "1942",
+     "d": 163,
+     "by": "Unidentified performers"
+    },
+    {
+     "id": "tv:KING_COLE_TRIO_Im_A_Shy_Guy_1945.mp4",
+     "src": "https://archive.org/download/KING_COLE_TRIO_Im_A_Shy_Guy_1945/KING_COLE_TRIO_Im_A_Shy_Guy_1945.mp4",
+     "t": "I'm a Shy Guy",
+     "y": "1945",
+     "d": 158,
+     "by": "The King Cole Trio"
+    },
+    {
+     "id": "tv:KING_COLE_TRIO__IDA_JAMES_Whos_Been_Eating_My_Porrdge_1944.m",
+     "src": "https://archive.org/download/KING_COLE_TRIO_IDA_JAMES_Whos_Been_Eating_My_Porrdge_1944/KING_COLE_TRIO__IDA_JAMES_Whos_Been_Eating_My_Porrdge_1944.mp4",
+     "t": "Who's Been Eating My Porridge?",
+     "y": "1944",
+     "d": 148,
+     "by": "Ida James with the King Cole Trio"
+    },
+    {
+     "id": "tv:KING_COLE_TRIO__IDA_JAMES_Is_You_Is_On_Is_You_Aint_My_Baby.m",
+     "src": "https://archive.org/download/KING_COLE_TRIO_IDA_JAMES_Is_You_Is_On_Is_You_Aint_My_Baby/KING_COLE_TRIO__IDA_JAMES_Is_You_Is_On_Is_You_Aint_My_Baby.mp4",
+     "t": "Is You Is or Is You Ain't My Baby",
+     "y": "1944",
+     "d": 155,
+     "by": "Ida James with the King Cole Trio"
+    },
+    {
+     "id": "tv:LOUIS_JORDAN_Buzz_me_Baby_1946.mp4",
+     "src": "https://archive.org/download/LOUIS_JORDAN_Buzz_me_Baby_1946/LOUIS_JORDAN_Buzz_me_Baby_1946.mp4",
+     "t": "Buzz Me",
+     "y": "1945",
+     "d": 175,
+     "by": "Louis Jordan and His Tympany Five"
+    },
+    {
+     "id": "tv:LOUIS_JORDAN_Old_Man_Mose_1947.mp4",
+     "src": "https://archive.org/download/LOUIS_JORDAN_Old_Man_Mose_1947/LOUIS_JORDAN_Old_Man_Mose_1947.mp4",
+     "t": "Old Man Mose",
+     "y": "1942",
+     "d": 168,
+     "by": "Louis Jordan and His Tympany Five"
+    },
+    {
+     "id": "tv:ALBERT_AMMONS__PETE_JOHNSON_Boogie_Woogie_Dream_1941.mp4",
+     "src": "https://archive.org/download/ALBERT_AMMONS_PETE_JOHNSON_Boogie_Woogie_Dream_1941/ALBERT_AMMONS__PETE_JOHNSON_Boogie_Woogie_Dream_1941.mp4",
+     "t": "Boogie Woogie Dream",
+     "y": "1944",
+     "d": 129,
+     "by": "Albert Ammons and Pete Johnson"
+    },
+    {
+     "id": "tv:FATS_WALLER_Aint_Misbehavin_1943.mp4",
+     "src": "https://archive.org/download/FATS_WALLER_Aint_Misbehavin_1943/FATS_WALLER_Aint_Misbehavin_1943.mp4",
+     "t": "Ain't Misbehavin'",
+     "y": "1941",
+     "d": 166,
+     "by": "Fats Waller"
+    },
+    {
+     "id": "tv:THEMUSICSHOP1944Rubinoffandhisviolin.mp4",
+     "src": "https://archive.org/download/ClassicClips_350/THEMUSICSHOP1944Rubinoffandhisviolin.mp4",
+     "t": "The Music Shop",
+     "y": "1944",
+     "d": 159,
+     "by": "Rubinoff and His Violin"
+    },
+    {
+     "id": "tv:Soundie-RegKehoeandhisMarimbaQueens_early1940s.mp4",
+     "src": "https://archive.org/download/ClassicClipsShorts/Soundie-RegKehoeandhisMarimbaQueens_early1940s.mp4",
+     "t": "Reg Kehoe and His Marimba Queens (probably \"A Study in Brown\")",
+     "y": "1942",
+     "d": 144,
+     "by": "Reg Kehoe and His Marimba Queens"
+    },
+    {
+     "id": "tv:Soundie-TakeMeOuttoTheBallGame.mp4",
+     "src": "https://archive.org/download/ClassicShortClips_920/Soundie-TakeMeOuttoTheBallGame.mp4",
+     "t": "Take Me Out to the Ball Game",
+     "y": "1943",
+     "d": 157,
+     "by": "Unidentified performers"
+    },
+    {
+     "id": "tv:HerbJeffriesWhenIwritemysong.mp4",
+     "src": "https://archive.org/download/ShortClips_501/HerbJeffriesWhenIwritemysong.mp4",
+     "t": "When I Write My Song",
+     "y": "1951",
+     "d": 379,
+     "by": "Herb Jeffries"
+    },
+    {
+     "id": "tv:Shame_On_You_Spade_Cooley_Soundie.mp4",
+     "src": "https://archive.org/download/ClassicClips_663/Shame_On_You_Spade_Cooley_Soundie.mp4",
+     "t": "Shame on You",
+     "y": "1945",
+     "d": 167,
+     "by": "Spade Cooley and His Western Dance Gang"
+    },
+    {
+     "id": "tv:Henry_Red_Allen_1946_Crawl_Red_Crawl_soundie.mp4",
+     "src": "https://archive.org/download/ClassicFilmClips40/Henry_Red_Allen_1946_Crawl_Red_Crawl_soundie.mp4",
+     "t": "Crawl, Red, Crawl",
+     "y": "1946",
+     "d": 176,
+     "by": "Henry \"Red\" Allen"
+    },
+    {
+     "id": "tv:MyDogLovesYourDog-1942Soundie.mp4",
+     "src": "https://archive.org/download/ClassicClips_426/MyDogLovesYourDog-1942Soundie.mp4",
+     "t": "My Dog Loves Your Dog",
+     "y": "1942",
+     "d": 175,
+     "by": "Unidentified performers"
+    },
+    {
+     "id": "tv:Martha_Tilton_-_A_Little_Jive_Is_Good_For_You_1941.mp4",
+     "src": "https://archive.org/download/ClassicShorts_521/Martha_Tilton_-_A_Little_Jive_Is_Good_For_You_1941.mp4",
+     "t": "A Little Jive Is Good for You",
+     "y": "1941",
+     "d": 176,
+     "by": "Martha Tilton"
+    },
+    {
+     "id": "tv:Lynn_Albittron__The_Four_Knobs_-_Dispossessed_Blues_1943.mp4",
+     "src": "https://archive.org/download/ClassicClips_863/Lynn_Albittron__The_Four_Knobs_-_Dispossessed_Blues_1943.mp4",
+     "t": "Dispossessed Blues",
+     "y": "1943",
+     "d": 167,
+     "by": "Lynn Albritton and the Four Knobs"
+    },
+    {
+     "id": "tv:zootsuit.mp4",
+     "src": "https://archive.org/download/ClassicShortClips_624/zootsuit.mp4",
+     "t": "Zoot Suit",
+     "y": "1942",
+     "d": 156,
+     "by": "Dorothy Dandridge and Paul White"
+    },
+    {
+     "id": "tv:LowDownDog..mp4",
+     "src": "https://archive.org/download/ClassicShorts/LowDownDog..mp4",
+     "t": "Low Down Dog",
+     "y": "1944",
+     "d": 155,
+     "by": "Meade \"Lux\" Lewis"
+    },
+    {
+     "id": "tv:RamblingWreckfromGeorgiaTech.mp4",
+     "src": "https://archive.org/download/ClassicShorts/RamblingWreckfromGeorgiaTech.mp4",
+     "t": "Ramblin' Wreck from Georgia Tech",
+     "y": "1942",
+     "d": 152,
+     "by": "Unidentified vocal group"
+    },
+    {
+     "id": "tv:MAURICE%20ROCCO.%20%20Beat%20Me%20Daddy%2C%20Eight%20To%20Th",
+     "src": "https://archive.org/download/ClassicClips_201609/MAURICE%20ROCCO.%20%20Beat%20Me%20Daddy%2C%20Eight%20To%20The%20Bar.mp4",
+     "t": "Beat Me Daddy, Eight to the Bar",
+     "y": "1943",
+     "d": 145,
+     "by": "Maurice Rocco"
+    },
+    {
+     "id": "tv:TheSkunkSong.mp4",
+     "src": "https://archive.org/download/QuickClips/TheSkunkSong.mp4",
+     "t": "The Skunk Song",
+     "y": "1942",
+     "d": 168,
+     "by": "Cab Calloway and His Orchestra"
+    },
+    {
+     "id": "tv:Adele_Girard_Trio_-_Harp_Boogie_-_original_video_soundie.mp4",
+     "src": "https://archive.org/download/ClassicClips/Adele_Girard_Trio_-_Harp_Boogie_-_original_video_soundie.mp4",
+     "t": "Harp Boogie",
+     "y": "1946",
+     "d": 151,
+     "by": "Adele Girard Trio"
+    },
+    {
+     "id": "tv:y2mate.is%20-%20Merle%20Travis%20No%20Vacancy-A07ZjXsexjQ-48",
+     "src": "https://archive.org/download/y-2mate.is-merle-travis-no-vacancy-a-07-zj-xsexj-q-480pp-1700328099/y2mate.is%20-%20Merle%20Travis%20No%20Vacancy-A07ZjXsexjQ-480pp-1700328099.ia.mp4",
+     "t": "No Vacancy",
+     "y": "1946",
+     "d": 146,
+     "by": "Merle Travis"
+    },
+    {
+     "id": "tv:Nat_King_Cole_Trio_-_Frim_Fram_Sauce.mp4",
+     "src": "https://archive.org/download/nat-king-cole-trio-frim-fram-sauce/Nat_King_Cole_Trio_-_Frim_Fram_Sauce.mp4",
+     "t": "The Frim Fram Sauce",
+     "y": "1945",
+     "d": 167,
+     "by": "The King Cole Trio"
+    },
+    {
+     "id": "tv:02%20-%20There%20You%20Go.mp4",
+     "src": "https://archive.org/download/04-give-my-love-to-rose/02%20-%20There%20You%20Go.mp4",
+     "t": "There You Go",
+     "y": "1957",
+     "d": 142,
+     "by": "Johnny Cash and the Tennessee Two"
+    },
+    {
+     "id": "tv:03%20-%20I%20Walk%20The%20Line.mp4",
+     "src": "https://archive.org/download/04-give-my-love-to-rose/03%20-%20I%20Walk%20The%20Line.mp4",
+     "t": "I Walk the Line",
+     "y": "1957",
+     "d": 153,
+     "by": "Johnny Cash and the Tennessee Two"
+    },
+    {
+     "id": "tv:04%20-%20Give%20My%20Love%20To%20Rose.mp4",
+     "src": "https://archive.org/download/04-give-my-love-to-rose/04%20-%20Give%20My%20Love%20To%20Rose.mp4",
+     "t": "Give My Love to Rose",
+     "y": "1957",
+     "d": 174,
+     "by": "Johnny Cash and the Tennessee Two"
+    },
+    {
+     "id": "tv:05%20-%20Next%20In%20Line.mp4",
+     "src": "https://archive.org/download/04-give-my-love-to-rose/05%20-%20Next%20In%20Line.mp4",
+     "t": "Next in Line",
+     "y": "1957",
+     "d": 169,
+     "by": "Johnny Cash and the Tennessee Two"
+    },
+    {
+     "id": "tv:06%20-%20Train%20Of%20Love.mp4",
+     "src": "https://archive.org/download/04-give-my-love-to-rose/06%20-%20Train%20Of%20Love.mp4",
+     "t": "Train of Love",
+     "y": "1957",
+     "d": 112,
+     "by": "Johnny Cash and the Tennessee Two"
+    },
+    {
+     "id": "tv:THE_LARKS_The_World_is_Waiting_for_Sunrise_1954.mp4",
+     "src": "https://archive.org/download/THE_LARKS_The_World_is_Waiting_for_Sunrise_1954/THE_LARKS_The_World_is_Waiting_for_Sunrise_1954.mp4",
+     "t": "The World Is Waiting for the Sunrise",
+     "y": "1954",
+     "d": 93,
+     "by": "The Larks"
+    },
+    {
+     "id": "tv:AMOS_MILBURNE_Bad_Bad_Whiskey_1954.mp4",
+     "src": "https://archive.org/download/AMOS_MILBURNE_Bad_Bad_Whiskey_1954/AMOS_MILBURNE_Bad_Bad_Whiskey_1954.mp4",
+     "t": "Bad, Bad Whiskey",
+     "y": "1954",
+     "d": 198,
+     "by": "Amos Milburn"
+    },
+    {
+     "id": "tv:BillBailey-1955Moonwalk_512kb.mp4",
+     "src": "https://archive.org/download/BillBailey/BillBailey-1955Moonwalk_512kb.mp4",
+     "t": "Tap dance with the backslide",
+     "y": "1955",
+     "d": 105,
+     "by": "Bill Bailey"
+    },
+    {
+     "id": "tv:CHUCK_BERRY_You_Cant_Catch_Me_1957.mp4",
+     "src": "https://archive.org/download/CHUCK_BERRY_You_Cant_Catch_Me_1957/CHUCK_BERRY_You_Cant_Catch_Me_1957.mp4",
+     "t": "You Can't Catch Me",
+     "y": "1956",
+     "d": 161,
+     "by": "Chuck Berry"
+    },
+    {
+     "id": "tv:THE_MOONGLOVES_I_knew_from_the_start_1956.mp4",
+     "src": "https://archive.org/download/THE_MOONGLOVES_I_knew_from_the_start_1956/THE_MOONGLOVES_I_knew_from_the_start_1956.mp4",
+     "t": "I Knew From the Start",
+     "y": "1956",
+     "d": 120,
+     "by": "The Moonglows"
+    },
+    {
+     "id": "tv:THE_FLAMINGOS_Would_I_Be_Crying_1956.mp4",
+     "src": "https://archive.org/download/THE_FLAMINGOS_Would_I_Be_Crying_1956/THE_FLAMINGOS_Would_I_Be_Crying_1956.mp4",
+     "t": "Would I Be Crying",
+     "y": "1956",
+     "d": 178,
+     "by": "The Flamingos"
+    },
+    {
+     "id": "tv:TEDDY_RANDAZZO_The_Things_Your_Heart_Needs_1956.mp4",
+     "src": "https://archive.org/download/TEDDY_RANDAZZO_The_Things_Your_Heart_Needs_1956/TEDDY_RANDAZZO_The_Things_Your_Heart_Needs_1956.mp4",
+     "t": "The Things Your Heart Needs",
+     "y": "1956",
+     "d": 125,
+     "by": "Teddy Randazzo"
+    },
+    {
+     "id": "tv:TEDDY_RANDAZZO_Thanks_To_You_1956.mp4",
+     "src": "https://archive.org/download/TEDDY_RANDAZZO_Thanks_To_You_1956/TEDDY_RANDAZZO_Thanks_To_You_1956.mp4",
+     "t": "Thanks to You",
+     "y": "1956",
+     "d": 120,
+     "by": "Teddy Randazzo"
+    },
+    {
+     "id": "tv:Frankie_Lymon_And_The_Teenagers_Im_Not_A_Juvenile_Delinquent",
+     "src": "https://archive.org/download/Frankie_Lymon_And_The_Teenagers_Im_Not_A_Juvenile_Delinquent/Frankie_Lymon_And_The_Teenagers_Im_Not_A_Juvenile_Delinquent.mp4",
+     "t": "I'm Not a Juvenile Delinquent",
+     "y": "1956",
+     "d": 158,
+     "by": "Frankie Lymon and the Teenagers"
+    },
+    {
+     "id": "tv:JOHNNY_CARROLL_Crazy_Crazy_Lovin_1957.mp4",
+     "src": "https://archive.org/download/JOHNNY_CARROLL_Crazy_Crazy_Lovin_1957/JOHNNY_CARROLL_Crazy_Crazy_Lovin_1957.mp4",
+     "t": "Crazy, Crazy Lovin'",
+     "y": "1957",
+     "d": 124,
+     "by": "Johnny Carroll and His Hot Rocks"
+    },
+    {
+     "id": "tv:Mumbles-YouLookinAtMe-MusicVideo.mp4",
+     "src": "https://archive.org/download/MumblesYouLookinAtMeMusicVideo/Mumbles-YouLookinAtMe-MusicVideo.mp4",
+     "t": "You Lookin' At Me",
+     "y": "1985",
+     "d": 263,
+     "by": "The Mumbles"
+    },
+    {
+     "id": "tv:Ex-LemursHouseParty1978-8mmfilmmusicvideo.mp4",
+     "src": "https://archive.org/download/ExLemursHouseParty19788mmfilmmusicvideo/Ex-LemursHouseParty1978-8mmfilmmusicvideo.mp4",
+     "t": "I Wanna Be Your Dog",
+     "y": "1978",
+     "d": 464,
+     "by": "The Lemurs"
+    },
+    {
+     "id": "tv:RotGut-LawrenceTV-Silhouettes.mp4",
+     "src": "https://archive.org/download/RotGutLawrenceTVSilhouettes/RotGut-LawrenceTV-Silhouettes.mp4",
+     "t": "Rot Gut on Silhouettes",
+     "y": "1991",
+     "d": 412,
+     "by": "Rot Gut"
+    },
+    {
+     "id": "tv:KlydeKonner-LiveAtTheB1Club-1987.mp4",
+     "src": "https://archive.org/download/KlydeKonnerLiveAtTheB1Club1987/KlydeKonner-LiveAtTheB1Club-1987.mp4",
+     "t": "Live at the B1 Club",
+     "y": "1987",
+     "d": 557,
+     "by": "Klyde Konnor"
+    },
+    {
+     "id": "tv:JSanderson-Road.mp4",
+     "src": "https://archive.org/download/JSandersonRoad/JSanderson-Road.mp4",
+     "t": "Road",
+     "y": "1991",
+     "d": 328,
+     "by": "Joel Sanderson, music by Mick Watts and Curtis Martins"
+    },
+    {
+     "id": "tv:TRINITY%201999.mp4",
+     "src": "https://archive.org/download/trinity1999/TRINITY%201999.mp4",
+     "t": "Trinity",
+     "y": "1999",
+     "d": 223,
+     "by": "David R Merry, \"Trinity\" (1999), CC BY 4.0, archive.org/details/trinity1999"
+    },
+    {
+     "id": "tv:930326_la_llorona_social_distortion.mp4",
+     "src": "https://archive.org/download/ll930326sd/930326_la_llorona_social_distortion.mp4",
+     "t": "Social Distortion",
+     "y": "1993",
+     "d": 228,
+     "by": "La Llorona"
+    },
+    {
+     "id": "tv:myoldflame_512kb.mp4",
+     "src": "https://archive.org/download/myoldflame/myoldflame_512kb.mp4",
+     "t": "My Old Flame",
+     "y": "1993",
+     "d": 54,
+     "by": "Paco Gimenez"
+    },
+    {
+     "id": "tv:DontFallApartTonight.mp4",
+     "src": "https://archive.org/download/MikeBenoitLive1984/DontFallApartTonight.mp4",
+     "t": "Don't Fall Apart Tonight",
+     "y": "1984",
+     "d": 99,
+     "by": "Mike Benoit, \"Don't Fall Apart Tonight\" (live, Ottawa, 1984), CC BY-SA 3.0, archive.org/details/MikeBenoitLive1984"
+    },
+    {
+     "id": "tv:VysniauskasKvartetViena.mp4",
+     "src": "https://archive.org/download/P.vysniauskasj.milasiusl.shinkarenkog.laurinavicius-1986/VysniauskasKvartetViena.mp4",
+     "t": "Live in Vienna",
+     "y": "1986",
+     "d": 520,
+     "by": "Petras Vysniauskas Quartet"
+    },
+    {
+     "id": "tv:bonecayaya_512kb.mp4",
+     "src": "https://archive.org/download/maristela_galeano_lorenzo_fernandez_yaya/bonecayaya_512kb.mp4",
+     "t": "Boneca Yaya",
+     "y": "1994",
+     "d": 333,
+     "by": "Maristela Galeano"
+    },
+    {
+     "id": "tv:MGS840.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2021/07.septembrie/MGS840.mp4",
+     "t": "Toamna sună-n geam",
+     "y": "1987",
+     "d": 211,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:T4418_3_a.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_3_a.mp4",
+     "t": "Cello piece by Bartók",
+     "y": "1973",
+     "d": 332,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:MGS3060_b.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/MGS3060_b.mp4",
+     "t": "Concert de prânz",
+     "y": "1986",
+     "d": 524,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:T4418_3_e.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/11.ianuarie/T4418_3_e.mp4",
+     "t": "Songs from Album duminical",
+     "y": "1973",
+     "d": 453,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:MGS1358.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2021/10.decembrie/MGS1358.mp4",
+     "t": "Înc-un tango?",
+     "y": "1974",
+     "d": 112,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:F185996_a.mp4",
+     "src": "https://resource.culturalia.ro/public/2000/01/01/TVR/2022/13.martie/F185996_a.mp4",
+     "t": "Cântec despre meserii",
+     "y": "1981",
+     "d": 212,
+     "by": "Televiziunea Română (TVR), via culturalia.ro / Europeana, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:Spirituals_Singers_Band_-_Fare_You_Well_%28koncert_w_Wiesbad",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/Spirituals_Singers_Band_-_Fare_You_Well_%28koncert_w_Wiesbaden%2C_Niemcy%29.webm",
+     "t": "Fare You Well",
+     "y": "1988",
+     "d": 272,
+     "by": "Janusz Cedro, via Wikimedia Commons, CC BY-SA 3.0"
+    },
+    {
+     "id": "tv:Oghuz_Turkish_folk_song_%27Hopdiri%27_%28Aegean_T%C3%BCrkmen",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Oghuz_Turkish_folk_song_%27Hopdiri%27_%28Aegean_T%C3%BCrkmen%29.webm",
+     "t": "Hopdiri",
+     "y": "1995",
+     "d": 76,
+     "by": "Anadolu folk institute, via Wikimedia Commons, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:Uzbek_folk_song_%27Karag%C3%B6z_boy%27%2C_Sabir_Karger.webm",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Uzbek_folk_song_%27Karag%C3%B6z_boy%27%2C_Sabir_Karger.webm",
+     "t": "Karagöz boy",
+     "y": "1995",
+     "d": 66,
+     "by": "Anadolu folk institute, via Wikimedia Commons, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:Uzbek_folk_song_in_Turkey.webm",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Uzbek_folk_song_in_Turkey.webm",
+     "t": "Uzbek folk song",
+     "y": "1995",
+     "d": 70,
+     "by": "Anadolu folk institute, via Wikimedia Commons, CC BY-SA 4.0"
+    },
+    {
+     "id": "tv:Manoochehr_Sadeghi_Santur.theora.ogv.480p.vp9.webm",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/Manoochehr_Sadeghi_Santur.theora.ogv/Manoochehr_Sadeghi_Santur.theora.ogv.480p.vp9.webm",
+     "t": "Santur improvisation at UCLA",
+     "y": "1989",
+     "d": 432,
+     "by": "Santurman (Manoochehr Sadeghi), via Wikimedia Commons, CC BY-SA 3.0"
+    },
+    {
+     "id": "tv:calauem_000020_access.mp4",
+     "src": "https://archive.org/download/calauem_000020/calauem_000020_access.mp4",
+     "t": "In a Turkish Bath",
+     "y": "1967",
+     "d": 235,
+     "by": "UCLA Ethnomusicology Archive / California Revealed"
+    },
+    {
+     "id": "tv:Cambodian_Classical_Dance_of_Tribute.ogv.240p.vp9.webm",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/Cambodian_Classical_Dance_of_Tribute.ogv/Cambodian_Classical_Dance_of_Tribute.ogv.240p.vp9.webm",
+     "t": "Dance of tribute",
+     "y": "1965",
+     "d": 162,
+     "by": "Royal Ballet of Cambodia"
+    },
+    {
+     "id": "SoundieA",
+     "f": "SoundieA_512kb.mp4",
+     "t": "Juvenile Jubilee: I Don't Want to Walk Without You",
+     "y": "1942",
+     "d": 182,
+     "by": "Kay Lorraine, Merle Pitt's Five Shades of Blue"
+    },
+    {
+     "id": "SoundieB",
+     "f": "SoundieB_512kb.mp4",
+     "t": "Sweet Sue (Just You)",
+     "y": "1940s",
+     "d": 189,
+     "by": "Six Hits and a Miss, Lorraine Page Orchestra"
+    },
+    {
+     "id": "SoundieC",
+     "f": "SoundieC_512kb.mp4",
+     "t": "Row Row Row",
+     "y": "1940s",
+     "d": 156,
+     "by": "unknown cast"
+    },
+    {
+     "id": "SoundieD",
+     "f": "SoundieD_512kb.mp4",
+     "t": "Zig Me Baby with a Gentle Zag",
+     "y": "1941",
+     "d": 141,
+     "by": "Gae Moran, Danny Hoctor"
+    },
+    {
+     "id": "SoundieE",
+     "f": "SoundieE_512kb.mp4",
+     "t": "What This Country Needs",
+     "y": "1941",
+     "d": 155,
+     "by": "The Singing Powers Models, Jimmie Dodd"
+    },
+    {
+     "id": "SoundieF",
+     "f": "SoundieF_512kb.mp4",
+     "t": "Reg Kehoe and His Marimba Queens",
+     "y": "1940s",
+     "d": 144,
+     "by": "Reg Kehoe and His Marimba Queens"
+    },
+    {
+     "id": "SoundieG",
+     "f": "SoundieG_512kb.mp4",
+     "t": "Surrender",
+     "y": "1940s",
+     "d": 152,
+     "by": "unknown singer"
+    },
+    {
+     "id": "SoundieH",
+     "f": "SoundieH_512kb.mp4",
+     "t": "Beyond the Blue Horizon",
+     "y": "1944",
+     "d": 141,
+     "by": "The Three Suns"
+    },
+    {
+     "id": "SoundieI",
+     "f": "SoundieI_512kb.mp4",
+     "t": "In a Shanty in Old Shanty Town",
+     "y": "1940",
+     "d": 145,
+     "by": "unknown orchestra"
+    },
+    {
+     "id": "SoundieJ",
+     "f": "SoundieJ_512kb.mp4",
+     "t": "Stardust",
+     "y": "1940s",
+     "d": 167,
+     "by": "unknown singer"
+    },
+    {
+     "id": "SoundieK",
+     "f": "SoundieK_512kb.mp4",
+     "t": "It's Got to Be This or That",
+     "y": "1945",
+     "d": 145,
+     "by": "Emil Coleman and His Orchestra, June Barton"
+    },
+    {
+     "id": "SoundieL",
+     "f": "SoundieL_512kb.mp4",
+     "t": "Lullaby of Broadway",
+     "y": "1940s",
+     "d": 161,
+     "by": "The Mel-Tones"
+    },
+    {
+     "id": "SoundieM",
+     "f": "SoundieM_512kb.mp4",
+     "t": "Ten Pretty Girls / I'll Make You Mine",
+     "y": "1940s",
+     "d": 185,
+     "by": "unknown singer"
+    },
+    {
+     "id": "SoundieN",
+     "f": "SoundieN_512kb.mp4",
+     "t": "One Look at You",
+     "y": "1940",
+     "d": 149,
+     "by": "Del Casino and His Orchestra"
+    },
+    {
+     "id": "SoundieO",
+     "f": "SoundieO_512kb.mp4",
+     "t": "I Can't Give You Anything but Love",
+     "y": "1941",
+     "d": 162,
+     "by": "Carolyn Marsh, Ray Bloch and His Orchestra"
+    },
+    {
+     "id": "SoundieP",
+     "f": "SoundieP_512kb.mp4",
+     "t": "Once in a While",
+     "y": "1941",
+     "d": 172,
+     "by": "unknown crooner"
+    },
+    {
+     "id": "soundie_1",
+     "f": "soundie_1_512kb.mp4",
+     "t": "The Hut Sut Song",
+     "y": "1941",
+     "d": 165,
+     "by": "unknown cast"
+    },
+    {
+     "id": "soundie_2",
+     "f": "soundie_2_512kb.mp4",
+     "t": "Our Teacher",
+     "y": "1943",
+     "d": 162,
+     "by": "Henny Youngman"
+    },
+    {
+     "id": "soundie_4",
+     "f": "soundie_4_512kb.mp4",
+     "t": "Tica Ti Tica Ta",
+     "y": "1942",
+     "d": 177,
+     "by": "Ginger Harmon, the Mercer Brothers"
+    },
+    {
+     "id": "soundie_5",
+     "f": "soundie_5_512kb.mp4",
+     "t": "Hawaiian Hula Song (Ana Lani?)",
+     "y": "1940s",
+     "d": 111,
+     "by": "Ray Kinney? (Archive guess)"
+    },
+    {
+     "id": "soundie_6",
+     "f": "soundie_6_512kb.mp4",
+     "t": "Heaven Help a Sailor on a Night Like This",
+     "y": "1940",
+     "d": 155,
+     "by": "unknown singers"
+    },
+    {
+     "id": "soundie_7",
+     "f": "soundie_7_512kb.mp4",
+     "t": "A Little Robin Told Me So",
+     "y": "1940s",
+     "d": 117,
+     "by": "The Three Canadian Capers"
+    },
+    {
+     "id": "soundie_8",
+     "f": "soundie_8_512kb.mp4",
+     "t": "Daddy (Snader Telescription)",
+     "y": "1951",
+     "d": 161,
+     "by": "Bobby Troup Trio, Virginia Maxey"
+    },
+    {
+     "id": "soundie_9",
+     "f": "soundie_9_512kb.mp4",
+     "t": "Same Old Story",
+     "y": "1941",
+     "d": 142,
+     "by": "Del Casino (per a 16mm copy elsewhere)"
+    },
+    {
+     "id": "soundie_10",
+     "f": "soundie_10_512kb.mp4",
+     "t": "A Jazz Etude",
+     "y": "1941",
+     "d": 160,
+     "by": "Billy Burt (dancer)"
+    },
+    {
+     "id": "soundie_11",
+     "f": "soundie_11_512kb.mp4",
+     "t": "Jiveroo",
+     "y": "1940s",
+     "d": 156,
+     "by": "Harry Day and Della, the June Taylor Girls"
+    },
+    {
+     "id": "soundie_12",
+     "f": "soundie_12_512kb.mp4",
+     "t": "Hollywood Boogie",
+     "y": "1946",
+     "d": 152,
+     "by": "Thelma White and Her All-Girl Orchestra"
+    },
+    {
+     "id": "soundie_13",
+     "f": "soundie_13_512kb.mp4",
+     "t": "Rambling Wreck from Georgia Tech",
+     "y": "1940s",
+     "d": 126,
+     "by": "The Gordonairs of Fred Waring's Pennsylvanians"
+    },
+    {
+     "id": "LampOfMemory",
+     "f": "LampOfMemory_512kb.mp4",
+     "t": "Lamp of Memory",
+     "y": "1944",
+     "d": 167,
+     "by": "Yvonne De Carlo"
+    },
+    {
+     "id": "Havana-Madri_2",
+     "f": "Havana-Madri_2_512kb.mp4",
+     "t": "Havana-Madrid Show",
+     "y": "1941",
+     "d": 337,
+     "by": "Maya's Pan-American Orchestra, Carlos and Zedra"
+    },
+    {
+     "id": "HawaianSoundie",
+     "f": "HH2_512kb.mp4",
+     "t": "Hawaiian Soundie",
+     "y": "1940s",
+     "d": 190,
+     "by": "Hawaiian dancers"
+    },
+    {
+     "id": "ja-da",
+     "f": "Ja-Da.ia.mp4",
+     "t": "Ja-Da",
+     "y": "1942",
+     "d": 184,
+     "by": "Henry Levine and His Dixieland Jazz Band"
+    },
+    {
+     "id": "Mullinai1953",
+     "f": "Mullinai1953_512kb.mp4",
+     "t": "The Mullinaires",
+     "y": "1953",
+     "d": 142,
+     "by": "kitchen-sales chorus (Mullins Manufacturing)"
+    },
+    {
+     "id": "harry-brent-orchestra-i-hear-you-knocking-improved",
+     "f": "Harry Brent Orchestra - I Hear You Knocking IMPROVED.ia.mp4",
+     "t": "I Hear You Knocking",
+     "y": "1942",
+     "d": 154,
+     "by": "Harry Brent Orchestra"
+    },
+    {
+     "id": "Sandman_Your_Hit_Parade",
+     "f": "Sandman_512kb.mp4",
+     "t": "Mr. Sandman (Your Hit Parade)",
+     "y": "1954",
+     "d": 125,
+     "by": "Snooky Lanson"
+    },
+    {
+     "id": "Moonglow",
+     "f": "Moonglow_512kb.mp4",
+     "t": "Moonglow (Your Hit Parade)",
+     "y": "1956",
+     "d": 168,
+     "by": "Your Hit Parade Orchestra, Tad Tadlock (dance)"
+    },
+    {
+     "id": "Your_Hit_Parade_Cry",
+     "f": "cry-SnookyLanson_512kb.mp4",
+     "t": "Cry (Your Hit Parade)",
+     "y": "1952",
+     "d": 149,
+     "by": "Snooky Lanson"
+    },
+    {
+     "id": "Your_Hit_Parade_Casey_Jones",
+     "f": "Casey_Jones_512kb.mp4",
+     "t": "Casey Jones (Your Hit Parade)",
+     "y": "1950s",
+     "d": 177,
+     "by": "Your Hit Parade cast"
+    },
+    {
+     "id": "Jazz_Dorothy_Collins",
+     "f": "Dorothy_Collins_Jazz_512kb.mp4",
+     "t": "Singin' in the Rain (Your Hit Parade)",
+     "y": "1955",
+     "d": 141,
+     "by": "Dorothy Collins, Raymond Scott Quintet"
+    },
+    {
+     "id": "Standing_At_The_Corner_Jeice",
+     "f": "Standing_At_The_Corner_512kb.mp4",
+     "t": "Standing on the Corner (Your Hit Parade)",
+     "y": "1956",
+     "d": 155,
+     "by": "Snooky Lanson, Tad Tadlock"
+    },
+    {
+     "id": "Gisele_MacKenzie_Teach_Me_Tonight_1954",
+     "f": "Gisele_MacKenzie_Teach_Me_Tonight_1954_512kb.mp4",
+     "t": "Teach Me Tonight",
+     "y": "1954",
+     "d": 173,
+     "by": "Gisele MacKenzie"
+    },
+    {
+     "id": "Johnny_Cash_Carl_Perkins",
+     "f": "Johnny_Cash_Carl_Perkins_512kb.mp4",
+     "t": "Johnny Cash (?) and Carl Perkins on Ranch Party",
+     "y": "1950s",
+     "d": 317,
+     "by": "Johnny Cash?, Carl Perkins"
+    },
+    {
+     "id": "Fats_Domino_123",
+     "f": "Fats_Domino_512kb.mp4",
+     "t": "Fats Domino and Charlie Gracie TV excerpts",
+     "y": "1950s",
+     "d": 406,
+     "by": "Fats Domino, Charlie Gracie"
+    },
+    {
+     "id": "Bill_Haley_Rock",
+     "f": "Bill_Haley_512kb.mp4",
+     "t": "Rock Around the Clock (Ted Steele Show)",
+     "y": "1955",
+     "d": 116,
+     "by": "Bill Haley and His Comets"
+    },
+    {
+     "id": "OzzieAndHarrietMusicalExerpt1",
+     "f": "RickyNelson1_512kb.mp4",
+     "t": "Ricky Nelson song from Ozzie and Harriet",
+     "y": "1950s",
+     "d": 109,
+     "by": "Ricky Nelson"
+    },
+    {
+     "id": "RickyNelsonLive1957ByeByeLove",
+     "f": "RickyNelson-ByeByeLove1957.mp4",
+     "t": "Bye Bye Love (Ozzie and Harriet)",
+     "y": "1957",
+     "d": 134,
+     "by": "Ricky Nelson"
+    },
+    {
+     "id": "les_paul",
+     "f": "les_paul.mp4",
+     "t": "Big Eyed Girl / I'm Sitting on Top of the World",
+     "y": "1958",
+     "d": 279,
+     "by": "Les Paul and Mary Ford, Patti Page"
+    },
+    {
+     "id": "Lbines-RetroVisionTheaterPresentsDinahShoreAnAmericanClassic253",
+     "f": "Lbines-RetroVisionTheaterPresentsDinahShoreAnAmericanClassic253_512kb.mp4",
+     "t": "Dinah Shore clip",
+     "y": "1950s",
+     "d": 117,
+     "by": "Dinah Shore"
+    },
+    {
+     "id": "1960-10-31_Satchmo_Swings_In_Congo",
+     "f": "1960-10-31_Satchmo_Swings_In_Congo_512kb.mp4",
+     "t": "Satchmo Swings in Congo",
+     "y": "1960",
+     "d": 47,
+     "by": "Louis Armstrong"
+    },
+    {
+     "id": "1933-10-11_Farmer_Plays_Tune_With_Hands",
+     "f": "1933-10-11_Farmer_Plays_Tune_With_Hands_512kb.mp4",
+     "t": "Farmer Plays Tune with Hands",
+     "y": "1933",
+     "d": 94,
+     "by": "Cecil H. Dill"
+    },
+    {
+     "id": "1933-11-06_Ancient_Mexican_Dances_for_President",
+     "f": "1933-11-06_Ancient_Mexican_Dances_for_President_512kb.mp4",
+     "t": "Ancient Mexican Dances for President",
+     "y": "1933",
+     "d": 41,
+     "by": "dancers in Mexico"
+    },
+    {
+     "id": "Newport_Jazz_Festival_06_45_26_00",
+     "f": "0818_Newport_Jazz_Festival_06_45_26_00_3mb.mp4",
+     "t": "Newport Jazz Festival (USIA)",
+     "y": "1950s",
+     "d": 337,
+     "by": "festival bands"
+    },
     {
      "id": "tv:The%20Jazzmania%20Quintette%20%281928%29.mp4",
      "src": "https://archive.org/download/the-jazzmania-quintette-1928/The%20Jazzmania%20Quintette%20%281928%29.mp4",

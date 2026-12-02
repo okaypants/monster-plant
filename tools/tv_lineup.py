@@ -19,7 +19,7 @@ MYST=blocks('mystery_anthology.md')[0];COM=blocks('sitcoms_variety_quiz.md')[0];
 OLD={c['n']:c for c in json.loads(subprocess.run(['git','-C',ROOT,'show','329e425:movieroom/channels.json'],capture_output=True,text=True).stdout)['channels']} # the channels as they were before this lineup, so running this again gives the same result
 # Left out because nobody has watched them yet and their notes say they may hold something the game does not show: cigarette
 # sponsors, recruiting, caricature, whaling or game birds; and one modern show (The VIGA Show, 2009) that is not old television.
-CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whaling|game bird|original 1966 commercials|combat|orientalist|stage-Japanese|losing a baby|asylum|under occupation|Tonto|Geronimo|licence not settled|exoticising|watch first|war-helmet|war talk|painted nudes|2026 upload|missile|destroyer|V-2|check content|fist-fight|trim or skip|too long for an ad|narration tone|religious message|military mentions|wartime|processed|Indigenous|chimp in clothes|may show anatomy',re.I)
+CUT=re.compile(r'cigarette|tobacco|army|recruit|must be watched|caricature|whaling|game bird|original 1966 commercials|combat|orientalist|stage-Japanese|losing a baby|asylum|under occupation|Tonto|Geronimo|licence not settled|exoticising|watch first|war-helmet|war talk|painted nudes|2026 upload|missile|destroyer|V-2|check content|fist-fight|trim or skip|too long for an ad|narration tone|religious message|military mentions|wartime|processed|Indigenous|chimp in clothes|may show anatomy|military band',re.I)
 CUT_T=re.compile(r'VIGA|Big Picture|Mikado|Sauvages',re.I) # The Mikado (yellowface) and Rameau's Les Sauvages are left out unwatched
 MUSICKIND=re.compile(r'music|song|band|concert|perform|punk|rock|video clip|live set|gig',re.I)
 def oldculture(i):
@@ -32,7 +32,13 @@ def oldmusic(i,always=False):
     """music videos and band performances only from before 2000 (Jackie, Nov 28: "I mean no contemporary music videos")"""
     m=re.search(r'(19|20)\d\d',str(i.get('y') or ''));old=bool(m) and int(m.group(0))<2000
     return old or not (always or MUSICKIND.search(str(i.get('kind',''))))
-def ok(i):return not CUT.search(i.get('flag') or '') and not CUT_T.search(i['t'])
+# 1940s jukebox films of jazz and blues players whose notes said "must be watched": twelve still frames of each were looked at on
+# Dec 2 and show the players simply performing, so these are let through (their sound has not been heard through)
+FRAMES={'Minnie the Moocher','Caldonia',"I'm a Shy Guy","Who's Been Eating My Porridge?","Is You Is or Is You Ain't My Baby",'Buzz Me','Old Man Mose',"Ain't Misbehavin'",'Crawl, Red, Crawl','Dispossessed Blues','Zoot Suit','Low Down Dog','Beat Me Daddy, Eight to the Bar','The Skunk Song','The Frim Fram Sauce'}
+# Left out of the two music channels: prints with a timecode burnt in, pieces whose licence or content the notes doubt most, and
+# staging nobody has looked at
+SKIP_MUS=re.compile(r"Linda Brown|Willie Willie|Southland Swing|^Peggy Lee|Night in Tunisia|Whistler and His Dog|Soldățelul|^Paris, 1997|Gypsy|^RUIN at|More Than Music|Live in Villasor|at the Summit|Kraft Music Hall, (Dec 14|Nov 2) 1960|American Composers|Liberace Show: San Francisco|Toot Toot|in Be-Bop|Sonny Howard")
+def ok(i):return i['t'] in FRAMES or (not CUT.search(i.get('flag') or '') and not CUT_T.search(i['t']))
 import unicodedata
 def _norm(t):t=unicodedata.normalize('NFKD',str(t).lower());return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)','',t))
 # every film in the film library, from its shelves in js/movieroom.js and movieroom/library.json: the channels never show one of them
@@ -64,6 +70,12 @@ OWN={3:[{'id':'pdburnsallen','f':'S01e01TheKleebobCardGame.mp4','t':'Burns and A
     {'id':'USAF-11087','f':'USAF-11087.mp4','t':'The Takarazuka Revue: ballet','y':'1946','d':1240,'by':'US Air Force film, National Archives; public domain'}],
  6:[{'id':'tales_of_tomorrow_09_the_crystal_egg','f':'tales_of_tomorrow_9_the_crystal_egg.mp4','t':'Tales of Tomorrow: The Crystal Egg','y':'1951','d':1427},
     {'id':'CaptainZ-Ro','f':'Ep23-560520LeonardoDaVinci.mp4','t':'Captain Z-Ro: Leonardo da Vinci','y':'1956','d':1587}]}
+# Music has the whole shows and Music Videos the single songs (Jackie, Dec 2: "Shows vs songs"): a piece under ten minutes is a
+# song, unless it is a promo, a trailer or a handful of clips
+SHOWBIT=re.compile(r'promo|trailer|^Clips from',re.I)
+song=lambda i:(i.get('d') or 0)<600 and not SHOWBIT.search(i['t'])
+MUSOK=[i for i in MUS if ok(i)]
+SONGS=[i for i in NEWF('music_songs.md') if oldmusic(i,True) and not SKIP_MUS.search(i['t'])];SHOWS=[i for i in NEWF('music_shows.md') if not SKIP_MUS.search(i['t'])]
 CUR=NEWF('curiosities.md') # the curiosity films (Nov 28); one may run on each channel it suits
 CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(2)+by(KIDS,'kind','TV cartoon')),
  (3,'Rerun TV','Old television: comedy, quiz shows, detectives, strange tales and westerns',[i for i in LATE if re.search(r'Lucy|Hillbillies|Bet Your Life|Mama',i['t'])]+[i for i in COM if ok(i)]+[i for i in LATE if 'Sherlock' in i['t']]+by(MYST,'kind','detective')+by(MYST,'kind','spooky')+[i for i in LATE if 'Cisco' in i['f']]+by(KIDS,'kind','western')),
@@ -72,13 +84,13 @@ CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(
  (6,'Space','Space adventures and the real space age',[i for i in LATE if 'Tomorrow' in i['t']]+by(KIDS,'kind','space')+by(MYST,'kind','sci-fi')+[i for i in by(SCI,'group','science-space') if not SCI_KIDS.search(i['t']) and not SCI_HOW.search(i['t'])]),
  (7,'Science Films','Science shown and explained, with experiments, diagrams and machines',[i for i in CUR if 'science' in (i.get('for') or [])]),
  (8,'Kids','Puppets, circuses, magic and Mr. Wizard',[i for i in LATE if 'Robin_Hood' in i['id']]+by(KIDS,'kind','puppets-young')+by(KIDS,'kind','other')+[i for i in SCI if ok(i) and SCI_KIDS.search(i['t'])]),
- (9,'Music','Old music on television: swing, jazz, country and rock and roll',[i for i in MUS if ok(i)]),
+ (9,'Music','Whole music shows: variety, big bands, jazz, country and concerts',[i for i in MUSOK if not song(i)]+[i for i in SHOWS+SONGS if not song(i)]),
  (10,'Nature','Animals, parks, forests and the sea',old(5)+by(SCI,'group','nature')),
  (11,'How-to','Cooking, gardening, crafts and how things are made',[i for i in by(SCI,'group','how-to') if not SCI_KIDS.search(i['t'])]+[i for i in by(SCI,'group','science-space') if SCI_HOW.search(i['t'])]),
  # the four channels Jackie asked for next (Nov 28): "an MTV kind of station", "a really really cool version of that with underground
  # art shit and weirdness and tons of music and performances" ("I almost want like 120 minutes but a channel"), "ballet. opera, that
  # sort of thing", "a food channel". These come from more places than the Internet Archive, so each item carries its own address.
- (15,'Music Videos','Songs back to back, from jukebox films to the 1990s',[i for i in NEWF('music_videos.md') if i.get('group') not in ('alt','culture') and oldmusic(i,True)]),
+ (15,'Music Videos','Songs back to back, one at a time',[i for i in SONGS if song(i)]+[i for i in MUSOK if song(i)]+[i for i in NEWF('music_videos.md') if i.get('group') not in ('alt','culture') and oldmusic(i,True)]),
  (16,'Alt','Punk, art rock, video art and other strange things',[i for i in NEWF('music_videos.md') if i.get('group')=='alt' and oldmusic(i,True)]+[i for i in NEWF('underground_art.md') if oldmusic(i)]),
  (17,'Culture','Great old ballet, opera, music and dance, and sweet old dance films',[i for i in NEWF('music_videos.md') if i.get('group')=='culture']+[i for i in NEWF('culture.md') if oldculture(i)]+[i for i in NEWF('culture_extras.md') if i.get('group') in ('short','newsreel')]),
  (18,'Food','Cooking, baking, markets and food from everywhere',NEWF('food.md')),
