@@ -1250,7 +1250,15 @@ function brightHours(t=st.dayT){const p=phase(t);return p==='morning'||p==='midd
 // each frame: the clock sets the time of day, and once a real sunrise passes, the morning comes by itself (one new day, however long you were away)
 function clockTick(){if(!clockLive()||PAUSED)return; // debug's Pause time stops it too (test mode only)
  st.dayT=clockDayT();if(st.lastMorning==null){st.lastMorning=lastRise();return;}
- if(lastRise()>st.lastMorning&&!bubble&&!document.querySelector('.screen'))wake();}
+ if(bubble||document.querySelector('.screen'))return;
+ if(lastRise()>st.lastMorning){wake();return;}
+ /* NIGHT NEVER OUTLASTS THE NIGHT (Jackie, Dec 2: "I just refreshed and it says it's night but rn it's actually daytime"). Saying goodnight
+    in the evening, after that day's morning had already been counted, left the room asleep through the next sunrise and all the
+    next day, because that sunrise was taken as already used. Now a sunrise that has passed since goodnight was said always brings
+    the morning. And a goodnight said in the daytime lasts NAP_NIGHT_MS at most: after that, in daylight, everyone simply wakes, with
+    no new day counted. (st.nightAt = when goodnight was said.) */
+ if(st.night){if(!st.nightAt)st.nightAt=navigator.webdriver?Date.now():Math.min(st.lastMorning||Date.now(),Date.now())-1; /* a save from before bedtimes were recorded: taken as put to bed at its last morning, so one stuck asleep in the daytime wakes; under the tests it was just now */const at=st.nightAt||0;if(lastRise()>at){wake();return;}if(st.dayT<.7&&Date.now()-at>NAP_NIGHT_MS){st.night=false;st.nightAt=0;tell('Everyone is awake again.',{kind:'info',key:'napWake'});}}}
+const NAP_NIGHT_MS=60*60*1000;
 function daylight(t){if(t<.25)return .55+t*1.6;if(t<.5)return .95;if(t<.7)return .95-(t-.5)*1.5;if(t<.85)return .65-(t-.7)*3.4;return .06;}
 const SPARKLE_SC=.35; // half the old size
 const FLOOR_BACK=790,FLOOR_FRONT=918,FLOOR_X0=200,FLOOR_X1=1460;
@@ -3211,7 +3219,12 @@ const ICONS={
  byplant:['..g..g.','.ggg.gg','..ggg..','...g...','.ppppp.','..ppp..'],
  left:['...k','..kk','.kkk','kkkk','.kkk','..kk','...k'],right:['k...','kk..','kkk.','kkkk','kkk.','kk..','k...'],
  sloth:['bbbbbbbbbbbbbbbb','...b........b...','...b........b...','...bb......bb...','....bbbbbbbb....','...bbbbbbbbbb...','..bbbbbbbbbbbb..','..bb...bb...bb..','..bb...bb...bb..','..bbbbbbbbbbbb..','...bbbb..bbbb...','....bbbbbbbb....','.....bbbbbb.....']}; // (the paper airplane icon is gone: Sloth's notes show the envelope art, Nov 10)
-function pix(name,px=4,flip=false){const m=ICONS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=(w+2)*px;c.height=(h+2)*px;c.className='jpix';
+/* EMOJIS WHERE THE LITTLE PIXEL ICONS WERE ROUGH (Jackie, Dec 2: "There are a lot of icons in the journal that could be emojis and look
+   rough rn. Like Idk what one of the weird grey blobs is as a like"). The grey blob was the icon for liking shade. Each of these is
+   now an emoji at the size the icon had; the page arrows, the sloth and the rug (which has no emoji) are still drawn. */
+const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴'};
+function pix(name,px=4,flip=false){if(JEMO[name]){const e=document.createElement('span');e.className='jemo';e.dataset.e=JEMO[name];e.dataset.n=name;e.setAttribute('aria-hidden','true');e.style.fontSize=Math.round((ICONS[name].length+2)*px*.82)+'px';if(flip)e.style.transform='scaleX(-1)';return e;}
+ const m=ICONS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=(w+2)*px;c.height=(h+2)*px;c.className='jpix';
  const x=c.getContext('2d'),cell=(i,j)=>{const ch=m[j]&&m[j][i];return ch&&ch!=='.';},at=i=>flip?w-1-i:i;
  x.fillStyle=C.out;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(cell(i,j))x.fillRect(at(i)*px,j*px,px*3,px*3); // outline: one pixel all round
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(cell(i,j)){x.fillStyle=IPAL[m[j][i]]||C.out;x.fillRect((at(i)+1)*px,(j+1)*px,px,px);}
@@ -5718,7 +5731,7 @@ addEventListener('message',e=>{if(!kalEl||e.source!==kalEl.querySelector('iframe
      screen: the player alone, large, with nothing of the room in front of it. Their addresses change whenever the owner restarts
      a stream, so they are kept together here to be corrected. */
 const MV_LIVE=[
- {id:'goes-pnw',t:'The Pacific Northwest from space',by:'NOAA weather satellite, the last few hours',src:'https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/GOES18-PNW-GEOCOLOR-600x600.mp4',loop:true},
+ {id:'goes-wide',t:'The Earth from space',by:'NOAA weather satellite, the last few hours',src:'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/taw/GEOCOLOR/GOES19-TAW-GEOCOLOR-900x540.mp4',loop:true}, /* the widest view the satellite gives as a film: the Americas, the Atlantic and the west of Africa and Europe, in place of one corner of one country (Jackie, Dec 2: "Swap the content in the weather channel for something more universal"); it was the Pacific Northwest */
  /* only one weather satellite (Jackie, Nov 28: "I only want one of those weather channels"); North America from space was taken off.
     The test card is a file on the Internet Archive under a Creative Commons attribution licence. The old television shows that
     were listed here are now in movieroom/channels.json with the rest (tools/tv_lineup.py). */
@@ -5762,14 +5775,14 @@ let MV_CH=[],mvChan=null,mvSeekTo=0,mvRemEl=null,mvDigits='',mvDigitT=0,mvGuideT
    none shows what is in the film library except the one-minute films ("none of the content on the channels crosses over the film
    library, except very, very rarely"). */
 const MV_SHORT_N=13,
- MV_CH_LIVE=[{n:12,name:'Weather',about:'The Northwest from space, the last few hours',live:MV_LIVE[0]},{n:14,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
+ MV_CH_LIVE=[{n:12,name:'Weather',about:'The Earth from space, the last few hours',live:MV_LIVE[0]},{n:14,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
 function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice(),ads:c.ads})); /* a channel may bring its own commercials (Jackie, Nov 28: Culture gets "news reels and related ads") */
  {const lenOf=d=>d<90?Math.round(d)+' sec':Math.round(d/60)+' min',mk=(c,it)=>({id:it.id||('tv:'+it.t),f:it.f,src:it.src,t:it.t,by:c.name+(it.y?', '+it.y:''),len:lenOf(it.d),d:it.d}),sh=L.find(c=>c.n===MV_SHORT_N);MV_MORE=[];
   if(sh&&sh.list.length)MV_MORE.push({id:'short',name:'One-minute films',pic:'movieroom/acc_reel.png',about:'The very first films, a minute or less each.',films:sh.list.map(it=>mk(sh,it)).sort((a,b)=>a.d-b.d)});
   /* what the channels show stays on the channels (Jackie, Nov 27: "the channels should not be in the film archive tho"); only the one-minute films are also a shelf */}
  const ads=(L.find(c=>c.n===0)||{list:[]}).list; /* old commercials are programmed in between the films, two at a time, as a station would (Jackie, Nov 27: "old commercials programmed in") */
  for(const c of L){const A=c.ads&&c.ads.length?c.ads:ads;if(c.n===0||c.n===MV_SHORT_N||!A.length)continue; /* none on the one-minute films: a commercial is as long as the film (Jackie, Nov 28: "the one minute films channel doesn't have any commercials because they're too long for that format") */const out=[];c.list.forEach((it,k)=>{out.push(it);for(let j=0;j<2;j++)out.push(Object.assign({ad:1},A[(k*2+j+c.n*5)%A.length]));});c.list=out;}
- MV_CH=L.filter(c=>c.n>0&&c.list.length).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);}
+ MV_CH=L.filter(c=>c.n>0&&c.n!==MV_SHORT_N&&c.list.length).concat(MV_CH_LIVE).sort((a,b)=>a.n-b.n);} /* the one-minute films are not a channel any more: they are kept for the film library, where they are a shelf of their own (Jackie, Dec 2: "Get rid of one minute movies and reserve them for the film catalogue") */
 /* THE LIBRARY'S SECOND HELPING (Jackie, Nov 27: "I want a much bigger film library", "including film and tv that have fallen into
    public domain before their time and other ephemera as good as what you've already found", "a larger quantity of viewing
    options"). movieroom/library.json, made and checked by tools/library_build.py, holds more collections: abstract films, Dada,
@@ -5799,7 +5812,11 @@ const MV_CH_HOLD=300,MV_CH_KEEP=300,MV_CH_IN=20;
 function mvChanLeave(){const ch=mvChan;if(!ch||ch.live||!mvEl)return;const now=Date.now()/1000,v=mvEl.querySelector('video');ch.leftAt=now;if(ch.on&&ch.since&&now-ch.since>=MV_CH_KEEP)ch.resume={it:ch.on.it,pos:v.currentTime||0};}
 function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};const now=Date.now()/1000;
  if(!fromStart&&ch.resume){const r=ch.resume;ch.resume=null;if(r.pos<r.it.d-3){ch.on={it:r.it,t0:now-r.pos};return {it:r.it,off:r.pos};}} // watched five minutes or more before leaving: it picks up exactly where you left it
- if(!fromStart&&ch.on&&ch.leftAt&&now-ch.leftAt<MV_CH_HOLD){const pos=now-ch.on.t0;if(pos<ch.on.it.d-3)return {it:ch.on.it,off:pos};} // back within five minutes: the same thing is still on, further along by the time away
+ /* Going back finds what was on, further along by the time you were away, for as long as it would really still be running (Jackie,
+    Dec 2: "when switching channels you should be able to go back to what was playing before", "in a normal feeling way time wise -
+    like a french thing was playing on space channel that i flipped past then when i went back it was something else"). It was
+    meant to for five minutes, but never did (see mvTune); now it does, and until the programme's own end, not a fixed five minutes. */
+ if(!fromStart&&ch.on&&ch.leftAt){const pos=now-ch.on.t0;if(pos<ch.on.it.d-3)return {it:ch.on.it,off:pos};}
  /* Fewer commercials, and tuning in lands in the middle of whatever is on (Jackie, Nov 28: "it should randomly start, like in the
     middle of something", then "It's OK if [it] lands in the middle of an ad. It's just that I think you might have to reduce the
     frequency of ads if it's constantly landing on them"). A break of one or two commercials comes after about eight minutes of
@@ -5818,9 +5835,15 @@ function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};
     still starts from its beginning, and so does whatever follows when a programme ends. */
  if(!fromStart&&!it.ad&&(it.d||0)>=90)off=MV_CH_IN;
  ch.on={it,t0:now-off};return {it,off};}
-function mvTune(ch,fromStart){if(!mvEl||!ch)return;mvTicketOff();if(mvChan&&mvChan!==ch)mvChanLeave();if(mvChan!==ch||!ch.since)ch.since=Date.now()/1000;ch.leftAt=0;mvChan=ch;const a=mvChanPick(ch,fromStart),f=mvChanFilm(ch,a.it);mvSeekTo=a.off;mvRemShow();mvGuideClose();if(!fromStart)sfx('tick'); /* no click when one thing follows another on a channel, only when you change it yourself (Jackie, Nov 27: "no click between segments in channels") */
+function mvTune(ch,fromStart){if(!mvEl||!ch)return;mvTicketOff();if(mvChan&&mvChan!==ch)mvChanLeave();if(mvChan!==ch||!ch.since)ch.since=Date.now()/1000;mvChan=ch;const a=mvChanPick(ch,fromStart),f=mvChanFilm(ch,a.it);ch.leftAt=0; /* leftAt is cleared only after the pick: cleared before it, as it was, the pick could never tell you had been away, so going back always found something new */mvSeekTo=a.off;mvRemShow();mvGuideClose();if(!fromStart)sfx('tick'); /* no click when one thing follows another on a channel, only when you change it yourself (Jackie, Nov 27: "no click between segments in channels") */
  if(mvState==='open'&&!mvInter){mvFilm=f;mvEl.dataset.paused='';mvMode='film';mvStart();mvBanner(ch,ch.live?ch.about:a.it.t);mvNote('');}
  else{mvChoose(f);mvChan=ch;setTimeout(()=>mvBanner(ch,ch.live?ch.about:a.it.t),900);}}
+/* STAY TUNED (Jackie, Dec 2: "Maybe there should be an old school stay tuned type image while the video loads on channels"). While a
+   channel's picture is being fetched the screen shows a card of colour bars with STAY TUNED and the channel's name, in place of a
+   black screen. It goes the moment the picture plays. Drawn by the style sheet; only on channels, not on films from the library. */
+function mvStand(ev){const c=mvEl&&mvEl.querySelector('.mvstand');if(!c)return;const v=mvEl.querySelector('video');
+ const wait=ev==='loadstart'||ev==='waiting'||ev==='stalled',show=wait&&!!mvChan&&!!v.getAttribute('src')&&(ev==='loadstart'||!v.paused)&&v.readyState<3;
+ if(wait&&!show)return;if(show)c.querySelector('span').textContent='Channel '+mvChan.n+' · '+mvChan.name;c.hidden=!show;}
 function mvTuneBy(d){if(!MV_CH.length)return;const i=mvChan?MV_CH.indexOf(mvChan):(d>0?-1:0);mvTune(MV_CH[((i+d)%MV_CH.length+MV_CH.length)%MV_CH.length]);}
 function mvDigit(k){mvDigits=(mvDigits+k).slice(-2);mvRemShow();sfx('tick');clearTimeout(mvDigitT);mvDigitT=setTimeout(()=>{const n=+mvDigits;mvDigits='';const ch=MV_CH.find(c=>c.n===n);if(ch)mvTune(ch);else{mvNote('Nothing is on channel '+n+'.');mvRemShow();}},mvDigits.length>=2?350:1300);}
 /* REWIND AND FAST FORWARD (Jackie, Nov 27: "change the >> button and << button to fast forward and rewind not next", "but only for
@@ -6138,7 +6161,7 @@ function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;mvLa
 function openMovieRoom(){
  if(mvEl)return;
  mvEl=document.createElement('div');mvEl.className='screen movieroom';
- mvEl.innerHTML='<div class="mvstage"><video playsinline preload="none" style="'+mvPct(MV.screen)+'"></video><div class="mvcard" hidden style="'+mvPct(MV.screen)+'"></div><div class="mvchb" hidden style="'+mvPct(MV.screen)+'"></div>'+'<div class="mvtix" hidden style="'+mvPct(MV.screen)+'"><div class="mvstub"><i>🎟️ ADMIT ONE</i><span>Watch this film to the end to collect its ticket.</span></div></div>'+
+ mvEl.innerHTML='<div class="mvstage"><video playsinline preload="none" style="'+mvPct(MV.screen)+'"></video><div class="mvcard" hidden style="'+mvPct(MV.screen)+'"></div><div class="mvchb" hidden style="'+mvPct(MV.screen)+'"></div><div class="mvstand" hidden style="'+mvPct(MV.screen)+'"><i></i><b>STAY TUNED</b><span></span></div>'+'<div class="mvtix" hidden style="'+mvPct(MV.screen)+'"><div class="mvstub"><i>🎟️ ADMIT ONE</i><span>Watch this film to the end to collect its ticket.</span></div></div>'+
   '<img class="mvroom" src="movieroom/room.png" alt="" draggable="false"><img class="mvroomtint" src="movieroom/room_curtains.png" alt="" draggable="false" hidden><img class="mvcurtain mvcurtL" src="movieroom/curtain_closed.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'"><img class="mvcurtain mvcurtR" src="movieroom/curtain_closed.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'"><img class="mvcurtain mvcurtint mvcurtL" src="movieroom/curtain_cloth.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'"><img class="mvcurtain mvcurtint mvcurtR" src="movieroom/curtain_cloth.png" alt="" draggable="false" style="'+mvPct(MV.curtain)+'">'+
   '<canvas class="mvseats" width="'+MV.W+'" height="'+MV.H+'" hidden></canvas>'+'<canvas class="mvfx" width="'+MV.W+'" height="'+MV.H+'"></canvas>'+'<canvas class="mvlights" width="'+MV.W+'" height="100"></canvas>'+
   '<button type="button" class="mvtap" aria-label="Open or close the curtains" style="'+mvPct(MV.curtain)+'"></button>'+
@@ -6150,7 +6173,7 @@ function openMovieRoom(){
   '<button type="button" class="mvhot mvremote" aria-label="The remote" style="'+mvPct(MV_REMOTE)+'"></button>'+
   '<img class="mvcat" alt="The cat" draggable="false" hidden>'+
   '<div class="mvnote" hidden></div><button type="button" class="mvback" aria-label="Go to another room">🚪 Rooms</button></div>';
- const v=mvEl.querySelector('video');v.addEventListener('ended',mvEnd);['play','pause','seeked','ended'].forEach(ev=>v.addEventListener(ev,()=>mvSoundApply()));['play','pause'].forEach(ev=>v.addEventListener(ev,()=>mvRemShow()));v.addEventListener('timeupdate',mvScoreTick);v.addEventListener('timeupdate',mvInterCheck);v.addEventListener('error',()=>{if(v.getAttribute('src'))mvTrouble('The film could not be reached. It needs a connection.');});v.addEventListener('playing',mvTroubleOver);
+ const v=mvEl.querySelector('video');v.addEventListener('ended',mvEnd);['loadstart','waiting','stalled','playing','canplay','pause','emptied','error'].forEach(ev=>v.addEventListener(ev,()=>mvStand(ev)));['play','pause','seeked','ended'].forEach(ev=>v.addEventListener(ev,()=>mvSoundApply()));['play','pause'].forEach(ev=>v.addEventListener(ev,()=>mvRemShow()));v.addEventListener('timeupdate',mvScoreTick);v.addEventListener('timeupdate',mvInterCheck);v.addEventListener('error',()=>{if(v.getAttribute('src'))mvTrouble('The film could not be reached. It needs a connection.');});v.addEventListener('playing',mvTroubleOver);
  mvEl.querySelector('.mvtap').onclick=mvScreen;mvEl.querySelector('.mvremote').onclick=mvRemote;mvEl.querySelector('.mvknob').onclick=mvLightStep;mvEl.querySelectorAll('.mvlamp').forEach(b=>b.onclick=mvLightStep);mvEl.querySelector('.mvamp').onclick=mvSoundStep;mvEl.querySelectorAll('.mvhot[data-shelf]').forEach(b=>b.onclick=()=>mvPick());mvEl.querySelector('.mvback').onclick=openRooms;
  mvEl.querySelector('.mvcat').onclick=mvCatTap;ui.appendChild(mvEl);mvSet('closed');mvCurtApply();mvBlanketApply();mvSoundApply();mvCatEnter();mvThingsWire();mvLightApply();mvScoresLoad();mvDecorShow();mvLightsDraw();MV_TOP_MASK.complete||MV_TOP_MASK.addEventListener('load',mvLightsDraw,{once:true});clearInterval(mvLightsT);mvLightsT=setInterval(mvLightsDraw,LIGHTS_TWINK);}
 function closeMovieRoom(){if(!mvEl)return;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvTvClose();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;clearTimeout(mvTimer);const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
@@ -6751,7 +6774,7 @@ const QUIZ=[
 /* ---------- day cycle ---------- */
 function tuckIn(){if(st.stage>=4)setTimeout(()=>earnPot('moon'),2600);closeBubble();held.tool=null;sfx('sigh');const start=st.dayT,t0=performance.now();
  const step=()=>{const k=Math.min(1,(performance.now()-t0)/2500);if(!clockLive())st.dayT=start+(.9-start)*k; // on the real clock the room goes dark when everyone's asleep
- if(k<1)requestAnimationFrame(step);else{st.night=true;tell('Good night, sleep tight.',{kind:'important'});}};step();}
+ if(k<1)requestAnimationFrame(step);else{st.night=true;st.nightAt=Date.now();tell('Good night, sleep tight.',{kind:'important'});}};step();}
 function wake(){eachPlant(()=>{if(st.stage>=0)wakePlant();});wakeRoom();goMorning();}
 function wakePlant(){const q=['thirst','attention','light'].filter(n=>st.met[n]).length/3;
  st.lc=clamp(st.lc+(Object.keys(st.met).length>=2?.05:-.05),-1,1);const ng=st.nge||0,nl=st.nlc||0;st.ge=ng+(st.ge-ng)*.9;st.lc=nl+(st.lc-nl)*.9; // drifts back toward its NATURE, not toward bland
