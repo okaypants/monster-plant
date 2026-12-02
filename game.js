@@ -5057,16 +5057,33 @@ function tarotShuffle(d){if(tr.step!=='deck'||(tr.k&&(!tr.topic||tarotDone(tr.k,
   const ids=TAROT.map((c,i)=>i);for(let i=ids.length-1;i>0;i--){const j=tarotRand(i+1);[ids[i],ids[j]]=[ids[j],ids[i]]}
   tr.deck=ids.map(i=>({c:TAROT[i],rev:tarotRand(1000)<TAROT_REV*1000}));
   d.classList.add('tshuf');tSay('Shuffling…');setTimeout(()=>{if(!tarotEl||tr.step!=='shuffling')return;tarotCut()},tsCalm()?60:900)}
-function tarotCut(){tr.step='cut';const st0=tStage();st0.innerHTML='';const row=document.createElement('div');row.className='tpiles';
+/* THE CUT, AS AT A TABLE (Jackie, Dec 2: "the deck tapping for single card and celtic etc shoud all represent how you would cut the
+   deck for each irl"). Each spread is cut the way a reader would cut for it. Card of the day: the deck is cut once, and the card
+   cut to is the card. Three cards: the deck is cut into three piles, and the top card of each pile is the past, the present and
+   the future, left to right. The Celtic Cross: the deck is cut into three piles, the one you pick goes on top, and ten cards are
+   dealt from the top. Before this all three were cut into three piles with one picked. */
+function tarotCut(){tr.step='cut';const st0=tStage();st0.innerHTML='';
+  if(tr.k==='one'){const d=document.createElement('button');d.type='button';d.className='tdeck tcutone';d.setAttribute('aria-label','Cut the deck');
+    for(let i=0;i<4;i++){const c=tBack();c.style.setProperty('--i',i);d.appendChild(c)}
+    d.addEventListener('click',e=>{e.stopPropagation();tarotDeal(0)});st0.appendChild(d);tSay('Now cut the deck by tapping it. The card you cut to is your card.');return}
+  const row=document.createElement('div');row.className='tpiles';
   for(let p=0;p<3;p++){const b=document.createElement('button');b.type='button';b.className='tpile';b.setAttribute('aria-label','Pile '+(p+1));
     for(let i=0;i<3;i++){const c=tBack();c.style.setProperty('--i',i);b.appendChild(c)}
     b.addEventListener('click',e=>{e.stopPropagation();tarotDeal(p)});row.appendChild(b)}
-  st0.appendChild(row);tSay('Now cut the deck by tapping one of the three piles.')}
-// 3. deal from the top of the pile you chose; the reading counts for today from here on
-function tarotDeal(p){if(tr.step!=='cut')return;tr.step='dealt';sfx('paper');const n=tr.deck.length,a=Math.floor(n/3),b=Math.floor(2*n/3);
-  const piles=[tr.deck.slice(0,a),tr.deck.slice(a,b),tr.deck.slice(b)];tr.deck=piles[p].concat(piles[(p+1)%3],piles[(p+2)%3]); // the chosen pile goes on top
-  tr.cards=tr.deck.slice(0,SPREADS[tr.k].pos.length);tr.cards.forEach(x=>{const i=new Image();i.src='tarot/'+x.c.id+'.png'}); // fetch the faces now
-  tarotKeep(tr.k,tr.cards,tr.topic);tarotLay(false);tSay(tr.cards.length===1?'Tap the card to turn it over.':'Tap each card to turn it over.')}
+  st0.appendChild(row);tSay(tr.k==='three'?'The deck is cut into three piles, for the past, the present and the future. Tap the piles to take the top card of each.':'Now cut the deck by tapping one of the three piles. That pile goes on top, and ten cards are dealt from it.')}
+// 3. deal the cards the cut gives; the reading counts for today from here on
+function tarotDeal(p){if(tr.step!=='cut')return;tr.step='dealt';sfx('paper');const n=tr.deck.length,a=Math.floor(n/3),b=Math.floor(2*n/3),k=tr.k;
+  const piles=[tr.deck.slice(0,a),tr.deck.slice(a,b),tr.deck.slice(b)];
+  if(k==='one')tr.cards=[tr.deck[8+tarotRand(n-16)]]; // cut somewhere in the middle of the deck, as a hand would
+  else if(k==='three')tr.cards=piles.map(q=>q[0]);
+  else{tr.deck=piles[p].concat(piles[(p+1)%3],piles[(p+2)%3]);tr.cards=tr.deck.slice(0,SPREADS[k].pos.length)} // the chosen pile goes on top
+  tr.cards.forEach(x=>{const i=new Image();i.src='tarot/'+x.c.id+'.png'}); // fetch the faces now
+  tarotKeep(k,tr.cards,tr.topic);const lay=()=>{tarotLay(false);tSay(tr.cards.length===1?'Tap the card to turn it over.':'Tap each card to turn it over.')};
+  if(k!=='one'||tsCalm()){lay();return}
+  // the card of the day: the deck is seen lifted into two parts for a moment before the card is laid
+  const st0=tStage();st0.innerHTML='';const row=document.createElement('div');row.className='tpiles';
+  for(let q=0;q<2;q++){const d=document.createElement('div');d.className='tpile';for(let i=0;i<(q?3:2);i++){const c=tBack();c.style.setProperty('--i',i);d.appendChild(c)}row.appendChild(d)}
+  st0.appendChild(row);tSay('');const cards=tr.cards;setTimeout(()=>{if(tarotEl&&tr&&tr.step==='dealt'&&tr.cards===cards)lay()},650)}
 // what's written under a card: its name, then its place in the spread in parentheses ("The Star (the past)"); the card of
 // the day has no place to name (Jackie, Nov 16)
 function tarotRole(i){if(tr.k==='one')return '';const t=SPREADS[tr.k].pos[i].t;return t[0].toLowerCase()+t.slice(1)}
