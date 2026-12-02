@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The three trilogy books are one group, Fantasy trilogy trivia (Dec 2)
+
+- Jackie: "combine the three tolkien books in the movie room bokoshelf into one category that doesn't say red noe blue one etc and bare just under "fantasy trilogy trivia"".
+- On the movie room's bookshelf the three books sit together under the heading Fantasy trilogy trivia. They no longer say the green, red or blue case, in the list or on their title pages.
+
 ### Culture is renamed Song & Dance (Dec 2)
 
 - Jackie: "Shoudl we rename culture?I'm not sure what the Dinah Shore show has to do w it?" Music & Arts was offered and turned down: "No bcs music and arts conflicts with other things". Of Song & Dance, The Stage, Bandstand or keeping Culture, she chose "1", Song & Dance.
