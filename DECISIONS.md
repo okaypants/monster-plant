@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Tales of Tomorrow: Ahead of His Time plays on Nexterday (Dec 2)
+
+- Jackie: "tales of tomorrow: ahead of its time should be in nexterday not space".
+- That episode is moved from Space to Nexterday. The other nine Tales of Tomorrow episodes are still on Space. tools/tv_moves.py keeps the move when the channels are rebuilt.
+
 ### Odd Films is renamed Blind Box (Dec 2)
 
 - Jackie: "Rename Odd Films  Blind Box".
