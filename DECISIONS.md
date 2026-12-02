@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The room fills a phone held sideways (Dec 2)
+
+- Jackie: "Sometimes when I open the game on my phone on landscape the game is not full screen but pushed smaller and up a little".
+- Likely cause: the browser's bars slide away a moment after the page opens, the screen gets taller, and the room stayed sized for the shorter screen, at the top with a strip under it.
+- The room is now sized to the taller of the page's height and the window's height, and is re-fitted as before whenever either changes.
+- Not confirmed on a real phone.
+
 ### Old TV goes on one channel, and the curiosity channels come back (Nov 28)
 
 - Jackie: "I feel like it's all old TV shows and movies now, and not as fun as it was before. I feel like it was just like getting enraptured by the channels before, and now it just feels like [MeTV] or [Nick at Nite]". She took all three suggestions: fold the old TV together ("folding them all back into one channel is fine"), bring back the curiosity channels, and lean every channel toward short strange pieces. Its name: she does not want The Late Show ("I hate the late show": it sounds like a talk show) and chose "rerun TV".
