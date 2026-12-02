@@ -451,11 +451,11 @@ function mvPopPicOff(){if(mvPopFly){setTimeout(mvPopPicOff,500);return;}if(mvPop
 function mvPopUp(){if(!mvPopping||mvPopping.ending)return;const left=MV_POP_MIN-(performance.now()-mvPopping.t0),end=()=>{if(!mvPopping)return;clearTimeout(mvPopT);mvPopping=null;if(mvEl)mvOffer('corn');mvPopPicOff();}; /* the machine's popping picture stays while pieces are still flying out */
  if(left>0){mvPopping.ending=true;setTimeout(end,left);}else end();}
 /* choosing, then handing over */
-function mvOffer(kind){if(kind==='corn'&&!mvWho.length){mvNote('Nobody is here to have popcorn.');return;} /* with no monster in the room the buckets offer nothing; the machine still pops (Jackie, Nov 27: "i don't want the popcorn to offer me selections if there's no monster in there. but i do want thepopping !!") */const L=kind==='corn'?MV_CORN:MV_SODA,pre=kind==='corn'?'acc_corn_':'acc_cup_';
+function mvOffer(kind){if(!mvWho.length)return; /* nobody in the room: no menu and no note, for popcorn and for drinks (Jackie, Dec 2: "When you touch the popcorn don't say 'there's no onne here to have it' - same with drinks - just don't show the menu") */ /* with no monster in the room the buckets offer nothing; the machine still pops (Jackie, Nov 27: "i don't want the popcorn to offer me selections if there's no monster in there. but i do want thepopping !!") */const L=kind==='corn'?MV_CORN:MV_SODA,pre=kind==='corn'?'acc_corn_':'acc_cup_';
  const el=mvPanel('mvoffer','<div class="mvplist"><h2>'+(kind==='corn'?'Popcorn':'Soda')+'</h2><div class="mvtiles">'+L.map(([id,name])=>'<button type="button" class="mvtile" data-id="'+id+'"><img'+(id==='swamp'?' class="mvswamp"':'')+' src="movieroom/'+pre+(id==='swamp'?'yellow':id)+'.png" alt="" draggable="false"><span>'+name+'</span></button>').join('')+'</div></div>');
  el.querySelectorAll('.mvtile').forEach(b=>b.onclick=()=>{const it=L.find(q=>q[0]===b.dataset.id);mvHand(kind,it[0],it[1].replace(/ \(.*/,''));});}
 function mvHand(kind,id,name){mvTrayClose();if(kind==='soda')mvOver('mvpour','movieroom/acc_soda_pour_'+(id==='swamp'?'yellow':id)+'.png',MV_ON.pour,1400);
- if(!mvWho.length){mvNote('Nobody is here to have it.');return;}
+ if(!mvWho.length)return;
  if(mvWho.length===1){mvGive(mvWho[0],kind,id,name);return;}
  mvHeld={kind,id,name};mvNote('Who is the '+name.toLowerCase()+' for? Tap a monster.',true);mvEl.dataset.give='1';}
 const MV_CORN_SINK=24; /* the bucket sits this far down behind the couch's back, its foot hidden, so it reads as held in a lap and not stood on the couch (Jackie, Dec 2: "make the popcorn lower that the plant is holding") */

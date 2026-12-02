@@ -181,6 +181,8 @@ async def main():
         check("the stay-tuned card shows only after four seconds of waiting, stays at least one second, and never shows when the picture comes sooner", rs["at0"] and rs["at1"] and not rs["at2"] and rs["held"] and rs["gone"] and rs["quick"] and rs["stays"] and rs["off"], rs)
         rw = await pg.evaluate("()=>{closeMovieRoom();openMovieRoom();const up=!!document.querySelector('.mvload');__step(1.5);const mid=!!document.querySelector('.mvload');__step(7);const gone=!document.querySelector('.mvload');return {up,mid,gone};}")
         check("the Walking over cover is up for two seconds when the movie room opens, then goes", rw["up"] and rw["mid"] and rw["gone"], rw)
+        ro = await pg.evaluate("()=>{const keep=mvWho.slice();mvWho.length=0;const n=document.querySelector('.mvnote');n.textContent='';mvOffer('corn');const c=!document.querySelector('.mvoffer');mvOffer('soda');const d=!document.querySelector('.mvoffer');const quiet=!/obody/.test(n.textContent);keep.forEach(w=>mvWho.push(w));return {c,d,quiet};}")
+        check("with nobody in the room the popcorn and the drinks show no menu and no note", ro["c"] and ro["d"] and ro["quiet"], ro)
         check("the description that comes up on a channel change says Commercial Break for a commercial", rs["ban"].startswith("Commercial Break: "), rs)
         rc = await pg.evaluate("()=>{const ch=MV_CH.find(c=>!c.live&&c.list.some(x=>x.ad)&&c.list.some(x=>!x.ad)),ad=ch.list.find(x=>x.ad),sh=ch.list.find(x=>!x.ad);return {ad:mvChanFilm(ch,ad).t,raw:ad.t,sh:mvChanFilm(ch,sh).t,shraw:sh.t};}")
         check("the info names a commercial as a Commercial Break and leaves a programme's title alone", rc["ad"] == "Commercial Break: " + rc["raw"] and rc["sh"] == rc["shraw"], rc)
