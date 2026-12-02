@@ -14,6 +14,11 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Only the film goes to the television, where it fills the screen. The room, the channel's name and the cards stay on the phone, which goes on working as the remote. The key is lit while a television has the film.
 - With nothing on, it says "Put something on first, then send it to a TV." With no television in reach, Chrome says "No TV was found on this network."
 - It was checked in the test browser only (the key, the request to the browser and the note). It has not been tried against a real television.
+### New Stars in Stereo is off the air (Dec 2)
+
+- Jackie: "new stars in stereo has no audio"
+- The Archive's copy has an empty soundtrack, and its reviewers say the same, so there is nothing to fix. It is taken off On Set and Stage and tools/tv_moves.py keeps it off after a rebuild.
+
 ### More programmes for every channel, added in batches (Dec 2)
 
 - Jackie: "Then, deep dive to find even more selections for every single channel from commercials to content and mix them in with all the same rules."
@@ -21,6 +26,8 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - First batch: 29 for Space (NASA films, more Flash Gordon and Rocky Jones) and 64 light newsreel stories for News. Twelve doubtful ones were left out, among them the Apollo 13 accident film, two with military rocket footage and two with unclear rights.
 - Second batch: 37 for Cartoons, 44 for Rerun TV, 23 for Variety Shows, 29 for Travelogue, 38 for Nature, 36 for Food, 39 for How-to, 2 Tales of Tomorrow for Nexterday and 4 more serial chapters for Space. Left out: three quiz shows and My Little Margie (rights or sponsor unclear), four variety shows whose sponsors could not be checked, Popeye (the pipe), The Cuckoo Murder Case, five silent travel films whose title cards were not read, three wildlife refuge tours that may mention hunting, and two films that were only one reel of two.
 - Third batch: 19 songs and 19 short pieces about music for Music Videos, 29 for On Set and Stage, 18 for Video Art and 24 for Blind Box. Fifty-eight of these are Dutch newsreel stories kept on Wikimedia Commons, which the tool now checks through the Commons catalogue. Left out: five music clips whose date or rights rest only on the uploader's word, Ballet mécanique (it flickers), The Rajah's Casket, a jazz festival film that is one part of several, a film with no description, and a song whose title uses a word for Roma people. Queer Farms is shown as The Ladybird Farm and the Lion Farm.
+- Fourth batch: 121 commercials, each put on the channels it suits (toys and cereal on Cartoons, kitchen goods on Food, airlines and cameras on Travelogue, watches and pens on News, and so on). Left out: a spot about atomic energy, two built around performers' music, one from a western and one that may repeat a Polaroid ad already there.
+- Fifth batch: 27 for Nexterday, 30 for Industry, 35 for Science Films and one NASA film for Space. Left out: Aluminum on the March (it mentions national defence) and two Dutch newsreels from the occupation years.
 - A series often sits in one Archive item, so a find is now a repeat only when it is the same file or the same title.
 - None of the new programmes has been watched; they were chosen from titles and the Archive's descriptions.
 

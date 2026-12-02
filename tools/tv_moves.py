@@ -115,6 +115,11 @@ def music_videos(j):
     for x in ch[15]['list']:
         if any(x.get('t', '').startswith(k) for k in SEGS): x['seg'] = 1
     print('Music Videos', sum(1 for x in ch[15]['list'] if not x.get('seg')), 'songs,', sum(1 for x in ch[15]['list'] if x.get('seg')), 'segments | On Set and Stage', len(st['list']))
+SILENT = ['tv:0774_New_Stars_in_Stereo_Newsmakers_in_Sound_for_1960_M04451']  # the Archive's copy has an empty soundtrack (Jackie, Dec 2: "new stars in stereo has no audio")
+def silent(j):
+    for c in j['channels']:
+        n = len(c['list']); c['list'] = [x for x in c['list'] if x.get('id') not in SILENT]
+        if n != len(c['list']): print('taken off', c['name'], n - len(c['list']))
 if __name__ == '__main__':
     j = json.load(open(P, encoding='utf-8')); ch = {c['n']: c for c in j['channels']}
     for i, a, b in MOVES:
@@ -127,4 +132,5 @@ if __name__ == '__main__':
     misfits(j)
     variety(j)
     music_videos(j)
+    silent(j)
     json.dump(j, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
