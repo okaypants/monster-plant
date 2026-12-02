@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Journal icons are emojis (Dec 2)
+
+- Jackie: "There are a lot of icons in the journal that could be emojis and look rough rn. Like Idk what one of the weird grey blobs is as a like".
+- The grey blob was the icon for liking shade; it is now a beach umbrella. Sun, night, friends, bickering, paw, hand, leaf and the nap spots (bed, armchair, windowsill, crate, books, by a plant) are emojis too, at the size the icons had.
+- Still drawn: the page arrows, the sloth, and the rug nap spot, which has no emoji.
+
 ### Music has the whole shows and Music Videos the single songs (Dec 2)
 
 - Jackie asked "What's the difference between the music and the music videos channel". There was little: both were old jukebox-style music, and Music Videos stopped at 1939. Offered a split or a merge, she chose "Shows vs songs".

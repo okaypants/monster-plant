@@ -37,7 +37,12 @@ const ICONS={
  byplant:['..g..g.','.ggg.gg','..ggg..','...g...','.ppppp.','..ppp..'],
  left:['...k','..kk','.kkk','kkkk','.kkk','..kk','...k'],right:['k...','kk..','kkk.','kkkk','kkk.','kk..','k...'],
  sloth:['bbbbbbbbbbbbbbbb','...b........b...','...b........b...','...bb......bb...','....bbbbbbbb....','...bbbbbbbbbb...','..bbbbbbbbbbbb..','..bb...bb...bb..','..bb...bb...bb..','..bbbbbbbbbbbb..','...bbbb..bbbb...','....bbbbbbbb....','.....bbbbbb.....']}; // (the paper airplane icon is gone: Sloth's notes show the envelope art, Nov 10)
-function pix(name,px=4,flip=false){const m=ICONS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=(w+2)*px;c.height=(h+2)*px;c.className='jpix';
+/* EMOJIS WHERE THE LITTLE PIXEL ICONS WERE ROUGH (Jackie, Dec 2: "There are a lot of icons in the journal that could be emojis and look
+   rough rn. Like Idk what one of the weird grey blobs is as a like"). The grey blob was the icon for liking shade. Each of these is
+   now an emoji at the size the icon had; the page arrows, the sloth and the rug (which has no emoji) are still drawn. */
+const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴'};
+function pix(name,px=4,flip=false){if(JEMO[name]){const e=document.createElement('span');e.className='jemo';e.dataset.e=JEMO[name];e.dataset.n=name;e.setAttribute('aria-hidden','true');e.style.fontSize=Math.round((ICONS[name].length+2)*px*.82)+'px';if(flip)e.style.transform='scaleX(-1)';return e;}
+ const m=ICONS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=(w+2)*px;c.height=(h+2)*px;c.className='jpix';
  const x=c.getContext('2d'),cell=(i,j)=>{const ch=m[j]&&m[j][i];return ch&&ch!=='.';},at=i=>flip?w-1-i:i;
  x.fillStyle=C.out;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(cell(i,j))x.fillRect(at(i)*px,j*px,px*3,px*3); // outline: one pixel all round
  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(cell(i,j)){x.fillStyle=IPAL[m[j][i]]||C.out;x.fillRect((at(i)+1)*px,(j+1)*px,px,px);}
