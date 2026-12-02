@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The info says when it is a commercial (Dec 2)
+
+- Jackie: "Note in the info when something is a commercial., Maybe with Commercial Break:".
+- A commercial's title in the info now starts with "Commercial Break:". The line under it gives the channel and the year. "A word from our sponsors" is gone.
+
 ### The stay-tuned card waits two seconds (Dec 2)
 
 - Jackie: "Cue the stay tuned screen between channels only after two seconds".
