@@ -19,6 +19,8 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "Then, deep dive to find even more selections for every single channel from commercials to content and mix them in with all the same rules."
 - Six searches of the Internet Archive, one per group of channels. Each find is checked by tools/tv_more.py before it goes in: not already on a channel, not in the film library, nothing the game leaves out, the file is really there as H.264 video under 400 MB. The finds are kept in tools/tv_more.json.
 - First batch: 29 for Space (NASA films, more Flash Gordon and Rocky Jones) and 64 light newsreel stories for News. Twelve doubtful ones were left out, among them the Apollo 13 accident film, two with military rocket footage and two with unclear rights.
+- Second batch: 37 for Cartoons, 44 for Rerun TV, 23 for Variety Shows, 29 for Travelogue, 38 for Nature, 36 for Food, 39 for How-to, 2 Tales of Tomorrow for Nexterday and 4 more serial chapters for Space. Left out: three quiz shows and My Little Margie (rights or sponsor unclear), four variety shows whose sponsors could not be checked, Popeye (the pipe), The Cuckoo Murder Case, five silent travel films whose title cards were not read, three wildlife refuge tours that may mention hunting, and two films that were only one reel of two.
+- A series often sits in one Archive item, so a find is now a repeat only when it is the same file or the same title.
 - None of the new programmes has been watched; they were chosen from titles and the Archive's descriptions.
 
 ### Music Videos is a channel again, with short pieces about music between runs of songs (Dec 2)

@@ -19,6 +19,7 @@ CUT = re.compile(r'cigar|tobacco|smok|army|navy|air force|marine corps|recruit|s
                  r'gospel|sermon|crusade|florida|nude|burlesque|striptease', re.I)
 BIG = 400e6
 def norm(t): t = unicodedata.normalize('NFKD', str(t).lower()); return re.sub(r'[^a-z0-9]', '', re.sub(r'\(.*?\)', '', t))
+def key(i): return i['id'] + '/' + i['f']
 def url(i): return 'https://archive.org/download/' + urllib.parse.quote(i['id']) + '/' + '/'.join(urllib.parse.quote(p) for p in i['f'].split('/'))
 def ask(i):
     """[is it H.264 video, size in bytes] for one file; None for what could not be learned"""
@@ -46,22 +47,23 @@ if __name__ == '__main__':
         ids, ts = set(), set()
         for c in j['channels']:
             for x in c['list'] + (c.get('ads') or []):
-                ids.add(x.get('id')); ts.add(norm(x.get('t', '')))
-                if x.get('src'): ids.add(x['src'].split('/download/')[-1].split('/')[0])
-                if str(x.get('id', '')).startswith('tv:'): ids.add(x['id'][3:].rsplit('.', 1)[0].replace('_512kb', ''))
+                ts.add(norm(x.get('t', '')))  # one Archive item can hold a whole series, so a repeat is the same file or the same title
+                if x.get('src'): ids.add(urllib.parse.unquote(x['src'].split('/download/')[-1]))
+                else: ids.add(str(x.get('id')) + '/' + str(x.get('f')))
+                if str(x.get('id', '')).startswith('tv:'): ids.add(x['id'][3:])
         return ids, ts
     ids, ts = have(); why = {}; ok = []
     for i in finds:
         n = i.get('ch'); t = str(i.get('t', '')); d = i.get('d') or 0; r = None
         if not (i.get('id') and i.get('f') and t and d > 0): r = 'incomplete'
         elif n != 0 and n not in ch: r = 'no such channel'
-        elif i['id'] in ids or norm(t) in ts: r = 'already on a channel'
+        elif key(i) in ids or i['f'].split('/')[-1] in ids or norm(t) in ts: r = 'already on a channel'
         elif i['id'] in LIB_ID or norm(t) in LIB_T: r = 'in the film library'
         elif CUT.search(t + ' ' + str(i.get('why', '')) + ' ' + i['id']): r = 'names something the game leaves out'
         elif d > 3600 or (n == 0 and d > 180) or (n == 15 and not i.get('seg') and d > 300) or (i.get('seg') and d > 400): r = 'too long'
         elif not re.search(r'\.(mp4|m4v|webm)$', i['f'], re.I): r = 'not a file a browser plays'
         if r: why[r] = why.get(r, 0) + 1
-        else: ok.append(i); ids.add(i['id']); ts.add(norm(t))
+        else: ok.append(i); ids.add(key(i)); ts.add(norm(t))
     todo = [i for i in ok if url(i) not in checks]
     with ThreadPoolExecutor(3) as ex:
         for i, a in zip(todo, ex.map(ask, todo)):
