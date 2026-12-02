@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Nexterday is only the future, and the factory films have a new channel, The Works (Dec 2)
+
+- Jackie: "Nextderday is like past predictions of the future or speculative fiction or visions of the future and future science. I feel like that is not really what's happening on that channel wwhich has a violin concert?" Asked where the factory and how-things-are-made films should go, a new channel or Science Films: "New channel".
+- Nexterday keeps 75 programmes: predictions, inventions, modern living and Tales of Tomorrow.
+- The other 75 (factories, railroads, telephones, printing, building jobs) are on a new channel at 30 on the dial, next to How-to and Science Films. She gave no name, so it is called The Works until she says otherwise.
+- One decorating film, Color Harmony for Your Home, went to How-to.
+- Sorted by title, not by watching. tools/tv_moves.py keeps the split when the channels are rebuilt.
+
 ### Seven more Tales of Tomorrow episodes play on Nexterday (Dec 2)
 
 - Jackie, asked whether the rest should move: "IDK which do they fit better? Nextderday is like past predictions of the future or speculative fiction or visions of the future and future science. I feel like that is not really what's happening on that channel wwhich has a violin concert?"
