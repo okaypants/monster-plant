@@ -2,7 +2,8 @@
 news_build.py and fold_music.py), so a rebuild keeps them. Channel numbers are the internal ones in movieroom/channels.json.
   (Jackie, Dec 2: "tales of tomorrow: ahead of its time should be in nexterday not space")"""
 import json, os
-P = os.path.join(os.path.dirname(__file__), '..', 'movieroom', 'channels.json')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+P = os.path.join(ROOT, 'movieroom', 'channels.json')
 # (item id, from channel, to channel). Tales of Tomorrow is speculative fiction, which is what Nexterday is for (Jackie, Dec 2: "Nextderday is
 # like past predictions of the future or speculative fiction or visions of the future and future science"); the two episodes
 # that are about space (The Crystal Egg, Ice from Space) stay on Space.
@@ -12,7 +13,7 @@ MOVES = [(i, 6, 4) for i in ('TOTAheadOfHisTime', 'TalesOfTomorrow-AChildIsCryin
 # NEXTERDAY IS ONLY THE FUTURE (Jackie, Dec 2: "Nextderday is like past predictions of the future or speculative fiction or visions of the
 # future and future science. I feel like that is not really what's happening on that channel"; asked where the rest should go: "New channel").
 # Nexterday keeps what matches a phrase in FUTURE; its factory, industry and how-it-works films go to a new channel, The Works (22).
-WORKS = {'n': 22, 'name': 'Industry', 'about': 'How things are made and how they work: factories, railroads, telephones and big building jobs'}
+WORKS = {'n': 22, 'name': 'Industry', 'about': 'The processes, materials, parts, people and new ideas of industry'}
 NEXT_ABOUT = "Yesterday's ideas of the future: predictions, inventions, modern living and speculative fiction"
 FUTURE = ('Tales of Tomorrow', 'Century 21', 'American Look', 'Once Upon a Honeymoon', 'Nation at Your Fingertips', 'Besler', 'Hear and Now', 'Dial D For Design',
           'Magic in the Air', 'Automobile Tomorrow', 'Triumph in Tape', 'Parade of Homes', 'Living Stereo', 'Remote Control', 'Levittown', 'Looking Ahead',
@@ -23,14 +24,18 @@ FUTURE = ('Tales of Tomorrow', 'Century 21', 'American Look', 'Once Upon a Honey
           'caravans', 'efficiency fair', 'Remarkable inventions', 'Car-o-tel', 'Man and computer', 'white car', 'Energy Differently', 'Household fair',
           'Kasbah', 'cube houses', 'World Trade Center')
 ELSEWHERE = {'Color Harmony': 11}  # decorating advice: How-to
+def more4():
+    """titles the later finds (tools/tv_more.json) put on Nexterday: they were chosen for it, so the split leaves them there"""
+    p = os.path.join(ROOT, 'tools', 'tv_more.json')
+    return {i['t'] for i in json.load(open(p, encoding='utf-8')) if i.get('ch') == 4} if os.path.exists(p) else set()
 def split(j):
     ch = {c['n']: c for c in j['channels']}; nx = ch[4]; nx['about'] = NEXT_ABOUT
     if 22 not in ch:
         w = dict(WORKS, list=[]); j['channels'].insert(j['channels'].index(nx) + 1, w); ch[22] = w
-    ch[22].update(WORKS); keep = []
+    ch[22].update(WORKS); keep = []; more = more4()
     for x in nx['list']:
         t = x.get('t', '')
-        if x.get('ad') or t == 'Home' or any(k in t for k in FUTURE): keep.append(x); continue
+        if x.get('ad') or t == 'Home' or t in more or any(k in t for k in FUTURE): keep.append(x); continue
         to = next((n for k, n in ELSEWHERE.items() if k in t), 22)
         if not any(y.get('id') == x.get('id') for y in ch[to]['list']): ch[to]['list'].append(x)
     nx['list'] = keep; print('Nexterday', len(keep), '| The Works', len(ch[22]['list']))
@@ -58,7 +63,6 @@ MISFITS = [
  (16, 17, 'Tholpavakoothu'), (16, 17, 'Harry Partch'), (16, 17, 'Jejune live'),  # shadow puppet theatre and concerts are performances
  (5, 19, 'Flying Businessman'),  # the Caltrans photolog stays on Travelogue (Jackie, Dec 2: "should be in travelogue imo")
  (5, 10, "Nature's Cameo"),
- (5, 22, 'Transportation: Bus'), (5, 22, 'Boats'), (5, 22, 'Air Transportation'),
  (6, 3, 'Lights Out: Just What Happened'),                                  # not a space story; the rest of Lights Out is on Rerun TV
  (7, 22, 'Down the Gasoline Trail'), (7, 19, 'Analyzing Sports With Film')]
 def misfits(j):
@@ -115,6 +119,24 @@ def music_videos(j):
     for x in ch[15]['list']:
         if any(x.get('t', '').startswith(k) for k in SEGS): x['seg'] = 1
     print('Music Videos', sum(1 for x in ch[15]['list'] if not x.get('seg')), 'songs,', sum(1 for x in ch[15]['list'] if x.get('seg')), 'segments | Performances', len(st['list']))
+# INDUSTRY IS ABOUT INDUSTRY (Jackie, Dec 2: "MAke the industry channel more cohesive - so not how things work but all the details on
+# industry -- processes, materials, components, people, and innovations"). Films on how a telephone, a radio station, the post or a
+# bus line works leave for the channel beside each phrase; making, mining, milling, printing and building stay.
+NOT_INDUSTRY = {7: ('Town and the Telephone', 'World At Your Call', 'Singing Wires', 'Telegram for America', 'Telephone and Telegraph', 'Far Speaking',
+                    'We Learn About The Telephone', 'Long Distance', 'Underwater Cable', 'Dial Comes to Town', 'Speeding Speech', 'Underground Cable',
+                    'On the Air', 'Radio and Television', 'Behind Your Radio Dial', 'Story of Television', 'Back of the Mike', 'shortwave radio station',
+                    'TV transmitter', 'Just a Spark', 'More Power to You'),
+                5: ('Big Trains Rolling', 'This Is My Railroad', 'Airport, The', 'Transportation: Bus, Truck, and Taxi', 'Boats', 'Air Transportation', 'Bus Driver'),
+                19: ('Our Post Office', 'The Mail', 'City Water Supply', 'Spot News', 'Corvair in Action'),
+                11: ('RCA 16mm Sound Projector',)}
+def industry(j):
+    ch = {c['n']: c for c in j['channels']}; more = more4(); keep = []; out = {}
+    for x in ch[22]['list']:
+        t = x.get('t', ''); to = 4 if t in more else next((n for n, ks in NOT_INDUSTRY.items() if any(k == t or (len(k) > 6 and k in t) for k in ks)), 22)
+        if to == 22: keep.append(x); continue
+        if not any(y.get('id') == x.get('id') and y.get('f') == x.get('f') for y in ch[to]['list']): ch[to]['list'].append(x)
+        out[ch[to]['name']] = out.get(ch[to]['name'], 0) + 1
+    ch[22]['list'] = keep; print('Industry', len(keep), '| moved out', out)
 SILENT = ['tv:0774_New_Stars_in_Stereo_Newsmakers_in_Sound_for_1960_M04451']  # the Archive's copy has an empty soundtrack (Jackie, Dec 2: "new stars in stereo has no audio")
 def silent(j):
     for c in j['channels']:
@@ -128,6 +150,7 @@ if __name__ == '__main__':
         if got and not any(x.get('id') == i for x in ch[b]['list']): ch[b]['list'].append(got[0])
         print(i, 'moved' if got else 'already moved', ch[a]['name'], '->', ch[b]['name'])
     split(j)
+    industry(j)
     one_stage(j)
     misfits(j)
     variety(j)

@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Industry is only about industry (Dec 2)
+
+- Jackie: "MAke the industry channel more cohesive - so not how things work but all the details on industry --  processes, materials, components, people, and innovations"
+- Industry keeps making, mining, milling, printing and building: 75 programmes. Its line in the guide is now "The processes, materials, parts, people and new ideas of industry".
+- Moved out: 21 films on how telephones, radio and television work to Science Films; 7 on railroads, airports, boats and buses to Travelogue; the post office, the mail, city water, news photos by wire and a car advertisement to Blind Box; the film projector lesson to How-to.
+- Nineteen of today's Nexterday finds had been swept onto Industry by mistake when the sorting tool was rerun. They are back on Nexterday and the tool now leaves them there.
+- The sorting is in tools/tv_moves.py (NOT_INDUSTRY), by title; nothing was watched.
+
 ### The phone always gets the newest channel list (Dec 2)
 
 - Jackie: "it's still not called performances"
