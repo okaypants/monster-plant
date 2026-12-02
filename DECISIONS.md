@@ -2,6 +2,12 @@
 
 Everything that has been decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The Previews of Coming Attractions clip is out of the commercial breaks (Dec 2)
+
+- Request: "the prevues commercial seems to cut off".
+- The game was playing the whole clip. The clip itself is 19.5 seconds: a fanfare, a door opening and the title "Previews of Coming Attractions", and then it ends, because the previews it announces were never part of it. On a channel that reads as a commercial cut short.
+- It is taken out of every channel's commercial break and out of the list the breaks are built from (`tools/tv_more.json`).
+
 ### On the Air moves to Performances (Dec 2)
 
 - Request: "On the air is in science films? Is that correct?", then "I think it can go under performance".
