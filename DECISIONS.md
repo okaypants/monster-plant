@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Variety Acts is a channel of its own, at 6 on the dial (Dec 2)
+
+- Jackie, asked whether the variety acts and circus films should get their own channel: "Yes, make it".
+- Its line is "Jugglers, skaters, clowns, magic, vaudeville turns and the circus". It has 25 pieces, about five hours: the jukebox-film novelty acts (skating, juggling, trained dogs, acrobats), the vaudeville turns, the daredevil stunts, the six circus films, and Super Circus and The Magic Clown, which came over from Rerun TV because they are circus and magic acts.
+- It sits at 6, among the broadcast stations between Culture and Odd Films. Its commercials are the old cinema ads, soft drinks and the cowboy hat.
+- The name is a working one and easy to change: it is one line in `tools/tv_places.py`.
+
 ### The soda fountain pours when touched even with nobody in the room (Dec 2)
 
 - Jackie: "sad, now the soda fountain doesn't pour", "No I mean when there's no one in there even", "I want to see it just no menu". With nobody in the room a touch on the fountain shows no menu and no note, as she asked earlier the same day, but it now pours: one tap at a time, red, then blue, then yellow.

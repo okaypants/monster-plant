@@ -3701,60 +3701,11 @@
      "d": 1773
     },
     {
-     "id": "Circus_3",
-     "f": "Super_Circus_3.ia.mp4",
-     "t": "Super Circus (2 May 1954)",
-     "y": "1954",
-     "d": 1768
-    },
-    {
-     "id": "Super-Circus_1956",
-     "f": "Super_Circus_1956.ia.mp4",
-     "t": "Super Circus (1956)",
-     "y": "1956",
-     "d": 1764
-    },
-    {
-     "id": "Circus_4",
-     "f": "Circus_4.ia.mp4",
-     "t": "Super Circus (misc. 2)",
-     "y": "1950",
-     "d": 1768
-    },
-    {
-     "id": "Super_Circus_6",
-     "f": "Super_Circus_6.ia.mp4",
-     "t": "Super Circus (misc. 3, partial)",
-     "y": "1950",
-     "d": 1764
-    },
-    {
      "id": "WinkyDinkAndYou1",
      "f": "WinkyDinkAndYou.ia.mp4",
      "t": "Winky Dink and You",
      "y": "1950",
      "d": 1713
-    },
-    {
-     "id": "magic1952clown",
-     "f": "magic1952clown.ia.mp4",
-     "t": "The Magic Clown",
-     "y": "1952",
-     "d": 877
-    },
-    {
-     "id": "Magic_Clown_1951",
-     "f": "The_Magic_Clown_1951.ia.mp4",
-     "t": "The Magic Clown",
-     "y": "1951",
-     "d": 867
-    },
-    {
-     "id": "Jeice_Is_Cute_and_Evil",
-     "f": "ClownFootage.ia.mp4",
-     "t": "The Magic Clown (excerpts)",
-     "y": "1950s",
-     "d": 1488
     },
     {
      "id": "SherlockHolmes-TheCaseOfTheHauntedGainsborough",
@@ -10496,14 +10447,6 @@
      "by": "Unidentified pianist and band"
     },
     {
-     "id": "tv:0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10_3mb.mp4",
-     "src": "https://archive.org/download/0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10/0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10_3mb.mp4",
-     "t": "You'll Have to Marry Me",
-     "y": "1942",
-     "d": 163,
-     "by": "Unidentified performers"
-    },
-    {
      "id": "tv:KING_COLE_TRIO_Im_A_Shy_Guy_1945.mp4",
      "src": "https://archive.org/download/KING_COLE_TRIO_Im_A_Shy_Guy_1945/KING_COLE_TRIO_Im_A_Shy_Guy_1945.mp4",
      "t": "I'm a Shy Guy",
@@ -11742,14 +11685,6 @@
      "y": "1930",
      "d": 311,
      "by": "Mickey Mouse sing-along"
-    },
-    {
-     "id": "tv:Vitaphone%20Variety%20film%20production%20clip%20from%201926",
-     "src": "https://archive.org/download/vitaphone-variety-film-production-clip-from-1926/Vitaphone%20Variety%20film%20production%20clip%20from%201926.mp4",
-     "t": "Vitaphone variety act, 1926",
-     "y": "1926",
-     "d": 167,
-     "by": "Vitaphone variety act, 1926, Vitaphone, 1926. Internet Archive (vitaphone-variety-film-production-clip-from-1926). Public domain."
     }
    ],
    "ads": [
@@ -16184,14 +16119,6 @@
      "by": "A/V Geeks collection, Internet Archive"
     },
     {
-     "id": "tv:DixieCupMagician.mp4",
-     "src": "https://archive.org/download/DixieCupMagician/DixieCupMagician.mp4",
-     "t": "Dixie Cup Magician",
-     "y": "",
-     "d": 411,
-     "by": "A/V Geeks collection, Internet Archive"
-    },
-    {
      "id": "tv:1909SegundoDeChomonLePetitPoucettomThumb.mp4",
      "src": "https://archive.org/download/LePetitPoucet_733/1909SegundoDeChomonLePetitPoucettomThumb.mp4",
      "t": "Le Petit Poucet (Tom Thumb)",
@@ -16272,14 +16199,6 @@
      "by": "Prelinger Archives, Internet Archive"
     },
     {
-     "id": "tv:StuntCom1918_512kb.mp4",
-     "src": "https://archive.org/download/StuntCom1918/StuntCom1918_512kb.mp4",
-     "t": "Stunt Compilation",
-     "y": "1918",
-     "d": 676,
-     "by": "Prelinger Archives, Internet Archive"
-    },
-    {
      "id": "tv:KayStins1917_512kb.mp4",
      "src": "https://archive.org/download/KayStins1917/KayStins1917_512kb.mp4",
      "t": "Kay Stinson, Aviator",
@@ -16344,6 +16263,86 @@
      "by": "Cowboy Shoots at Audience (The Great Train Robbery shot), Edwin S. Porter / Edison, 1903. Internet Archive (CEP146). Public domain."
     },
     {
+     "id": "Mullinai1953",
+     "f": "Mullinai1953_512kb.mp4",
+     "t": "The Mullinaires",
+     "y": "1953",
+     "d": 142,
+     "by": "kitchen-sales chorus (Mullins Manufacturing)"
+    }
+   ],
+   "ads": [
+    {
+     "id": "ExtraEss1938",
+     "f": "ExtraEss1938_512kb.mp4",
+     "t": "Extra (Esso Screen Ad)",
+     "y": "",
+     "d": 61
+    },
+    {
+     "id": "FilmMyst1937",
+     "f": "FilmMyst1937_512kb.mp4",
+     "t": "A Film Mystery (Dreft Screen Ad)",
+     "y": "",
+     "d": 60
+    },
+    {
+     "id": "tv:Oldsmobi1941_512kb.mp4",
+     "src": "https://archive.org/download/Oldsmobi1941/Oldsmobi1941_512kb.mp4",
+     "t": "Oldsmobile Hydra-Matic screen ad",
+     "y": "1941",
+     "d": 50
+    },
+    {
+     "id": "ThreeSma1940",
+     "f": "ThreeSma1940_512kb.mp4",
+     "t": "Three Smart Daughters (Singer Screen Ad)",
+     "y": "1940",
+     "d": 81
+    },
+    {
+     "id": "PartyMag1938",
+     "f": "PartyMag1938_512kb.mp4",
+     "t": "Party Magic (Beich Screen Ad--\"Whiz\" Bar)",
+     "y": "",
+     "d": 61
+    },
+    {
+     "id": "tv:Oldsmobi1941_4_512kb.mp4",
+     "src": "https://archive.org/download/Oldsmobi1941_4/Oldsmobi1941_4_512kb.mp4",
+     "t": "Oldsmobile \"Seventy\" screen ad",
+     "y": "1941",
+     "d": 49
+    },
+    {
+     "id": "tv:Oldsmobi1941_5_512kb.mp4",
+     "src": "https://archive.org/download/Oldsmobi1941_5/Oldsmobi1941_5_512kb.mp4",
+     "t": "Oldsmobile \"Sixty\" screen ad",
+     "y": "1941",
+     "d": 50
+    },
+    {
+     "id": "tv:Oldsmobi1941_2_512kb.mp4",
+     "src": "https://archive.org/download/Oldsmobi1941_2/Oldsmobi1941_2_512kb.mp4",
+     "t": "Oldsmobile B-44 screen ad",
+     "y": "1941",
+     "d": 50
+    },
+    {
+     "id": "tv:TripThe1939_512kb.mp4",
+     "src": "https://archive.org/download/TripThe1939/TripThe1939_512kb.mp4",
+     "t": "The Trip (1940 Chevrolet screen ad)",
+     "y": "1939",
+     "d": 50
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "name": "Variety Acts",
+   "about": "Jugglers, skaters, clowns, magic, vaudeville turns and the circus",
+   "list": [
+    {
      "id": "tv:1083_Soundie_Good_Skates_The.mp4",
      "src": "https://archive.org/download/1083SoundieGoodSkatesThe/1083_Soundie_Good_Skates_The.mp4",
      "t": "The Good Skates",
@@ -16376,12 +16375,12 @@
      "by": "The Three Winter Sisters"
     },
     {
-     "id": "Mullinai1953",
-     "f": "Mullinai1953_512kb.mp4",
-     "t": "The Mullinaires",
-     "y": "1953",
-     "d": 142,
-     "by": "kitchen-sales chorus (Mullins Manufacturing)"
+     "id": "tv:0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10_3mb.mp4",
+     "src": "https://archive.org/download/0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10/0733_Soundies_Youll_Have_to_Marry_Me_04_06_45_10_3mb.mp4",
+     "t": "You'll Have to Marry Me",
+     "y": "1942",
+     "d": 163,
+     "by": "Unidentified performers"
     },
     {
      "id": "tv:Sol%20Violinsky%2C%20the%20Eccentric%20Entertainer%20%281929",
@@ -16414,6 +16413,30 @@
      "y": "1918",
      "d": 90,
      "by": "Will Rogers Says: Lasso Demonstration, Will Rogers, 1918. Internet Archive (WillRogersSays). Public domain."
+    },
+    {
+     "id": "tv:Vitaphone%20Variety%20film%20production%20clip%20from%201926",
+     "src": "https://archive.org/download/vitaphone-variety-film-production-clip-from-1926/Vitaphone%20Variety%20film%20production%20clip%20from%201926.mp4",
+     "t": "Vitaphone variety act, 1926",
+     "y": "1926",
+     "d": 167,
+     "by": "Vitaphone variety act, 1926, Vitaphone, 1926. Internet Archive (vitaphone-variety-film-production-clip-from-1926). Public domain."
+    },
+    {
+     "id": "tv:StuntCom1918_512kb.mp4",
+     "src": "https://archive.org/download/StuntCom1918/StuntCom1918_512kb.mp4",
+     "t": "Stunt Compilation",
+     "y": "1918",
+     "d": 676,
+     "by": "Prelinger Archives, Internet Archive"
+    },
+    {
+     "id": "tv:DixieCupMagician.mp4",
+     "src": "https://archive.org/download/DixieCupMagician/DixieCupMagician.mp4",
+     "t": "Dixie Cup Magician",
+     "y": "",
+     "d": 411,
+     "by": "A/V Geeks collection, Internet Archive"
     },
     {
      "id": "tv:HereComesTheCircus.mp4",
@@ -16462,9 +16485,128 @@
      "y": "1919",
      "d": 587,
      "by": "Ford Film Collection, public domain; via Internet Archive (fc-fc-216)"
+    },
+    {
+     "id": "Circus_3",
+     "f": "Super_Circus_3.ia.mp4",
+     "t": "Super Circus (2 May 1954)",
+     "y": "1954",
+     "d": 1768
+    },
+    {
+     "id": "Super-Circus_1956",
+     "f": "Super_Circus_1956.ia.mp4",
+     "t": "Super Circus (1956)",
+     "y": "1956",
+     "d": 1764
+    },
+    {
+     "id": "Circus_4",
+     "f": "Circus_4.ia.mp4",
+     "t": "Super Circus (misc. 2)",
+     "y": "1950",
+     "d": 1768
+    },
+    {
+     "id": "Super_Circus_6",
+     "f": "Super_Circus_6.ia.mp4",
+     "t": "Super Circus (misc. 3, partial)",
+     "y": "1950",
+     "d": 1764
+    },
+    {
+     "id": "magic1952clown",
+     "f": "magic1952clown.ia.mp4",
+     "t": "The Magic Clown",
+     "y": "1952",
+     "d": 877
+    },
+    {
+     "id": "Magic_Clown_1951",
+     "f": "The_Magic_Clown_1951.ia.mp4",
+     "t": "The Magic Clown",
+     "y": "1951",
+     "d": 867
+    },
+    {
+     "id": "Jeice_Is_Cute_and_Evil",
+     "f": "ClownFootage.ia.mp4",
+     "t": "The Magic Clown (excerpts)",
+     "y": "1950s",
+     "d": 1488
     }
    ],
    "ads": [
+    {
+     "id": "Zarbon_Eats_Little_Children",
+     "f": "Coca-Cola_5_512kb.mp4",
+     "t": "A 5th Classic Commercial for Coca-Cola (20/January/1955)",
+     "y": "1955",
+     "d": 110
+    },
+    {
+     "id": "Coke_Commercial",
+     "f": "Coke_Commercial_512kb.mp4",
+     "t": "Classic Coca-Cola Commercial from 1954",
+     "y": "1954",
+     "d": 57
+    },
+    {
+     "id": "tv:Coca-Cola_3_512kb.mp4",
+     "src": "https://archive.org/download/Mokuba_Is_Cuddly_and_Loves_Classic_TV/Coca-Cola_3_512kb.mp4",
+     "t": "Coca-Cola (live, NBC)",
+     "y": "1953",
+     "d": 103
+    },
+    {
+     "id": "tv:Coke_Commercial_1954_No2_512kb.mp4",
+     "src": "https://archive.org/download/Coca-Cola_2_Uploaded_By_Prince_Vegeta/Coke_Commercial_1954_No2_512kb.mp4",
+     "t": "Coca-Cola (Sense and Nonsense)",
+     "y": "1954",
+     "d": 130
+    },
+    {
+     "id": "tv:1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
+     "src": "https://archive.org/download/1977CocaColaCokeAddsLife/1977%20Coca-Cola%20%28Coke%20Adds%20Life%29.mp4",
+     "t": "Coke Adds Life",
+     "y": "1977",
+     "d": 30
+    },
+    {
+     "id": "tv:1977%20Have%20a%20Pepsi%20Day.mp4",
+     "src": "https://archive.org/download/1977HaveAPepsiDay/1977%20Have%20a%20Pepsi%20Day.mp4",
+     "t": "Have a Pepsi Day",
+     "y": "1977",
+     "d": 30
+    },
+    {
+     "id": "tv:Coke8March1961_512kb.mp4",
+     "src": "https://archive.org/download/1961ClassicTelevisionCommercialCoca-colawithNelsons/Coke8March1961_512kb.mp4",
+     "t": "Coca-Cola with Ozzie and Harriet Nelson",
+     "y": "1961",
+     "d": 62
+    },
+    {
+     "id": "tv:1961%20Roy%20Rogers%20Quick%20Shooter%20Hat.mp4",
+     "src": "https://archive.org/download/1961RoyRogersQuickShooterHat/1961%20Roy%20Rogers%20Quick%20Shooter%20Hat.mp4",
+     "t": "Roy Rogers Quick Shooter Hat",
+     "y": "1961",
+     "d": 50
+    },
+    {
+     "id": "tv:Commercial-ShastaFrankenstein_512kb.mp4",
+     "src": "https://archive.org/download/ShastaSodaCommercial-Frankenstein/Commercial-ShastaFrankenstein_512kb.mp4",
+     "t": "Shasta with Frankenstein",
+     "y": "c.1976",
+     "d": 56
+    },
+    {
+     "id": "tv:Coca-Cola_4_512kb.mp4",
+     "src": "https://archive.org/download/Roast_Lamb_with_Gravy/Coca-Cola_4_512kb.mp4",
+     "t": "Coca-Cola (evening dress)",
+     "y": "1954",
+     "d": 78
+    },
     {
      "id": "ExtraEss1938",
      "f": "ExtraEss1938_512kb.mp4",

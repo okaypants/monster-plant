@@ -8,7 +8,7 @@ misidentified as a music video".) Every title on every channel was read against 
 now a film could run on each channel it had something to do with, so a dental film ran on Science Films and Odd Films and a
 trick film from 1905 ran on Rerun TV. PLACE names the one channel for each film that was in the wrong place or in several
 places; a film that is not named stays where it is. A film that fits no subject goes to Odd Films, which is the channel for
-exactly that, and HELD is for anything that should come off the air until somebody has decided about it.
+exactly that; the variety acts and circus films have a channel of their own, Variety Acts (21), which this tool makes; and HELD is for anything that should come off the air until somebody has decided about it.
 Commercials: AIM sorts each one by what it sells, and each kind runs only on the channels it suits. Nothing runs "anywhere"
 any more. Running this again changes nothing."""
 import json, re, sys
@@ -62,7 +62,6 @@ PLACE = {
       # hand crafts that were on Culture
       'The Art of Spinning and Weaving', 'From Mud to Mug*', 'Pottery making', 'Decorating pottery', 'How Glass Is Made',
       'Cut It Out*', 'Glass making', 'Glass: its discovery*'],
- 15: ['Vitaphone variety act, 1926'],
  16: ['La Fée Printemps', 'Les papillons japonais', "L'abeille et la rose", 'Magic Roses*', "L'iris fantastique", 'Le papillon fantastique',
       'Under the Seas*', 'Long Distance Wireless Photography', 'The Inventor Crazybrains*', 'Just Imagine', 'Sculpteur moderne',
       'The Hilarious Posters*', 'Ah! La Barbe', 'Le Sculpteur Express', "L'aspirateur", 'A Panicky Picnic*', 'Le Spectre Rouge*',
@@ -84,13 +83,15 @@ PLACE = {
       'Milk for You and Me', 'For Health and Happiness', 'Cherry picking 1930', 'Cranberries on Terschelling', "Uncle Jim's Dairy Farm",
       'Croquettes on the assembly line', 'Petaluma Chicken Promotional Film'],
  19: ['All-American Soap Box Derby*', 'Sky Billboards', 'Modes of the Moment', 'Original Films Of Frank B Gilbreth*', 'Fitting Faces',
-      'Norman Goddard and His Glider', 'Stunt Compilation', 'Kay Stinson, Aviator', 'California State Fair Highlights',
+      'Norman Goddard and His Glider', 'Kay Stinson, Aviator', 'California State Fair Highlights',
       'Round and Round (Widgets)', 'La légende du fantôme', 'The Little Train Robbery', "Fatty's Magic Pants",
-      "The Burglar's Slide for Life", 'Cowboy Shoots at Audience*',
-      # variety acts and the circus: not songs, not television, not ballet
-      'The Good Skates', 'A Handful of Clubs', 'Canine Capers', 'Three Winter Sisters*', 'The Mullinaires', 'The Eccentric Entertainer',
+      "The Burglar's Slide for Life", 'Cowboy Shoots at Audience*', 'The Mullinaires'],
+ # Variety Acts, a channel of its own (Jackie, Dec 2: "Yes, make it"): acts that are not songs, not ballet and not a story
+ 21: ['The Good Skates', 'A Handful of Clubs', 'Canine Capers', 'Three Winter Sisters*', "You'll Have to Marry Me", 'The Eccentric Entertainer',
       'Sol Violinsky, the Eccentric Entertainer', 'Lambchops', "Jack's Joke (Kinetophone)", 'Will Rogers Says: Lasso Demonstration',
-      'Here Comes the Circus', "Let's Go to the Circus", 'Circus Day: a clown remembers', 'Circus Day in Our Town', 'Bird Circus', 'Having a Circus'],
+      'Vitaphone variety act, 1926', 'Stunt Compilation', 'Dixie Cup Magician',
+      'Here Comes the Circus', "Let's Go to the Circus", 'Circus Day: a clown remembers', 'Circus Day in Our Town', 'Bird Circus', 'Having a Circus',
+      'Super Circus*', 'The Magic Clown*'],
  20: ['High diving, partly in reverse', "Palisades Park: Zippy's wedding", "Students' vegetable fight", 'Summer sale',
       'The road patrol in action', '25 years of driving tests', 'Danny Kaye arrives', 'A successful April Fool', 'Frog jumping contest',
       "New Year's dip", 'Water tandem to Texel', 'Amsterdam gets a traffic lesson', 'Lost on the planes', 'Out with the policewomen',
@@ -103,6 +104,7 @@ PLACE = {
 }
 # off the air until somebody has decided: a kitchen-staff training film that is no fun to sit through
 HELD = ['Chinese Food Safety*']
+NEW = [(21, 'Variety Acts', 'Jugglers, skaters, clowns, magic, vaudeville turns and the circus', 19)]  # number, name, line, and the channel it comes after
 ABOUT = {11: 'Sewing, gardening, crafts, manners and how to do things',
          20: 'Old newsreels: the lighter stories of the 1920s to the 1970s'}
 # COMMERCIALS. The first kind whose words are in an ad's title is its kind; each kind runs on the channels after it.
@@ -110,7 +112,7 @@ AIM = [
  ('toys and cereal', r"Cap'n Crunch|King Vitaman|Waffle Whiffer|Twinkles|Sugar Crisp|Frosted Flakes|Corn Flakes|Franken Berry|Kellogg|Quisp|Flintstones|Mr\. Bubble|Great Garloo|Funny Bone|Breakfast Pals|Big Dip|Golden Grahams|Jell-O with Alvin|Cheerios", [2]),
  ('dolls', r'Barbie|Rock Flowers', [2]),
  ('space toys', r'Major Matt Mason|Video Ranger|Astro Miss|Men in Space|Ideal Countdown', [2, 6]),
- ('cowboy toys', r'Roy Rogers', [3]),
+ ('cowboy toys', r'Roy Rogers', [3, 21]),
  ('bright and animated', r'7-Up|Bold Detergent|Fotomat|007', [15, 16]),
  ('computers', r'UNIVAC|Sharp', [4, 6, 7]),
  ('television and telephone', r'Du Mont|Hillsborough|Bell Telephone|RCA Victor', [3, 4, 7, 17]),
@@ -119,9 +121,9 @@ AIM = [
  ('outdoors', r'Ducks Unlimited|Boy Scouts|AMC Jeep|Utah butte', [5, 10]),
  ('travel', r'National Airlines|United Airlines', [5]),
  ('jeans', r"Jordache|Mustang Jeans|Lois Jeans|Levi's", [15, 16]),
- ('old cinema ads', r'screen ad|Screen Ad|The Trip \(1940', [15, 19]),
+ ('old cinema ads', r'screen ad|Screen Ad|The Trip \(1940', [15, 19, 21]),
  ('cars', r'DeSoto|Chevrolet|Edsel|Oldsmobile|Mustang|Pontiac|Autolite|Simoniz|Texaco|Esso|US Steel', [3, 4, 5]),
- ('soft drinks', r'Coca-Cola|Coke|Pepsi|7-Up|Shasta', [3, 15, 18]),
+ ('soft drinks', r'Coca-Cola|Coke|Pepsi|7-Up|Shasta', [3, 15, 18, 21]),
  ('food', r"Campbell|Skippy|Del Monte|Folgers|Margarine|Preserves|Salad Dressing|Pillsbury|Kentucky Fried|Sanka|Bread|Buns|Triscuit|Beech-Nut|Nescafe|Jell-O|Mars |Grape-Nuts|Gold Medal|Duncan Hines|Metrecal|Sweeta|Carnation|Nonesuch", [3, 18]),
  ('the kitchen', r'Tupperware|Baggies|GE Blender|General Electric|Vita Craft|Time Savers|Bounty|Joy dish', [11, 18]),
  ('the house', r'Cheer|409|Klear|Pledge|Bold|Ivory Snow|Allen Carpets|Oil Heat|Singer', [3, 4, 11]),
@@ -132,6 +134,9 @@ def key(i): return i.get('src') or i['id'] + '/' + i.get('f', '')
 def hit(pat, t): return t.startswith(pat[:-1]) if pat.endswith('*') else t == pat
 def main():
     j = json.load(open(P, encoding='utf-8')); by = {c['n']: c for c in j['channels']}
+    for n, name, about, after in NEW:
+        if n not in by:
+            c = {'n': n, 'name': name, 'about': about, 'list': []}; j['channels'].insert([x['n'] for x in j['channels']].index(after) + 1, c); by[n] = c
     lost = []
     for dest, pats in list(PLACE.items()) + [(None, HELD)]:
         for pat in pats:
