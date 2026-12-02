@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### One performance channel: Music Videos and Variety Acts are folded into On Set and Stage (Dec 2)
+
+- Jackie: "Let's have one perforamnce channel - combine on set and stage, music videos and variety acts".
+- On Set and Stage, at 5 on the dial, now holds all three: the music shows, the single songs, ballet, opera and dance, and the jugglers, clowns, magic and circus. Music Videos (22) and Variety Acts (6) are off the dial.
+- It keeps the name On Set and Stage, which she chose earlier the same day. tools/tv_moves.py keeps the fold when the channels are rebuilt.
+
 ### The cat no longer walks backward in the movie room (Dec 2)
 
 - Jackie: "sometimes the cat walks backward int he movie room".

@@ -34,6 +34,21 @@ def split(j):
         to = next((n for k, n in ELSEWHERE.items() if k in t), 22)
         if not any(y.get('id') == x.get('id') for y in ch[to]['list']): ch[to]['list'].append(x)
     nx['list'] = keep; print('Nexterday', len(keep), '| The Works', len(ch[22]['list']))
+# ONE PERFORMANCE CHANNEL (Jackie, Dec 2: "Let's have one perforamnce channel - combine on set and stage, music videos and variety acts").
+# Music Videos (15) and Variety Acts (21) are folded into On Set and Stage (17) and come off the dial. Nothing is added twice.
+STAGE_ABOUT = 'Performances of every kind: music shows and single songs, ballet, opera and dance, jugglers, clowns, magic and the circus'
+def one_stage(j):
+    ch = {c['n']: c for c in j['channels']}; st = ch[17]; st['about'] = STAGE_ABOUT; have = {x.get('id') for x in st['list']}
+    for n in (15, 21):
+        c = ch.get(n)
+        if not c: continue
+        for x in c['list']:
+            if x.get('id') not in have: st['list'].append(x); have.add(x.get('id'))
+        ads = {a.get('id') for a in st.get('ads', [])}
+        for a in c.get('ads', []):
+            if a.get('id') not in ads: st.setdefault('ads', []).append(a); ads.add(a.get('id'))
+        j['channels'].remove(c)
+    print(st['name'], len(st['list']))
 if __name__ == '__main__':
     j = json.load(open(P, encoding='utf-8')); ch = {c['n']: c for c in j['channels']}
     for i, a, b in MOVES:
@@ -42,4 +57,5 @@ if __name__ == '__main__':
         if got and not any(x.get('id') == i for x in ch[b]['list']): ch[b]['list'].append(got[0])
         print(i, 'moved' if got else 'already moved', ch[a]['name'], '->', ch[b]['name'])
     split(j)
+    one_stage(j)
     json.dump(j, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
