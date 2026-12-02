@@ -28,10 +28,10 @@ Tap the sampler on the top shelf, above the radio, and its own app opens over th
 - **SONGS:** **SAVE WORK** keeps your one work in progress (pads, pitch, tempo, bars, the loop); saving again replaces it, and it comes back by itself when the sampler opens. Leaving with unsaved changes asks once. **FINISH SONG** (tap twice) plays the loop out into a song of about half a minute, without the click, and clears the work in progress. Songs are listed newest first (up to 12): tap one to listen, **RADIO** sends it to the radio (tap again to take it off), and ERASE, then a song, erases it. Everything is kept in this site's own storage on the phone (`js/cratesdb.js`), never in the game's save.
 - **The radio** on the desk: tap it and it switches on and its dial opens (tap again, ✕ or anywhere else to close the dial; the music keeps going; **OFF** switches it off). Two bands:
   - **CRATES:** old free records (the same library as the sampler, streamed), and now and then one of your songs that you sent to the radio: "On the radio: Song 2, by you!", and the monsters bop along (hearts). Without the internet it plays only your songs; with neither, it says there is only static and switches off.
-  - **WORLD:** 81 hand-picked live stations, laid along the dial west to east (Seattle to New Caledonia, then the online-only ones): freeform, art and underground radio (NTS, KPISS.FM, Radio WORM, LYL, Oroko, Mutant Radio, Radio alHara…), weirdo radio (Art Bell reruns, UFO and paranormal shows, old sci-fi radio plays, rare field recordings), creative radio from Africa, the Middle East and Central Asia (Wa3 in Beirut, tarab, Amazigh and Kabyle music, tizita, amapiano, Congolese rumba, Kyrgyz techno), a lot from Asia (city pop, Touhou and Vocaloid fan radio, gugak, budots, OPM, luk thung, dangdut koplo, community radio in Hanoi and Bangkok), plus tango, fado, folk, jazz, classical, lo-fi, vaporwave and space synths. Drag the dial or tap ◀ ▶; between stations there's a real recording of a radio being tuned. A station with no signal skips to the next. Live radio is only for listening: never sampled or saved. The band and station are remembered.
+  - **WORLD:** 71 hand-picked live stations, laid along the dial west to east (Seattle to New Caledonia, then the online-only ones): freeform, art and underground radio (NTS, KPISS.FM, Radio WORM, LYL, Oroko, Mutant Radio, Radio alHara…), weirdo radio (Art Bell reruns, UFO and paranormal shows, old sci-fi radio plays, rare field recordings), creative radio from Africa, the Middle East and Central Asia (Wa3 in Beirut, tarab, Amazigh and Kabyle music, tizita, amapiano, Congolese rumba, Kyrgyz techno), a lot from Asia (city pop, Touhou and Vocaloid fan radio, gugak, budots, OPM, luk thung, dangdut koplo, community radio in Hanoi and Bangkok), plus tango, fado, folk, jazz, classical, lo-fi, vaporwave and space synths. Drag the dial or tap ◀ ▶; between stations there's a real recording of a radio being tuned. A station with no signal skips to the next. Live radio is only for listening: never sampled or saved. The band and station are remembered.
   - **Presets 1 to 5:** tap to jump to a kept station, hold to keep the one you're on (CRATES too).
   - The screen stays awake while it plays. It goes quiet while the sampler is open.
-- **The moon box** (the little box with the moon on the right bookcase): it opens on a menu of three things. **Tarot:** a real reading with the Rider–Waite–Smith deck (Pamela Colman Smith's 1909 pictures in pixels, A. E. Waite's 1910 meanings). Pick a spread (card of the day, three cards for past, present and future, or the ten-card Celtic Cross), pick what the reading is about if you like (work, people, mind or home), shuffle, cut and turn the cards; no question is asked. The reading is summed up under the spread, and a card's page has Waite's own words, how readers read it today and details special to that card. Each spread can be read once a day; opening it again that day shows today's cards. **Charts:** a real birth chart and a daily horoscope for you, the cat and each monster, and how each pair gets along. **I Ching:** toss three coins six times for one of the 64 hexagrams, with the original Chinese and James Legge's 1882 English; changing lines turn it into a second hexagram. One reading a day.
+- **The moon box** (the little box with the moon on the right bookcase): it opens on a menu of three things. **Tarot:** a real reading with the game's own deck of 78 cards, which follows the Rider–Waite–Smith deck with animals in place of every person, read with A. E. Waite's 1910 meanings. Pick a spread (card of the day, three cards for past, present and future, or the ten-card Celtic Cross), pick what the reading is about if you like (work, people, mind or home), shuffle, cut and turn the cards; no question is asked. The reading is summed up under the spread, and a card's page has Waite's own words, how readers read it today and details special to that card. Each spread can be read once a day; opening it again that day shows today's cards. **Charts:** a real birth chart and a daily horoscope for you, the cat and each monster, and how each pair gets along. **I Ching:** toss three coins six times for one of the 64 hexagrams, with the original Chinese and James Legge's 1882 English; changing lines turn it into a second hexagram. One reading a day.
 - **Keep it safe** (the lock ribbon in the journal): **Save a backup** makes one file with everything (the game, the radio's presets, the sampler's songs), always named `monster-plant-backup.json` so a new one replaces the old; **Load a backup** (also on the start screen) brings it back, asking first. The game also keeps its last 3 saves on the phone and offers the newest back if the save is ever gone, asks the browser to keep its storage, and the loading and start screens say how to add it to the Home Screen on this device.
 - **Light on the phone, on purpose:** records are streamed, never downloaded whole. Moving to another record forgets the last one. The eight pads live in memory, and closing the sampler throws them away unless you saved your work. The game's save is not touched. Digging needs the internet; the rest of the game does not.
 - The app for real samplers (saving WAV files for an MPC) is a separate project and is not part of the game.
@@ -39,7 +39,7 @@ Tap the sampler on the top shelf, above the radio, and its own app opens over th
 ## Put it online (GitHub Pages)
 
 1. On GitHub, make a **public** repository called `monster-plant`. License: **None**.
-2. Upload every file in this folder (keep them all at the top level, plus the `js` and `tests` folders). GitHub's web uploader takes about 100 files at a time, so drag them in 3 batches, or use GitHub Desktop to add the whole folder at once.
+2. Upload every file and every folder in this folder, laid out as they are here: the loose files at the top level, and each folder (`js`, `css`, `fonts`, `books`, `data`, `decor`, `house_cat`, `old_cat`, `moon`, `movieroom`, `sounds`, `tarot`, `viewer`, `tools`, `tests` and the rest) with everything in it. GitHub's web uploader takes about 100 files at a time, so drag them in batches, or use GitHub Desktop to add the whole folder at once.
 3. Repository **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, folder = `/ (root)`. Save.
 4. After a minute or two the site is at `https://<your-account>.github.io/monster-plant/`.
 5. To update: upload changed files (same names) and commit. Pages republishes on its own.
@@ -60,7 +60,7 @@ python tests/smoke_test.py
 
 Checks a brand-new game, an old save, the gift seed, breeding, night/morning, and the iPhone landscape view. **Run it after every change, before playing.**
 
-Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a teen, a kid on the spot by the fridge, the cat in every nap spot, curtains closed with lamps off) for a minute of game time each at speed 20 in about 20 seconds, fails on any error or missing image, and saves a screenshot of each case to `tests/screenshots/` (kept on your computer, not uploaded).
+Run `python tests/smoke_test.py` from this folder: it plays each case (among them a teen, a kid on the spot by the fridge, the cat in every nap spot, curtains closed with lamps off) for a minute of game time at speed 20, fails on any error or missing image, and saves a screenshot of each case to `tests/screenshots/` (kept on your computer, not uploaded).
 
 `python tests/names_shots.py` lets a sprout open its eyes on a phone held sideways, checks the hello caption has its new name, and shows the journal page with the name on top; saved to `tests/screenshots/names/`. The smoke test also checks old saves get named, two plants never share a first name, and renaming in the journal (16 letters, cleared = back to the old name).
 
@@ -108,7 +108,7 @@ Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a tee
 
 `python tests/thirst_shots.py` checks and pictures thirst from full color to fully gray for an adult, a kid and a sprout (the gray comes on gradually), and that watering brings the color back smoothly over about 2 seconds; saved to `tests/screenshots/thirst/`.
 
-`python tests/cat_cover.py` puts plants in every spot (and right in front of the crate, the spot by the fridge, armchair and cat bed), lets the cat pick and settle again and again, and fails if he's ever more than 20% covered. It also checks that he moves when a plant comes in front of him while he naps.
+`python tests/cat_cover.py` puts plants in every spot (and right in front of the crate, the spot by the fridge, armchair and cat bed), lets the cat pick and settle again and again, and fails if the cat is ever more than 20% covered. It also checks that the cat moves when a plant comes in front of it while it naps.
 
 `python tests/cat_huff.py` plays the cat having had enough (3 pets enjoyed, a fed-up 4th, gone on the 5th; touched again while winding down; shy) and saves a picture of every step to `tests/screenshots/huff/`.
 
@@ -132,7 +132,7 @@ Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a tee
 
 `python tests/needs_shots.py` checks and pictures every need state on one plant, step by step (withered, burned, gray, puddle) and that each heals in steps, plus the idle wiggle rules (rare, 1 px, never while touching, never books); saved to `tests/screenshots/needs/` with a sheet of everything that can wiggle.
 
-`python tests/cat_shots.py` saves the cat in every spot (bed, rug, armchair, windowsill, milk crate, by the fridge, next to a plant, walking by day and at night) in every frame (petted with the back-scratcher and belly-up too) to `tests/screenshots/cat/`, and fails if he ever overlaps a plant.
+`python tests/cat_shots.py` saves the cat in every spot (bed, rug, armchair, windowsill, milk crate, by the fridge, next to a plant, walking by day and at night) in every frame (petted with the back-scratcher and belly-up too) to `tests/screenshots/cat/`, and fails if the cat ever overlaps a plant.
 
 `python3 tests/growth_test.py` checks growing on the real clock (Tamagotchi time): a cared-for kid is ready to grow right on time (and grows once the room is calm), a thirsty one at half speed, Good morning ages nobody, and time away (or in a background tab) counts at half speed, one age at most, and never grows a monster while you're gone.
 
@@ -156,25 +156,56 @@ Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a tee
 
 `python tests/position_audit.py` renders every species at every age in every spot, and the cat in every nap spot and pose, measures whether each pot (or the cat) rests on its surface, floats or sinks, and saves contact sheets plus `off_by_more_than_2px.txt` to `tests/screenshots/positions/` (these are committed).
 
+`python tests/bundle_test.py` joins the scripts into `game.js` afresh (without changing the version) and checks that the separate files load on this computer, that a page asked for the joined file fetches `game.js` and none of the separate files, and that the game still starts from the separate files when `game.js` can't be fetched.
+
+`python tests/cap_keepup_test.py` checks that text keeps up with what happens: with lines already waiting, a reply to something just done is the next line shown, lines told in the same moment keep their order, and the older lines still follow.
+
+`python3 tests/charts_test.py` checks the real sky (planet places against published ones, retrogrades, an equinox, a full moon, a rising sign), that birth times turn into the right moment with daylight saving, and the moon box's Charts for you, the cat and each monster.
+
+`python tests/fit_test.py` checks that the room fills a phone held sideways after the browser's bars slide away, and that a stale window height from before the phone was turned is ignored.
+
+`python tests/keepsafe_test.py` plays a saved game with a song from the sampler on a phone held sideways and checks Keep it safe: the journal's ribbon and page, the backup file holding the game, the radio's presets and the song, the copies kept on the phone, and loading the file on a fresh phone, which asks first.
+
+`python3 tests/moon_shots.py` checks the moon's phase against real new and full moons, then pictures the night window in every season at eight phases (`tests/screenshots/moon/sheet.png`). It also checks that the moon is gone at new moon, fully lit at full moon, lit on the right side while waxing, covered by closed curtains and absent by day.
+
+`python tests/movieroom_test.py` opens the movie room and checks the curtains (closed, halfway, open on taps, closed again when the film ends), the remote starting and pausing the film, and the Leave button's screen of rooms. It never touches the internet; a picture goes to `tests/screenshots/movieroom/`.
+
+`python tests/overlap_shots.py` measures every button and every piece of overlaid text on two phones held sideways, a tablet and a laptop, in the study and the movie room, and fails if any two overlap; saved to `tests/screenshots/overlap/`.
+
+`python tests/play_test.py` checks watering without aiming (the cup comes into your hand at the cooler and pours by itself over a plant), winning the cat back with a treat from the tin, and the cat chasing the feather wand.
+
+`python tests/scorimba_song_test.py` puts a made-up sampler song into a film score in Scorimba (`kalimba.html`) and checks the crop and loop choices, that the part begins where the film is paused, and that a looped part keeps its loop and name through saving and the share file.
+
+`python tests/tantrum_test.py` checks tantrums: a monster told "Not yet" is furious for twenty seconds, the decorations go back in the cupboard and the lights go off, a tidy monster puts things back later, and a cat pestered to its limit sits with glowing eyes and walks out to the movie room, where a pet brings it back.
+
+`python tests/tarot_count_test.py` counts the cups, pentacles, swords or wands on the ten numbered cards that `tools/tarot_counts.py` puts right, straight from the pictures in `tarot/`.
+
+`python3 tests/tarot_test.py` plays the moon box's tarot on a phone held sideways: shuffle, cut, three cards dealt face down and turned over with their meanings, the line that reads the spread, the zoom with a card's details, the Celtic Cross, and one reading of each spread a day.
+
+Any test that imports `smoke_test` (every one but `tarot_count_test.py`) can be run against the joined file, as a phone gets it: `MP_BUNDLE=1 python tests/smoke_test.py`.
+
 ---
 
 ## How it's built
 
-- One page: `index.html` holds the HTML and CSS, then loads the game code from the `js` folder. Everything else is art.
-- The code is split into sections, one file each. They are plain scripts that share everything, loaded in this order (`main.js` must stay last, because it starts the game):
+- One page: `index.html` holds the HTML and CSS, then loads the game code from the `js` folder. Two more pages open inside it in a frame and also work by themselves: `sampler.html` (the sampler) and `kalimba.html` (Scorimba, the kalimba for scoring films in the movie room). The text style is in `css/textstyle.css`, and the fonts are in `fonts/`. Everything else is art and data.
+- The code is split into sections, one file each. They are plain scripts that share everything. `index.html` lists them in load order between `/*FILES*/` and `/*END*/`; the list ends with `main` (which starts the game) and then `help`. `tools/stamp.py` joins the listed scripts, in that order, into one file, `game.js`. A published copy fetches `game.js`; on a computer (localhost) the separate files load. Never edit `game.js` by hand (see WORKING.md).
 
   | File | What |
   | --- | --- |
   | `core.js` | Canvas and screen fitting, image loading, errors, palette, captions and bubbles, effects, full screen |
+  | `textstyle.js` | The one text style: the palette (`TS`), each monster's look (`LOOKS`), names in color with their symbol, choice buttons. Shapes and sizes are in `css/textstyle.css` |
   | `audio.js` | Sounds (`sfx`): five real recordings from `sounds/`, and the old synth sounds (muted) |
   | `saving.js` | The save (`st`), shared room keys (`GLOBAL`), swapping plants in and out, loading old saves |
   | `nudges.js` | Small per-species and per-frame position fixes (`NUDGE`), set with the debug Nudge tool |
   | `room.js` | The room: one picture with its window see-through, the few things drawn on top, the light worked out in code (golden hour, night, three lamps, shut curtains), the window's view, spots, drawing each frame |
   | `light.js` | Light zones: the window's sun patch, lamp grow lights, room light; what plants feel (`lightInfo`) and the shapes to draw (`lightSources`) |
   | `plants.js` | Ages, sprites, faces, charms, pots (paused), needs, scooting, personality, friends, titles, seeds and breeding |
+  | `paw.js` | Sloth's paw: the window sash slides up, a slow paw sets an envelope or a seed packet on the windowsill, or takes a seed you send |
   | `growup.js` | The grow-up moment: waiting for you, the hop, crouch, size steps and payoff, the journal stamp, the cat's look |
   | `care.js` | Watering, treats, books, petting |
   | `cat.js` | The cat: naps, walks, trust, petting |
+  | `tantrum.js` | Tantrums: a monster told "Not yet", or a cat pestered too often, is mad for twenty seconds; decorations and lights go off, and the cat walks out to the movie room |
   | `moon.js` | The moon in the night window: tonight's real phase, drawn over the painted moon (`moonAge`, `moonLit`, `moonName`) |
   | `tarotread.js` | Each tarot card's short meaning (used to sum up a whole spread), how readers read it today, and details special to single cards |
   | `tarotlore.js` | The details in the tarot zoom: each card's picture, astrology and how it was made |
@@ -184,31 +215,76 @@ Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a tee
   | `moon/` | Hevelius's 28 engravings of the moon through a month (1647), cut by `tools/moon_plates.py` from `art_src/moon/` |
   | `moonpage.js`, `moonlore.js` | The moon page the moon dial opens: tonight's phase and sign, and what tonight's moon is in Arabic, Hawaiian, Indian, Japanese and Western traditions, with lunar dates and festivals |
   | `viewer.js`, `viewerdata.js` | The viewfinder on the shelf: 65 public-domain stereo cards from the Library of Congress, each shown whole with its title and publisher. Pictures in `viewer/`; captions in `tools/viewer_captions.py`, and `tools/viewer_build.py` writes `viewerdata.js` from them |
-  | `tarot.js`, `tarotdata.js` | The moon box's tarot: shuffle, cut, three cards, reading; the 78 cards' meanings (plain words and Waite's). Pictures in `tarot/` (Jackie's deck of animals, cut from `art_src/tarot/` by `tools/tarot_cut.py`; `tools/tarot_counts.py` gives ten numbered cards the right number of cups, pentacles, swords or wands, and `python tests/tarot_count_test.py` counts them) |
+  | `tarot.js`, `tarotdata.js` | The moon box's tarot: shuffle, cut, three cards, reading; the 78 cards' meanings (plain words and Waite's). Pictures in `tarot/` (the game's own deck of animals, cut from `art_src/tarot/` by `tools/tarot_cut.py`; `tools/tarot_counts.py` gives ten numbered cards the right number of cups, pentacles, swords or wands, and `python tests/tarot_count_test.py` counts them) |
   | `iching.js` | The moon box's I Ching: three coins, six lines, the hexagram and what it turns into. The 64 hexagrams (Chinese original, Legge's 1882 English, plain meanings) are in `data/iching.json`, built by `tools/iching_build.py` |
   | `sky.js`, `charts.js` | The real sky (sun, moon, planets, rising sign) and the birth charts, daily horoscopes and pairings in the moon box. World cities in `data/cities.json` |
   | `keepsafe.js` | Keep it safe: backup file save and load, copies on the phone, persistent storage, the Home Screen how-to |
-  | `radio.js` | The radio on the desk and its dial: CRATES (old free records and your songs from the sampler) and WORLD (81 live stations, `WORLD`), with the tuning sound between stations |
-| `cratesdb.js` | Where the sampler keeps what you save on purpose (the work in progress and finished songs), shared with the radio; never the game's save |
-| `sampler.js` | The sampler on the top shelf: tapping it opens its own app, `sampler.html`, in a frame over the room, and closing it throws the app away |
+  | `radio.js` | The radio on the desk and its dial: CRATES (old free records and your songs from the sampler) and WORLD (71 live stations, `WORLD`), with the tuning sound between stations |
+  | `cratesdb.js` | Where the sampler keeps what you save on purpose (the work in progress and finished songs), shared with the radio; never the game's save |
+  | `sampler.js` | The sampler on the top shelf: tapping it opens its own app, `sampler.html`, in a frame over the room, and closing it throws the app away |
+  | `scores.js` | Your soundtracks: recordings made in Scorimba while a film plays, kept on this device under that film; used by `kalimba.html` and `movieroom.js` |
+  | `moviebooks.js` | The three books in the movie room's box set, written for the game: the old stories, the languages and the films of a fantasy trilogy |
+  | `movieroom.js` | The movie room: a big screen with curtains, public-domain films streamed from the Internet Archive, the film collection, the television channels, the cat's visits, and Scorimba (`kalimba.html`) opening in a frame. Pictures and lists in `movieroom/` |
   | `fidgets.js` | Springy props, the crystal ball's signs, the cat's framed picture, vines, book spines, bouncing treats (sound slots `fplay`) |
   | `seasonal.js` | Autumn leaves past the window; the pumpkin (autumn) and the tree with ornaments (winter) on the milk crate |
-  | `books/` | The twelve book covers, 42 x 60 each, cut from Jackie's sheet (`covers_sheet.png`); `care.js` draws them (BOOK_COVER, bookPix) |
-  | `stories.js` | What's inside the twelve books: many real reads each (old poems word for word, Sloth's Almanac facts, folklore), cycled in a shuffled order; how to add one is at the top of the file. The Song book's reads each name a real record in the crates (`rec`); `care.js` adds the Play the record button |
+  | `books/` | The fourteen book covers, 42 x 60 each, cut from two art sheets (`covers_sheet.png` for the first twelve, and `covers_sheet2.png`, cut by `tools/covers_cut.py`); `care.js` draws them (BOOK_COVER, bookPix) |
+  | `stories.js` | What's inside the fourteen books (`BOOKS` in `care.js`): many real reads each (old poems word for word, Sloth's Almanac facts, folklore), cycled in a shuffled order; how to add one is at the top of the file. The Song book's reads each name a real record in the crates (`rec`); `care.js` adds the Play the record button |
   | `names.js` | The monsters' names: first and last name lists by nature (edit freely) and the name generator |
   | `journal.js` | The desk-drawer journal: a keepsake book with ribbons (a page per plant, one for the cat), page turns, charms, the carafe-hand icon, the growth row and line, today in words (wording in `GROW_WORDS` / `DAY_WORDS`, js/names.js) |
   | `input.js` | Taps, drags, and what each spot in the room does |
   | `start.js` | Title screen, seed quiz, welcome back, goodnight and morning |
   | `debug.js` | The debug drawer and TEST MODE (a copy of the save; the real one is never touched), the Light map, the Nudge tool |
   | `main.js` | The game loop; starts everything |
+  | `help.js` | The cheat sheet: a small ? at the top left of every room opens a list of everything in that room that does something, written by hand (`HELP`) |
 - The room is drawn at 1670 × 942 and scaled to fit the screen (whole room always visible).
+
+### Build tools
+
+Each script in `tools/` makes some of the game's files. Most are run from this folder as `python3 tools/<name>.py`.
+
+| Tool | What it makes, from what |
+| --- | --- |
+| `stamp.py` | A new version (in `version.txt` and `index.html`) and `game.js`, the scripts `index.html` lists joined into one file. Run before every push |
+| `room_build.py` | The room's pictures (`room2.png`, `curtains2.png`, `sash2.png`, the views, `obj_*.png`) from `art_src/room2/`; it runs `ball_swap.py` afterwards |
+| `ball_swap.py` | `obj_ball1.png`: the crystal ball lifted out of `room2.png`, leaving the shelf bare behind it |
+| `house_pictures.py` | The white cat's framed portrait (`obj_frame*.png`, frame kept from `art_src/frame_tabby/`) and the snapshot in the small frame in `room2.png` |
+| `house_cat_cut.py` | `house_cat/cat_<pose>.png` from `art_src/house_cat.png`, at the old cat's size |
+| `tofu_cut.py` | The old cat's extra poses in `old_cat/` from `art_src/tofu_poses.png` |
+| `kid_eat.py` | `baby_NN_eat.png` (mouth open) from each `baby_NN.png` |
+| `season_cut.py` | The pumpkin, tree, ornament and leaf pieces from `season_pumpkin.png`, `season_tree.png` and `season_leaves.png` |
+| `pumpkin_eyes.py` | Closed eyes on `pumpkin1-3.png`, from the frames as `season_cut.py` first cut them (read from git history) |
+| `window_glass.py` | `window_glass.png`, the old room's glass mask, from the four `day_window_<season>.png` pictures |
+| `sky_build.py` | `sky_a.png`, `sky_b.png` and `sky_c.png`: the night sky of constellations behind the game, drawn in code |
+| `covers_cut.py` | Book covers in `books/` from `books/covers_sheet2.png` (it cuts six; three of those books were taken out of the game) |
+| `decor_build.py` | The holiday decorations in `decor/` from the ten sheets `art_src/decor/sheetNN.png` |
+| `decor2_build.py` | The second round of decorations (`decor/t_*.png`, `decor/g_*.png`) and the couch throws (`movieroom/blanket_*.png`) from `art_src/decor/` and `art_src/movieroom/blankets.png` |
+| `lights_build.py` | The string lights (`decor/lights_*_on.png` and `_off.png`, `decor/lights.json`) from a sheet in `art_src/decor/` |
+| `moon_plates.py` | The 28 moon pictures in `moon/` from the engravings in `art_src/moon/` |
+| `tarot_cut.py` | The cards in `tarot/` from the sheets in `art_src/tarot/` |
+| `tarot_counts.py` | The right number of cups, pentacles, swords or wands on ten numbered cards, using each card's own pixels |
+| `iching_build.py` | `data/iching.json` from three text files that were not kept, so it can't be run again; it stays as the record of how the file was made |
+| `viewer_captions.py`, `viewer_build.py` | `js/viewerdata.js` from the captions list and the cards in `viewer/` |
+| `movieroom_build.py` | The movie room's pictures (`movieroom/room.png`, the lit wall lamps, the curtains closed and halfway) from `art_src/movieroom/` |
+| `movieroom_cut.py` | `movieroom/acc_<name>.png` from `art_src/movieroom/accessories.png` |
+| `couch_arm.py`, `shelf_leaves.py` | `movieroom/couch_arm.png`, `leaves_l.png` and `leaves_r.png`: layers cut out of `movieroom/room.png` so decorations go behind them |
+| `curtain_tint.py` | `movieroom/room_curtains.png`: only the tied-back curtains from `movieroom/room.png`, so a curtain colour covers nothing else |
+| `popcorn_machine.py` | `movieroom/acc_machine_pop.png`: the room's own popcorn machine with its glass full, from `movieroom/room.png` |
+| `soda_pour.py` | `movieroom/soda_stream_<red/blue/yellow>.png`: the stream from the soda fountain's tap |
+| `library_build.py` | `movieroom/library.json`, more films for the library, from titles checked in `research_notes/movieroom/` |
+| `channels_build.py` | The first `movieroom/channels.json`, by searching the Internet Archive. `tv_lineup.py` replaced it; running it again would undo the lineup |
+| `tv_lineup.py` | `movieroom/channels.json`, the television lineup, from the episode lists in `research_notes/movieroom/tv/`; file sizes are kept in `tools/tv_sizes.json` |
+| `no_kids.py`, `news_build.py`, `fold_music.py`, `tv_moves.py` | Changes to `channels.json`, run after `tv_lineup.py`: the Kids channel shared out, the News channel of old newsreels added, Music folded into Culture, single programmes moved by hand |
+| `tv_more.py` | More programmes and commercials added to `channels.json` from the finds in `tools/tv_more.json` (answers kept in `tools/tv_more_checks.json`) |
+| `tv_places.py` | Each film on the one channel it fits best and each commercial aimed at the channels it suits; run last of the channel tools |
+
+`art_src/` (the source art) is in the repository. `research_notes/` is a local folder that is not kept in the repository, so `library_build.py` and `tv_lineup.py` run only on a computer that has it.
 
 ### Key code ideas
 
 - `st` = the save. It holds the **active plant's** fields plus shared room state (time, lamps, curtains, cat trust...). Other plants wait in `st.others`; `eachPlant()` swaps each one in so every plant function works on whichever plant is swapped in. Shared keys are listed in `GLOBAL`. `withPlant(id, f)` runs code on one specific plant.
 - Five ages: internal stage numbers `0` seed, `1` sprout, `4` kid, `6` teen, `8` adult (`NEXT`, `AGES`). File names still say `baby_` (kid) and `elder_` (old stand-ins).
 - Spots: seed = windowsill or desk; kid = milk crate or the floor by the fridge; teen/adult = anywhere on the rug (`st.free`, depth-scaled).
-- Room scenes: `ROOMS` (day/golden/night base), `MIX` (exact lamp/curtain pictures), `LOFF` lamp-off cut-outs, `CURTS` curtain layers, `WIN_SEASON` window pieces.
+- The room is one picture: `ROOM2` (`room2.png`, with see-through window panes at `PANES`), the few things in `THINGS` drawn on top (`obj_*.png`), and `CURT2` for the shut curtains (js/room.js). Golden hour, night, the lamps and shut curtains are light worked out in code from that one picture. The lamps are listed in `LAMPS` and the window's light in `WINDOW_LIGHT` (js/light.js); `lightSources()` gives the shapes to draw and `lightInfo()` what a plant feels.
 - **Text style** (Nov 10): every word uses one look, set in `css/textstyle.css` (shapes, sizes) and `js/textstyle.js` (the palette `TS`, each monster's `LOOKS` entry: tint, name color, ribbon color and pixel symbol, given at birth by `looksTick`; names in color with their symbol via `tsNamify`; choice buttons via `tsChoices`, with their words in `CHOICES` in js/names.js).
 - Sound: `sfx(...)` plays the real recordings in `sounds/` (page turn, letter, tap, pop, hungry tummy; sources in `sounds/CREDITS.md`); every other sound is silent for now. `fplay(...)` slots are ready for Garry's sounds.
 
@@ -216,14 +292,12 @@ Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a tee
 
 | Files | What |
 | --- | --- |
-| `room2.png` | The room, drawn once in daylight with every lamp off; its window panes are see-through. Built from `art_src/room2/` by `tools/room_build.py`, which also applies the colour changes Jackie asked for |
+| `room2.png` | The room, drawn once in daylight with every lamp off; its window panes are see-through. Built from `art_src/room2/` by `tools/room_build.py`, which also applies the colour changes that were asked for |
 | `view_<season>.png`, `viewfg_<season>.png` | The view from the window by day, and the same with its sky taken out (for a sunset or night sky behind the tree) |
 | `curtains2.png`, `sash2.png` | The closed curtains (a whole-room layer) and the bars of the window's bottom row, which slide up for Sloth's paw |
 | `obj_*.png`, `carry_cup_*.png` | The few things drawn on top of the room (the cat's framed picture, the cup, the moon dial's faces, the crystal ball's mist, the trunk's lifted lid, a coin, the bassinet with and without its blanket, and the patch of wall behind the milk crate) and the cup as it is carried |
-| `<time>_floorlamp_off.png`, `<time>_desklamp_off.png`, `<time>_curtains_closed.png` | Lamp and curtain pieces |
-| `room_*.png`, `day_/golden_/night_*.png`, `lampoff_*.png`, `stool_empty.png`, `window_glass.png` | The old room's thirty pictures: no longer loaded, kept until the new room is live |
+| `room.png`, `room_v1.png`, `room_v2.png`, `room_day*.png`, `room_golden*.png`, `room_night.png`, `day_/golden_/night_*.png`, `lampoff_*.png`, `curtains_closed_layer.png`, `stool_empty.png`, `window_glass.png` | The old room's 35 pictures (whole rooms, lamp-off and closed-curtain pieces, season windows, the glass mask). The game no longer loads any of them; falling leaves are now kept to the panes by `PANES` in js/room.js |
 | `leaf_<maple/redmaple/ginkgo/oak/twig/round>.png` | Autumn leaves that drift past the window (cut from `season_leaves.png`; its leaf piles wait for an outdoor space) |
-| `window_glass.png` | Where the window's glass is, so the falling leaves show only there (made by `tools/window_glass.py`) |
 | `pumpkin1-3.png` | Pumpkin on the milk crate in autumn, day and night: idle, rock one way, rock the other (cut from `season_pumpkin.png`; eyes closed by `tools/pumpkin_eyes.py`; the sheet's lit frame isn't used) |
 | `tree1/2.png`, `ornament_<star/ball/heart/mushroom/bell/pot>1/2.png` | Winter tree on the milk crate (2-frame sway) and its six ornaments (2-frame swing), cut from `season_tree.png` |
 | `seedling_soil1/2.png`, `seedling_sprout1/2.png`, `seedling_bigsprout1/2.png` | Seedling pot: seed (soil), first sprout, bigger sprout, 2 frames each (cut from `seedling_sheet.png`) |
@@ -231,21 +305,26 @@ Run `python tests/smoke_test.py` from this folder: it plays 16 cases (also a tee
 | `teen_01..16.png`, `adult_01..16.png` | Teens and adults |
 | `elder_01..16.png` | Old stand-ins (fallback only) |
 | `eyes_NN_open/blink.png`, `mouthB_01..12.png` | Face kit for teens and adults (`mouth_NN` = older set, unused) |
-| `cat_*.png` | Cat (Nov 3 redesign, cut from `cat_design.png`, `cat_poses.png`, `cat_backscratcher.png`): sit1/sit2 (blink), curl1/curl2 (breathing), loaf1 (eyes open)/loaf2 (dozing), side1/side2 (asleep on his side, from `cat_side_sheet.png`), pet1/pet2, belly (belly-up roll), walk1/walk2 (right), walkL1/walkL2 (left), yawn, scratcher1/scratcher2 (the back-scratcher), and extras for jumping, play and "had enough": leap_r/leap_l, playbow, pounce, stalk, groom1/groom2, stand_side, stand_front, annoyed, back |
-| `old_cat/` | Tofu: the old cat's frames, which the game uses, with his extra poses (cut from `art_src/tofu_poses.png` by `tools/tofu_cut.py`) |
+| `cat_*.png` | Cat (Nov 3 redesign, cut from `cat_design.png`, `cat_poses.png`, `cat_backscratcher.png`): sit1/sit2 (blink), curl1/curl2 (breathing), loaf1 (eyes open)/loaf2 (dozing), side1/side2 (asleep on its side, from `cat_side_sheet.png`), pet1/pet2, belly (belly-up roll), walk1/walk2 (right), walkL1/walkL2 (left), yawn, scratcher1/scratcher2 (the back-scratcher), and extras for jumping, play and "had enough": leap_r/leap_l, playbow, pounce, stalk, groom1/groom2, stand_side, stand_front, annoyed, back |
+| `house_cat/` | The cat the game draws now (`CAT_DIR` in js/cat.js): a white long-haired cat in the old cat's poses and size, with a glowing-eyes pose, cut from `art_src/house_cat.png` by `tools/house_cat_cut.py` |
+| `old_cat/` | The old cat's frames with its extra poses (cut from `art_src/tofu_poses.png` by `tools/tofu_cut.py`). Setting `CAT_DIR` to `'old_cat'` brings them back |
 | `charm_*.png` | Charms earned with treats |
 | `treat_*.png`, `carry_cup_up/tilt/pour.png` | Things you carry (`treat_mash.png` is the kids' mash) |
 | `fx_*.png` | Effects (2 frames each): hearts, Zzz, sparkles, drops, puddle, flames, sweat... |
 | `pot_*.png`, `topper_*.png` | Paused (kept for later) |
 | `sloth_paw_envelope.png`, `sloth_paw_seed.png`, `sloth_paw_empty.png`, `envelope.png`, `seed_packet.png` | Sloth's paw and what it brings (cut from `sloth_paw_sheet.png`, drawn at 1/3 nearest-neighbor; js/paw.js) |
 | `books_special.png` | Room pieces |
+| `sky_a.png`, `sky_b.png`, `sky_c.png` | The night sky behind the game and its blinking stars (`tools/sky_build.py`) |
+| `movieroom/` | The movie room's pictures (room, curtains, wall lamps, accessories, couch throws) and its lists: `channels.json`, `library.json`, `books.json` |
+| `fonts/` | The fonts, kept in the project with their licences: Nunito (`nunito.css`, for the game and the sampler), and Fredoka and IBM Plex Mono (`kalimba.css`, for `kalimba.html`) |
+| `sampler.html`, `kalimba.html` | The sampler and Scorimba: pages of their own that the game opens in a frame |
 | `icon-*.png`, `apple-touch-icon.png`, `manifest.webmanifest` | Home-screen app files |
 
 ---
 
 ## RULES
 
-Jackie's non-negotiables live in [RULES.md](RULES.md). Read them before changing anything.
+The non-negotiable rules live in [RULES.md](RULES.md). Read them before changing anything.
 
 ## DECISIONS
 
