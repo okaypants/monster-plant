@@ -2,6 +2,14 @@
 
 Everything that has been decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Movie trailers join the commercial breaks, each aimed at its channels (Dec 2)
+
+- Request: "remove it and add other movie trailer commercials throughout time to all channels but targeted".
+- 39 real theatrical trailers from 1925 to 1977 are now commercials, from the Archive's public-domain trailer collections. Each is aimed at the channels whose viewers it suits: space pictures on Space and Nexterday, musicals on Performances, Variety Shows and Music Videos, Harryhausen's Sinbad films on Cartoons, Video Art and Blind Box, comedies on Rerun TV, and so on. Every channel has at least three.
+- They go through the same checks as every other commercial (`tools/tv_more.py`): under three minutes, H.264 video, nothing the game leaves out.
+- The 1920s has one (Sally of the Sawdust) and the 1910s none: the other old trailers found were too long, colorized or restored, or not marked public domain. Nothing after 1977 is in, because later trailers are still under copyright.
+- King Kong's trailer was left out for its island scenes. Two Carmen Miranda musicals (Down Argentine Way, The Gang's All Here) are in.
+
 ### The Previews of Coming Attractions clip is out of the commercial breaks (Dec 2)
 
 - Request: "the prevues commercial seems to cut off".
