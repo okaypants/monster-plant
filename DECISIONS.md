@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Culture is renamed Song & Dance (Dec 2)
+
+- Jackie: "Shoudl we rename culture?I'm not sure what the Dinah Shore show has to do w it?" Music & Arts was offered and turned down: "No bcs music and arts conflicts with other things". Of Song & Dance, The Stage, Bandstand or keeping Culture, she chose "1", Song & Dance.
+- The channel holds the music shows folded in from Music, with ballet, opera and dance. Its place on the dial is unchanged.
+
 ### A book does not shut after its last page (Dec 2)
 
 - Jackie: "U don't like that the songbook books just abriptly close when you click forward bcs the song goes away - I don't like that for any of the ooks actually".

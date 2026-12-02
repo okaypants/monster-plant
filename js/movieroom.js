@@ -253,7 +253,7 @@ let MV_CH=[],mvChan=null,mvSeekTo=0,mvRemEl=null,mvDigits='',mvDigitT=0,mvGuideT
    odd independent one, the weather and the news. Music was folded into Culture, the public-television kind of station (Jackie, Dec 2: "Fold Music into Culture or make it like PBS or something"). Then the cable tier in its usual blocks: music in the twenties, home and food,
    then science and the outdoors, then history. The test card is far up at 99. The numbers in movieroom/channels.json are the
    channels' own, which the tools that build the lineup go by; MV_DIAL gives each the number shown on the remote. */
-const MV_DIAL={3:2/* Rerun TV */,2:4/* Cartoons */,17:5/* Culture */,21:6/* Variety Acts */,19:7/* Odd Films */,20:11/* News */,15:22/* Music Videos */,16:24/* Video Art */,18:27/* Food */,11:28/* How-to */,7:31/* Science Films */,6:32/* Space */,10:33/* Nature */,5:34/* Travelogue */,4:36/* Nexterday */};
+const MV_DIAL={3:2/* Rerun TV */,2:4/* Cartoons */,17:5/* Song & Dance, was Culture */,21:6/* Variety Acts */,19:7/* Odd Films */,20:11/* News */,15:22/* Music Videos */,16:24/* Video Art */,18:27/* Food */,11:28/* How-to */,7:31/* Science Films */,6:32/* Space */,10:33/* Nature */,5:34/* Travelogue */,4:36/* Nexterday */};
 const MV_SHORT_N=13,
  MV_CH_LIVE=[{n:9,name:'Weather',about:'The Earth from space, the last few hours',live:MV_LIVE[0]},{n:99,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
 function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice(),ads:c.ads})); /* a channel may bring its own commercials (Jackie, Nov 28: Culture gets "news reels and related ads") */
