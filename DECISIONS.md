@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### On Set and Stage is now Performances (Dec 2)
+
+- Jackie: "Maybe we should call on set and stage Performances?"
+- Renamed on the dial and in the tools. Same channel, same number 5.
+
 ### The Caltrans photolog is on Travelogue, not Blind Box (Dec 2)
 
 - Jackie: "there's a caltrans photolog sample that is in blindbox but should be in travelogue imo".

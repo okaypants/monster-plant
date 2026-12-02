@@ -35,7 +35,7 @@ def split(j):
         if not any(y.get('id') == x.get('id') for y in ch[to]['list']): ch[to]['list'].append(x)
     nx['list'] = keep; print('Nexterday', len(keep), '| The Works', len(ch[22]['list']))
 # ONE PERFORMANCE CHANNEL (Jackie, Dec 2: "Let's have one perforamnce channel - combine on set and stage, music videos and variety acts").
-# Music Videos (15) and Variety Acts (21) are folded into On Set and Stage (17) and come off the dial. Nothing is added twice.
+# Music Videos (15) and Variety Acts (21) are folded into Performances (17) and come off the dial. Nothing is added twice.
 STAGE_ABOUT = 'Performances of every kind: music shows and single songs, ballet, opera and dance, jugglers, clowns, magic and the circus'
 def one_stage(j):
     ch = {c['n']: c for c in j['channels']}; st = ch[17]; st['about'] = STAGE_ABOUT; have = {x.get('id') for x in st['list']}
@@ -72,7 +72,7 @@ def misfits(j):
     print('misfits moved', n, '| Blind Box', len(ch[19]['list']))
 # VARIETY SHOWS (Jackie, Dec 2: "Move the variety song shows hosted by someone to reruns or start a new variety show channel with those kinds
 # of shows with many different acts and a host"). A new channel, Variety Shows (23): whole hosted shows of ten minutes or more, taken from
-# On Set and Stage (17) and from Rerun TV (3). Single songs and clips stay where they are.
+# Performances (17) and from Rerun TV (3). Single songs and clips stay where they are.
 VARIETY = {'n': 23, 'name': 'Variety Shows', 'about': 'Whole shows with a host and many acts: singers, bands, comedians and guests'}
 import re
 VAR17 = re.compile(r"Show\b|Showroom|Coke Time|Kraft Music Hall|Toast of the Town|Barn Dance|Grand Ole Opry|Polka Parade|Laine Time|Arnold Time|The Big Record|Arthur Murray Party|New Year's Eve Party|Make Mine Music|Jazz Party|Goodyear Frolics|The Music Hall|Super Circus")
@@ -88,10 +88,10 @@ def variety(j):
         for x in got:
             if not any(y.get('id') == x.get('id') for y in ch[23]['list']): ch[23]['list'].append(x)
     if ch[17].get('ads') and not ch[23].get('ads'): ch[23]['ads'] = list(ch[17]['ads'])
-    print('Variety Shows', len(ch[23]['list']), '| On Set and Stage', len(ch[17]['list']), '| Rerun TV', len(ch[3]['list']))
+    print('Variety Shows', len(ch[23]['list']), '| Performances', len(ch[17]['list']), '| Rerun TV', len(ch[3]['list']))
 # MUSIC VIDEOS AGAIN (Jackie, Dec 2: "Actually let's also have a music video channel with short segments on music and stuff after 5-10 music
 # videos - music videos themselves sould be no longer than 5 minutes"). Channel 15 comes back holding the single songs of five minutes or
-# less that were on it before the fold (WAS15), taken out of On Set and Stage. Short newsreel pieces about music are marked seg: the game
+# less that were on it before the fold (WAS15), taken out of Performances. Short newsreel pieces about music are marked seg: the game
 # plays one after every five to ten songs (mvChanPick in js/movieroom.js).
 MV = {'n': 15, 'name': 'Music Videos', 'about': 'Songs one after another, five minutes or less each, with a short piece about music now and then'}
 SEGS = ('National Youth Orchestra', 'Hootenanny promo', 'Spike Jones In Person', 'Bruno Walter rehearses Mahler', 'Open-air Strauss concert',
@@ -114,7 +114,7 @@ def music_videos(j):
         if x.get('id') not in have and x.get('t') not in titles: ch[15]['list'].append(x); have.add(x.get('id')); titles.add(x.get('t'))
     for x in ch[15]['list']:
         if any(x.get('t', '').startswith(k) for k in SEGS): x['seg'] = 1
-    print('Music Videos', sum(1 for x in ch[15]['list'] if not x.get('seg')), 'songs,', sum(1 for x in ch[15]['list'] if x.get('seg')), 'segments | On Set and Stage', len(st['list']))
+    print('Music Videos', sum(1 for x in ch[15]['list'] if not x.get('seg')), 'songs,', sum(1 for x in ch[15]['list'] if x.get('seg')), 'segments | Performances', len(st['list']))
 SILENT = ['tv:0774_New_Stars_in_Stereo_Newsmakers_in_Sound_for_1960_M04451']  # the Archive's copy has an empty soundtrack (Jackie, Dec 2: "new stars in stereo has no audio")
 def silent(j):
     for c in j['channels']:
