@@ -2,7 +2,6 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
-<<<<<<< HEAD
 ### Three fixes from the phone review: fewer saves, fewer frames, and a warning when a save fails (Dec 2)
 
 - Jackie asked for a review of "the entire game for its resource consumption and potential affect on a users smartphone", "especially with longterm feature use". The report is reports/Phone resource review.md. Of its twelve fixes she chose "A, B and D" first.
@@ -22,12 +21,11 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - Jackie: "When u click on tarot and it presents byour three options, They are blank decks. The regular decks are kind of too tall -- like the image of the flowers doesn't even cover the whole card."
 - The little cards on the three spread buttons were empty outlines. They now show the deck's back.
 - The card back had plain bands above and below the flowers. The flowers were enlarged to reach the top and bottom and run slightly off the sides, on all five colours of the back. The cards keep their shape, since the faces are drawn to it.
-=======
+
 ### No menu and no note for popcorn or drinks when nobody is in the movie room (Dec 2)
 
 - Jackie: "When you touch the popcorn don't say "there's no onne here to have it" - same with drinks - just don't show the menu".
 - With no monster in the room, touching the popcorn buckets or the drinks shows nothing. The popcorn machine still pops.
->>>>>>> 85bcda1 (Popcorn and drinks show no menu and no note when nobody is in the movie room)
 
 ### Journal names have no emoji, and the cat's rating says what it is (Dec 2)
 
