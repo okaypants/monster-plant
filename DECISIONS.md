@@ -6,7 +6,8 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 
 - Jackie: "In the movie room, make the popcorn lower that the plant is holding".
 - The bucket now sits a little way down behind the couch's back, with its foot hidden, instead of standing on top of the couch.
-- The soda cup is where it was.
+- The soda cup was lowered to match and moved to the monster's other side straight after (Jackie: "Lower the cup", "maybe put it on the other side of the monster").
+- The three seats are a little further apart (300 apart, from 275), so one monster's popcorn and the next monster's cup never touch (Jackie: "make sure monsters are spread out apart enough so that the cups don't overlap and it looks natural"). Checked with three grown monsters, each with both.
 
 ### The moon bouncer's note says the monster is feeling extra bouncy, every time (Dec 2)
 
