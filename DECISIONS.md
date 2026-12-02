@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The remote has a CAST key that sends the film to a television (Dec 2)
+
+- Jackie: "I would like to screencast the movie room to a tv", then "Yes, add it".
+- The key sits beside POWER. It opens the browser's own list of televisions: AirPlay in Safari, Cast in Chrome. A browser that can do neither does not show the key.
+- Only the film goes to the television, where it fills the screen. The room, the channel's name and the cards stay on the phone, which goes on working as the remote. The key is lit while a television has the film.
+- With nothing on, it says "Put something on first, then send it to a TV." With no television in reach, Chrome says "No TV was found on this network."
+- It was checked in the test browser only (the key, the request to the browser and the note). It has not been tried against a real television.
 ### More programmes for every channel, added in batches (Dec 2)
 
 - Jackie: "Then, deep dive to find even more selections for every single channel from commercials to content and mix them in with all the same rules."
