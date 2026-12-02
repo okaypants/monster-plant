@@ -6,6 +6,10 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 
 - Asked what the other fixes were and which to do, Jackie said "Whatever is best". C, E, G, K and L were done. H (the radio keeping the screen awake) changes a choice she made on purpose, F (smaller picture files) needs a look at each picture, and I and J are larger pieces of work, so those four wait for her to ask.
 - C: only the drawings for the kinds of monster in the room are fetched when the game starts. Another kind's drawings are fetched the first time something shows them: a new seed, a journal in the desk drawer. Measured in a desktop browser, a start with one monster went from 28.3 MB to 21.2 MB. A drawer journal's portrait is empty for a moment the first time, then fills in.
+- G: a journal in the desk drawer keeps the cat's feelings about its own monster and the ones who lived with it, not about every monster there has ever been. Journals already in a save are trimmed when the save is opened. Nothing a journal shows has changed.
+- K: the sound system is put to sleep four seconds after the last sound and when the game is hidden, and the next sound wakes it. It never sleeps while the radio is on.
+- L: the fonts (Nunito, and the Kalimbasizer's Fredoka and IBM Plex Mono) are in fonts/ with their licences, so the game no longer asks Google Fonts for them.
+- E: the channel list leaves out any file over 400 MB (tools/tv_lineup.py asks each file's size once and keeps it in tools/tv_sizes.json). A film pauses when the game is hidden. A channel that has been on for two hours with no touch in the movie room closes its curtains when the thing on it ends, and a tap on the screen starts the next thing; a film from the library is never stopped. Not done from the report's fix E: swapping the 1,600 or so channel items that are not the Archive's small copies for smaller ones, which means choosing a new file for each; and taking the film's address away when the curtains close, which would lose the place the film stopped at.
 
 ### Three fixes from the phone review: fewer saves, fewer frames, and a warning when a save fails (Dec 2)
 

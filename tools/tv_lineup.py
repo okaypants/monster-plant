@@ -146,7 +146,23 @@ for n,name,about,items in CH:
 todo=[i for _,_,_,L in out for i in L]+ADS # the ads are checked too
 with ThreadPoolExecutor(2) as ex:res=list(ex.map(h264,todo))
 json.dump(cache,open(CACHE,'w'),indent=0)
-good={url(i) for i,r in zip(todo,res) if r or (r is None and url(i).startswith('https://upload.wikimedia.org/'))} # Wikimedia Commons turns away quick repeats; its files were checked by the research itself
+# NOTHING HUGE. A channel plays whatever comes next without asking, so one enormous file can use up a phone's data for the month. Each file's
+# size is asked for once (its headers only) and kept in tools/tv_sizes.json, which is in the repository so every copy of the project has it; anything over BIG is left out. A file whose size could not be learned stays.
+SIZES=os.path.join(ROOT,'tools','tv_sizes.json');sizes=json.load(open(SIZES)) if os.path.exists(SIZES) else {};BIG=400e6
+def size(i):
+    u=url(i)
+    if u in sizes:return sizes[u]
+    try:
+        h=subprocess.run(['curl','-s','-I','-L','-m','40','-A','Mozilla/5.0',u],capture_output=True,timeout=60).stdout.decode('latin1')
+        m=re.findall(r'(?im)^content-length:\s*(\d+)',h);st=re.findall(r'(?m)^HTTP/\S+ (\d+)',h)
+        if m and st and st[-1]=='200':sizes[u]=int(m[-1])
+    except Exception:pass
+    return sizes.get(u)
+with ThreadPoolExecutor(3) as ex:list(ex.map(size,todo))
+json.dump(sizes,open(SIZES,'w'),indent=0)
+huge=sorted({(sizes[url(i)],i['t']) for i in todo if sizes.get(url(i),0)>BIG},reverse=True)
+print(len(huge),'files left out as over',int(BIG/1e6),'MB');[print('  ',round(n/1e6),'MB',t) for n,t in huge]
+good={url(i) for i,r in zip(todo,res) if sizes.get(url(i),0)<=BIG and (r or (r is None and url(i).startswith('https://upload.wikimedia.org/')))} # Wikimedia Commons turns away quick repeats; its files were checked by the research itself
 J={'made':'tools/tv_lineup.py','channels':[]}
 for n,name,about,L in out:
     keep=[]
