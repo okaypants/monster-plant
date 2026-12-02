@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Night never outlasts the night (Dec 2)
+
+- Jackie: "I just refreshed and it says it's night but rn it's actually daytime".
+- Cause: a goodnight said in the evening, after that day's morning had been counted, left the room asleep through the next sunrise and all the next day.
+- A sunrise that has passed since goodnight now always brings the morning. A goodnight said in the daytime lasts an hour at most; after that, in daylight, everyone wakes with no new day counted.
+
 ### Journal icons are emojis (Dec 2)
 
 - Jackie: "There are a lot of icons in the journal that could be emojis and look rough rn. Like Idk what one of the weird grey blobs is as a like".

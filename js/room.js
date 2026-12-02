@@ -147,7 +147,15 @@ function brightHours(t=st.dayT){const p=phase(t);return p==='morning'||p==='midd
 // each frame: the clock sets the time of day, and once a real sunrise passes, the morning comes by itself (one new day, however long you were away)
 function clockTick(){if(!clockLive()||PAUSED)return; // debug's Pause time stops it too (test mode only)
  st.dayT=clockDayT();if(st.lastMorning==null){st.lastMorning=lastRise();return;}
- if(lastRise()>st.lastMorning&&!bubble&&!document.querySelector('.screen'))wake();}
+ if(bubble||document.querySelector('.screen'))return;
+ if(lastRise()>st.lastMorning){wake();return;}
+ /* NIGHT NEVER OUTLASTS THE NIGHT (Jackie, Dec 2: "I just refreshed and it says it's night but rn it's actually daytime"). Saying goodnight
+    in the evening, after that day's morning had already been counted, left the room asleep through the next sunrise and all the
+    next day, because that sunrise was taken as already used. Now a sunrise that has passed since goodnight was said always brings
+    the morning. And a goodnight said in the daytime lasts NAP_NIGHT_MS at most: after that, in daylight, everyone simply wakes, with
+    no new day counted. (st.nightAt = when goodnight was said.) */
+ if(st.night){if(!st.nightAt)st.nightAt=navigator.webdriver?Date.now():Math.min(st.lastMorning||Date.now(),Date.now())-1; /* a save from before bedtimes were recorded: taken as put to bed at its last morning, so one stuck asleep in the daytime wakes; under the tests it was just now */const at=st.nightAt||0;if(lastRise()>at){wake();return;}if(st.dayT<.7&&Date.now()-at>NAP_NIGHT_MS){st.night=false;st.nightAt=0;tell('Everyone is awake again.',{kind:'info',key:'napWake'});}}}
+const NAP_NIGHT_MS=60*60*1000;
 function daylight(t){if(t<.25)return .55+t*1.6;if(t<.5)return .95;if(t<.7)return .95-(t-.5)*1.5;if(t<.85)return .65-(t-.7)*3.4;return .06;}
 const SPARKLE_SC=.35; // half the old size
 const FLOOR_BACK=790,FLOOR_FRONT=918,FLOOR_X0=200,FLOOR_X1=1460;
