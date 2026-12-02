@@ -3441,7 +3441,10 @@ function catPages(L,R){
  L.appendChild(catNameTag()); // his name (tap to rename)
  const f=CATF.loaf1&&ok(CATF.loaf1)?CATF.loaf1:CATF.sit1;
  L.appendChild(jdiv('jportrait',[imgPic(f,220,170)]));
- L.appendChild(jdiv('jpaws',[pix('hand',4,!!st.leftHand)].concat(Array.from({length:paws},()=>pix('paw',5))))); // you: how much he trusts you
+ /* the rating says what it is (Jackie, Dec 2: "the rating under the cat should be more clear idk that it is"): a line of words over it, four paws with the ones not yet earned shown faint, and the level in words under it. It was a hand and a few paws with no words. */
+ L.appendChild(jdiv('jdetail jtrusthead',[],'How much '+catName()+' trusts you'));
+ L.appendChild(jdiv('jpaws',Array.from({length:4},(_,i)=>{const e=pix('paw',5);if(i>=paws)e.classList.add('jpawoff');return e;})));
+ L.appendChild(jdiv('jdetail',[],['Still shy','Lets you pet','Fond of you','Adores you'][paws-1]));
  const pals=allRaw().filter(q=>q.stage>=0).map(q=>({q,m:catMark(q.id)})).filter(o=>o.m); // each monster: a heart if he naps by it, a squiggle if it spooks him
  if(pals.length)R.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),pix(o.m,4)]))]));
  const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,1); /* one favourite, the spot napped in most (Jackie, Dec 2: "the cat should only have one favorite spot to nap"); it showed the top three */
