@@ -70,7 +70,9 @@ let mvNoteT=0;function mvNote(t,stay){const n=mvEl&&mvEl.querySelector('.mvnote'
    control playback with the remote". A tap on the curtains or the screen opens or closes the curtains and nothing else; closing
    them pauses the film where it is. The remote starts and pauses the film, and opens the curtains first if they are closed. */
 function mvLoad(){const v=mvEl.querySelector('video'),f=mvFilm,src=mvSrc(f);if(v.dataset.film!==src){v.src=src;v.dataset.film=src;}
- if(mvSeekTo>0){const t=mvSeekTo,go=()=>{try{v.currentTime=Math.min(t,Math.max(0,(v.duration||t)-3));}catch(e){}};mvSeekTo=0;if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});} // a channel is joined part-way through
+ if(mvSeekTo>0){const t=mvSeekTo,go=()=>{try{v.currentTime=Math.min(t,Math.max(0,(v.duration||t)-3));}catch(e){}};mvSeekTo=0;if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});
+  /* some phones drop a jump made before the picture has started, so the programme began at its very start (Jackie, Dec 2: "not all content pops up 20 seconds into it"): when it first plays, a picture still at the start is moved again */
+  v.addEventListener('playing',()=>{if(v.dataset.film===src&&v.currentTime<t-2)go();},{once:true});} // a channel is joined part-way through
  v.loop=!!f.loop;if(mvMode==='mine'&&!mvHasScore(f))mvMode='film';v.muted=!mvVol||mvMode!=='film'||!!f.mute;return v;}
 let mvBegun=null; // the film or channel item that has been started since the room was opened
 /* A LITTLE TICKET WHEN A FILM THAT CAN EARN ONE BEGINS (Jackie, Nov 27: "maybe show a little movie ticket and notify someone when they

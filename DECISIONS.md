@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Joining a channel 20 seconds in is made surer (Dec 2)
+
+- Jackie: "Now it seems to come up every time and not all content pops up 20 seconds into it".
+- Some phones dropped the jump to 20 seconds when it was made before the picture had started. The jump is now made again when the picture first plays, if it is still at the start.
+- Still starting from the beginning by design: commercials, anything under a minute and a half, and whatever follows when a programme ends.
+- The stay-tuned card shows nearly every time because the archive takes one to two and a half seconds to answer each request, and joining 20 seconds in needs two requests. Not changed; asked Jackie.
+
 ### The stay-tuned card waits two seconds again, and still stays at least one (Dec 2)
 
 - Jackie: "But now I want it to only come on and for AT LEAST one whole second after two seconds of no or partial/limited signal".
