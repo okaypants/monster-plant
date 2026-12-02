@@ -2,6 +2,14 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The CAST key is always on the remote (Dec 2)
+
+- Jackie: "I still can't cast", then "It's not on the remote."
+- The key was hidden in any browser that did not report it could send a film to a television, so there was nothing to press and no reason given. It is now always beside POWER.
+- In a browser that cannot do it, pressing the key says "This browser cannot send a film to a TV. Safari can send to an Apple TV, and Chrome can send to a Chromecast."
+- The check for Safari is also looser: it only asks whether the film can open the AirPlay list.
+- Still not tried against a real television.
+
 ### Industry is only about industry (Dec 2)
 
 - Jackie: "MAke the industry channel more cohesive - so not how things work but all the details on industry --  processes, materials, components, people, and innovations"
