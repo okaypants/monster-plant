@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### No Walking over cover; stay-tuned timing; Commercial Break on a channel change (Dec 2)
+
+- Jackie: "The card between rooms is actually pretty rough, never mind. I think anytime the stay tuned card comes up it should last for a minimum of one second. And it should appear after one second not two. I also think the commercial break notice should also appear in the description that comes up when you change channels".
+- The "Walking over" cover for the movie room is taken out.
+- The stay-tuned card comes up after one second of waiting, and once it is up it stays for at least one second.
+- The description that comes up when you change channels says "Commercial Break:" before a commercial's name, the same as the info.
+
 ### The info says when it is a commercial (Dec 2)
 
 - Jackie: "Note in the info when something is a commercial., Maybe with Commercial Break:".
