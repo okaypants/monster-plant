@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The Crates introduction is rewritten (Dec 2)
+
+- Jackie: "Rewrite the crates description: The crates is a functional sampler that uses records and sounds in the public domain, such as 78s from the early 1900s. Use the search function and keywords to browse files. Hold a pad while it plays to keep that snippet on a pad then edit and crop. Once you've built a couple samples, tap the pads to build a beat and song. A completed song can be sent to the radio on the desk where it may come on now and then. Something like that".
+- The introduction now says, in three short paragraphs: it is a working sampler using public domain records such as 78s from the early 1900s; search with keywords, hold a pad to keep a snippet, edit and crop it, then tap the pads to build a beat and a song; a finished song can be sent to the radio on the desk, where it may come on now and then.
+
 ### Variety Acts is a channel of its own, at 6 on the dial (Dec 2)
 
 - Jackie, asked whether the variety acts and circus films should get their own channel: "Yes, make it".
