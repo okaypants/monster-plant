@@ -1300,7 +1300,7 @@ function nudgeSun(){if(st.night||clockLive())return;st.dayT=Math.min(.7,st.dayT+
 /* ---------- props (code placeholders) ---------- */
 // hotspots on the v2 room art: carafe on the stool = water; SNACKS box = all treats; gummies + peat moss on the shelf = those treats
 const CAN={x:940,y:530,w:86,h:96}/* the cup under the water cooler's taps: pick it up to water */,COOLER={x:922,y:375,w:124,h:392},JAR={x:760,y:556,w:146,h:210}/* the mini fridge: all the treats */,GUMMY={x:-99,y:-99,w:1,h:1},PEAT={x:-99,y:-99,w:1,h:1},
- BASS_NIGHT={x:236,y:590,w:206,h:190}/* the bassinet, where goodnight is said (js/input.js) */,LAMP={x:1268,y:400,w:176,h:148},FLOOR={x:138,y:255,w:186,h:198}/* the floor lamp's shade */,FLOOR_POLE={x:204,y:453,w:56,h:376},WALL_LAMP={x:926,y:156,w:108,h:168},SHELF={x:1480,y:314,w:160,h:80},CHAIR={x:445,y:470,w:312,h:296},WIN={x:250,y:100,w:400,h:410},
+ BASS_NIGHT={x:236,y:590,w:206,h:190}/* the bassinet; goodnight used to be said here, and is only in the journal now */,LAMP={x:1268,y:400,w:176,h:148},FLOOR={x:138,y:255,w:186,h:198}/* the floor lamp's shade */,FLOOR_POLE={x:204,y:453,w:56,h:376},WALL_LAMP={x:926,y:156,w:108,h:168},SHELF={x:1480,y:314,w:160,h:80},CHAIR={x:445,y:470,w:312,h:296},WIN={x:250,y:100,w:400,h:410},
  CUPBOARD={x:1484,y:582,w:158,h:156}/* the star door at the bottom of the right bookcase: Tofu's cupboard */;
 function drawCarafe(x,y){ // carried glass carafe (code stand-in until the carried version is drawn)
  g.save();g.translate(x,y);g.rotate(-.5);g.scale(1.6,1.6);const o=C.out;
@@ -5776,10 +5776,10 @@ let MV_CH=[],mvChan=null,mvSeekTo=0,mvRemEl=null,mvDigits='',mvDigitT=0,mvGuideT
    library, except very, very rarely"). */
 /* THE DIAL IS LAID OUT LIKE CABLE (Jackie, Dec 2: "Let's reorder the channels", "Let's mimic actual cable order style"). The low
    numbers are the broadcast stations, with gaps between them as on a real dial: old television, cartoons, the arts station, the
-   odd independent one, the weather and the news. Then the cable tier in its usual blocks: music in the twenties, home and food,
+   odd independent one, the weather and the news. Music was folded into Culture, the public-television kind of station (Jackie, Dec 2: "Fold Music into Culture or make it like PBS or something"). Then the cable tier in its usual blocks: music in the twenties, home and food,
    then science and the outdoors, then history. The test card is far up at 99. The numbers in movieroom/channels.json are the
    channels' own, which the tools that build the lineup go by; MV_DIAL gives each the number shown on the remote. */
-const MV_DIAL={3:2/* Rerun TV */,2:4/* Cartoons */,17:5/* Culture */,19:7/* Odd Films */,20:11/* News */,15:22/* Music Videos */,9:23/* Music */,16:24/* Video Art */,18:27/* Food */,11:28/* How-to */,7:31/* Science Films */,6:32/* Space */,10:33/* Nature */,5:34/* Travelogue */,4:36/* Nexterday */};
+const MV_DIAL={3:2/* Rerun TV */,2:4/* Cartoons */,17:5/* Culture */,19:7/* Odd Films */,20:11/* News */,15:22/* Music Videos */,16:24/* Video Art */,18:27/* Food */,11:28/* How-to */,7:31/* Science Films */,6:32/* Space */,10:33/* Nature */,5:34/* Travelogue */,4:36/* Nexterday */};
 const MV_SHORT_N=13,
  MV_CH_LIVE=[{n:9,name:'Weather',about:'The Earth from space, the last few hours',live:MV_LIVE[0]},{n:99,name:'Test Card',about:'Nothing is on',live:MV_LIVE[1]}];
 function mvChannelsSet(j){const L=((j&&j.channels)||[]).map(c=>({n:c.n,name:c.name,about:c.about,list:(c.list||[]).slice(),ads:c.ads})); /* a channel may bring its own commercials (Jackie, Nov 28: Culture gets "news reels and related ads") */
@@ -6040,6 +6040,7 @@ MV_BOXSET.forEach(k=>k.own=true); /* written for the game, so their title pages 
 function mvFilmBooks(){mvShelfOfBooks('Books about film','Old books about the movies, in their own words, and three small books about a famous trilogy.',(mvBooks||[]).concat(MV_BOXSET));} // the box set's three books live here now that the Kalimbasizer has its place
 fetch('movieroom/books.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.books)mvBooks=j.books.filter(b=>b.pages&&b.pages.length).map(b=>({t:b.title,by:b.by+', '+b.year,pages:b.pages}));}).catch(()=>{});
 function mvThingsWire(){const st2=mvEl.querySelector('.mvstage'),add=(k,label,fn)=>{const b=document.createElement('button');b.type='button';b.className='mvhot mvthing';b.dataset.k=k;b.setAttribute('aria-label',label);b.style.cssText=mvPct(MV_SPOTS[k]);b.onclick=fn;st2.insertBefore(b,mvEl.querySelector('.mvnote'));};
+ {const b=document.createElement('button');b.type='button';b.className='mvhot mvthing mvlightshot';b.dataset.k='lights';b.setAttribute('aria-label','String lights');b.style.cssText=mvPct({x:380,y:0,w:910,h:44});b.onclick=mvLightsTap;st2.insertBefore(b,st2.querySelector('.mvhot')||mvEl.querySelector('.mvnote'));} /* the strand across the top, between the shelves; first among the tappable things so anything it crosses is still tapped first */
  add('machine','Popcorn',()=>{});add('buckets','Popcorn',()=>mvOffer('corn'));{const m=st2.querySelector('.mvthing[data-k=machine]');m.onclick=null;m.style.touchAction='none';m.addEventListener('pointerdown',e=>{e.preventDefault();try{m.setPointerCapture(e.pointerId);}catch(x){}mvPopDown();});['pointerup','pointercancel'].forEach(ev=>m.addEventListener(ev,mvPopUp));m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')mvOffer('corn');});}
  mvWho.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='mvhot mvwho';b.dataset.i=i;b.setAttribute('aria-label',w.name);const h=w.pic.height*MV_SEAT.show;b.style.cssText=mvPct({x:w.x-w.pic.width/2,y:MV_SEAT.top-h,w:w.pic.width,h});b.onclick=()=>mvWhoTap(i);st2.insertBefore(b,mvEl.querySelector('.mvnote'));});add('fountain','Soda',()=>mvOffer('soda'));add('cups','Soda',()=>mvOffer('soda'));
  for(const k in MV_DRAWERS){MV_SPOTS['dr_'+k]=MV_DRAWERS[k];add('dr_'+k,{decor:'The decorations drawer',lights:'The string lights drawer',blankets:'The blankets drawer',curtains:'The curtains drawer',tickets:'The ticket stubs drawer',lost:'Lost and found'}[k]||'A drawer',()=>mvDrawer(k));}
@@ -6055,10 +6056,13 @@ function mvThingsWire(){const st2=mvEl.querySelector('.mvstage'),add=(k,label,fn
 const MV_DRAWERS={decor:{x:118,y:604,w:246,h:60},lights:{x:412,y:606,w:200,h:50},blankets:{x:627,y:606,w:200,h:50},curtains:{x:842,y:606,w:202,h:50},tickets:{x:1058,y:606,w:200,h:50},lost:{x:1312,y:604,w:250,h:60}}/* THE SIX DRAWERS, left to right: decorations, string lights, blankets, curtains, ticket stubs, lost and found (Jackie, Nov 27: "we need 4 drawers because i got rid of toys", then "i like curtains, lost and found, blankets, and ticket stubs") *//* the cat toys drawer was taken out (Jackie, Nov 27: "get rid of toys"); the toy code below is kept, unused, in case it comes back *//* the first three drawers from the left, in the order you would dress a room: decorations, then string lights, then the cat's toys (Jackie, Nov 27: "we also want the drawers to be logically organized left to right"); the other three are empty for now */,MV_TOP_MASK=new Image();MV_TOP_MASK.src='movieroom/topmask.png';
 let mvLightsT=0;
 function mvLightsDraw(){const c=mvEl&&mvEl.querySelector('.mvlights');if(!c)return;const x=c.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);let n=st.mvLights;
- if(!n||typeof LIGHTS_IMG==='undefined')return;if(LIGHTS_OLD[n])n=st.mvLights=LIGHTS_OLD[n];if(n==='auto')n=lightsAuto(); /* Seasonal: with the movie room's decorations, or the time of year */const on=LIGHTS_IMG[n+'_on'],off=LIGHTS_IMG[n+'_off'];if(!ok(on)||!ok(off)||!MV_TOP_MASK.complete)return;const ox=35,oy=6;x.drawImage(on,ox,oy);
+ if(!n||typeof LIGHTS_IMG==='undefined')return;if(LIGHTS_OLD[n])n=st.mvLights=LIGHTS_OLD[n];if(n==='auto')n=lightsAuto(); /* Seasonal: with the movie room's decorations, or the time of year */const on=LIGHTS_IMG[n+'_on'],off=LIGHTS_IMG[n+'_off'];if(!ok(on)||!ok(off)||!MV_TOP_MASK.complete)return;const ox=35,oy=6;x.drawImage(st.mvLightsOff?off:on,ox,oy);if(st.mvLightsOff){x.globalCompositeOperation='destination-in';x.drawImage(MV_TOP_MASK,0,0);return;}
  const B=LIGHTS_META&&LIGHTS_META[n]&&LIGHTS_META[n].bulbs;if(B)for(const i of lightsOut(B.length)){const [bx,by,bw,bh]=B[i];x.clearRect(ox+bx,oy+by,bw,bh);x.drawImage(off,bx,by,bw,bh,ox+bx,oy+by,bw,bh);}
  x.globalCompositeOperation='destination-in';x.drawImage(MV_TOP_MASK,0,0);}
-function mvLightsSet(n){st.mvLights=n||'';if(st.started)save();mvLightsDraw();sfx(n?'chime':'tick');mvNote(n?'The string lights are up.':'The string lights are back in the drawer.');}
+/* A TAP ON THE STRING LIGHTS TURNS THEM OFF AND ON (Jackie, Dec 2: "Make it so you can turn off the string lights by clicking them in the
+   movie room"). They stay hanging, unlit, until tapped again; choosing a strand from the drawer lights it. */
+function mvLightsTap(){if(!st.mvLights){mvNote('The string lights are in their drawer.');return;}st.mvLightsOff=!st.mvLightsOff;if(st.started)save();mvLightsDraw();sfx('tick');mvNote(st.mvLightsOff?'The string lights are off.':'The string lights are on.');}
+function mvLightsSet(n){st.mvLights=n||'';st.mvLightsOff=false;if(st.started)save();mvLightsDraw();sfx(n?'chime':'tick');mvNote(n?'The string lights are up.':'The string lights are back in the drawer.');}
 /* WHERE THE MOVIE ROOM'S DECORATIONS GO (Jackie, Nov 27: "garland across top left and top right unit and decoration on left side a
    little below the shelving and kinda larger but not huge"). The garland hangs twice, once along the top of each shelf unit, so
    the screen and the couch are left clear. The floor piece stands on the floor at the left, just below the left unit, at
@@ -6164,6 +6168,13 @@ function mvPick(sh){if(!mvEl)return;mvPickClose();sfx('tick');sh=sh||mvLast;mvLa
   sh.films.map((f,i)=>'<button type="button" class="mvpfilm" data-i="'+i+'"><b>'+f.t+'</b><span>'+f.by+' · '+f.len+(seen.includes(f.id)?' · seen':'')+'</span></button>').join('')+'</div></div><button type="button" class="mvpx" aria-label="Close">×</button></div>';
  mvPickEl.querySelectorAll('.mvpfilm').forEach(b=>b.onclick=()=>{mvMode='film';mvChoose(sh.films[+b.dataset.i]);});mvPickEl.querySelector('.mvpx').onclick=mvPickClose;/* no "Tonight's film" button (Jackie, Nov 27: "I don't want a 'tonight's film' either") */mvPickEl.querySelectorAll('.mvptab').forEach(b=>b.onclick=()=>mvPick(sibs.find(q=>q.id===b.dataset.id)));if(sh===MV_MINE)mvPickMine();
  mvPickEl.onclick=e=>{if(e.target===mvPickEl)mvPickClose();};ui.appendChild(mvPickEl);}
+/* WALKING OVER (Jackie, Dec 2: "We also need a loading screen for the movie room", "Maybe it should say like walking over"). The first
+   time the movie room is opened its pictures have to be fetched, and it used to come up in pieces. Now a cover in the look of
+   the game's own loading screen says "Walking over" until the room's pictures are in, or eight seconds at most. When they are
+   already on the phone there is no cover at all. */
+function mvLoadCover(){if(!mvEl)return;const el=mvEl,ims=[...el.querySelectorAll('img')].filter(i=>i.getAttribute('src')&&!i.hidden&&!(i.complete&&i.naturalWidth));if(!ims.length)return;
+ const c=document.createElement('div');c.className='mvload';c.setAttribute('role','status');c.innerHTML='<i class="ostars"></i><i class="ostars o2"></i><div class="open tsscreen"><img class="osprout" src="seedling_sprout1.png" alt=""><h1>Movie Room</h1><p>Walking over<span class="ldots"><i>.</i><i>.</i><i>.</i></span></p></div>';el.appendChild(c);
+ let left=ims.length;const done=()=>{if(c.parentNode)c.remove();},one=()=>{if(--left<=0)done();};ims.forEach(i=>{i.addEventListener('load',one,{once:true});i.addEventListener('error',one,{once:true});});setTimeout(done,8000);}
 function openMovieRoom(){
  if(mvEl)return;
  mvEl=document.createElement('div');mvEl.className='screen movieroom';
@@ -6181,7 +6192,7 @@ function openMovieRoom(){
   '<div class="mvnote" hidden></div><button type="button" class="mvback" aria-label="Go to another room">🚪 Rooms</button></div>';
  const v=mvEl.querySelector('video');v.addEventListener('ended',mvEnd);['loadstart','waiting','stalled','playing','canplay','pause','emptied','error'].forEach(ev=>v.addEventListener(ev,()=>mvStand(ev)));['play','pause','seeked','ended'].forEach(ev=>v.addEventListener(ev,()=>mvSoundApply()));['play','pause'].forEach(ev=>v.addEventListener(ev,()=>mvRemShow()));v.addEventListener('timeupdate',mvScoreTick);v.addEventListener('timeupdate',mvInterCheck);v.addEventListener('error',()=>{if(v.getAttribute('src'))mvTrouble('The film could not be reached. It needs a connection.');});v.addEventListener('playing',mvTroubleOver);
  mvEl.querySelector('.mvtap').onclick=mvScreen;mvEl.querySelector('.mvremote').onclick=mvRemote;mvEl.querySelector('.mvknob').onclick=mvLightStep;mvEl.querySelectorAll('.mvlamp').forEach(b=>b.onclick=mvLightStep);mvEl.querySelector('.mvamp').onclick=mvSoundStep;mvEl.querySelectorAll('.mvhot[data-shelf]').forEach(b=>b.onclick=()=>mvPick());mvEl.querySelector('.mvback').onclick=openRooms;
- mvEl.querySelector('.mvcat').onclick=mvCatTap;ui.appendChild(mvEl);mvSet('closed');mvCurtApply();mvBlanketApply();mvSoundApply();mvCatEnter();mvThingsWire();mvLightApply();mvScoresLoad();mvDecorShow();mvLightsDraw();MV_TOP_MASK.complete||MV_TOP_MASK.addEventListener('load',mvLightsDraw,{once:true});clearInterval(mvLightsT);mvLightsT=setInterval(mvLightsDraw,LIGHTS_TWINK);}
+ mvEl.querySelector('.mvcat').onclick=mvCatTap;ui.appendChild(mvEl);mvLoadCover();mvSet('closed');mvCurtApply();mvBlanketApply();mvSoundApply();mvCatEnter();mvThingsWire();mvLightApply();mvScoresLoad();mvDecorShow();mvLightsDraw();MV_TOP_MASK.complete||MV_TOP_MASK.addEventListener('load',mvLightsDraw,{once:true});clearInterval(mvLightsT);mvLightsT=setInterval(mvLightsDraw,LIGHTS_TWINK);}
 function closeMovieRoom(){if(!mvEl)return;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvTvClose();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;clearTimeout(mvTimer);const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
 /* LEAVING A ROOM (Jackie, Nov 26: "Maybe somewhere in each room there's a leave button basically and you can then choose a room from a
    screen"). Each room has a Leave button; it opens a screen with a picture of every room, and a tap on one takes you there. Pausing a
@@ -6740,7 +6751,7 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
     when someone's in it"). By day a tap on the bassinet, anywhere the monster in it is not, asks whether to settle in for the
     night; the journal has a Goodnight button too (js/journal.js). The armchair asks only while someone is in it, a monster or
     the cat; empty, it does nothing. The cat's bed bounces like any other thing in the room. */
- if(!held.tool&&!st.night&&bassinetOut()&&!onPlantPx(x,y)&&inR(x,y,BASS_NIGHT)){openBubble(BASS_NIGHT.x+40,BASS_NIGHT.y-110,'Settle in for the night?'+tsChoices(CHOICES.night),{y:tuckIn,n:closeBubble});return;}
+ /* goodnight is only in the journal now: a tap on the bassinet or the occupied armchair no longer asks (Jackie, Dec 2: "Change goodnight option to only if you click the journal not the bed or chair etc") */
  if(!held.tool&&!onPlantPx(x,y)&&fidgetPoke(x,y))return; // doodads work day or night
  if(st.night){ // night: lights and curtains still work; wake only on purpose
   if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx(st.lamp?'chime':'sigh');save();return;}
@@ -6763,7 +6774,7 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
  if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx('tick');sfx(st.lamp?'chime':'sigh');save();return;}
  if(inR(x,y,LAMP)){st.desk=st.desk===false;sfx('tick');save();return;}
  if(inR(x,y,WALL_LAMP)){st.wall=st.wall===false;sfx('tick');save();return;}
- if(inR(x,y,CHAIR)&&!onPlant(x,y)&&chairTaken()){openBubble(CHAIR.x,CHAIR.y-90,'Settle in for the night?'+tsChoices(CHOICES.night),{y:tuckIn,n:closeBubble});return;}
+
 });
 function chairTaken(){return allRaw().some(p=>p.stage>=0&&(p.perch==='chair'||p.id===chairId))||(typeof cat!=='undefined'&&cat.spot==='chair');} // a monster sitting or napping in the armchair, or the cat on it
 
@@ -7169,14 +7180,13 @@ whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame
    added, changed or taken out, change its line here too. */
 const HELP={main:{title:'The study',rows:[
   ['🌱','Your monster','Tap to pet it. Drag it to move it somewhere else.'],
-  ['🏷️','A name tag','Tap to open that monster’s journal.'],
+  ['🏷️','A name tag','Tap to open that monster’s journal. Goodnight is in the journal.'],
   ['💧','Water cooler','Drag the cup from the cooler and hold it over a monster. It pours by itself.'],
   ['🧊','Mini fridge','Snacks. Drag one to a monster.'],
   ['📚','Books on the shelves','Tap a row to see four books, then tap one to read it.'], /* Jackie, Nov 27: "u can just tap a book to read it" (this had said to drag it to a monster) */
   ['⭐','Star cupboard','Cat toys, decorations and string lights.'],
   ['💡','Lamps and string lights','Tap to turn them on or off.'],
   ['🪟','Window','Tap to open or close the curtains.'],
-  ['🌙','Bassinet','Tap to say goodnight. The armchair does too when someone is in it.'],
   ['🗄️','Desk drawers','The files of your past monsters.'],
   ['📻','Radio','Tap to turn it on or off.'], /* the milk crate's line is out: Jackie, Nov 27, "milk crate does not put a record on the radio" (the code means it to, when no bassinet stands there, but it does not for her) */
   ['🎛️','Sampler on the top shelf','The Crates: make songs from old records.'],
@@ -7200,6 +7210,7 @@ const HELP={main:{title:'The study',rows:[
   ['🎹','Scorimba','Play along with a film, or record a score for it.'],
   ['📖','Books','Old writing about the movies.'],
   ['🗄️','Six drawers','Left to right: decorations, string lights, blankets, curtains, ticket stubs, lost and found.'],
+  ['💡','String lights','Tap them to turn them off or on.'],
   ['🐈','The cat','Comes in when the popcorn pops and leaves when it is gone. A cross cat hides here until popcorn cheers it up.'],
   ['🚪','Rooms','Go to another room.']]}};
 let helpEl=null;const helpBtn=document.createElement('button');helpBtn.id='helpBtn';helpBtn.type='button';helpBtn.textContent='?';helpBtn.setAttribute('aria-label','What does what');ui.appendChild(helpBtn);
