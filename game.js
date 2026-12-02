@@ -2277,9 +2277,14 @@ function carafeAt(x,y){const r=rightHand();return {x:x+(r?CARRY_OFF.x:-CARRY_OFF
 /* FACING (Jackie, Nov 4): the carafe faces the way it's moving: right = as drawn (spout on the right), left = mirrored. An instant flip, no
    turning (DS rule). It only turns after moving FACE_TURN px the new way, so a jiggling or resting finger doesn't flicker it, and it keeps
    its last facing while held still. Picked up, it starts facing away from your thumb (right-handed: left). */
-const FACE_TURN=12,carryFace={dir:0,far:0};
+/* LESS JUMPY (Jackie, Dec 2: "make the left right drink thing less sensitive so its easier to pour"). The cup turned after 12 px of movement the
+   other way, and each turn throws the spout to the cup's other side, about 140 px away, so a small wobble over a plant swung the water off it and
+   the pour started over. Now it takes 48 px to turn it, it does not turn at all while its spout is over a plant and it is settling to pour, and a plant lost for
+   less than CAN_GRACE ms keeps the pour it had coming. */
+const FACE_TURN=48,carryFace={dir:0,far:0};
 function faceAt(x){const f=carryFace;if(!f.dir){f.dir=rightHand()?-1:1;f.far=x;}
  if((x-f.far)*f.dir>0)f.far=x; // still going the same way: remember how far it got
+ else if(typeof canOn!=='undefined'&&canOn.id!=null&&canSp&&held.tool==='can')f.far=x; // its spout is over a plant and it is about to pour: it keeps the way it faces (with only your finger on the plant it may still turn, to bring the spout round)
  else if(Math.abs(x-f.far)>=FACE_TURN){f.dir=-f.dir;f.far=x;} // moved far enough back the other way: turn
  return f.dir;}
 function pourPoint(x,y,k){const c=carafeAt(x,y);return {x:c.x+carryFace.dir*SPOUT.x*k,y:c.y+SPOUT.y*k};} // the spout is on the side it faces // k = the carafe's depth scale (holdK)
@@ -2296,12 +2301,13 @@ function overK(x,y){let d=DEPTH_FRONT;eachPlant(()=>{if(onPlant(x,y))d=plantDept
      or your finger on the plant, either counts.
    - A tap that misses no longer throws the cup away (that was the usual way it failed). The cup stays in your hand until it has
      poured, you tap the cooler to put it back, or twenty seconds pass. */
-const CAN_DWELL=260,CAN_KEEP=20000,CAN_AWAY=45;let canOn={id:null,t:0},canSince=0,canFrom=null; /* CAN_AWAY: the cup has to be carried this far from where it was picked up before it will pour by itself, so a plant standing beside the cooler is not watered just by picking the cup up */
+const CAN_DWELL=260,CAN_KEEP=20000,CAN_AWAY=45,CAN_GRACE=250;let canOn={id:null,t:0},canSince=0,canFrom=null; /* CAN_AWAY: the cup has to be carried this far from where it was picked up before it will pour by itself, so a plant standing beside the cooler is not watered just by picking the cup up */
 function canTake(x,y){held.tool='can';carryFace.dir=0;canOn={id:null,t:0};canSince=performance.now();canFrom=x==null?null:{x,y};sfx('blub');}
-function canTarget(x,y){const k=holdK(x,y);let id=null,by=-1;eachPlant(()=>{if(st.stage>=0&&!behindCurtain()&&(pourOver(x,y,k)||onPlant(x,y))&&baseY()>by){by=baseY();id=st.id;}});return id;} // the plant nearest the front, if several
+let canSp=false; // whether the spout itself is over the plant the cup is aimed at
+function canTarget(x,y){const k=holdK(x,y);let id=null,by=-1;canSp=false;eachPlant(()=>{if(st.stage>=0&&!behindCurtain()&&(pourOver(x,y,k)||onPlant(x,y))&&baseY()>by){by=baseY();id=st.id;canSp=pourOver(x,y,k);}});return id;} // the plant nearest the front, if several
 function canPour(id,x,y){const i=(st.others||[]).findIndex(q=>q.id===id);if(st.id!==id&&i>=0){swapIn(i);ACT=st.id;}if(st.id!==id)return false;useTool(x,y);canOn={id:null,t:0};return true;}
-function canHover(x,y){if(held.tool!=='can')return;const now=performance.now();if(now-canSince>CAN_KEEP){held.tool=null;return;}if(canFrom){if(Math.hypot(x-canFrom.x,y-canFrom.y)<CAN_AWAY)return;canFrom=null;}const id=canTarget(x,y);if(id==null){canOn.id=null;return;}
- if(canOn.id!==id){canOn={id,t:now};return;}if(now-canOn.t>=CAN_DWELL)canPour(id,x,y);}
+function canHover(x,y){if(held.tool!=='can')return;const now=performance.now();if(now-canSince>CAN_KEEP){held.tool=null;return;}if(canFrom){if(Math.hypot(x-canFrom.x,y-canFrom.y)<CAN_AWAY)return;canFrom=null;}const id=canTarget(x,y);if(id==null){if(canOn.id!=null){if(!canOn.lost)canOn.lost=now;else if(now-canOn.lost>CAN_GRACE)canOn={id:null,t:0};}return;}
+ if(canOn.id!==id){canOn={id,t:now};return;}canOn.lost=0;if(now-canOn.t>=CAN_DWELL)canPour(id,x,y);}
 function drawCarafeHeld(x,y){faceAt(x);const c=carafeAt(x,y),k=holdK(x,y);let over=false;eachPlant(()=>{if(pourOver(x,y,k)||onPlant(x,y))over=true;}); /* tips to pour as soon as it is over a plant either way */drawCarried(over?CARRY.pour:CARRY.tilt,c.x,c.y,CARRY_SC*k,carryFace.dir<0);}
 const SNACKS=[ // Jackie's treats, good -> evil. Treats are optional; regular servings grow a cultivated trait (names are placeholders)
  {id:'solar',name:'Solar gummies',ge:.10,s:'slurp',trait:'Orbiting sun'},
@@ -6055,7 +6061,7 @@ function mvPopUp(){if(!mvPopping||mvPopping.ending)return;const left=MV_POP_MIN-
 function mvOffer(kind){if(!mvWho.length)return; /* nobody in the room: no menu and no note, for popcorn and for drinks (Jackie, Dec 2: "When you touch the popcorn don't say 'there's no onne here to have it' - same with drinks - just don't show the menu") */ /* with no monster in the room the buckets offer nothing; the machine still pops (Jackie, Nov 27: "i don't want the popcorn to offer me selections if there's no monster in there. but i do want thepopping !!") */const L=kind==='corn'?MV_CORN:MV_SODA,pre=kind==='corn'?'acc_corn_':'acc_cup_';
  const el=mvPanel('mvoffer','<div class="mvplist"><h2>'+(kind==='corn'?'Popcorn':'Soda')+'</h2><div class="mvtiles">'+L.map(([id,name])=>'<button type="button" class="mvtile" data-id="'+id+'"><img'+(id==='swamp'?' class="mvswamp"':'')+' src="movieroom/'+pre+(id==='swamp'?'yellow':id)+'.png" alt="" draggable="false"><span>'+name+'</span></button>').join('')+'</div></div>');
  el.querySelectorAll('.mvtile').forEach(b=>b.onclick=()=>{const it=L.find(q=>q[0]===b.dataset.id);mvHand(kind,it[0],it[1].replace(/ \(.*/,''));});}
-function mvHand(kind,id,name){mvTrayClose();if(kind==='soda')mvOver('mvpour','movieroom/acc_soda_pour_'+(id==='swamp'?'yellow':id)+'.png',MV_ON.pour,1400);
+function mvHand(kind,id,name){mvTrayClose();if(kind==='soda'){const c=id==='swamp'?'yellow':id;mvOver('mvpour','movieroom/acc_soda_pour_'+c+'.png',{x:(MV_POUR[c]||MV_POUR.red)-11,y:277,w:22,h:36},1400);} /* a stream under the tap that was chosen, on the room's own fountain (tools/soda_pour.py). It was a separate, larger drawing of another fountain laid over the whole thing, which covered a garland hanging in front of it, as the popping machine did */
  if(!mvWho.length)return;
  if(mvWho.length===1){mvGive(mvWho[0],kind,id,name);return;}
  mvHeld={kind,id,name};mvNote('Who is the '+name.toLowerCase()+' for? Tap a monster.',true);mvEl.dataset.give='1';}
@@ -6144,6 +6150,7 @@ function mvLightsSet(n){st.mvLights=n||'';st.mvLightsOff=false;if(st.started)sav
    other pieces' size; and the couch's own left arm (movieroom/couch_arm.png, tools/couch_arm.py) is laid over the piece, so
    anything that does reach the couch goes behind it. */
 const MV_DECOR={gl:{x:238,y:196,k:1.05},gr:{x:1437,y:196,k:1.05},f:{x:180,y:850},fk:1.4,pk:.5,tk:.62},MV_ARM_AT={x:280,y:690,w:122,h:251};
+const MV_POUR={red:1363,blue:1400,yellow:1436}; // the middle of each tap's end in the room's picture
 const MV_LEAVES={l:{x:60,y:90,w:330,h:210},r:{x:1280,y:90,w:330,h:210}}; // where the shelf plants' leaves are in the room's picture (tools/shelf_leaves.py)
 function mvDecorShow(){if(!mvEl)return;if(typeof decorOld==='function')decorOld('mvDecor');const id=st.mvDecor,gd=((id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id))||{}).garland||'';for(const c of ['.mvgarland','.mvgarland2','.mvleafl','.mvleafr','.mvfloorpiece','.mvarm']){const e=mvEl.querySelector(c);if(e)e.hidden=true;}
  if(gd){const g1=mvOnCouch('mvgarland','decor/g_'+gd+'.png',MV_DECOR.gl,true),g2=mvOnCouch('mvgarland2','decor/g_'+gd+'.png',MV_DECOR.gr,true),l1=mvOver('mvleafl','movieroom/leaves_l.png',MV_LEAVES.l,0,true),l2=mvOver('mvleafr','movieroom/leaves_r.png',MV_LEAVES.r,0,true);if(g2&&l1&&l2){g2.after(l1);l1.after(l2);}} /* the leaves that trail down from the plants on top of the shelves are laid back over the garlands (tools/shelf_leaves.py), so a garland hangs behind them (Jackie, Dec 2: "the leaves of the plants in the movie room are being obscured by decoration") */const s=id&&typeof DECOR_SETS!=='undefined'&&DECOR_SETS.find(q=>q.id===id),fl=s&&s.floor;
