@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The stay-tuned card waits two seconds again, and still stays at least one (Dec 2)
+
+- Jackie: "But now I want it to only come on and for AT LEAST one whole second after two seconds of no or partial/limited signal".
+- The card comes up only after two seconds without a steady picture (loading, buffering or stalled). Once it is up it stays for at least one whole second.
+
 ### Scorimba: kalimba options on top, recording below (Dec 2)
 
 - Jackie: "It looks like you mistook what I wanted from corimba. I want the options for the kalimba up top and i want the recording options below."
