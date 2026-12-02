@@ -22,7 +22,7 @@ const chillVary=v=>1+(Math.random()*2-1)*v;
 let AC=null,NB=null,BUS=null;
 const SFX_VOL=.5,SFX_TOP=1900; // the bus: overall loudness, and the brightest any sound gets (Hz)
 function audioInit(){try{AC=new (window.AudioContext||window.webkitAudioContext)();NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=SFX_TOP;lp.Q.value=.5;BUS=AC.createGain();BUS.gain.value=SFX_VOL;BUS.connect(lp).connect(AC.destination);recLoad();}catch(e){AC=null;}}
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=SFX_TOP;lp.Q.value=.5;BUS=AC.createGain();BUS.gain.value=SFX_VOL;BUS.connect(lp).connect(AC.destination);recLoad();acWake();}catch(e){AC=null;}}
 function env(gn,t0,a,peak,dur){a=Math.max(a,CHILL.rise);gn.gain.setValueAtTime(0.0001,t0);gn.gain.exponentialRampToValueAtTime(peak,t0+a);gn.gain.exponentialRampToValueAtTime(0.0001,t0+Math.max(dur,a+.02));}
 function noise(t0,dur,type,f,q,peak,a=0.02){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const gn=AC.createGain();env(gn,t0,a,peak,dur);s.connect(fl).connect(gn).connect(BUS);s.start(t0,Math.random());s.stop(t0+dur+.05);return {s,fl,gn};}
 function tone(t0,dur,type,f0,f1,peak,a=0.02){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);const gn=AC.createGain();env(gn,t0,a,peak,dur);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;o.connect(lp).connect(gn).connect(BUS);o.start(t0);o.stop(t0+dur+.05);return o;}
@@ -53,7 +53,15 @@ const BOOP={f0:370,f1:294,dur:.18,peak:.06,rise:.024};let boopAt=0;
 function boop(){const t=AC.currentTime+.005;if(t-boopAt<CHILL.gap)return;boopAt=t;const pv=chillVary(CHILL.pitchVary),lv=chillVary(CHILL.levelVary);const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(BOOP.f0*pv,t);o.frequency.exponentialRampToValueAtTime(BOOP.f1*pv,t+BOOP.dur);
  lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(BOOP.peak*lv,t+BOOP.rise);g.gain.exponentialRampToValueAtTime(.0008,t+BOOP.dur);g.gain.linearRampToValueAtTime(0,t+BOOP.dur+.02);
  o.connect(lp).connect(g).connect(AC.destination);o.start(t);o.stop(t+BOOP.dur+.05);}
-function sfx(n,force){if(!AC||!BUS)return;if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
+/* THE SOUND RESTS WHEN NOTHING IS PLAYING. A running sound system keeps the phone's speaker circuit awake even in silence, which costs battery all
+   the while the game is open. Four seconds after the last sound it is put to sleep, and the next sound wakes it. The radio plays through it too,
+   so it never rests while the radio is on. */
+const AC_REST_MS=4000;let acRestT=0;
+function acBusy(){return typeof radio!=='undefined'&&radio.on;}
+function acRest(){if(AC&&AC.state==='running'&&!acBusy())try{AC.suspend();}catch(e){}}
+function acWake(){if(!AC)return;if(AC.state==='suspended'&&!document.hidden)try{AC.resume();}catch(e){}clearTimeout(acRestT);acRestT=setTimeout(acRest,AC_REST_MS);}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)acRest();});
+function sfx(n,force){if(!AC||!BUS)return;acWake();if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
 case'crinkle':for(let i=0;i<5;i++)noise(t+i*rnd(.04,.08),.05,'bandpass',1600,1.2,.025,.01);break;
 case'rumble':{const o=tone(t,.9,'sine',70,55,.22,.12);const l=AC.createOscillator();l.frequency.value=6;const lg=AC.createGain();lg.gain.value=8;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+1);break;}
