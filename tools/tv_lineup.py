@@ -91,7 +91,7 @@ CH=[(2,'Cartoons','Old cartoons, from the cinema and from early television',old(
  # art shit and weirdness and tons of music and performances" ("I almost want like 120 minutes but a channel"), "ballet. opera, that
  # sort of thing", "a food channel". These come from more places than the Internet Archive, so each item carries its own address.
  (15,'Music Videos','Songs back to back, one at a time',[i for i in SONGS if song(i)]+[i for i in MUSOK if song(i)]+[i for i in NEWF('music_videos.md') if i.get('group') not in ('alt','culture') and oldmusic(i,True)]),
- (16,'Alt','Punk, art rock, video art and other strange things',[i for i in NEWF('music_videos.md') if i.get('group')=='alt' and oldmusic(i,True)]+[i for i in NEWF('underground_art.md') if oldmusic(i)]),
+ (16,'Video Art','Video art, glitches, trick films and other experiments',[i for i in NEWF('music_videos.md') if i.get('group')=='alt' and oldmusic(i,True)]+[i for i in NEWF('underground_art.md') if oldmusic(i)]),
  (17,'Culture','Great old ballet, opera, music and dance, and sweet old dance films',[i for i in NEWF('music_videos.md') if i.get('group')=='culture']+[i for i in NEWF('culture.md') if oldculture(i)]+[i for i in NEWF('culture_extras.md') if i.get('group') in ('short','newsreel')]),
  (18,'Food','Cooking, baking, markets and food from everywhere',NEWF('food.md')),
  (19,'Odd Films','Strange and wonderful films that fit nowhere else',[i for i in CUR if 'odd' in (i.get('for') or [])]),

@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The Alt channel is called Video Art (Dec 2)
+
+- Jackie: "Alt is a weird title for the content that is there as it is".
+- Channel 16 is mostly video art, glitch and synthesizer pieces, early trick films and a few experimental shorts, with only three band recordings. It is now "Video Art", described as "Video art, glitches, trick films and other experiments". The name was my pick.
+
 ### Channels: going back, a stay-tuned card, no Kids channel, a wider weather view (Dec 2)
 
 - Jackie: "I Think when switching channels you should be able to go back to what was playing before", "Like in a normal feeling way time wise - like a french thing was playing on space channel that i flipped past then when i went back it was something else". Going back to a channel now finds what was on, further along by the time away, until that programme would really have ended. This was meant to work for five minutes already but never did, because of a mistake in the order of two steps.
