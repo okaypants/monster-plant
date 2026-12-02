@@ -2,6 +2,19 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Each tarot spread is cut the way it would be at a table (Dec 2)
+
+- Jackie: "I think the deck tapping for single card and celtic etc shoud all represent how you would cut the deck for each irl".
+- Card of the day: the deck is cut once by tapping it, and the card cut to is the card.
+- Three cards: the deck is cut into three piles, and the top card of each is the past, the present and the future, left to right.
+- The Celtic Cross: the deck is cut into three piles, the one picked goes on top, and ten cards are dealt from the top. This is how all three spreads were cut before.
+
+### The spread buttons show the card back, and the flowers fill the card (Dec 2)
+
+- Jackie: "When u click on tarot and it presents byour three options, They are blank decks. The regular decks are kind of too tall -- like the image of the flowers doesn't even cover the whole card."
+- The little cards on the three spread buttons were empty outlines. They now show the deck's back.
+- The card back had plain bands above and below the flowers. The flowers were enlarged to reach the top and bottom and run slightly off the sides, on all five colours of the back. The cards keep their shape, since the faces are drawn to it.
+
 ### Journal names have no emoji, and the cat's rating says what it is (Dec 2)
 
 - Jackie: "in the journal, they don't need emojis next to their names and the rating under the cat should be more clear idk that it is".
