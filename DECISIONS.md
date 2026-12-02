@@ -88,6 +88,14 @@ Everything Jackie has decided about Monster Plant, with the reason. Add new entr
 - The grey blob was the icon for liking shade; it is now a beach umbrella. Sun, night, friends, bickering, paw, hand, leaf and the nap spots (bed, armchair, windowsill, crate, books, by a plant) are emojis too, at the size the icons had.
 - Still drawn: the page arrows, the sloth, and the rug nap spot, which has no emoji.
 
+### The film library is seven shelves, with Scorable films and Locally scored films (Dec 2)
+
+- Jackie: "let's rethink how the film library is organized and condense". The library had 19 buttons for about 117 films, most shelves holding 5 to 9. Offered shelves by kind, by length or by mood, she chose by kind: "I think A plus Scorable Films and Locally Scored Films", and added "maybe there's a description for each category as well as film".
+- The menu now has ten shelves: Magic and fairy tales, Cartoons and puppets, Strange and beautiful, The real world, How things work, Comedies, Feature films, One-minute films, Scorable films and Locally scored films.
+- Scorable films lists every silent film, which are the ones Scorimba can score. Locally scored films is the new name of Your films.
+- Each shelf has a line about it and each film has a line about it under its title. One film, The Spider and the Butterfly, has none because nobody has seen what is in it.
+- The old collections stay as they were underneath, so the things on the shelving, tonight's film and Scorimba work as before.
+
 ### Music has the whole shows and Music Videos the single songs (Dec 2)
 
 - Jackie asked "What's the difference between the music and the music videos channel". There was little: both were old jukebox-style music, and Music Videos stopped at 1939. Offered a split or a merge, she chose "Shows vs songs".
