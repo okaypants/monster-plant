@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The journal's section labels are words alone (Dec 2)
+
+- Jackie: "Likes and Quirks don't need emojis next to them bexause they have text".
+- Likes and Quirks have no sign beside them now. Friends had one too and lost it for the same reason.
+
 ### The cat has one favourite nap, and the journal's last drawn icons are emojis (Dec 2)
 
 - Jackie: "Also the cat should only have one favorite spot to nap and all the icons shold be rea lemojis".
