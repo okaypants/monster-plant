@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The popcorn a monster holds sits lower (Dec 2)
+
+- Jackie: "In the movie room, make the popcorn lower that the plant is holding".
+- The bucket now sits a little way down behind the couch's back, with its foot hidden, instead of standing on top of the couch.
+- The soda cup is where it was.
+
 ### The moon bouncer's note says the monster is feeling extra bouncy, every time (Dec 2)
 
 - Jackie: "I think when the moon bouncer bounces something should note that the plant is feeling extra bouncy, so you'll need to pull them back to earth or something".
