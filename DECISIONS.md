@@ -2,6 +2,11 @@
 
 Everything that has been decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### On the Air moves to Performances (Dec 2)
+
+- Request: "On the air is in science films? Is that correct?", then "I think it can go under performance".
+- The 1937 short about a radio broadcast had gone to Science Films with the other radio and telephone films when Industry was narrowed. It is now on Performances. The other radio and television films stay on Science Films.
+
 ### A new game starts with the wall lamp off (Dec 2)
 
 - Asked whether a new game should start with the wall lamp off like the other two lamps, the answer was "Yes, wall lamp off".

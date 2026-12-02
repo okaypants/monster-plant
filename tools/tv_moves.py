@@ -124,11 +124,12 @@ def music_videos(j):
 # bus line works leave for the channel beside each phrase; making, mining, milling, printing and building stay.
 NOT_INDUSTRY = {7: ('Town and the Telephone', 'World At Your Call', 'Singing Wires', 'Telegram for America', 'Telephone and Telegraph', 'Far Speaking',
                     'We Learn About The Telephone', 'Long Distance', 'Underwater Cable', 'Dial Comes to Town', 'Speeding Speech', 'Underground Cable',
-                    'On the Air', 'Radio and Television', 'Behind Your Radio Dial', 'Story of Television', 'Back of the Mike', 'shortwave radio station',
+                    'Radio and Television', 'Behind Your Radio Dial', 'Story of Television', 'Back of the Mike', 'shortwave radio station',
                     'TV transmitter', 'Just a Spark', 'More Power to You'),
                 5: ('Big Trains Rolling', 'This Is My Railroad', 'Airport, The', 'Transportation: Bus, Truck, and Taxi', 'Boats', 'Air Transportation', 'Bus Driver'),
                 19: ('Our Post Office', 'The Mail', 'City Water Supply', 'Spot News', 'Corvair in Action'),
-                11: ('RCA 16mm Sound Projector',)}
+                11: ('RCA 16mm Sound Projector',),
+                17: ('On the Air',)}  # a radio broadcast being put on (Dec 2: "I think it can go under performance")
 def industry(j):
     ch = {c['n']: c for c in j['channels']}; more = more4(); keep = []; out = {}
     for x in ch[22]['list']:

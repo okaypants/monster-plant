@@ -11185,14 +11185,6 @@
      "d": 1642
     },
     {
-     "id": "tv:OntheAir1937_512kb.mp4",
-     "src": "https://archive.org/download/OntheAir1937/OntheAir1937_512kb.mp4",
-     "t": "On the Air",
-     "y": "1937",
-     "d": 596,
-     "by": "Prelinger Archives, Internet Archive"
-    },
-    {
      "id": "tv:14783_512kb.mp4",
      "src": "https://archive.org/download/Radioand1940/14783_512kb.mp4",
      "t": "Radio and Television",
@@ -18474,6 +18466,14 @@
      "y": "1931",
      "d": 32,
      "by": "Polygoon newsreel (Netherlands). Wikimedia Commons. Public domain."
+    },
+    {
+     "id": "tv:OntheAir1937_512kb.mp4",
+     "src": "https://archive.org/download/OntheAir1937/OntheAir1937_512kb.mp4",
+     "t": "On the Air",
+     "y": "1937",
+     "d": 596,
+     "by": "Prelinger Archives, Internet Archive"
     }
    ],
    "ads": [
