@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The soda fountain pours when touched even with nobody in the room (Dec 2)
+
+- Jackie: "sad, now the soda fountain doesn't pour", "No I mean when there's no one in there even", "I want to see it just no menu". With nobody in the room a touch on the fountain shows no menu and no note, as she asked earlier the same day, but it now pours: one tap at a time, red, then blue, then yellow.
+- The stream was also drawn too thin to see on a phone. It is twice as wide with a splash and drops, and its pictures have new names (movieroom/soda_stream_*.png) so a phone cannot show an old stored picture in its place.
+
 ### Ten numbered tarot cards show the right number of things (Dec 2)
 
 - Jackie: "Not all of the tarot cards have the correct representation of numbered things". All forty numbered cards were counted. Thirty were right. Ten were wrong: Nine of Cups showed 7, Six of Pentacles 5, Seven of Pentacles 6, Nine of Pentacles 5, Ten of Pentacles 9, Six of Swords 5, Eight of Swords 6, Nine of Swords 8, Ten of Swords 9, and Seven of Wands 8.
