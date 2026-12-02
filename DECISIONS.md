@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The radio turns off when you leave the study (Dec 2)
+
+- Jackie: "The radio keeps playing after you move to another room. Have it automatically turn off."
+- Going to another room switches the study's radio off and closes its panel. It stays off when you come back, until you turn it on.
+
 ### Movie room text boxes sit low on the couch (Dec 2)
 
 - Jackie: "The text boxes in the movie room often overlap the drawers. they should move toward the bottom of the couch."

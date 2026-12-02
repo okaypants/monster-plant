@@ -34,7 +34,8 @@ async def main():
         r = await pg.evaluate("()=>{__step(1);document.getElementById('leaveBtn').click();const c=[...document.querySelectorAll('.rmcard')];return {n:c.length,names:c.map(x=>x.textContent),room:roomNow()};}")
         check("Leave opens a screen with both rooms, marking where you are", r["n"] == 2 and "you are here" in r["names"][0] and r["names"][1] == "The movie room" and r["room"] == "main", r)
         await pg.screenshot(path=os.path.join(OUT, "rooms.png"))
-        r = await pg.evaluate("()=>{document.querySelector('.rmcard[data-id=movie]').click();return {open:movieRoomOpen(),rooms:!!document.querySelector('.rooms')};}")
+        r = await pg.evaluate("()=>{radio.on=true;document.querySelector('.rmcard[data-id=movie]').click();return {open:movieRoomOpen(),rooms:!!document.querySelector('.rooms'),radio:radio.on};}")
+        check("the radio turns off when you go to another room", r["radio"] is False, r)
         check("choosing the movie room goes there", r["open"] and not r["rooms"], r)
         await pg.evaluate("()=>Promise.all([...document.querySelectorAll('.mvstage img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})))")  # the test's clock is stopped, so wait on the pictures themselves
         r0 = await pg.evaluate("()=>{const t=document.querySelector('.mvtap'),v=document.querySelector('.mvstage video');t.click();__step(.6);const a=mvState,src=v.getAttribute('src');t.click();__step(.6);return {a,src,b:mvState,asked:0};}")
