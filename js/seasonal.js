@@ -13,7 +13,6 @@ const TREE=[img('tree1.png'),img('tree2.png')];
 const ORNAMENTS=[['star',70,55,60],['ball',128,57,56],['heart',40,112,56],['mushroom',152,112,57],['bell',65,180,56],['pot',135,182,54]]
  .map(([n,x,y,hx])=>({f:[img('ornament_'+n+'1.png'),img('ornament_'+n+'2.png')],x,y,hx,swing:0}));
 const LEAF_SC=.2,PUMPKIN_SC=.3,TREE_SC=.56,ORN_SC=.15; // sizes set here, never by resizing the art
-const STACK_TOP={x:336,y:660}; // the middle of the milk crate's top (room art), where the item's bottom row rests (Nov 18: the book stack is gone, so they sit on the crate)
 /* While the bassinet stands in the crate's place (Nov 23: "Find them a spot") the item stands on the floor in the front left
    corner, in front of the bookcase. That is the front of the room, so it is drawn larger there, by the same rule as everything else. */
 const SEASON_FLOOR={x:100,y:886,k:1.4}; // clear of the name tag in the bottom left corner

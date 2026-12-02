@@ -8,7 +8,7 @@ asks the Archive whether each file really is H.264 video (reads the start, and i
 movieroom/channels.json. This replaces tools/channels_build.py, which searched the Archive afresh and would undo this lineup.
 Channels 12 (weather) and 14 (test card) are added by the game itself (js/movieroom.js).
 Run: python3 tools/tv_lineup.py   (needs the internet; sends nothing but requests for the files' first and last bytes)"""
-import json,os,re,subprocess,sys,time,urllib.parse
+import json,os,re,subprocess,time,urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));TV=os.path.join(ROOT,'research_notes','movieroom','tv')
 CACHE=os.path.join(TV,'codec_cache.json')

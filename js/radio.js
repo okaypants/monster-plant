@@ -167,7 +167,7 @@ function worldPlay(i){if(!(radio.wi<WORLD.length))radio.wi=0;
   const s=WORLD[i];hiss(.9);radioPanelShow();
   if(!radio.el){radio.el=new Audio();radio.el.setAttribute('playsinline','');radio.el.preload='none'}
   const a=radio.el;a.volume=RADIO_VOL;a.onended=null;
-  a.onerror=()=>{if(tok!==radio.tok)return;radioPanelShow('No signal. Trying the next one…');if(++radio.fails<4)setTimeout(()=>{if(tok===radio.tok)worldPlay(i+1)},1500);else{radioOff(false);tell('No signal on the radio. The radio needs the internet.',{kind:'info',key:'worldNone'})}};
+  let failed=false;a.onerror=()=>{if(failed||tok!==radio.tok)return;failed=true;radioPanelShow('No signal. Trying the next one…');if(++radio.fails<4)setTimeout(()=>{if(tok===radio.tok)worldPlay(i+1)},1500);else{radioOff(false);tell('No signal on the radio. The radio needs the internet.',{kind:'info',key:'worldNone'})}};
   a.onplaying=()=>{if(tok!==radio.tok)return;radio.fails=0;hissStop(.35);radioPanelShow()};
   a.src=s.u;a.play().catch(e=>{if(tok===radio.tok&&e.name!=='AbortError')a.onerror()});
   if(!radio.panel)tell('On the radio: '+s.n+', '+s.p+'.',{kind:'ambient'})}

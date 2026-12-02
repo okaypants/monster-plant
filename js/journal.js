@@ -13,7 +13,6 @@ const QUIRK_SHORT={moon:'Moon bouncer',bonk:'Bonks things',wander:'Wanders',tidy
  catfriend:'Cat buddy',share:'Shares joy',boo:'Spooky',dark:'Dark tastes',sweet:'Sweet tooth'};
 const NAP_NAME={bed:'The bed',rug:'The rug',chair:'The armchair',sill:'The windowsill',crate:'The milk crate',books:'The books',byplant:'Beside a plant'}; // said beside the sign, so the sign never has to be guessed
 const NAP_SPOTS=['bed','rug','chair','sill','crate','books','byplant'];
-const RIB_COLORS=[C.coral,C.lav,C.blue,C.g2];
 let jPage=null,jEl=null,jSub=0; // jSub: which spread of that animal (0 = its main pages, then one per relationship)
 // pages that only show up once they have something in them (later: freed plants, postcards, Sloth's notes)
 function worldItems(){return [];}
@@ -85,8 +84,8 @@ function bornLine(){return temperament().replace('It seems ','Born ').replace(/\
 
 /* ---------- the book ---------- */
 function jdiv(cls,kids=[],txt){const e=document.createElement('div');e.className=cls;if(txt!=null)e.textContent=txt;for(const k of kids)if(k)e.appendChild(k);return e;}
-const LAB_ICON={}; // the section labels are words alone: Likes, Friends and Quirks had small signs beside them, which the words did not need (Dec 2: "Likes and Quirks don't need emojis next to them bexause they have text")
-function jlabel(t){const l=jdiv('jlab',[],null);if(LAB_ICON[t])l.appendChild(tsEmo(LAB_ICON[t],'tslabicon tsemo'));l.appendChild(document.createTextNode(t));return l;}
+// the section labels are words alone: Likes, Friends and Quirks had small signs beside them, which the words did not need (Dec 2: "Likes and Quirks don't need emojis next to them bexause they have text")
+function jlabel(t){const l=jdiv('jlab',[],null);l.appendChild(document.createTextNode(t));return l;}
 function fitBook(){if(!jEl)return;const noRib=jEl.classList.contains('archive'),r=wrap.getBoundingClientRect(),k=Math.min(r.width*.96/JB.w,r.height*.95/(JB.h+(noRib?0:JB.rib))),dy=noRib?-Math.round(JB.rib/2*k):0; // the Files have no ribbons: their room goes to the pages
  jEl.bookK=k;const bk=jEl.querySelector('.jbook');bk.style.setProperty('--jk',k);bk.style.transform=`translate(-50%,calc(-50% + ${dy}px)) scale(${k})`;} // --jk keeps small print at 14px or more on screen (css/textstyle.css)
 function closeJournal(){if(jEl){jEl.remove();jEl=null;}jKeep=null;if(jPage==='archive'||jPage==='keep'){jPage=null;jSub=0;}}
@@ -120,9 +119,7 @@ function renderJournal(){if(!jEl)return;if(jPage==='archive'){renderArchive();re
  else if(sp.k==='more')morePages(L,R,main,jPage);
  else relPages(L,R,sp);
  // little pixel arrows: flip through this animal's spreads (its main pages, then one per relationship)
- const arrow=(side,to)=>{const a=document.createElement('button');a.type='button';a.className='jarrow '+side;a.setAttribute('aria-label',side==='jprev'?'Back':'Next');a.appendChild(pix(side==='jprev'?'left':'right',3));
-  a.addEventListener('click',e=>{e.stopPropagation();jTurn(jPage,to);});(side==='jprev'?L:R).appendChild(a);};
- if(jSub>0)arrow('jprev',jSub-1);if(jSub<subs.length-1)arrow('jnext',jSub+1);
+ if(jSub>0)jFlip('jprev',jSub-1);if(jSub<subs.length-1)jFlip('jnext',jSub+1);
  // inside the back cover (the last page, Keep it safe): which hand carries the carafe (tap to flip). Only there, and that page keeps
  // its bottom strip clear for it (.jback), so the hand never sits on a page's words (Nov 17)
  R.classList.toggle('jback',jPage==='safe');

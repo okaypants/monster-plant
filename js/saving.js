@@ -6,7 +6,7 @@ function fresh(){return {id:1,/* every plant has an id from the start: Start ove
 let st=fresh();
 // MORE THAN ONE PLANT (Nov 3): 'st' always holds the ACTIVE plant's fields + shared room state; the other plants wait in st.others.
 // eachPlant() swaps each one in, so every existing plant function just works on whichever plant is swapped in.
-const GLOBAL=new Set(['decor','mvBlanket','noLights','lightsDark','lightsKind','mvCurt','mvDecor','mvLights','ballMet','you','catBornAt','home','started','day','dayT','night','curtain','lamp','desk','speed','mode','hints','taught','hint','lastSeen','lastMorning','goldenSaid','catTrust','catGain','catDayN','others','pots','youUsed','nextId','breedDay','giftSeed','bloomT','leftHand','giftAskDay','slothNote','slothJournal','slothSend','catNaps','catSeen','catName','catBond','archive','goNext','goRolled','seedOffer','seedKeep','seedsSent','letterNote','letterFor','letterJournal','letterAgain','letterRolled','sillItem','pawWait','sendSeed','shelf','shelfLast','shelfHist']);
+const GLOBAL=new Set(['wall','mvLightsOff','nightAt','decor','mvBlanket','noLights','lightsDark','lightsKind','mvCurt','mvDecor','mvLights','ballMet','you','catBornAt','home','started','day','dayT','night','curtain','lamp','desk','speed','mode','hints','taught','hint','lastSeen','lastMorning','goldenSaid','catTrust','catGain','catDayN','others','pots','youUsed','nextId','breedDay','giftSeed','bloomT','leftHand','giftAskDay','slothNote','slothJournal','slothSend','catNaps','catSeen','catName','catBond','archive','goNext','goRolled','seedOffer','seedKeep','seedsSent','letterNote','letterFor','letterJournal','letterAgain','letterRolled','sillItem','pawWait','sendSeed','shelf','shelfLast','shelfHist']);
 function freshPlant(){const f=fresh(),o={};for(const k in f)if(!GLOBAL.has(k))o[k]=f[k];o.id=(st.nextId=(st.nextId||1)+1);o.stage=0;giveNature(o);return o;}
 function giveNature(o){const r=()=>{const v=rnd(.36,.6);return Math.random()<.5?v:-v;};o.nge=r();o.nlc=r();if(Math.random()<.25)(Math.random()<.5?o.nge=0:o.nlc=0);o.ge=o.nge;o.lc=o.nlc;} // most seeds lean two ways; some only one
 function swapIn(i){const a={};for(const k of Object.keys(st))if(!GLOBAL.has(k)){a[k]=st[k];delete st[k];}Object.assign(st,st.others[i]);st.others[i]=a;}
@@ -17,7 +17,8 @@ function allRaw(){return [st].concat(st.others||[]);}
 function otherPos(){return allRaw().filter(p=>p.id!==st.id&&p._pos).map(p=>p._pos);}
 /* SLOTH, PhD (Nov 10): old saves keep the note on the sill, the note in the journal and the seedling
    on its way (saved as bugNote, bugJournal, bugSend), and a keepsake's or a leaving monster's destination reads with the new name. The old names appear only on the next lines (tests/old_names_test.py allows them here). */
-function migrateSave(s){if(!s)return s;for(const[a,b]of[['bugNote','slothNote'],['bugJournal','slothJournal'],['bugSend','slothSend']])if(a in s){if(s[b]==null)s[b]=s[a];delete s[a];}
+function migrateSave(s){if(!s)return s;(s.others||[]).forEach(o=>{for(const k of ['wall','mvLightsOff','nightAt'])delete o[k];}); /* these belong to the room, not to a monster: an older save may hold a stale copy in a waiting monster */
+ for(const[a,b]of[['bugNote','slothNote'],['bugJournal','slothJournal'],['bugSend','slothSend']])if(a in s){if(s[b]==null)s[b]=s[a];delete s[a];}
  const fix=v=>typeof v==='string'?v.replace(/Slowmallow|Doctor Bug/g,'Sloth, PhD'):v; // OLD NAMES OK
  for(const e of s.archive||[]){e.dest=fix(e.dest);if(e.snap)e.snap.goDest=fix(e.snap.goDest);if(typeof archTrim==='function')archTrim(e);}
  for(const q of [s].concat(s.others||[]))if(q.goDest)q.goDest=fix(q.goDest);

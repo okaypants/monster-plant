@@ -2,6 +2,20 @@
 
 Everything that has been decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Fixes from the code review, second part (Dec 2)
+
+- Request: the same review, with every fix approved ahead of time.
+- The wall lamp, the movie room's string lights being off, and the time goodnight was said now belong to the room. They had been stored with whichever monster was being tended, so with two monsters the wall lamp and the string lights could change when the other one was tapped, watered or read to. An older save drops the stale copies when it loads.
+- A film no longer jumps to the place the last film was sent to when the channel is changed before the picture has loaded.
+- A looped sampler song in a kalimba soundtrack keeps its loop and its name when the soundtrack is opened again.
+- The sampler's "needs the internet" note shows in the list being searched; with an empty SONGS list open first, it had gone to the hidden list.
+- The kalimba's preview notes no longer fail in the sideways film view.
+- A radio station that will not play counts once, so the radio tries four stations before it gives up, as meant. It had counted twice and gave up after two.
+- Three small guards: the movie room's cat picture and a turning tarot card do nothing if their screen has closed first.
+- Unused code is taken out of the scripts, the kalimba and eight Python files. The largest pieces were the movie room's TV close-up and its cat toys, both left in earlier in case they came back; they are in the history if they do. Four pictures nothing drew (dust and thought marks) are no longer fetched at the start.
+- RULES.md said "both lamps" wiggle; it now says the floor and desk lamps, since there are three. A `.gitignore` keeps Python's cache folders out.
+- Not changed, and waiting for a decision: a new game starts with the wall lamp on while the other two start off; the idle wiggle list in RULES.md names the cup, which does not wiggle, and leaves out the pumpkin and the tree, which do.
+
 ### Fixes from the code review, first part (Dec 2)
 
 - Request: a review of all the code, with every fix approved ahead of time.

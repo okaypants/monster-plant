@@ -11,15 +11,13 @@ const SLEEP_OFF=[[0, 0], [-4, -1], [-1, 3], [-4, 11], [-1, 3], [-2, 2], [-2, 3],
 const EYE_O=[],EYE_C=[],MOUTH=[];for(let i=1;i<=16;i++){const n=String(i).padStart(2,'0');EYE_O.push(img('eyes_'+n+'_open.png'));EYE_C.push(img('eyes_'+n+'_blink.png'));if(i<=12)MOUTH.push(img('mouthB_'+n+'.png'));}
 const EYE_NAMES=['big round','small dot','sparkle','sly cat','square','flower','tall oval','lashed','sleepy','swirl','sinister','slit','three-shine','pink lids','startled','blushing'];
 const NAMES=['curl-sprout bun','lobed bun','stacked cone','leafy mop','bulb','rounded crown','pineapple tuft','floppy ears','sprout-ears','spiral','tentacle star','willow mop','octopus','diamond','lobed cloud','cradle lobes'];
-function lightFit(k){return lightFitText(spotInfo(k,.37,true),st.pref);} // the spot by day, curtains open
 function stageGroup(){return st.stage<4?'seed':st.stage===4?'baby':'grown';}
 const STAGES=['seed','sprout','sprout','sprout','kid','teen','teen','adult','adult'];
-const TEACH={thirst:'Someone\'s thirsty -- try bringing over a cup of water from the cooler or enjoy your new living rock sculptures.',attention:'A little frown: it\'s lonely. Pet it or read to it.'};
+const TEACH={thirst:'Someone\'s thirsty -- try bringing over a cup of water from the cooler or enjoy your new living rock sculptures.'};
 /* ---------- plant sprite ---------- */
 // returns {img|null, x, y, w, h, scale} in room coords for the current stage
 // FEWER AGES (as requested): seed -> sprout -> baby -> teen -> adult, each clearly bigger. Internal stage numbers kept: 0 seed, 1 sprout, 4 baby, 6 teen, 8 elder
 const NEXT={0:1,1:4,4:6,6:8},AGES=[0,1,4,6,8];
-const ELDER_SCALE={6:.62,7:.62,8:.82}; // shown smaller so elder pixels match the room's (approved); swap to 1 when finer-pixel redraws arrive
 const FACE=[[0.531, 0.511], [0.505, 0.403], [0.487, 0.493], [0.509, 0.409], [0.525, 0.47], [0.508, 0.377], [0.536, 0.435], [0.503, 0.364], [0.51, 0.461], [0.417, 0.516], [0.5, 0.488], [0.497, 0.375], [0.505, 0.376], [0.5, 0.413], [0.506, 0.406], [0.494, 0.456]]; // per-elder face point (fraction of sprite), from blank body area
 function plantBox(){const pb=plantBoxRaw();if(drag.on&&mx>-50&&st.id===drag.id){ /* only the plant you grabbed follows your finger */const dx=mx-(pb.x+pb.w/2),dy=my-(pb.y+pb.h*.85);return {...pb,x:pb.x+dx,y:pb.y+dy};}
  const q=quirkOff(),go=growOff();q[0]+=go[0];q[1]+=go[1];return q[0]||q[1]?{...pb,x:pb.x+q[0],y:pb.y+q[1]}:pb;} // growOff: the hop before it grows up (js/growup.js)
@@ -105,20 +103,7 @@ function needLook(im,k,burn){if(k<=0&&burn<=0)return im;const key=im.src+'|'+k.t
   if(edge&&edge[p]<=(y<tipY?Rt:R)){R1+=(TOASTY[0]-R1)*t;G1+=(TOASTY[1]-G1)*t;B1+=(TOASTY[2]-B1)*t;}
   a[i]=Math.round(R1);a[i+1]=Math.round(G1);a[i+2]=Math.round(B1);}
  x.putImageData(d,0,0);if(lookCache.size>24)lookCache.clear();lookCache.set(key,c);return c;}
-function needHex(hex,k,burn){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const L=.3*r+.59*g+.11*b,t=toastK(burn);r+=(L-r)*k;g+=(L-g)*k;b+=(L-b)*k;
- r+=(TOASTY[0]-r)*t;g+=(TOASTY[1]-g)*t;b+=(TOASTY[2]-b)*t;return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;} // the same steps for the code-drawn sprouts
 function droopOff(){const n=Math.max(st.witherLv||0,Math.min(2,st.puddleLv||0));return (n?Math.round(plantBoxRaw().h*.04*n):0)+growDip();} // whole pixels: withering or soggy, the top sags; growDip: the crouch before it grows up
-// petrifying: stony grey creeps in and cracks spread across the body (not the pot). seeded per species so cracks stay put
-function drawCracks(b){const p=st.parch,W2=tintCv.width,H2=tintCv.height,body=H2*.72;
- tg.save();tg.globalCompositeOperation='source-atop';tg.beginPath();tg.rect(0,0,W2,body);tg.clip();
- tg.fillStyle=`rgba(150,140,130,${p*.45})`;tg.fillRect(0,0,W2,body);
- let seed=(st.species+1)*9301;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
- const n=Math.ceil(p*9),U=Math.max(3,Math.round(W2/75));
- for(let c=0;c<9;c++){let x=W2*(.2+R()*.6),y=body*(.15+R()*.75);const len=10+Math.floor(R()*14);let dx=R()<.5?-1:1;
-  if(c>=n){for(let i=0;i<len*3;i++)R();continue;}
-  for(let i=0;i<len*Math.min(1,p*3);i++){tg.fillStyle='rgba(52,24,57,.85)';tg.fillRect(Math.round(x),Math.round(y),U,U);tg.fillStyle='rgba(255,240,210,.35)';tg.fillRect(Math.round(x)+U,Math.round(y),Math.max(1,U/2),U);
-   const r=R();if(r<.45)y+=U;else if(r<.8)x+=dx*U;else{x+=dx*U;y+=U;}if(R()<.12)dx=-dx;}}
- tg.restore();}
 const tintCv=document.createElement('canvas'),tg=tintCv.getContext('2d');
 // TOPPERS = traits earned from treats (request: cute, not scary). Worn on top of the head; journal lets you switch.
 const TOPPER_IMG={'Orbiting sun':img('charm_sun.png'),'Moss sprout':img('charm_moss.png'),'Sugar crystal':img('charm_crystal.png'),'Pizza bow':img('charm_pizza.png'),'Lily-of-the-valley':img('charm_lily.png'),'Dino-skull clip':img('charm_skull.png'),'Heart-charm bow':img('charm_heart.png')}; // treat charms (the art sheet)
@@ -174,14 +159,11 @@ function potted(im,pim){const key=im.src+'|'+pim.src;let c=potCache.get(key);if(
  const pw=Math.round(pc.width*k),ph=Math.round(pc.height*k),ox=Math.round(o.l-n.l*k),oy=Math.round(rt-nTop*k);
  // where the plant's base sat on the OLD pot (rim top); fall back to the typical starter-pot proportion if leaves hide it
  const bw=br-bl+1;let oldRt=rimTop(D0,W2,o0);const rr=(o0.sb-oldRt)/bw;if(!(rr>.85&&rr<1.35))oldRt=Math.round(o0.sb-1.05*bw);
- const delta=0; // >0: new pot is taller, everything lifts
  const band=Math.round((o.r-o.l)*.12),sink0=-Math.round(band*.6),shiftP=rt-oldRt+sink0; // move the plant so its base meets the NEW rim top
  const up=Math.max(0,-shiftP),down=0,H3=H2+up;
  c=document.createElement('canvas');c.width=W2;c.height=H3;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
- const dark=i=>D0[i+3]>40&&D0[i]+D0[i+1]+D0[i+2]<230&&!(D0[i+2]>D0[i]+40); // not the old pot's blue checks // keep the plant's dark outlines: a dark pixel touching leaf green counts as plant
  const LM=new Uint8Array(W2*H2);for(let q=0;q<W2*H2;q++)if(isLeaf(D0,q*4))LM[q]=1; // leaf mask, grown by 3px once (fast)
  const NL=new Uint8Array(W2*H2);for(let y=0;y<H2;y++)for(let x0=0;x0<W2;x0++)if(LM[y*W2+x0])for(let dy=-8;dy<=8;dy++){const Y=y+dy;if(Y<0||Y>=H2)continue;for(let dx=-8;dx<=8;dx++){const X=x0+dx;if(X>=0&&X<W2)NL[Y*W2+X]=1;}}
- const nearLeaf=(xx,y)=>NL[y*W2+xx]===1;
  const pc0=i=>(D0[i]>190&&D0[i+1]>150&&D0[i+2]>90&&D0[i]>=D0[i+1]&&D0[i+1]>=D0[i+2]&&D0[i]-D0[i+2]>30)||(D0[i+2]>D0[i]+40&&D0[i+2]>90);
  const PM=new Uint8Array(W2*H2);for(let q=0;q<W2*H2;q++)if(D0[q*4+3]>40&&pc0(q*4)&&!LM[q])PM[q]=1;
  const NP=new Uint8Array(W2*H2);for(let y=0;y<H2;y++)for(let x0=0;x0<W2;x0++)if(PM[y*W2+x0])for(let dy=-5;dy<=5;dy++){const Y=y+dy;if(Y<0||Y>=H2)continue;for(let dx=-5;dx<=5;dx++){const X=x0+dx;if(X>=0&&X<W2)NP[Y*W2+X]=1;}}
@@ -191,8 +173,6 @@ function potted(im,pim){const key=im.src+'|'+pim.src;let c=potCache.get(key);if(
  for(let y=0;y<H2;y++)for(let xx=0;xx<W2;xx++){const i=(y*W2+xx)*4;if(D0[i+3]<=40)continue;const inMouth=y<rt&&y>=rt-band&&xx>=o.l&&xx<=o.r&&!isPlant(i,xx,y);if(inMouth)continue; // old pot's opening/back rim
  const tgt=y<rt?plant:(isPlant(i,xx,y)?drape:null);if(tgt){tgt[i]=D0[i];tgt[i+1]=D0[i+1];tgt[i+2]=D0[i+2];tgt[i+3]=D0[i+3];}}
  const lay=a=>{const t=document.createElement('canvas');t.width=W2;t.height=H2;t.getContext('2d').putImageData(new ImageData(a,W2,H2),0,0);return t;};
- const py=down; // plant/drape offset inside the canvas (shifted down if the new pot is shorter)
- const sink=sink0; // plant sits a bit higher, on top of the rim (as requested) // settle the plant down into the new pot so no gap shows under its base
  // pot sits BEHIND the monster (as requested): pot first, then the plant, then draping leaves
  // pot downscale: averaged (not nearest-neighbor) so stripes, wicker and cracks don't stair-step; edges hardened after
  const sp=document.createElement('canvas');sp.width=pw;sp.height=ph;const spx=sp.getContext('2d');spx.imageSmoothingEnabled=true;spx.imageSmoothingQuality='high';
@@ -287,8 +267,8 @@ function plantUpdate(dt){const sp=gameSpeed();quirkMotion(dt);
  st.glare=st.lightState!=='hi'?0:li.sun&&st.pref==='night'&&st.lightBad>HI_WAIT+HI_FLAME?2:1; // 1 = squint + lean away; 2 = the little flame, only a night-lover left in midday sun a long while
  if(st.glare===2&&Math.random()<dt*.25)sfx('fsss');
  for(const n of['thirst','attention'])if(want(n)){
-  if(Math.random()<dt*.06)sfx(n==='thirst'?'crinkle':n==='hunger'?'rumble':'hum');
-  if(!st.taught[n]){tell(n==='attention'?'A little frown: '+who()+' is lonely. Pet it or read to it.':TEACH[n],{kind:'teach',key:n,who:st.id});sfx(n==='thirst'?'crinkle':n==='hunger'?'rumble':'hum');}}
+  if(Math.random()<dt*.06)sfx(n==='thirst'?'crinkle':'hum');
+  if(!st.taught[n]){tell(n==='attention'?'A little frown: '+who()+' is lonely. Pet it or read to it.':TEACH[n],{kind:'teach',key:n,who:st.id});sfx(n==='thirst'?'crinkle':'hum');}}
  if(st.lightState!=='ok'){if(Math.random()<dt*.05)sfx('hmm');}
  // no hints on objects (RULES.md 10): no carafe wobble or sparkle, curtain sway, window wobble, bouncing book or jar
 }
@@ -325,7 +305,6 @@ const VOICE={
   lawful:['{W} gives a small, proper nod.|nod','{W} straightens up afterwards, very proper.|stretch'],chaotic:['{W} wiggles every leaf at once.|wiggle','{W} bounces right back for more.|bounce'],'':['{W} wiggles happily.|wiggle']},
  water:{good:['{W} sighs happily, eyes closed.|hum','{W} sends you a little heart.|hearts'],evil:['{W} slurps it down. Mwah-ha-hah.|grin','{W} drinks like a tiny villain.|grin'],
   lawful:['{W} drinks exactly half, then the other half.|sips'],chaotic:['{W} splashes some on the floor on purpose.|splash'],'':['{W} goes gulp gulp.|sips']},
- greet:{good:'{W} sends you a little heart.',evil:'{W} gives you a sly little grin.',lawful:'{W} gives you a small, proper nod.',chaotic:'{W} does a happy wiggle.','':'{W} perks up.'}, /* Nov 7: greetings are things the monster does right then (greetNow in start.js) */
  idle:{good:['{W} hums to itself, eyes closed.|hum','{W} leans over to watch '+'{C}'+' sleep.|watchcat'],evil:['{W} grins at nothing in particular.|grin','{W} is plotting something. Look at that grin.|grin'],
   lawful:['{W} tidies its leaves into neat rows.|tidy','{W} gives the room a proper nod.|nod'],chaotic:['{W} does a little dance for no reason.|dance','{W} hops in place, just because.|bounce'],'':['{W} bops along to nothing.|bounce']}};
 // the actions behind the lines (whole-pixel moves and the game's own marks), run on the monster the line is about
@@ -345,8 +324,8 @@ function voiceAct(a){const b=plantBox(),cx=b.x+b.w/2;
 function voiceOK(t){const a=t.split('|')[1];if(a==='watchcat')return cat.state==='sleep'&&cat.x>-500;return true;} // only true lines: no watching a cat that isn't asleep
 const LINE_HIST={};
 function line(ev){const p=pers(),keys=[p.g,p.l].filter(Boolean);if(!keys.length)keys.push('');const fmt=t=>t.replace('{W}',who()).replace('{C}',catName());
- const all=[...new Set(keys.flatMap(k=>[].concat(VOICE[ev][k]||[])).filter(voiceOK).map(fmt))],h=ev==='greet'?(st.greetSeen=st.greetSeen||[]):(LINE_HIST[ev]=LINE_HIST[ev]||[]),fresh=all.filter(t=>!h.includes(t)&&!capRecent(t)); // greetings are remembered in the save, so they don't repeat visit after visit
- if(!fresh.length){if(ev==='greet')h.splice(0,h.length-1);return '';}const t=fresh[Math.floor(Math.random()*fresh.length)];h.push(t);if(h.length>(ev==='greet'?5:15))h.shift();
+ const all=[...new Set(keys.flatMap(k=>[].concat(VOICE[ev][k]||[])).filter(voiceOK).map(fmt))],h=(LINE_HIST[ev]=LINE_HIST[ev]||[]),fresh=all.filter(t=>!h.includes(t)&&!capRecent(t));
+ if(!fresh.length)return '';const t=fresh[Math.floor(Math.random()*fresh.length)];h.push(t);if(h.length>15)h.shift();
  const [text,act]=t.split('|');if(act)voiceAct(act);return text;} // the action happens as the line is said
 function notice(q,desc){st.quirks=st.quirks||{};if(!st.quirks[q]){st.quirks[q]=desc;return true;}return false;}
 const QUIRK_TXT={moon:'Chaotic: sometimes bounces around in moon gravity until you bring it back down.',bonk:'Chaotic: bonks things around the room for fun.',wander:'Chaotic: wanders to a new spot when it gets bored.',tidy:'Lawful: tidies its leaves; loves being watered at its usual time.',
@@ -381,7 +360,6 @@ function moveOff(){const m=st.mv;if(!m)return [0,0];const f=Math.floor(m.t/.07),
 function grinning(){return st.mv&&st.mv.k==='grin';}
 // friends and bickering: same side on an axis = friends; opposite sides = they bicker (then always make up: grace)
 function rel(a,b){const s=v=>v>.33?1:v<-.33?-1:0;let f=0,x=0;for(const k of['ge','lc']){const p=s(a[k]),q=s(b[k]);if(p&&q){if(p===q)f++;else x++;}}return x>f?'bicker':f>0?'friends':'fine';}
-function relWord(a,b){const r=rel(a,b);return r};
 let socialT=rnd(40,70);
 function socialTick(dt){if(st.night)return;const P=allRaw().filter(q=>q.stage>=4&&q.nap<=0&&q._pos);if(P.length<2){socialT=rnd(40,70);return;}socialT-=dt;if(socialT>0)return;socialT=rnd(60,110);
  const a=P[Math.floor(Math.random()*P.length)],others=P.filter(q=>q!==a),b=others[Math.floor(Math.random()*others.length)],r=rel(a,b),n=q=>nameOf(q),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -391,9 +369,7 @@ function socialTick(dt){if(st.night)return;const P=allRaw().filter(q=>q.stage>=4
   msSet(a,'bicker:'+b.id);msSet(b,'bicker:'+a.id);setTimeout(()=>{msSet(a,'madeup:'+b.id);msSet(b,'madeup:'+a.id);},6500);
   const said=tell(cap(n(a))+' and '+n(b)+' are bickering. Grumpy faces all around.',{kind:'ambient',key:'bicker'});
   setTimeout(()=>{hearts();sfx('chime');if(said)tell('…and they made up. They always do.',{kind:'info',key:'madeup'});},6500);bumpRel(a,b,-1);}
- else if(r==='friends'){const p=pers.call(null);both(()=>doMove());hearts();sfx('giggle');
-  const both2=(k,v)=>a[k]*v>0.33&&b[k]*v>0.33;
-  const t=both2('lc',-1)?'egging each other on':both2('lc',1)?'bowing politely to each other':both2('ge',1)?'swaying together':both2('ge',-1)?'scheming together':'getting along';
+ else if(r==='friends'){both(()=>doMove());hearts();sfx('giggle');
   msSet(a,'friends:'+b.id);msSet(b,'friends:'+a.id);tell(cap(n(a))+' and '+n(b)+' are friends!',{kind:'ambient',key:'friends'});bumpRel(a,b,1);}
  else{both(()=>doMove('bob'));}}
 function msSet(q,k){q.ms=q.ms||{};q.ms[k]=q.ms[k]||(st.day||1);} // a milestone, remembered with the day it happened

@@ -7,7 +7,7 @@ per monster; a book opens a read-only keepsake (no renaming, no charm toggling, 
 "Out in the world"; the x goes back to the drawer and then closes it; everything fits an iPhone with no scrolling; debug's
 Move out never touches the real save. Pictures go to tests/screenshots/archive/. Exit code 1 if a check fails.
 """
-import asyncio, json, os, sys
+import asyncio, os, sys
 from playwright.async_api import async_playwright
 from smoke_test import PORT, SHOTS, VIRTUAL_TIME, serve
 

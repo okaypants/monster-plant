@@ -219,11 +219,11 @@ async function runSearch(more){
   const old=$('more');if(old)old.remove();
   try{
     const r=await(st.src==='ia78'?searchIA:searchCommons)(st.q,st.page);if(tok!==searchTok)return;
-    st.more=r.more;const n=$('note');if(n)n.remove();
+    st.more=r.more;const n=L.querySelector('#note');if(n)n.remove();
     r.items.forEach(it=>{it.card=card(it);list.push(it);L.appendChild(it.card)});
     if(!list.length){if(r.more&&st.page<5)return runSearch(true);L.appendChild(el('div','','Nothing down here. Try another word.')).id='note'}
     else if(r.more){const b=el('button','b','MORE');b.id='more';b.type='button';b.onclick=()=>runSearch(true);L.appendChild(b)}
-  }catch(e){if(tok!==searchTok)return;const n=$('note')||L.appendChild(el('div'));n.id='note';n.textContent=e instanceof TypeError?'The sampler needs the internet to dig. Check your connection.':e.message}}
+  }catch(e){if(tok!==searchTok)return;const n=L.querySelector('#note')||L.appendChild(el('div'));n.id='note';n.textContent=e instanceof TypeError?'The sampler needs the internet to dig. Check your connection.':e.message}}
 function card(it){
   const c=el('button','r'),s=el('span');c.type='button';s.appendChild(el('b','',it.title));s.appendChild(el('small','',it.artist||'unknown performer'));
   c.appendChild(s);c.appendChild(el('i','',it.year?String(it.year):''));if(now&&now.key===it.key)c.classList.add('on');

@@ -6,7 +6,7 @@ decorations are back in the cupboard and the lights and lamps are off. They stay
 so. A tidy monster in the room puts everything back a little later. With two adults in the room one asks to go without
 the dice. A cat pestered to its limit sits with green glowing eyes, the room goes wild, and it walks out to the movie
 room, where a pet brings it straight back. Exit code 1 if a check fails."""
-import asyncio, os, sys
+import asyncio, sys
 from playwright.async_api import async_playwright
 from smoke_test import PORT, VIRTUAL_TIME, serve
 from caption_test import SAVE

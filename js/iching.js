@@ -46,9 +46,9 @@ function ichingFig(vals,cls,plain){const d=document.createElement('div');d.class
   return d}
 function ichingIcon(){return ichingFig([7,8,8,8,7,8],'iicon')}
 function ichingName(h){return h.k+'. '+h.zh+' '+h.py}
-function ichingShow(topic,from){tr={k:'iching',step:'iching',cards:[],open:[]};tarotTabs();tStage().innerHTML='';tSay('Opening the book…');
+function ichingShow(topic){tr={k:'iching',step:'iching',cards:[],open:[]};tarotTabs();tStage().innerHTML='';tSay('Opening the book…');
   ichingLoad().then(()=>{if(!tarotEl||!tr||tr.k!=='iching')return;const c=ichingLog(),left=Object.keys(TOPICS).filter(t=>!c[t]);
-    if(topic&&c[topic]){ich={lines:c[topic].slice(),again:true,busy:false,topic,from};ichingResult();return} // one you have had today: straight to it
+    if(topic&&c[topic]){ich={lines:c[topic].slice(),again:true,busy:false,topic};ichingResult();return} // one you have had today: straight to it
     ich={lines:[],again:false,busy:false,topic:left.includes(tarotTopic)?tarotTopic:(left[0]||null)};ichingDraw()}).catch(()=>{if(tarotEl&&tr&&tr.k==='iching')tSay('The book wouldn’t open. It needs the internet the first time.')})}
 // a coin: the side with writing (開元通寶, the Tang dynasty coin) or the plain side
 function ichingCoin(face){const c=document.createElement('div');c.className='icoin'+(face===2?' iw':face===3?' ip':'');

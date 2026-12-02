@@ -4,7 +4,7 @@ open when it eats"). Every kid is drawn with two dot eyes and a small w-shaped m
 (the small dark mark between the eyes), painted over in the green beside it, and an open mouth is drawn in its place: a dark round
 shape with a pink tongue in its lower half, in the same dark outline colour. Nothing else in the drawing changes.
 Run: python3 tools/kid_eat.py"""
-import os,sys
+import os
 import numpy as np,scipy.ndimage as nd
 from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -202,7 +202,7 @@ html.film #kView{display:none}
 <div id="sheet"><div class="bg"></div><div class="pane"><div class="hd"><span id="shTitle"></span><button id="shDone">DONE</button></div><div class="grid" id="shGrid"></div></div></div>
 <div id="start"><svg viewBox="-4 -4 300 342" aria-hidden="true"><rect x="10" y="10" width="280" height="322" rx="50" fill="#1C1C1B"/><rect x="0" y="0" width="280" height="322" rx="50" fill="#F2B8A2" stroke="#1C1C1B" stroke-width="4"/><g class="reel"><circle cx="140" cy="278" r="25" fill="#1C1C1B"/><circle cx="140.0" cy="264.5" r="5.2" fill="#F2B8A2"/><circle cx="152.8" cy="273.8" r="5.2" fill="#F2B8A2"/><circle cx="147.9" cy="288.9" r="5.2" fill="#F2B8A2"/><circle cx="132.1" cy="288.9" r="5.2" fill="#F2B8A2"/><circle cx="127.2" cy="273.8" r="5.2" fill="#F2B8A2"/><circle cx="140" cy="278" r="3" fill="#FBF8F1"/></g><rect class="tn" style="animation-delay:0.36s" x="26" y="36" width="24" height="118" rx="12" fill="#FBF8F1" stroke="#1C1C1B" stroke-width="4"/><rect class="tn" style="animation-delay:0.24s" x="60" y="36" width="24" height="150" rx="12" fill="#FBF8F1" stroke="#1C1C1B" stroke-width="4"/><rect class="tn" style="animation-delay:0.12s" x="94" y="36" width="24" height="180" rx="12" fill="#FBF8F1" stroke="#1C1C1B" stroke-width="4"/><rect class="tn" style="animation-delay:0s" x="128" y="36" width="24" height="208" rx="12" fill="#FBF8F1" stroke="#1C1C1B" stroke-width="4"/><rect class="tn" style="animation-delay:0.18s" x="162" y="36" width="24" height="180" rx="12" fill="#FBF8F1" stroke="#1C1C1B" stroke-width="4"/><rect class="tn" style="animation-delay:0.3s" x="196" y="36" width="24" height="150" rx="12" fill="#FBF8F1" stroke="#1C1C1B" stroke-width="4"/><rect class="tn" style="animation-delay:0.42s" x="230" y="36" width="24" height="118" rx="12" fill="#FBF8F1" stroke="#1C1C1B" stroke-width="4"/><clipPath id="clap"><rect x="14" y="58" width="252" height="19" rx="9.5"/></clipPath><rect x="14" y="58" width="252" height="19" rx="9.5" fill="#1C1C1B"/><g clip-path="url(#clap)"><path d="M30 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/><path d="M60 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/><path d="M90 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/><path d="M120 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/><path d="M150 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/><path d="M180 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/><path d="M210 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/><path d="M240 56 l14 0 l-12 24 l-14 0z" fill="#FBF8F1"/></g><rect x="14" y="58" width="252" height="19" rx="9.5" fill="none" stroke="#1C1C1B" stroke-width="4"/></svg><h1>SCORIMBA</h1><p class="tag">a practical Kalimbasizer</p><div class="go">tap to start</div><button id="thm">theme · auto</button></div>
 <script>
-let INK='#1C1C1B', PAPER='#EFECE4', G1='#D9D6CE', CREAM='#FBF8F1', LCDBG='#2A2A28', NIGHT=false;const G2='#9A978F', TE='#FF6A2B', BLUSH='#F59BB0';
+let INK='#1C1C1B', PAPER='#EFECE4', G1='#D9D6CE', CREAM='#FBF8F1', LCDBG='#2A2A28', NIGHT=false;const TE='#FF6A2B';
 let TOP=78;const BPM=84, BEAT=60/BPM, PI=Math.PI, TAU=PI*2, ROOT=261.63;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -259,49 +259,11 @@ function outNode(pn,g){const n=AC.createGain();noteGain(n,g);if(AC.createStereoP
 function adsr(prm,t,a,peak,d){prm.cancelScheduledValues(t);prm.setValueAtTime(.0001,t);prm.exponentialRampToValueAtTime(Math.max(peak,.0002),t+a);prm.exponentialRampToValueAtTime(.0001,t+a+d)}
 function noiseSrc(){const s=AC.createBufferSource();s.buffer=NOISE;s.loop=true;s.playbackRate.value=.8+Math.random()*.4;return s}
 
-function squish(f,v,pn){if(!AC)return;const t=now(),o=outNode(pn,v),env=AC.createGain();env.connect(o);
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.Q.value=6;lp.frequency.setValueAtTime(2400,t);lp.frequency.exponentialRampToValueAtTime(300,t+.25);lp.connect(env);
-  const a=AC.createOscillator();a.type='triangle';a.frequency.setValueAtTime(f*1.5,t);a.frequency.exponentialRampToValueAtTime(f,t+.09);
-  const b=AC.createOscillator();b.frequency.setValueAtTime(f*.7,t);b.frequency.exponentialRampToValueAtTime(f*.5,t+.12);
-  a.connect(lp);b.connect(lp);adsr(env.gain,t,.006,.5,.55);
-  const n=noiseSrc(),bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=2.5;bp.frequency.setValueAtTime(1400,t);bp.frequency.exponentialRampToValueAtTime(500,t+.12);
-  const ng=AC.createGain();n.connect(bp);bp.connect(ng);ng.connect(o);adsr(ng.gain,t,.003,.25,.12);
-  a.start(t);b.start(t);n.start(t,Math.random()*.5);a.stop(t+.7);b.stop(t+.7);n.stop(t+.2)}
-function plink(f,v,pn){if(!AC)return;const t=now(),o=outNode(pn,v),env=AC.createGain();env.connect(o);
-  const c=AC.createOscillator();c.frequency.value=f;const m=AC.createOscillator();m.frequency.value=f*3.01;
-  const mg=AC.createGain();mg.gain.setValueAtTime(f*2.2,t);mg.gain.exponentialRampToValueAtTime(f*.05,t+.35);
-  m.connect(mg);mg.connect(c.frequency);c.connect(env);adsr(env.gain,t,.003,.35,1.4);c.start(t);m.start(t);c.stop(t+1.6);m.stop(t+1.6)}
 function pop(f,pn,v){if(!AC)return;const t=now(),o=outNode(pn,v);
   const n=noiseSrc(),hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;const ng=AC.createGain();
   n.connect(hp);hp.connect(ng);ng.connect(o);adsr(ng.gain,t,.001,.6,.025);n.start(t);n.stop(t+.06);
   const s=AC.createOscillator();s.frequency.setValueAtTime(f*2.5,t);s.frequency.exponentialRampToValueAtTime(f,t+.03);
   const sg=AC.createGain();s.connect(sg);sg.connect(o);adsr(sg.gain,t,.002,.45,.28);s.start(t);s.stop(t+.35)}
-function tinkle(t,f,pn,v){if(!AC)return;v=Math.max(.01,v);const o=outNode(pn,v);
-  const s=AC.createOscillator();s.frequency.value=f;const g=AC.createGain();s.connect(g);g.connect(o);adsr(g.gain,t,.002,.5,.22+Math.random()*.2);s.start(t);s.stop(t+.5);
-  const n=noiseSrc(),bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=4000+Math.random()*3000;bp.Q.value=3;
-  const ng=AC.createGain();n.connect(bp);bp.connect(ng);ng.connect(o);adsr(ng.gain,t,.001,.6,.02);n.start(t);n.stop(t+.05)}
-function crack(pn,v){if(!AC)return;const t=now(),o=outNode(pn,v);
-  [3400,1300,6000].forEach((fr,i)=>{const n=noiseSrc(),bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fr*(.85+Math.random()*.3);bp.Q.value=5;
-    const g=AC.createGain();n.connect(bp);bp.connect(g);g.connect(o);const tt=t+i*.012+Math.random()*.01;adsr(g.gain,tt,.001,1.4,.07+i*.03);n.start(tt);n.stop(tt+.2)});
-  const s=AC.createOscillator();s.frequency.setValueAtTime(110,t);s.frequency.exponentialRampToValueAtTime(48,t+.12);
-  const sg=AC.createGain();s.connect(sg);sg.connect(o);adsr(sg.gain,t,.002,.5,.2);s.start(t);s.stop(t+.3)}
-function shatter(pn,v){if(!AC)return;crack(pn,v);const t=now();
-  for(let i=0;i<18;i++){const dt=Math.pow(Math.random(),1.8)*.9;tinkle(t+.02+dt,note(10+Math.floor(Math.random()*8)),pn+(Math.random()-.5)*.6,v*.22*(1-dt))}
-  const o=outNode(pn,v*.3),n=noiseSrc(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(5000,t);lp.frequency.exponentialRampToValueAtTime(250,t+.8);
-  const g=AC.createGain();n.connect(lp);lp.connect(g);g.connect(o);adsr(g.gain,t,.005,.8,.7);n.start(t);n.stop(t+.9)}
-function thump(v,pn){if(!AC)return;const t=now(),o=outNode(pn,v);
-  const s=AC.createOscillator();s.frequency.setValueAtTime(150,t);s.frequency.exponentialRampToValueAtTime(40,t+.2);
-  const sg=AC.createGain();s.connect(sg);sg.connect(o);adsr(sg.gain,t,.003,.9,.6);s.start(t);s.stop(t+.7);
-  const n=noiseSrc(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;const ng=AC.createGain();
-  n.connect(lp);lp.connect(ng);ng.connect(o);adsr(ng.gain,t,.001,.5,.03);n.start(t);n.stop(t+.06)}
-function makeDrone(f,pn){if(!AC)return null;const t=now(),o=outNode(pn,1),env=AC.createGain();env.gain.value=.0001;env.connect(o);
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=400;lp.Q.value=4;lp.connect(env);
-  const a=AC.createOscillator();a.type='sawtooth';a.frequency.value=f;const b=AC.createOscillator();b.type='sawtooth';b.frequency.value=f;b.detune.value=9;
-  const c=AC.createOscillator();c.frequency.value=f/2;const cg=AC.createGain();cg.gain.value=.6;
-  a.connect(lp);b.connect(lp);c.connect(cg);cg.connect(lp);a.start();b.start();c.start();env.gain.setTargetAtTime(.12,t,.08);
-  return{set(f2,open,amp){const t=now();a.frequency.setTargetAtTime(f2,t,.04);b.frequency.setTargetAtTime(f2,t,.04);c.frequency.setTargetAtTime(f2/2,t,.04);
-      lp.frequency.setTargetAtTime(300+open*3200,t,.05);if(amp!=null)env.gain.setTargetAtTime(amp,t,.06)},
-    stop(){const t=now();env.gain.cancelScheduledValues(t);env.gain.setTargetAtTime(.0001,t,.06);[a,b,c].forEach(x=>x.stop(t+.6))}}}
 
 
 
@@ -550,8 +512,6 @@ function buildGrain(){const g=document.createElement('canvas');g.width=g.height=
    a slide runs through the notes, and a quick move adds a swish of air. Sparks fly from the thumb and a ribbon follows it. The
    pads use the same sounds and feed the same recorder as the keys. */
 let sparks=[];
-function swish(v,pn){if(!AC)return;const t=now(),o=outNode(pn,v),src=noiseSrc(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(4200,t+.2);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.26);src.connect(f);f.connect(g);g.connect(o);src.start(t);src.stop(t+.3)}
 function padAt(x,y){for(const P of G.pads)if(x>=P.x-6&&x<=P.x+P.w+6&&y>=P.y&&y<=P.y+P.h)return P;return null}
 function padRead(P,x,y){const z=TUNE()[2].length+1,k=clamp(1-(y-P.y)/P.h,0,.9999);return{zone:Math.floor(k*z),bright:clamp((x-P.x)/P.w,0,1)}}
 function padOn(P,zone,bright,v,id){const idx=P.base+zone,f=freqOf(idx),type=SOUNDS[soundI][0];lastNote=noteName(f);lastDeg=idx%TUNE()[2].length+1;lastRow=P.side+1;lastNoteT=lastPlay=performance.now();recent=Math.min(12,recent+1);P.flash[zone]=1;buzz(5);
@@ -601,7 +561,7 @@ $('thm').addEventListener('click',e=>{e.stopPropagation();themeI=(themeI+1)%THEM
 if(darkMQ&&darkMQ.addEventListener)darkMQ.addEventListener('change',applyTheme);applyTheme();
 const press=(el,fn)=>el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(el.classList.contains('dis'))return;el.classList.add('down');setTimeout(()=>el.classList.remove('down'),110);fn();buzz(8);
   const led=el.querySelector('.led');if(led&&(el.id==='bKeys'||el.id==='bGlide')){el.classList.add('on');setTimeout(()=>el.classList.remove('on'),180)}});
-const preview=()=>{if(!AC)return;const row=rows[rows.length-1];[0,2,4].forEach((k,i)=>setTimeout(()=>{const t=row.find(t=>t.k===k);if(t){const id='pv'+i,h=noteOn(t,t.bridgeY+t.len*.8,.45,id);h&&setTimeout(()=>noteOff(h,id),220)}},i*90))};
+const preview=()=>{if(!AC||!rows.length)return;const row=rows[rows.length-1];[0,2,4].forEach((k,i)=>setTimeout(()=>{const t=row.find(t=>t.k===k);if(t){const id='pv'+i,h=noteOn(t,t.bridgeY+t.len*.8,.45,id);h&&setTimeout(()=>noteOff(h,id),220)}},i*90))};
 press($('bSound'),()=>openSheet('01 · SOUND',SOUNDS.map((so,i)=>({label:so[0],sub:SOUND_SUB[i],sw:so[1],sel:i===soundI,act:()=>{allOff();soundI=i;syncCaps()}})),120));
 // ───────── recorder: captures the instrument's own output (no mic) ─────────
 let rec=null,recChunks=[],recStart=0,recDest=null,recSmall=null,takes=[],playing=null,lcdMsg='',lcdMsgT=-1e9;
@@ -771,7 +731,7 @@ function kfPlayerMake(){if(KF.player)KF.player.free();KF.player=KF.parts.length?
 function kfBar(){const d=kv.duration||0,b=$('kbarP'),L=$('kbarL');b.innerHTML='';if(!d){L.style.display='none';return}for(const p of KF.parts){const i=document.createElement('i');i.style.left=(p.t/d*100)+'%';i.style.width=Math.max(.8,p.dur/d*100)+'%';b.appendChild(i);}
   if(KF.loop&&KF.loop.b!=null){L.style.display='block';L.style.left=(KF.loop.a/d*100)+'%';L.style.width=((KF.loop.b-KF.loop.a)/d*100)+'%';}else L.style.display='none';}
 function kfSet(f){kfQuiet();KF.film=f;{const tip=$('knofilm');if(tip)tip.style.display=f?'none':''}KF.parts=[];KF.dirty=false;KF.loop=null;$('kLoopV').textContent='off';$('kName').textContent=f?f.t:'choose a film';if(f){kv.src=KF.src(f);kv.load();
-    scoreGet(f).then(r=>{if(KF.film!==f||KF.dirty)return;KF.parts=scoreParts(r).map(p=>({t:p.t,dur:p.dur,blob:p.blob,mime:p.mime}));KF.by=(r&&r.by)||'';KF.card=(r&&r.card)||0;kfPlayerMake();}).catch(()=>{});}kfPlayerMake();kfView();}
+    scoreGet(f).then(r=>{if(KF.film!==f||KF.dirty)return;KF.parts=scoreParts(r).map(scorePart);KF.by=(r&&r.by)||'';KF.card=(r&&r.card)||0;kfPlayerMake();}).catch(()=>{});}kfPlayerMake();kfView();}
 function kfPick(){if(!KF.films.length){say('open me from the movie room for films');return}if(KF.dirty){kfKeep();return}
   /* listed by kind of film, each kind under its own heading and shortest first within it (Dec 2: "when choosing films to score in the
      scorimba, they should be listed by type ... so the composer has an idea of what kind of film it is"); the kinds are the film library's shelves */

@@ -65,7 +65,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)acRest();el
 function sfx(n,force){if(!AC||!BUS)return;acWake();if(n==='tick'){boop();return;}if(REC[n]){recPlay(n);return;}if(SFX_OFF.has(n)&&!force)return;const t=AC.currentTime+.01;switch(n){
 case'pour':{const x=noise(t,1.4,'bandpass',900,.9,.09,.2);const l=AC.createOscillator();l.frequency.value=7;const lg=AC.createGain();lg.gain.value=180;l.connect(lg).connect(x.fl.frequency);l.start(t);l.stop(t+1.5);break;}
 case'crinkle':for(let i=0;i<5;i++)noise(t+i*rnd(.04,.08),.05,'bandpass',1600,1.2,.025,.01);break;
-case'rumble':{const o=tone(t,.9,'sine',70,55,.22,.12);const l=AC.createOscillator();l.frequency.value=6;const lg=AC.createGain();lg.gain.value=8;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+1);break;}
 case'hmm':tone(t,.55,'triangle',240,190,.08,.1);break;
 case'hum':tone(t,1.1,'sine',392,370,.06,.25);break;
 case'purr':{const x=noise(t,1.2,'lowpass',320,.8,.16,.15);const l=AC.createOscillator();l.frequency.value=22;const lg=AC.createGain();lg.gain.value=.12;l.connect(lg).connect(x.gn.gain);l.start(t);l.stop(t+1.3);break;}
@@ -79,7 +78,5 @@ case'page':case'paper':noise(t,.22,'bandpass',1100,.7,.045,.04);noise(t+.17,.2,'
 case'chime':[523,659,784,1047].forEach((f,i)=>tone(t+i*.13,.8,'sine',f,0,.05,.015));break;
 case'giggle':[480,560,500,600].forEach((f,i)=>tone(t+i*.1,.1,'triangle',f,0,.03,.01));break;
 case'blub':tone(t,.15,'sine',300,130,.09,.01);tone(t+.18,.15,'sine',270,115,.07,.01);break;
-case'tick':tone(t,.07,'sine',440,360,.012,.012);break; // every tap: a tiny soft knock, not a hiss
 case'soil':noise(t,.3,'lowpass',700,.8,.1,.03);break;
-case'pop':tone(t,.12,'sine',440,720,.07,.01);break;
 }}

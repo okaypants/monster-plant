@@ -22,7 +22,6 @@ function wakePlant(){const q=['thirst','attention','light'].filter(n=>st.met[n])
  if(faded.length){const fw=who();setTimeout(()=>tell(fw+', no longer a '+faded.map(t=>FADE_WORD[t.id]).join(' or ')+'-monster? Try a new snack for a new accessory and trait.',{kind:'info'}),5500);}
 }
 function wakeRoom(){st.day++;st.dayT=clockLive()?clockDayT():0;st.night=false;st.lastMorning=morningOf();sfx('chime');patFull(); // the cat's patience is full each morning
- const d=new Date(),season=seasonNow();
  const slept=allRaw().filter(q=>q.stage>=4&&q.lastNight),all=allRaw().filter(q=>q.stage>=4); // who slept well, by name
  const well=!slept.length?'':slept.length>1&&slept.length===all.length?' Both slept well and their dreams were pleasant and relaxing.':' '+slept.map(q=>nameOf(q,true)).join(' and ')+(slept.length>1?' slept well and their dreams were':' slept well and its dreams were')+' pleasant and relaxing.';
  tell(`Morning! Day ${st.day}.`+well,{kind:'important'});slothArrive();save();}

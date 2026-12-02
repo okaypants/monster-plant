@@ -7,7 +7,7 @@ Run from the repository root:  python tests/needs_shots.py
    things (never books); 20 minutes of touching must give none. Plus a sheet of everything that can wiggle.
 Pictures go to tests/screenshots/needs/ (the four states, contact_sheet.png, wiggle_items.png). Exit code 1 on a failed check.
 """
-import asyncio, base64, os, sys
+import asyncio, os, sys
 from playwright.async_api import async_playwright
 from smoke_test import PORT, SHOTS, VIRTUAL_TIME, serve
 

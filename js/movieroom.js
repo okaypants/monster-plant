@@ -5,7 +5,7 @@
    start watching"), draw open like the study room's, and close again when it ends. Everything you touch here is about watching.
    The film streams from the Internet Archive, so it needs a connection; it plays muted (the copy's music is not known to be free).
    You get here from the Leave button (below). */
-const MV={W:1670,H:941,screen:{x:424,y:118,w:824,h:468},curtain:{x:366,y:98,w:940,h:504},step:260};
+const MV={W:1670,H:941,screen:{x:424,y:118,w:824,h:468},curtain:{x:366,y:98,w:940,h:504}};
 /* THE COLLECTION (Nov 26: "a movie collection with reels, vhs, and bluray"). Shelves of films, each opened by tapping its things on the left-hand shelving; a shelf can hold more than one
    collection, shown as buttons at the top of its list. Every film is public domain in the United States (published before 1931) and its Internet
    Archive copy was confirmed to exist (research_notes/movieroom/channels.md). They are silent films and play muted. None has been
@@ -52,7 +52,7 @@ const MV_SHELVES=[
 const MV_REMOTE={x:1326,y:380,w:54,h:96};
 const mvSrc=f=>f.src?(f.loop&&/noaa\.gov/.test(f.src)?f.src+'?t='+Math.floor(Date.now()/12e5):f.src)/* only the satellite loops are asked for afresh; the Internet Archive refuses a file's address with anything added to it, which is why the television channels said they could not start */:'https://archive.org/download/'+encodeURIComponent(f.id)+'/'+f.f.split('/').map(encodeURIComponent).join('/'); /* a file in a folder of its item keeps its slash */// a live loop is asked for afresh every twenty minutes
 let mvFilm=null; /* nothing is on until you choose (Nov 27: "when the screen opens by tapping IT shouldn't automatically play anything it should be black until you select") */
-let mvEl=null,mvState='closed',mvTimer=0;
+let mvEl=null,mvState='closed';
 function movieRoomOpen(){return !!(mvEl&&mvEl.isConnected);}
 function mvPct(b){return 'left:'+(b.x/MV.W*100)+'%;top:'+(b.y/MV.H*100)+'%;width:'+(b.w/MV.W*100)+'%;height:'+(b.h/MV.H*100)+'%';}
 /* The curtains draw like the study room's (Nov 27: "Should we have the curtains animated like in the plant room?"): the picture of
@@ -62,7 +62,7 @@ const MV_SWEEP=12,MV_SWEEP_MS=36;
 function mvCurtainK(k){if(!mvEl)return;const p=100-k*50,L=mvEl.querySelectorAll('.mvcurtL'),R=mvEl.querySelectorAll('.mvcurtR');L.forEach(e=>{e.style.clipPath='inset(0 '+p+'% 0 0)';e.hidden=k<=0;});R.forEach(e=>{e.style.clipPath='inset(0 0 0 '+p+'%)';e.hidden=k<=0;}); /* each half is two pictures: the curtain, and over it the cloth alone, which is what a chosen colour is laid on */mvEl.dataset.k=k;}
 function mvSet(s){mvState=s;if(!mvEl)return;mvEl.dataset.state=s;if(s==='closed')mvCurtainK(1);else if(s==='open')mvCurtainK(0);
  const w=mvEl.querySelector('.mvseats');if(w&&w.hidden){mvSeats();w.hidden=false;}mvLightApply();} // the monsters sit down as soon as you come in
-let mvSweepT=[];function mvCurtains(open,then){mvSweepT.forEach(clearTimeout);mvSweepT=[];clearTimeout(mvTimer);mvSet('half');for(let i=1;i<=MV_SWEEP;i++)mvSweepT.push(setTimeout(()=>{mvCurtainK(open?1-i/MV_SWEEP:i/MV_SWEEP);if(i===MV_SWEEP){mvSet(open?'open':'closed');if(then)then();}},i*MV_SWEEP_MS));} // every step is set at once, so they keep their order however time is stepped
+let mvSweepT=[];function mvCurtains(open,then){mvSweepT.forEach(clearTimeout);mvSweepT=[];mvSet('half');for(let i=1;i<=MV_SWEEP;i++)mvSweepT.push(setTimeout(()=>{mvCurtainK(open?1-i/MV_SWEEP:i/MV_SWEEP);if(i===MV_SWEEP){mvSet(open?'open':'closed');if(then)then();}},i*MV_SWEEP_MS));} // every step is set at once, so they keep their order however time is stepped
 /* word of trouble goes away by itself after eight seconds, and at once when a picture starts playing; it never stays up */
 let mvTroubleOn=false;function mvTrouble(t){mvNote(t,true);mvTroubleOn=true;clearTimeout(mvNoteT);mvNoteT=setTimeout(mvTroubleOver,8000);}function mvTroubleOver(){if(!mvTroubleOn)return;mvTroubleOn=false;mvNote('');}
 let mvNoteT=0;function mvNote(t,stay){const n=mvEl&&mvEl.querySelector('.mvnote');if(!n)return;clearTimeout(mvNoteT);mvTroubleOn=false;n.textContent=t||'';n.hidden=!t;if(t){const b=mvEl.querySelector('.mvchb');if(b)b.hidden=true;} /* a note and the channel's words share the bottom of the screen, so one makes way for the other (Nov 27: "make sure that no buttons or text things cover each other") */if(t&&!stay)mvNoteT=setTimeout(()=>{n.hidden=true;},5000);} // a film's name shows for a few seconds; trouble stays
@@ -70,7 +70,7 @@ let mvNoteT=0;function mvNote(t,stay){const n=mvEl&&mvEl.querySelector('.mvnote'
    control playback with the remote". A tap on the curtains or the screen opens or closes the curtains and nothing else; closing
    them pauses the film where it is. The remote starts and pauses the film, and opens the curtains first if they are closed. */
 function mvLoad(){const v=mvEl.querySelector('video'),f=mvFilm,src=mvSrc(f);if(v.dataset.film!==src){v.src=src;v.dataset.film=src;}
- if(mvSeekTo>0){const t=mvSeekTo,go=()=>{try{v.currentTime=Math.min(t,Math.max(0,(v.duration||t)-3));}catch(e){}};mvSeekTo=0;if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});
+ if(mvSeekTo>0){const t=mvSeekTo,go=()=>{if(v.dataset.film!==src)return;try{v.currentTime=Math.min(t,Math.max(0,(v.duration||t)-3));}catch(e){}};mvSeekTo=0;if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});
   /* some phones drop a jump made before the picture has started, so the programme began at its very start (Dec 2: "not all content pops up 20 seconds into it"): when it first plays, a picture still at the start is moved again */
   v.addEventListener('playing',()=>{if(v.dataset.film===src&&v.currentTime<t-2)go();},{once:true});} // a channel is joined part-way through
  v.loop=!!f.loop;if(mvMode==='mine'&&!mvHasScore(f))mvMode='film';v.muted=!mvVol||mvMode!=='film'||!!f.mute;return v;}
@@ -123,7 +123,7 @@ function mvHop(w,n=2){let k=0;const up=()=>{w.hop=6;mvSeats();setTimeout(()=>{w.
 const MV_CAT_SPOTS=[{x:1000,y:702,k:.44,sleep:['loaf2','curl1']},{x:205,y:912,k:.62,sleep:['curl1','side1']},{x:1475,y:912,k:.62,sleep:['curl1','loaf2']}],MV_CAT_NAP=12000;
 let mvCat=null,mvCatT=0;
 function mvCatShow(name,flip){const im=mvEl&&mvEl.querySelector('.mvcat'),f=typeof CATF!=='undefined'&&CATF[name];if(!im||!f||!mvCat)return;
- const put=()=>{const w=f.naturalWidth*mvCat.k,h=f.naturalHeight*mvCat.k;im.src=f.src;im.dataset.pose=name;im.style.cssText='left:'+((mvCat.x-w/2)/MV.W*100)+'%;top:'+((mvCat.y-h)/MV.H*100)+'%;width:'+(w/MV.W*100)+'%;height:'+(h/MV.H*100)+'%'+(flip?';transform:scaleX(-1)':'');im.hidden=false;};
+ const put=()=>{if(!mvCat)return;const w=f.naturalWidth*mvCat.k,h=f.naturalHeight*mvCat.k;im.src=f.src;im.dataset.pose=name;im.style.cssText='left:'+((mvCat.x-w/2)/MV.W*100)+'%;top:'+((mvCat.y-h)/MV.H*100)+'%;width:'+(w/MV.W*100)+'%;height:'+(h/MV.H*100)+'%'+(flip?';transform:scaleX(-1)':'');im.hidden=false;};
  if(ok(f))put();else f.addEventListener('load',put,{once:true});}
 function mvCatSleep(){if(!mvCat)return;if(mvCat.guest){mvCatLeave();return;}mvCat.awake=false;mvCatShow(mvCat.nap);}
 /* THE CAT ONLY VISITS FOR POPCORN (Nov 28: "I think the cat should only be in the movie room for popcorn when it arrives and then it leaves once it's done").
@@ -149,7 +149,7 @@ function mvCatEnter(){if(!st.started||!mvCatSulking()){mvCat=null;return;}const 
    what is on the couch. Light may blend (RULES), so this is a plain darkening. */
 /* The knob is the room's own picture at every setting (Nov 27: "the lights on and lights off switches are dif tho": with the lights up it had been covered by a differently drawn knob from the accessories sheet). A small dark mark on its dial shows the setting: at the top for up, then round to the right, the bottom and the left as the lights go down. */
 const MV_KNOB_C={x:1624,y:323},MV_KNOB_AT=[[0,-13],[13,0],[0,13],[-13,0]];
-const MV_KNOB={x:1592,y:290,w:64,h:68},MV_KNOB_TAP={x:1566,y:272,w:104,h:108},MV_LAMPS=[{x:0,y:112,w:100,h:170},{x:1570,y:112,w:100,h:158}], /* the knob's picture is small, and on a phone it was about a quarter of an inch across: too small to hit reliably (Nov 27: "the light switch still isnt working"). Its tap area is now well over twice the size, and a tap on either wall lamp does the same thing. */MV_LIGHTS=[1,.62,.34,.14],MV_LIGHT_SAY=['Lights up.','Lights low.','Lights lower.','Lights nearly out.'];let mvSound=true,mvLight=0;
+const MV_KNOB_TAP={x:1566,y:272,w:104,h:108},MV_LAMPS=[{x:0,y:112,w:100,h:170},{x:1570,y:112,w:100,h:158}], /* the knob's picture is small, and on a phone it was about a quarter of an inch across: too small to hit reliably (Nov 27: "the light switch still isnt working"). Its tap area is now well over twice the size, and a tap on either wall lamp does the same thing. */MV_LIGHTS=[1,.62,.34,.14],MV_LIGHT_SAY=['Lights up.','Lights low.','Lights lower.','Lights nearly out.'];let mvLight=0;
 function mvSoundSet(on){mvVol=on?(mvVol||MV_VOL_MAX):0;mvSoundApply();}
 function mvLightApply(){if(!mvEl)return;const v=mvEl.querySelector('video'),playing=mvState==='open'&&mvEl.dataset.paused!=='1'&&v&&v.getAttribute('src');
  const lv=playing?Math.max(mvLight,1):mvLight;mvEl.style.setProperty('--mvb',MV_LIGHTS[lv]);mvEl.dataset.light=lv;{const t=mvEl.querySelector('.mvknobtick'),p=MV_KNOB_AT[mvLight];t.style.cssText=mvPct({x:MV_KNOB_C.x+p[0]-4,y:MV_KNOB_C.y+p[1]-4,w:8,h:8});}mvEl.querySelectorAll('.mvsconce').forEach(e=>{e.hidden=lv!==0;});} // the wall lamps are lit only while the lights are right up; in the base picture they are off
@@ -170,7 +170,7 @@ function mvScoreStop(){if(mvScoreP)mvScoreP.stop();}
 /* A soundtrack is a set of parts on the film's timeline (js/scores.js); the player sounds whichever belong to the moment. It is
    asked again each time the film reports its place, so parts start and stop as the film reaches them. */
 function mvScoreTick(){if(!mvEl||!mvScoreP||mvMode!=='mine')return;const v=mvEl.querySelector('video');mvScoreP.sync(v.currentTime,!v.paused&&mvState==='open');}
-function mvSoundApply(){if(!mvEl)return;const v=mvEl.querySelector('video'),mine=mvMode==='mine'&&mvHasScore(mvFilm);v.muted=!mvVol||mvMode!=='film'||!!(mvFilm&&mvFilm.mute);try{v.volume=mvVol/MV_VOL_MAX;}catch(e){}mvSound=mvVol>0;
+function mvSoundApply(){if(!mvEl)return;const v=mvEl.querySelector('video'),mine=mvMode==='mine'&&mvHasScore(mvFilm);v.muted=!mvVol||mvMode!=='film'||!!(mvFilm&&mvFilm.mute);try{v.volume=mvVol/MV_VOL_MAX;}catch(e){}
  if(!mine){mvScoreStop();return;}
  const k=mvScoreFor(mvFilm);if(mvScoreKey===k&&mvScoreP){mvScoreP.vol(mvVol/MV_VOL_MAX);mvScoreTick();return;}
  mvScoreStop();scoreGetKey(k).then(t=>{if(!t||!mvEl||mvScoreFor(mvFilm)!==k)return;if(mvScoreP)mvScoreP.free();mvScoreP=scorePlayer(t);mvScoreP.vol(mvVol/MV_VOL_MAX);mvScoreKey=k;mvScoreTick();});}
@@ -210,26 +210,6 @@ const MV_LIVE=[
     The test card is a file on the Internet Archive under a Creative Commons attribution licence. The old television shows that
     were listed here are now in movieroom/channels.json with the rest (tools/tv_lineup.py). */
  {id:'tv-test',t:'Test card',by:'Television test patterns, 1950s · Internet Archive',src:'https://archive.org/download/IMB_SF_R30_C9/IMB_SF_R30_C9_512kb.mp4',loop:true}];
-/* The live cameras that were here (NASA's and the Geological Survey's) are only given out through YouTube's player, which had to
-   open as a close-up; they were taken off. What follows is how that close-up worked, kept in case a camera comes back. */
-/* A live camera on the room's own screen (Nov 27: "Can you not figure out a way to kind of incorporate the youtube ones into
-   the screen w/o a popup?"). YouTube's rules stand: its player may not be smaller than 200 pixels either way, and nothing may be
-   drawn over it. On a phone the room's screen is smaller than that. So the room leans in: the curtains open, the whole room is
-   enlarged about the middle of its screen until the screen nearly fills the view, and the player is set exactly in the screen at
-   its real size, with nothing over it (the monsters' heads fall just below it). Back steps the room out again. */
-const MV_TV={x:500,y:164,w:670,h:377}; // the largest 16:9 that is clear of the curtains, in the room's own pixels
-let mvTvEl=null;
-function mvTvClose(){if(!mvTvEl)return;mvTvEl.remove();mvTvEl=null;const st2=mvEl&&mvEl.querySelector('.mvstage');if(st2){st2.style.transform='translateY(-50%)';st2.style.transformOrigin='';}if(mvEl)delete mvEl.dataset.tv;}
-function mvTvPlace(){if(!mvTvEl||!mvEl)return;const st2=mvEl.querySelector('.mvstage'),H=mvEl.getBoundingClientRect(),k=H.width/MV.W,sh=MV.H*k; // k: screen pixels to one room pixel before leaning in
- const f=Math.max(1,Math.min(H.width*.94/(MV_TV.w*k),H.height*.86/(MV_TV.h*k))),cx=(MV_TV.x+MV_TV.w/2)*k,cy=(MV_TV.y+MV_TV.h/2)*k,top0=H.height/2-sh/2;
- st2.style.transformOrigin=cx+'px '+cy+'px';st2.style.transform='translate('+(H.width/2-cx)+'px,'+(H.height/2-(top0+cy))+'px) translateY(-50%) scale('+f+')';
- const w=Math.max(200,MV_TV.w*k*f),h=Math.max(200,MV_TV.h*k*f);mvTvEl.style.cssText='left:'+(H.width/2-w/2)+'px;top:'+(H.height/2-h/2)+'px;width:'+w+'px;height:'+h+'px';}
-function mvTv(ch){mvTrayClose();mvTvClose();const v=mvEl.querySelector('video');if(!v.paused){v.pause();mvEl.dataset.paused='1';mvLightApply();}mvScoreStop();
- const show=()=>{if(!mvEl)return;mvTvEl=document.createElement('div');mvTvEl.className='mvtv';mvTvEl.innerHTML='<iframe title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="mvrbtn mvtvx">Back</button>';
-  const f=mvTvEl.querySelector('iframe');f.title=ch.t;f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ch.yt)+'?autoplay=1&playsinline=1&rel=0';mvTvEl.querySelector('.mvtvx').onclick=mvTvClose;mvEl.appendChild(mvTvEl);mvEl.dataset.tv='1';mvTvPlace();mvNote('');sfx('tick');};
- if(mvState==='closed')mvCurtains(true,show);else show();}
-addEventListener('resize',()=>mvTvPlace());
-function mvLiveOn(ch){if(ch.yt){mvTv(ch);return;}mvChoose(ch);} // a satellite loop is shown like a film
 /* THE REMOTE AND THE CHANNELS (Nov 27: "i'd like it to be more like a real one ... pull a lot more random videos to turn into
    playlists for channels as well as actual channels that we can do an up down button to randomly tune into and maybe an onscreen
    tv guide ... and then we could have the film library button as well ... play pause forward rewind etc would be for the active
@@ -282,13 +262,13 @@ function mvBanner(ch,title){const b=mvEl&&mvEl.querySelector('.mvchb');if(!b)ret
    playlist, commercials among them, never the one just seen; a long one is joined part-way through, a short one or a commercial
    from its start. When it ends another is picked. (At first each channel followed the clock, so going back found the same film.)
    Where you come in is the channel's doing, not yours ("the viewer shouldn't be able to control where they catch it"): back and
-   on do nothing on a channel. But a channel you have left is still showing the same thing for MV_CH_HOLD seconds, moved along by
+   on do nothing on a channel. But a channel you have left is still showing the same thing for a while, moved along by
    the time you were away, so you can go back and catch it ("if they leave the channel after watching, they should be able to
    catch it again for like 5 minutes"). A further rule about having watched ten seconds was dropped because it "may be too convoluted", so
    there is only that rule, and one more that was added: "if you watched for more than 5 minutes you should be allowed to pick up where
    you left off". So a channel watched for MV_CH_KEEP seconds or more keeps your exact place in what was on, however long you
    are away. */
-const MV_CH_HOLD=300,MV_CH_KEEP=300,MV_CH_IN=20;
+const MV_CH_KEEP=300,MV_CH_IN=20;
 function mvChanLeave(){const ch=mvChan;if(!ch||ch.live||!mvEl)return;const now=Date.now()/1000,v=mvEl.querySelector('video');ch.leftAt=now;if(ch.on&&ch.since&&now-ch.since>=MV_CH_KEEP)ch.resume={it:ch.on.it,pos:v.currentTime||0};}
 function mvChanPick(ch,fromStart){if(ch.live)return {it:{t:ch.about,d:0},off:0};const now=Date.now()/1000;
  if(!fromStart&&ch.resume){const r=ch.resume;ch.resume=null;if(r.pos<r.it.d-3){ch.on={it:r.it,t0:now-r.pos};return {it:r.it,off:r.pos};}} // watched five minutes or more before leaving: it picks up exactly where you left it
@@ -377,7 +357,7 @@ function mvCast(){const v=mvEl&&mvEl.querySelector('video');if(!v)return;sfx('ti
 function mvRemClose(){if(mvRemEl){mvRemEl.remove();mvRemEl=null;}mvGuideClose();}
 function mvGuideClose(){clearInterval(mvGuideT);const g=mvEl&&mvEl.querySelector('.mvguide');if(g)g.remove();}
 function mvGuide(){if(!mvEl)return;if(mvEl.querySelector('.mvguide')){mvGuideClose();return;}mvTicketOff();{const b=mvEl.querySelector('.mvchb');if(b)b.hidden=true;}const g=document.createElement('div');g.className='mvguide';g.style.cssText=mvPct(MV.screen);
- const draw=()=>{const now=new Date(),a=null,hm=x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');g.innerHTML='<div class="mvgh"><b>TV GUIDE</b><span>'+hm(now)+'</span></div>'+MV_CH.map((c,i)=>'<button type="button" class="mvgrow'+(c===mvChan?' on':'')+'" data-i="'+i+'"><i></i><b></b><span></span><em></em></button>').join('');
+ const draw=()=>{const now=new Date(),hm=x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');g.innerHTML='<div class="mvgh"><b>TV GUIDE</b><span>'+hm(now)+'</span></div>'+MV_CH.map((c,i)=>'<button type="button" class="mvgrow'+(c===mvChan?' on':'')+'" data-i="'+i+'"><i></i><b></b><span></span><em></em></button>').join('');
   g.querySelectorAll('.mvgrow').forEach(b=>{const c=MV_CH[+b.dataset.i];b.querySelector('i').textContent=c.n;b.querySelector('b').textContent=c.name;b.querySelector('span').textContent=c.about;b.querySelector('em').textContent=''; /* the guide is of channels, not of what is on (Nov 27: "the tv guide can be for channels not shows") */b.onclick=e=>{e.stopPropagation();mvTune(c);};});};
  draw();g.addEventListener('click',mvGuideClose);mvEl.querySelector('.mvstage').appendChild(g);clearInterval(mvGuideT);mvGuideT=setInterval(()=>{if(mvEl&&mvEl.querySelector('.mvguide'))draw();else clearInterval(mvGuideT);},5000);if(mvState==='closed')mvScreen();}
 /* THE THINGS ON THE SHELVES (Nov 27: "I want to work on all the stuff in the shelves they should work"). Each does one thing:
@@ -389,7 +369,7 @@ function mvGuide(){if(!mvEl)return;if(mvEl.querySelector('.mvguide')){mvGuideClo
 const MV_CORN=[['butter','Butter popcorn'],['caramel','Caramel popcorn'],['cheese','Cheese popcorn'],['seaweed','Trash popcorn'],['charcoal','Gravel popcorn']]/* the flavours are butter, caramel, cheese, trash and gravel (Nov 27); the last two were seaweed and charcoal and keep those pictures and inner names */,
  MV_SODA=[['yellow','Honeysuckle tea'],['red','Cherry soda'],['blue','Beetle brew'],['swamp','Swamp fizz']], /* the chosen names (Nov 27): "they'll be honeysuckle tea, cherry soda, beetle brew, and swamp fizz" */MV_TINTS=['','amber','blue','rose'],MV_TINT_NAME={'':'No tint.',amber:'Amber tint.',blue:'Blue tint.',rose:'Rose tint.'},
  MV_SPOTS={machine:{x:126,y:162,w:148,h:186},buckets:{x:1316,y:504,w:66,h:88},fountain:{x:1326,y:178,w:150,h:170},cups:{x:1480,y:176,w:78,h:172},glasses:{x:1384,y:540,w:80,h:52},boxset:{x:1470,y:496,w:82,h:96},books:{x:110,y:500,w:260,h:92}},
- MV_ON={corn:{x:560,y:697,k:.42},cup:{x:1262,y:697,k:.4},pop:{x:124,y:160,w:152,h:192},popPic:{x:156,y:208,w:92,h:94},pour:{x:1322,y:174,w:158,h:176}};
+ MV_ON={pop:{x:124,y:160,w:152,h:192},popPic:{x:156,y:208,w:92,h:94}};
 let mvTrayEl=null,mvPopT=0,mvBooks=null,mvTint=0;
 function mvTrayClose(){if(mvTrayEl){mvTrayEl.remove();mvTrayEl=null;}}
 function mvPanel(cls,html){mvTrayClose();mvPickClose();const el=document.createElement('div');el.className='screen mvpick '+cls;el.innerHTML='<div class="mvpbox">'+html+'<button type="button" class="mvpx" aria-label="Close">×</button></div>';
@@ -527,7 +507,6 @@ function mvShelfOfBooks(title,about,books){const el=mvPanel('mvbooks','<img src=
   /* the three trilogy books sit together under one heading, Fantasy trilogy trivia, and are not told apart by the colour of their cases any more (Dec 2: "combine the three tolkien books in the movie room bokoshelf into one category that doesn't say red noe blue one etc and bare just under 'fantasy trilogy trivia'") */
   books.map((b,i)=>(b.own&&!(books[i-1]&&books[i-1].own)?'<h3 class="mvphead">Fantasy trilogy trivia</h3>':'')+'<button type="button" class="mvpfilm" data-i="'+i+'"><b></b><span></span></button>').join('')+'</div>');
  el.querySelectorAll('.mvpfilm').forEach(b=>{const k=books[+b.dataset.i];b.querySelector('b').textContent=k.t;const sp=b.querySelector('span');if(k.own)sp.remove();else sp.textContent=k.by;b.onclick=()=>mvRead(k);});}
-function mvBoxSet(){mvShelfOfBooks('The box set','Fantasy trilogy trivia.',MV_BOXSET);}
 MV_BOXSET.forEach(k=>k.own=true); /* written for the game, so their title pages do not call them extracts */
 function mvFilmBooks(){mvShelfOfBooks('Books about film','Old books about the movies, in their own words, and some fantasy trilogy trivia.',(mvBooks||[]).concat(MV_BOXSET));} // the box set's three books live here now that the Kalimbasizer has its place
 fetch('movieroom/books.json?v='+encodeURIComponent(window.MP_VERSION||'')).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.books)mvBooks=j.books.filter(b=>b.pages&&b.pages.length).map(b=>({t:b.title,by:b.by+', '+b.year,pages:b.pages}));}).catch(()=>{});
@@ -545,7 +524,7 @@ function mvThingsWire(){const st2=mvEl.querySelector('.mvstage'),add=(k,label,fn
    - the right-hand unit's drawer holds the string lights: a strand along the top of the wall, behind the plants, twinkling as
      in the study room.
    What is up is remembered with the save (mvDecor, mvLights). */
-const MV_DRAWERS={decor:{x:118,y:604,w:246,h:60},lights:{x:412,y:606,w:200,h:50},blankets:{x:627,y:606,w:200,h:50},curtains:{x:842,y:606,w:202,h:50},tickets:{x:1058,y:606,w:200,h:50},lost:{x:1312,y:604,w:250,h:60}}/* THE SIX DRAWERS, left to right: decorations, string lights, blankets, curtains, ticket stubs, lost and found (Nov 27: "we need 4 drawers because i got rid of toys", then "i like curtains, lost and found, blankets, and ticket stubs") *//* the cat toys drawer was taken out (Nov 27: "get rid of toys"); the toy code below is kept, unused, in case it comes back *//* the first three drawers from the left, in the order you would dress a room: decorations, then string lights, then the cat's toys (Nov 27: "we also want the drawers to be logically organized left to right"); the other three are empty for now */,MV_TOP_MASK=new Image();MV_TOP_MASK.src='movieroom/topmask.png';
+const MV_DRAWERS={decor:{x:118,y:604,w:246,h:60},lights:{x:412,y:606,w:200,h:50},blankets:{x:627,y:606,w:200,h:50},curtains:{x:842,y:606,w:202,h:50},tickets:{x:1058,y:606,w:200,h:50},lost:{x:1312,y:604,w:250,h:60}}/* THE SIX DRAWERS, left to right: decorations, string lights, blankets, curtains, ticket stubs, lost and found (Nov 27: "we need 4 drawers because i got rid of toys", then "i like curtains, lost and found, blankets, and ticket stubs") *//* the cat toys drawer was taken out (Nov 27: "get rid of toys") *//* the first three drawers from the left, in the order you would dress a room: decorations, then string lights, then the cat's toys (Nov 27: "we also want the drawers to be logically organized left to right"); the other three are empty for now */,MV_TOP_MASK=new Image();MV_TOP_MASK.src='movieroom/topmask.png';
 let mvLightsT=0;
 function mvLightsDraw(){const c=mvEl&&mvEl.querySelector('.mvlights');if(!c)return;const x=c.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);let n=st.mvLights;
  if(!n||typeof LIGHTS_IMG==='undefined')return;if(LIGHTS_OLD[n])n=st.mvLights=LIGHTS_OLD[n];if(n==='auto')n=lightsAuto(); /* Seasonal: with the movie room's decorations, or the time of year */const on=LIGHTS_IMG[n+'_on'],off=LIGHTS_IMG[n+'_off'];if(!ok(on)||!ok(off)||!MV_TOP_MASK.complete)return;const ox=35,oy=6;x.drawImage(st.mvLightsOff?off:on,ox,oy);if(st.mvLightsOff){x.globalCompositeOperation='destination-in';x.drawImage(MV_TOP_MASK,0,0);return;}
@@ -606,18 +585,8 @@ function mvDrawer(k){let h='',pick;if(k==='tickets'){mvTickets();return;}if(k===
   h='<h2>Decorations</h2><div class="mvdgrid">'+DECOR_GROUPS.map(([gn],i)=>'<div class="mvhead">'+gn+'</div>'+(i===0&&st.mvDecor?mvDrawerTile('','Take them down',''):'')+DECOR_SETS.filter(q=>q.group===gn).map(t).join('')).join('')+'</div>';}
  else if(k==='blankets'){pick=mvBlanketSet;h='<h2>Blankets</h2><div class="mvdgrid">'+MV_BLANKETS.map(([id,n])=>mvDrawerTile(id,n,'movieroom/blanket_'+(id||'cream')+'_icon.png',(st.mvBlanket||'')===id)).join('')+'</div>';}
  else if(k==='lights'){pick=mvLightsSet;h='<h2>String lights</h2><div class="mvdgrid">'+(st.mvLights?mvDrawerTile('','Take them down',''):'')+[['auto','Seasonal']].concat(LIGHTS_KINDS).map(([id,n])=>mvDrawerTile(id,n,'decor/lights_'+(id==='auto'?lightsAuto():id)+'_on.png',st.mvLights===id)).join('')+'</div>';}
- else{pick=id=>mvToy(CUB_TOYS.find(t=>t.id===id));h='<h2>Cat toys</h2><div class="mvdgrid">'+CUB_TOYS.map(t=>mvDrawerTile(t.id,t.name,CUB_IMG[t.id].src)).join('')+'</div>';}
  const el=mvPanel('mvdrawer','<div class="mvplist">'+h+'</div>');el.querySelectorAll('.mvdt').forEach(b=>b.onclick=()=>{mvTrayClose();pick(b.dataset.id);});}
-/* THE CAT PLAYS ON THE FLOOR (Nov 27: "the cat interacts weird with the toys in the movie room and also pops over the couch
-   so it doesn't look natural when they are in front of the couch"). A toy used to be set down wherever the cat was, so with the
-   cat asleep along the couch's back the toy and the playing cat hung in front of the couch. Now a cat on the couch's back hops
-   down to the floor beside the couch first, on whichever side is nearer, and the toy is set on the floor next to it. It naps
-   there afterwards. Popcorn landing only makes a cat on the floor pounce; on the couch's back it just looks up. */
-function mvCatDown(){if(!mvCat||mvCat.y>800)return;const sp=mvCat.x<835?MV_CAT_SPOTS[1]:MV_CAT_SPOTS[2];Object.assign(mvCat,{x:sp.x,y:sp.y,k:sp.k,nap:sp.sleep[Math.floor(Math.random()*sp.sleep.length)]});}
-function mvToy(t){if(!mvCat||mvCat.walking){mvNote('The cat is not here.');return;}mvCatDown();const left=mvCat.x>835?-1:1;mvOnCouch('mvtoy',CUB_IMG[t.id].src,{x:mvCat.x+left*86,y:mvCat.y,k:mvCat.k*1.1});sfx('chime');
- clearTimeout(mvCatT);mvCat.awake=true;let at=0;for(const [pose,sec] of t.seq){if(!at)mvCatShow(pose);else setTimeout(()=>{if(mvCat&&mvCat.awake)mvCatShow(pose);},at*1000);at+=sec;} // the same poses, in the same order, as with that toy in the study room
- if(t.pic)setTimeout(()=>{const im=mvEl&&mvEl.querySelector('.mvtoy');if(im)im.src=CUB_IMG[t.pic].src;},300);mvCatT=setTimeout(mvCatSleep,MV_CAT_NAP);
- const who=typeof catName==='function'?catName():'The cat';mvNote(who+' '+t.say);}
+/* Popcorn landing only makes a cat on the floor pounce; on the couch's back it just looks up. */
 /* TONIGHT'S FILM, AND WHAT YOU HAVE SEEN. The button at the top of the film menu puts on tonight's film: one of the collection, the
    same all day and a different one tomorrow. A film watched to its end is remembered on this device and marked "seen" in its list. */
 const MV_AMP={x:1392,y:398,w:156,h:78},MV_SEEN_KEY='monsterplant.films.seen';
@@ -822,7 +791,7 @@ function openMovieRoom(){
  const v=mvEl.querySelector('video');v.addEventListener('ended',mvEnd);['loadstart','waiting','stalled','playing','canplay','pause','emptied','error'].forEach(ev=>v.addEventListener(ev,()=>mvStand(ev)));['play','pause','seeked','ended'].forEach(ev=>v.addEventListener(ev,()=>mvSoundApply()));['play','pause'].forEach(ev=>v.addEventListener(ev,()=>mvRemShow()));v.addEventListener('timeupdate',mvScoreTick);v.addEventListener('timeupdate',mvInterCheck);v.addEventListener('error',()=>{if(v.getAttribute('src'))mvTrouble('The film could not be reached. It needs a connection.');});v.addEventListener('playing',mvTroubleOver);
  mvEl.querySelector('.mvtap').onclick=mvScreen;mvEl.querySelector('.mvremote').onclick=mvRemote;mvEl.querySelector('.mvknob').onclick=mvLightStep;mvEl.querySelectorAll('.mvlamp').forEach(b=>b.onclick=mvLightStep);mvEl.querySelector('.mvamp').onclick=mvSoundStep;mvEl.querySelectorAll('.mvhot[data-shelf]').forEach(b=>b.onclick=()=>mvPick());mvEl.querySelector('.mvback').onclick=openRooms;
  mvEl.querySelector('.mvcat').onclick=mvCatTap;ui.appendChild(mvEl);mvLoadCover();mvSet('closed');mvCurtApply();mvBlanketApply();mvSoundApply();mvCatEnter();mvThingsWire();mvLightApply();mvScoresLoad();mvDecorShow();mvLightsDraw();MV_TOP_MASK.complete||MV_TOP_MASK.addEventListener('load',mvLightsDraw,{once:true});clearInterval(mvLightsT);mvLightsT=setInterval(mvLightsDraw,LIGHTS_TWINK);}
-function closeMovieRoom(){if(!mvEl)return;mvStillCh=null;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearTimeout(mvStandT);mvStandT=0;clearTimeout(mvStandHoldT);mvStandHoldT=0;mvStandGo=false;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvTvClose();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;clearTimeout(mvTimer);const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
+function closeMovieRoom(){if(!mvEl)return;mvStillCh=null;mvBegun=null;mvTixFor=null;clearTimeout(mvTixT);clearInterval(mvLightsT);if(mvInter){clearTimeout(mvInter.t);mvLight=mvInter.light;mvInter=null;}clearTimeout(mvPopT);clearTimeout(mvPopFlyT);mvPopFly=null;mvRemEl=null;mvChan=null;clearTimeout(mvStandT);mvStandT=0;clearTimeout(mvStandHoldT);mvStandHoldT=0;mvStandGo=false;clearInterval(mvGuideT);clearTimeout(mvDigitT);mvDigits='';mvPopping=null;mvHeld=null;mvFx=[];mvWho=[];mvScoreStop();closeKalimba();mvSweepT.forEach(clearTimeout);mvSweepT=[];mvPickClose();mvTrayClose();clearTimeout(mvCatT);mvCat=null;const v=mvEl.querySelector('video');try{v.pause();v.removeAttribute('src');v.load();}catch(e){}mvEl.remove();mvEl=null;mvState='closed';}
 /* LEAVING A ROOM (Nov 26: "Maybe somewhere in each room there's a leave button basically and you can then choose a room from a
    screen"). Each room has a Leave button; it opens a screen with a picture of every room, and a tap on one takes you there. Pausing a
    film is left to the film: leaving the movie room stops it. */

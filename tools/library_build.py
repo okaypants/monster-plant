@@ -8,7 +8,7 @@ file (or the smallest .mp4), reads its running time, and checks that the address
 to movieroom/library.json, which js/movieroom.js adds to the library's collections.
 A title marked mute plays without the copy's sound: the notes say that copy carries a modern score or a record with its own term.
 Run: python3 tools/library_build.py"""
-import os,json,subprocess,urllib.parse,sys
+import os,json,subprocess,urllib.parse
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));UA='Mozilla/5.0 (library check)'
 def curl(*a):return subprocess.run(['curl','-sL','--max-time','40','-A',UA,*a],capture_output=True)
 M=1 # mute

@@ -11,7 +11,7 @@ places; a film that is not named stays where it is. A film that fits no subject 
 exactly that; the variety acts and circus films have a channel of their own, Variety Acts (21), which this tool makes; and HELD is for anything that should come off the air until somebody has decided about it.
 Commercials: AIM sorts each one by what it sells, and each kind runs only on the channels it suits. Nothing runs "anywhere"
 any more. Running this again changes nothing."""
-import json, re, sys
+import json, re
 P = 'movieroom/channels.json'
 # a title ending in * matches every title that starts that way
 PLACE = {

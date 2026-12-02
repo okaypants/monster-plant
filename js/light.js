@@ -22,12 +22,6 @@ function lightInfo(x,y,onSill=false,t=st.dayT,open=st.curtain==='open'){const dl
 function spotInfo(k,t,open){const s=k==='free'?SPOT.free:SPOT[k];return lightInfo(s.x,s.y,k===WINDOW_LIGHT.sill,t,open);}
 // 'hi' only in midday sun or right under a lamp (not for sun-lovers); 'lo' when there's less than it needs
 function lightFeel(i,pref){if(pref!=='sun'&&(i.sun||i.core))return 'hi';return i.L<NEED[pref]?'lo':'ok';}
-// placement captions: what the spot is like in the daytime with the curtains open (lamps as they are now)
-function lightFitText(i,pref){const who=pref+'-lover';
- if(i.patch)return pref==='sun'?'In the window\'s sun patch: a sun-lover\'s favorite spot.':'In the window\'s sun patch: cozy most of the day, but midday sun with the curtains open gets too much for a '+who+' after a while.';
- if(i.under)return 'Under the '+i.under.name+': cozy grow light.'+(pref!=='sun'&&i.core?' Right under it can get too warm for a '+who+' after a while.':'');
- if(pref==='sun')return i.L>=NEED.sun?'Bright window light: good for a sun-lover.':'Soft room light: a bit dim for a sun-lover. The window\'s sun patch or a lamp would help.';
- return (i.fade>.55?'Gentle window light':'Soft room light')+': just right for a '+who+'.';}
 // the light sources as shapes to draw (the Light map now; the code lighting later)
 function lightSources(t=st.dayT,open=st.curtain==='open'){const dl=daylight(t),p=WINDOW_LIGHT.patch;
  return [{kind:'patch',id:'window',x:p.x,y:p.y,rx:p.rx,ry:p.ry,strength:dl*(open?1:.35),harsh:open&&phase(t)==='midday'}]

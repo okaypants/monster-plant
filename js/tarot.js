@@ -206,9 +206,9 @@ function tarotFocus(i){tr.focus=i;const f=tarotEl.querySelector('.tfocus');if(!f
 function tarotFlip(i,btn){const x=tr.cards[i];tr.open[i]=true;sfx('page');
   const show=()=>{tarotFace(i,btn,true);if(tr.k==='cross')tarotFocus(i);if(tr.open.every(Boolean))tarotSum();else tSay(tr.k==='cross'?'':'Turn the next card.')};
   if(tsCalm()){show();return}
-  btn.classList.add('tturn');setTimeout(()=>{show();btn.classList.remove('tturn');btn.classList.add('tturn2');setTimeout(()=>btn.classList.remove('tturn2'),120)},120)} // a stepped turn: narrow, then the face
+  btn.classList.add('tturn');setTimeout(()=>{if(!tarotEl||!tr)return;show();btn.classList.remove('tturn');btn.classList.add('tturn2');setTimeout(()=>btn.classList.remove('tturn2'),120)},120)} // a stepped turn: narrow, then the face
 // today's reading, opened again: the same cards, face up
-function tarotShow(k,cards,topic,from){tr={k,step:'shown',cards,open:cards.map(()=>true),topic:TOPICS[topic]?topic:'all',from};tarotTabs();tarotLay(true);tarotSum(true)}
+function tarotShow(k,cards,topic){tr={k,step:'shown',cards,open:cards.map(()=>true),topic:TOPICS[topic]?topic:'all'};tarotTabs();tarotLay(true);tarotSum(true)}
 // the spread as a whole, the traditional way: big cards and the leading suit
 function tarotSum(again){const C=tr.cards,n=C.length,maj=C.filter(x=>x.c.id[0]==='M').length,cnt={};
   for(const x of C)if(x.c.id[0]!=='M')cnt[x.c.id[0]]=(cnt[x.c.id[0]]||0)+1;
@@ -229,7 +229,7 @@ function tarotStory(){const k=tr.cards.map(x=>(TAROT_K[x.c.id]||['',''])[x.rev?1
   if(tr.k==='three')return 'This reading moves from '+k[0]+' in the past, through '+k[1]+' now, toward '+k[2]+'.';
   return 'You are surrounded by '+k[0]+', with '+k[1]+' standing in the way. At its best this brings '+k[2]+', and all of it rests on '+k[3]+'. You are leaving behind '+k[4]+' and heading toward '+k[5]+'. You meet this with '+k[6]+', and the people and places around you bring '+k[7]+'. Your hopes or fears are about '+k[8]+'. It leads toward '+k[9]+'.'}
 // under the spread: the summary (three lines at most; "Read all of it" opens the whole thing when it doesn't fit), then a small note
-function tarotSumShow(again){tr.again=!!again;if(tr.k==='cross'){tSay('');tarotFocus(tr.focus>=0?tr.focus:0);return}const s=tarotEl.querySelector('.tsay');s.innerHTML='';const sp=document.createElement('span');sp.className='tsumtx';sp.textContent=tr.sum;
+function tarotSumShow(again){if(tr.k==='cross'){tSay('');tarotFocus(tr.focus>=0?tr.focus:0);return}const s=tarotEl.querySelector('.tsay');s.innerHTML='';const sp=document.createElement('span');sp.className='tsumtx';sp.textContent=tr.sum;
   const note=document.createElement('div');note.className='tnote';note.appendChild(document.createTextNode((again?'This is today’s reading'+(tr.topic&&tr.topic!=='all'?' about '+TOPICS[tr.topic].of:'')+'. ':'')+(tr.cards.length===1?'Tap the card for more about it. '+SPREADS.one.next:'Tap a card for more about it.')));
   s.append(sp,note);
   if(tr.k==='one'){const h=document.createElement('div');h.className='tlab';h.textContent=tarotTitle(0);const m=document.createElement('div');m.className='tmn';m.textContent=tarotMean(0);sp.textContent=tr.pat;s.prepend(h,m)}
