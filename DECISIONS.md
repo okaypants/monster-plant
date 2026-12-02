@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The moon bouncer's note says the monster is feeling extra bouncy, every time (Dec 2)
+
+- Jackie: "I think when the moon bouncer bounces something should note that the plant is feeling extra bouncy, so you'll need to pull them back to earth or something".
+- When the bounce starts the caption now reads "<Name> is feeling extra bouncy. Drag <Name> back down to earth." Dragging is what brings the monster down, so the note says drag.
+- It is said every time a bounce starts. Before, a line was sure to show only the first time ever; after that it was chatter, which is skipped whenever another caption is up or one was said in the last minute or so, so most bounces had no note.
+
 ### The room fills a phone held sideways (Dec 2)
 
 - Jackie: "Sometimes when I open the game on my phone on landscape the game is not full screen but pushed smaller and up a little".
