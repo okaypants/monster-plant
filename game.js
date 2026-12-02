@@ -21,6 +21,12 @@ let S=1,FIT_RIGHT=0; // FIT_RIGHT: screen width the debug drawer takes on the ri
       first seconds after opening, when a phone is still settling. */
 function viewSize(){const de=document.documentElement;let w=de.clientWidth||innerWidth,h=de.clientHeight||innerHeight;
  try{const land=matchMedia('(orientation:landscape)').matches,sw=screen.width,sh=screen.height;if(sw&&sh&&w&&h&&(w>h)!==land&&Math.abs(w-h)>40){const a=Math.max(sw,sh),b=Math.min(sw,sh);w=land?a:b;h=land?b:a;}}catch(e){}
+ /* 4. On a phone held sideways the browser's bars slide away a moment after the page opens, and the screen gets taller. The page's
+      own height (clientHeight) does not always follow, so the room stayed sized for the shorter screen and sat at the top with a
+      dark strip under it (Jackie, Dec 2: "on landscape the game is not full screen but pushed smaller and up a little"). The
+      window's height does follow, so the taller of the two is used. A window height far above the page's is a stale reading
+      from before a turn of the phone and is ignored, as is one whose shape disagrees with the way the phone is held. */
+ try{const iw=innerWidth,ih=innerHeight;if(iw&&ih&&(iw>ih)===(w>h)){if(ih>h&&ih<=h*1.45)h=ih;if(iw>w&&iw<=w*1.2)w=iw;}}catch(e){}
  return [w,h];}
 function fit(){if(window.scrollX||window.scrollY)try{window.scrollTo(0,0);}catch(e){}const V=viewSize(),vw=V[0]-FIT_RIGHT,vh=V[1];S=Math.min(vw/W,vh/(H-TOP_CUT));wrap.style.setProperty('--cut',TOP_CUT*S+'px');wrap.style.top=(vh-TOP_CUT*S)/2+'px';wrap.style.setProperty('--S',S);wrap.style.setProperty('--u',Math.max(3,Math.round(5*S))+'px');/* --u: one outline 'pixel' of the caption bubble */cv.style.width=W*S+'px';cv.style.height=H*S+'px';wrap.style.width=W*S+'px';wrap.style.height=H*S+'px';wrap.style.left=vw/2+'px';}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>{fit();setTimeout(fit,300);setTimeout(fit,900);});addEventListener('load',fit);addEventListener('pageshow',fit);addEventListener('focus',fit);document.addEventListener('visibilitychange',()=>{if(!document.hidden){fit();setTimeout(fit,300);}});if(window.visualViewport)visualViewport.addEventListener('resize',fit);for(const ms of [60,250,600,1500,3000])setTimeout(fit,ms);setInterval(fit,1000);fit(); // keep the whole room on screen on iPad/phones
