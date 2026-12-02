@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### The Walking over cover is back and lasts two seconds (Dec 2)
+
+- Jackie: "I think the walking over cover should last like 2 seconds".
+- The cover shows each time the movie room is opened and stays for two seconds. If the room's pictures are still coming in after that, it waits for them, eight seconds at most.
+
 ### No Walking over cover; stay-tuned timing; Commercial Break on a channel change (Dec 2)
 
 - Jackie: "The card between rooms is actually pretty rough, never mind. I think anytime the stay tuned card comes up it should last for a minimum of one second. And it should appear after one second not two. I also think the commercial break notice should also appear in the description that comes up when you change channels".
