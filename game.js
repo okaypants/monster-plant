@@ -361,7 +361,11 @@ st.stage={2:1,3:1,5:6,7:8}[st.stage]??st.stage;for(const q of [st].concat(st.oth
 if(st.id==null)st.id=1;if(st.nge==null&&st.started){st.nge=Math.abs(st.ge)>.15?st.ge*.8:(Math.random()<.5?.4:-.4);st.nlc=Math.abs(st.lc)>.15?st.lc*.8:(Math.random()<.5?.4:-.4);}st.others=(st.others||[]).map(o=>{const f=fresh(),q={};for(const k in f)if(!GLOBAL.has(k))q[k]=f[k];Object.assign(q,o);if(q.nge==null){q.nge=Math.abs(q.ge)>.15?q.ge*.8:.4*(Math.random()<.5?1:-1);q.nlc=Math.abs(q.lc)>.15?q.lc*.8:.4*(Math.random()<.5?1:-1);}return q;});if(st.speed===1)st.speed=2; // old saves -> the five ages
 // TEST MODE (debug): while the debug drawer is open the game plays a copy; saves go to TEST_KEY and the real save (KEY) is never touched.
 let TESTING=false;const TEST_KEY='mp-test';
-function save(){st.lastSeen=Date.now();try{localStorage.setItem(TESTING?TEST_KEY:KEY,JSON.stringify(st));}catch(e){}if(!TESTING&&typeof ksMaybeCopy==='function')ksMaybeCopy();} // copies on the phone: js/keepsafe.js
+/* A SAVE THAT FAILS SAYS SO (Jackie, Dec 2, after the phone review: "A, B and D"). When the phone would not take the save (its
+   storage is full, or the browser is in a private window) the game played on and said nothing, and the progress was gone on the
+   next visit. It now says so once each visit, and points to the backup page. */
+let saveFailed=false,saveLast=null; // saveLast: the words of the last save this page wrote, so it can tell when something else has written since (js/main.js)
+function save(){st.lastSeen=Date.now();try{const j=JSON.stringify(st);localStorage.setItem(TESTING?TEST_KEY:KEY,j);saveLast=j;}catch(e){if(!TESTING&&!saveFailed){saveFailed=true;try{tell('This phone would not save the game just now, so progress may be lost when the game closes. The last page of the journal, Keep it safe, can save a backup file.',{kind:'important',key:'savefail'});}catch(e2){}}}if(!TESTING&&typeof ksMaybeCopy==='function')ksMaybeCopy();} // copies on the phone: js/keepsafe.js
 function withPlant(id,f){if(st.id===id)return f();const i=(st.others||[]).findIndex(q=>q.id===id);if(i<0)return;swapIn(i);try{f();}finally{swapIn(i);}}
 const LOADED_LAST_SEEN=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}').lastSeen||0;}catch(e){return 0;}})();
 
@@ -7324,12 +7328,25 @@ function update(dt){const sp=gameSpeed();T+=dt;catUpdate(PAUSED?0:dt);
 let lastWall=Date.now();
 function awayInTab(){const w=Date.now(),gap=(w-lastWall)/1000;lastWall=w;if(gap<60||!st.started||plantCount()===0)return;
  const said=catchUp(gap);said.forEach((x,i)=>tell((i===0?'While you were away: ':'')+x,{kind:'important',key:'tabaway'+i}));if(said.length)save();}
-function loop(now){try{awayInTab();}catch(e){showErr('away: '+e.message);}const dt=Math.min(.1,(now-last)/1000);last=now;try{update(dt);}catch(e){showErr('update: '+e.message);}try{draw();}catch(e){showErr('draw: '+e.message);}requestAnimationFrame(loop);}
+/* THIRTY FRAMES A SECOND, AND NO DRAWING UNDER A COVER (Jackie, Dec 2, after the phone review: "A, B and D"). The room was repainted
+   at the screen's own rate, 60 to 120 times a second, though its pictures change a few times a second; and it was repainted while
+   the movie room or the sampler covered every bit of it. The loop now takes at most 30 frames a second, and while one of those
+   screens is open the room is still updated but not painted. */
+const FRAME_MS=1000/30;
+function roomCovered(){return (typeof movieRoomOpen==='function'&&movieRoomOpen())||(typeof samplerOpen==='function'&&samplerOpen());}
+function loop(now){requestAnimationFrame(loop);if(now-last<FRAME_MS-2)return; // a frame that comes too soon is passed over (2 ms of slack, so a 60 Hz screen gives every other frame)
+ try{awayInTab();}catch(e){showErr('away: '+e.message);}const dt=Math.min(.1,(now-last)/1000);last=now;try{update(dt);}catch(e){showErr('update: '+e.message);}if(!roomCovered())try{draw();}catch(e){showErr('draw: '+e.message);}}
 // the game starts once every picture is in (the loading screen covers the room until then; core.js). The first frame is drawn before the screen next shows, so the room is complete the moment it appears.
 // ask for every weight of the lettering right away, not on first use, so pages are laid out with the real letters (the journal re-lays itself if one arrives late)
 if(document.fonts&&document.fonts.load)[500,600,700,800].forEach(w=>document.fonts.load(w+' 16px Nunito').catch(()=>{}));
 whenLoaded(()=>{last=performance.now();lastWall=Date.now();requestAnimationFrame(loop);if(window.MP_BOOT_OK)MP_BOOT_OK(); /* the room is up: the page stops watching itself start (index.html) */
- setInterval(()=>{if(st.started)save();if(dbgOpen)dbgSync();},500);
+ /* SAVING WHEN IT IS NEEDED (Jackie, Dec 2, after the phone review: "A, B and D"). The whole save was written twice a second for as
+    long as the game was open, about 7,200 writes an hour. Everything that changes the game already saves when it happens, so the
+    timer now writes every 15 seconds, and the game also saves when it is hidden or closed, which is when a phone is about to
+    put it away. */
+ let saveN=0;setInterval(()=>{if(st.started&&++saveN>=30){saveN=0;save();}if(dbgOpen)dbgSync();},500);
+ const saveOnLeave=()=>{let same=false;try{same=saveLast!==null&&localStorage.getItem(TESTING?TEST_KEY:KEY)===saveLast;}catch(e){}if(st.started&&same)save();}; // not when the save on the phone is no longer the one this page wrote (a backup was just put back, or the game was started over): that one must stand
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveOnLeave();});addEventListener('pagehide',saveOnLeave);
  startFlow();});
 
 ;/* ======== js/help.js ======== */
