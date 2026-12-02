@@ -35,7 +35,7 @@ const SFX_OFF=new Set(['tick','page','pop','chime','boing','purr','giggle','hmm'
 const SFX_ALL=['tick','page','letter','paper','pop','chime','boing','purr','giggle','hmm','hum','sigh','pour','blub','slurp','burp','crunch','crinkle','fsss','soil','rumble'];
 // Real recordings picked (Nov 16), all CC0 from Freesound, trimmed and evened out (see sounds/CREDITS.md).
 // These play instead of the synth sound of the same name. v is how loud each one plays.
-const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},tick:{f:'tap',v:.13,lp:850,rate:.9},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
+const REC={page:{f:'page',v:.5},letter:{f:'letter',v:.5},pop:{f:'pop',v:.4},rumble:{f:'tummy',v:.45}};
 const REC_BUF={};
 function recLoad(){for(const [n,r] of Object.entries(REC))fetch('sounds/'+r.f+'.m4a').then(x=>x.ok?x.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{REC_BUF[n]=b;}).catch(()=>{});}
 /* THE TAP IS GENTLE (Nov 28: "the click that goes off every time you click something is kind of a harsh sound. Maybe we need to

@@ -44,17 +44,12 @@ const DECOR_IMG={};for(const s of DECOR_SETS)if(s.floor[1]==='_')DECOR_IMG[s.flo
 const DECOR_OLD={lny:'kumquat',hina:'peach',nowruz:'hyacinth',blossom:'peach',easter:'eggtree',songkran:'waterjar',eid:'eidlantern',kodomo:'irises',vesak:'lotus',juneteenth:'hibiscus',obon:'',autumn:'pumpkin',midautumn:'pampas',chuseok:'bojagi',diwali:'rangoli',halloween:'jackolantern',muertos:'marigolds',harvest:'applepie',advent:'winterlantern',hanukkah:'dreidel',solstice:'snowglobe',christmas:'tree',birthday:'present'};
 function decorOld(k){const o=DECOR_OLD[st[k]];if(o!==undefined)st[k]=o||null;}
 function decorNow(){decorOld('decor');return DECOR_SETS.find(s=>s.id===st.decor)||null;}
-function decorOffered(){return DECOR_SETS;}
 function decorBoxes(){return [];} // nothing stands on the shelf or the desk in this round
 // what stands on the floor spot: 'pumpkin', 'tree' or the name of a decoration picture (drawn by js/seasonal.js)
 function decorFloor(){const s=decorNow();return s?s.floor:null;}
 function decorInCubby(){return false;} // the framed cat keeps its place
 function drawDecor(){}
 function garlandNow(){const d=decorNow();return d?d.garland:'';} // the garland of the set that is out
-// the garland's little lights blink now and then (request: "1 light animation for every occasion"): every 6 to 16 seconds they go dim and
-// bright three times, a frame swap between the garland's two pictures. Not with reduced motion.
-const LIGHTS_GAP=[6000,16000],LIGHTS_STEP=160;let lightsAt=0;
-function lightsDim(){const now=performance.now();if(!lightsAt)lightsAt=now+rnd(LIGHTS_GAP[0],LIGHTS_GAP[1]);if(now<lightsAt)return false;const k=Math.floor((now-lightsAt)/LIGHTS_STEP);if(k>=6){lightsAt=now+rnd(LIGHTS_GAP[0],LIGHTS_GAP[1]);return false;}return k%2===0;}
 /* INSIDE THE WINDOW (request: "garland and stuff should go behind the curtains, but in front of the windows ... they're like inside").
    The garland is drawn only through the shape of the window's opening between the open curtains (decor/winmask.png), and before the
    closed curtains are drawn, so cloth always covers it. */

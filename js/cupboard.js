@@ -86,13 +86,13 @@ function cubUp(){removeEventListener('pointermove',cubMove);removeEventListener(
 function cubTreat(s){const N=catName(),shy=catTrust()<TRUST_SHY,huffy=!!cat.huff||patLow()||['annoyed','settle','loafwake','fedup'].includes(cat.state)||(cat.pester||0)>0;if(cat.state==='away'||cat.state==='mad')return false;
  if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patFull();cat.pester=0;cat.huff=0;cat.huffN=0;cat.shyT=0;trustGain(shy?.12:.05);sfx(s.sfx||'pop');setTimeout(()=>sfx('purr'),1800);
  tell(shy?N+' creeps over and eats a few treats. '+N+' trusts you a little more.':huffy?N+' forgives you and eats a few treats.':N+' eats a few treats.',{kind:'info',who:'cat'});if(typeof bump==='function')bump('catPlays');save();return true;}
-function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});if(s.id==='tin'&&cubTreat(s))return;
+function cubGive(s){const N=catName(),say=t=>tell(t,{kind:'info',who:'cat'});if(s.id==='tin'){if(!cubTreat(s))say(N+' is too cross for treats right now. Give '+N+' a minute alone.');return;}
  if(['annoyed','settle','loafwake','fedup'].includes(cat.state)||cat.huff){say(N+' is not in the mood for the '+s.name+'. Give '+N+' a minute alone, or a treat from the tin.');return;}
  if(catTrust()<TRUST_SHY){if(cat.state==='sleep'){say(N+' sleeps on.');return;}
   if(cat.state!=='walk'){cat.state='look';cat.t=0;cat.lookNap=0;cat.faceX=null;}trustGain(.03);say(N+' is still shy and watches the '+s.name+' from a safe distance. Treats from the tin help.');return;}
  if(patLow()){say(N+' has had enough play for now. A nap or a treat will fix that.');return;}
  const woke=cat.state==='sleep';if(cat.state==='walk'){cat.path=[];cat.pauseT=0;cat.stutter=0;}
- cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patHit(.18);trustGain(.03);sfx(s.sfx||'pop');if(s.id==='tin')setTimeout(()=>sfx('purr'),1800);
+ cat.state='play';cat.t=0;cat.play={toy:s,len:s.seq.reduce((a,q)=>a+q[1],0)};patHit(.18);trustGain(.03);sfx(s.sfx||'pop');
  say(woke?N+' wakes up and '+s.say:N+' '+s.say);if(typeof bump==='function')bump('catPlays');save();}
 // the frame of its play right now (js/cat.js catFrame)
 function cubFrame(){const P=cat.play;if(!P)return CATF.sit1;let t=cat.t;for(const[f,d]of P.toy.seq){if(t<d)return CATF[f]||CATF.sit1;t-=d;}return CATF.sit1;}

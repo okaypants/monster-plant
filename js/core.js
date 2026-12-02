@@ -158,11 +158,6 @@ function openBubble(x,y,html,binds,cls=''){closeBubble();const b=document.create
  const r=b.getBoundingClientRect(),wr=wrap.getBoundingClientRect();if(r.right>wr.right)b.style.left=(wr.width-r.width-6)+'px';if(r.bottom>wr.bottom)b.style.top=(wr.height-r.height-6)+'px';if(r.left<wr.left)b.style.left='6px';if(r.top<wr.top)b.style.top='6px';
  b.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',ev=>{ev.stopPropagation();binds[btn.dataset.k]&&binds[btn.dataset.k]();}));const f=b.querySelector('button');f&&f.focus();tsPop(b);}
 function screen(html,binds){const d=document.createElement('div');d.className='screen';d.innerHTML='<div class="tsb tsscreen">'+html+'</div>';d.querySelectorAll('button').forEach(b=>b.classList.add('tsb'));tsPop(d.firstChild);ui.appendChild(d);d.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{binds[b.dataset.k](d);}));const f=d.querySelector('button');f&&f.focus();return d;}
-/* ---------- comic marks ---------- */
-function blocks(map,x,y,c,p=P){x=Math.round(x);y=Math.round(y);g.fillStyle=C.out;map.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1')g.fillRect(x+i*p-2,y+j*p-2,p+4,p+4);}));g.fillStyle=c;map.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1')g.fillRect(x+i*p,y+j*p,p,p);}));}
-const GL={z:['1111','0010','0100','1111'],star:['10101','01110','11111','01110','10101']};
-function flame(x,y,t){const f=Math.sin(t*20+x)>0?P:0;g.fillStyle=C.out;g.fillRect(x-P*1.5-2,y-P*4-f-2,P*3+4,P*5+f+4);g.fillStyle=C.fl1;g.fillRect(x-P*1.5,y-P*2,P*3,P*2);g.fillStyle=C.fl2;g.fillRect(x-P,y-P*3-f,P*2,P*2);g.fillStyle=C.fl3;g.fillRect(x-P/2,y-P*4-f,P,P*1.5);}
-function heart(x,y){blocks(['1101','1111','0110'],x,y,C.fl1,4);}
 let last=performance.now(),T=0,blink=0;const parts=[];const held={tool:null,item:null};let mx=-99,my=-99; // no hints on objects (RULES.md 10): needs show only on the plant
 function burst(k,x,y,n,c){for(let i=0;i<n;i++)parts.push({k,x:x+rnd(-30,30),y:y+rnd(-20,20),vx:rnd(-40,40),vy:k==='heart'?rnd(-110,-60):k==='spark'?rnd(-70,-20):rnd(-50,50),g:k==='heart'||k==='spark'?0:k==='drop'?700:300,t:k==='heart'?1.1:k==='spark'?.9:.7,c});} // 'spark': the sparkle effect, once (growing up)
 // FULL SCREEN (as requested): works where the browser allows it (desktop, Android, iPad). iPhones don't let a web page go full screen inside the viewer.

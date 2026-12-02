@@ -1,7 +1,7 @@
 'use strict';
 /* Main: the game loop. Loads last, then starts everything. */
 /* ---------- loop ---------- */
-function update(dt){const sp=gameSpeed();T+=dt;catUpdate(PAUSED?0:dt);
+function update(dt){T+=dt;catUpdate(PAUSED?0:dt);
  capTick();
  if(blink>0)blink-=dt;else if(Math.random()<dt*.35)blink=.14;
  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.t-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=q.g*dt;if(q.t<=0)parts.splice(i,1);}

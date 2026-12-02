@@ -2,6 +2,18 @@
 
 Everything that has been decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Fixes from the code review, first part (Dec 2)
+
+- Request: a review of all the code, with every fix approved ahead of time.
+- Renaming in the journal now works on the monster whose page is open. With two monsters, a tap on the second one's name showed the first one's name, and Enter gave it to both. `tests/rename_test.py` covers it.
+- Escape while naming a seedling no longer names it "undefined".
+- A treat a monster loves lowers its wish for attention again. That line had been swallowed by a comment on the same line since the journal was rebuilt.
+- The tin of treats given to a cat that is glaring now says the cat is too cross for treats, where it used to suggest a treat from the tin.
+- Opening or closing the curtains by day is saved at once, like the lamps.
+- A backup file can only rebuild number arrays; it could name any browser object before.
+- The debug Nudge tool no longer leaves the cat walking with nowhere to go, which stopped the game's clock until the cat was reset.
+- Taken out because nothing used them: the comic marks (`blocks`, `GL`, `flame`, `heart`), `decorOffered`, the garland blink (`lightsDim`), `chairTaken`, `BODY_GLYPH`, and the recorded tap, which was still fetched at every start though the tap sound is made in code.
+
 ### The files name no person and no tool (Dec 2)
 
 - Request: a review of all the code and documentation, with nothing in the files about who asked for a thing or which tool helped make it.

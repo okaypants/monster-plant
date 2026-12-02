@@ -36,7 +36,7 @@ function ksMaybeCopy(){const now=Date.now();if(now-ksLast<KS_EVERY)return;ksLast
 function ksB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 function ksU8(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 const ksOut=(k,v)=>ArrayBuffer.isView(v)?{__ta:v.constructor.name,b64:ksB64(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))}:v;
-const ksIn=(k,v)=>v&&v.__ta&&typeof window[v.__ta]==='function'?new window[v.__ta](ksU8(v.b64).buffer):v;
+const ksIn=(k,v)=>v&&/^(Int|Uint|Float|BigInt|BigUint)\d+(Clamped)?Array$/.test(v.__ta)&&typeof window[v.__ta]==='function'?new window[v.__ta](ksU8(v.b64).buffer):v;
 function ksDump(n){return cratesTx([n],'readonly',(tx,put)=>{const out=[],c=tx.objectStore(n).openCursor();c.onsuccess=()=>{const q=c.result;if(q){out.push([q.primaryKey,q.value]);q.continue()}else put(out)}})}
 async function ksBundle(){if(!TESTING)save();const b={app:'monster-plant',v:1,made:Date.now(),day:st.day,game:localStorage.getItem(KEY),radio:localStorage.getItem('mp-radio'),crates:{}};
   for(const n of KS_STORES){try{b.crates[n]=await ksDump(n)}catch(e){}}

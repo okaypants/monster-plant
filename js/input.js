@@ -67,10 +67,9 @@ cv.addEventListener('click',e=>{if(drag.justDropped){drag.justDropped=false;retu
  if(inR(x,y,CAN)||inR(x,y,COOLER)){canTake(x,y);canFresh=performance.now();return;} // the water cooler: you take the cup, filled, to water with
  // treats only come from the mini fridge (Nov 18; it was the SNACKS cabinet)
  if(inR(x,y,JAR)){openSnacks(x,y);return;}
- if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');return;}
+ if(inR(x,y,WIN)){st.curtain=st.curtain==='open'?'closed':'open';sfx('paper');save();return;}
  if(inR(x,y,FLOOR)||inR(x,y,FLOOR_POLE)){st.lamp=!st.lamp;sfx('tick');sfx(st.lamp?'chime':'sigh');save();return;}
  if(inR(x,y,LAMP)){st.desk=st.desk===false;sfx('tick');save();return;}
  if(inR(x,y,WALL_LAMP)){st.wall=st.wall===false;sfx('tick');save();return;}
 
 });
-function chairTaken(){return allRaw().some(p=>p.stage>=0&&(p.perch==='chair'||p.id===chairId))||(typeof cat!=='undefined'&&cat.spot==='chair');} // a monster sitting or napping in the armchair, or the cat on it
