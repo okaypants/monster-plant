@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Channels start about 20 seconds in (Dec 2)
+
+- Jackie: "start channels like 20 seconds into the thing its playing".
+- Tuning in to a channel joins the programme 20 seconds in. A commercial, or anything shorter than a minute and a half, still starts at its beginning, and so does the next programme when one ends.
+
 ### After a film, the channel stays off (Dec 2)
 
 - Jackie: "When you have a channel on and then switch to film or something, it will default back to the channel after the film is done". Asked which she wanted: "Stay off".
