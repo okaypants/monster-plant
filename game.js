@@ -5579,21 +5579,21 @@ function scoreKeys(){return scoresDo('readonly',s=>s.getAllKeys()).catch(()=>[])
    Nothing is quoted from J. R. R. Tolkien's own writing or from the films, which are still under copyright; single Elvish words
    are given with their meanings. The old poems and sagas named in the first book are all centuries old. */
 const MV_BOXSET=[
- {id:'old',t:'The Old Stories Behind It',by:'the green case',pages:[
+ {id:'old',t:'The Old Stories Behind It',by:'Fantasy trilogy trivia',pages:[
   'J. R. R. Tolkien taught old languages at Oxford. The stories of Middle-earth grew out of poems and sagas that were already a thousand years old when Tolkien read them.',
   'An Old Norse poem called the Völuspá has a long list of dwarves. In it are Durin, Thorin, Fili, Kili, Bifur, Bofur, Bombur, Nori, Dori, Ori, Gloin and Oin. One name in the list is Gandalf.',
   'The Old English poem Beowulf ends with a dragon asleep on a hoard of gold. A thief steals one cup from the hoard, and the dragon wakes and burns the countryside. Readers of The Hobbit will know what happens next.',
   'In the Norse saga of the Volsungs there is a ring with a curse on it, taken from a dwarf, and a broken sword that is forged again for the hero Sigurd.',
   'The Kalevala is the great poem of Finland. Tolkien loved it as a student, and its unlucky hero Kullervo became one of the first stories Tolkien ever wrote.',
   'An Old English poem has a line in praise of Earendel, the brightest of angels, sent over Middle-earth to men. Tolkien wondered who Earendel was, and began to write an answer. Middle-earth is an old word for the world we live in.']},
- {id:'elvish',t:'A First Book of Elvish',by:'the red case',pages:[
+ {id:'elvish',t:'A First Book of Elvish',by:'Fantasy trilogy trivia',pages:[
   'Tolkien made languages before making stories. There are two main Elvish languages. Quenya is the old one, kept for songs and ceremony, a little like Latin. Sindarin is the one the Elves speak every day.',
   'Tolkien wanted Quenya to sound like Finnish, with many vowels and long flowing words. Sindarin was made to sound like Welsh, softer and full of consonants that change.',
   'A few words. In Sindarin: mellon is friend, galadh is tree, ithil is the moon, anor is the sun, mîr is a jewel. In Quenya: elen is a star, isil is the moon, anar is the sun.',
   'Most names are two words joined. Mordor is black land. Gondor is stone land. Minas Tirith is tower of guard. Moria is black pit. Mithrandir, the Elves’ name for Gandalf, is grey pilgrim.',
   'Legolas is green leaves. Elrond is star dome. Arwen is noble maiden. Once you know a handful of pieces, you can take many names apart.',
   'The flowing Elvish letters are called tengwar. Their shapes follow the mouth: letters made in the same part of the mouth look alike, and adding a second bow or a longer stem changes the sound in a regular way.']},
- {id:'films',t:'How the Films Were Made',by:'the blue case',pages:[
+ {id:'films',t:'How the Films Were Made',by:'Fantasy trilogy trivia',pages:[
   'The three films were directed by Peter Jackson and shot in New Zealand. All three were filmed in one long stretch, before anyone knew whether the first would be a success.',
   'Hobbits are small and wizards are tall, but the actors were much the same height. The film-makers used forced perspective: the actor playing the hobbit sat much farther from the camera, on furniture built larger, so that the two looked like different sizes in one shot.',
   'The great cities and towers were often models, some of them so large that the crew called them bigatures. A camera moving slowly past a model as tall as a room can make it look like a mountain fortress.',
@@ -6116,11 +6116,12 @@ function mvRead(book,i=0){const P=mvBookPages(book),n=P.length;i=clamp(i-(i%2),0
  el.querySelector('h2').textContent=book.t;const B=el.querySelectorAll('.mvbp');mvBookPage(B[0],P[i],i);mvBookPage(B[1],P[i+1],i+1);el.querySelector('.mvrfoot span').textContent=i?'Pages '+i+' and '+(i+1)+' of '+(n-1):'';
  const back=()=>mvRead(book,i-2),on=()=>i<n-2?mvRead(book,i+2):mvTrayClose();const pv=el.querySelector('.mvrprev');pv.disabled=i===0;pv.onclick=back;el.querySelector('.mvrnext').onclick=on;B[0].onclick=()=>{if(i>0)back();};B[1].onclick=on;sfx('paper');}
 function mvShelfOfBooks(title,about,books){const el=mvPanel('mvbooks','<img src="movieroom/acc_book_open.png" alt="" draggable="false"><div class="mvplist"><h2>'+title+'</h2><p>'+about+'</p>'+
-  books.map((b,i)=>'<button type="button" class="mvpfilm" data-i="'+i+'"><b></b><span></span></button>').join('')+'</div>');
- el.querySelectorAll('.mvpfilm').forEach(b=>{const k=books[+b.dataset.i];b.querySelector('b').textContent=k.t;b.querySelector('span').textContent=k.by;b.onclick=()=>mvRead(k);});}
-function mvBoxSet(){mvShelfOfBooks('The box set','Three small books about a famous trilogy.',MV_BOXSET);}
+  /* the three trilogy books sit together under one heading, Fantasy trilogy trivia, and are not told apart by the colour of their cases any more (Jackie, Dec 2: "combine the three tolkien books in the movie room bokoshelf into one category that doesn't say red noe blue one etc and bare just under 'fantasy trilogy trivia'") */
+  books.map((b,i)=>(b.own&&!(books[i-1]&&books[i-1].own)?'<h3 class="mvphead">Fantasy trilogy trivia</h3>':'')+'<button type="button" class="mvpfilm" data-i="'+i+'"><b></b><span></span></button>').join('')+'</div>');
+ el.querySelectorAll('.mvpfilm').forEach(b=>{const k=books[+b.dataset.i];b.querySelector('b').textContent=k.t;const sp=b.querySelector('span');if(k.own)sp.remove();else sp.textContent=k.by;b.onclick=()=>mvRead(k);});}
+function mvBoxSet(){mvShelfOfBooks('The box set','Fantasy trilogy trivia.',MV_BOXSET);}
 MV_BOXSET.forEach(k=>k.own=true); /* written for the game, so their title pages do not call them extracts */
-function mvFilmBooks(){mvShelfOfBooks('Books about film','Old books about the movies, in their own words, and three small books about a famous trilogy.',(mvBooks||[]).concat(MV_BOXSET));} // the box set's three books live here now that the Kalimbasizer has its place
+function mvFilmBooks(){mvShelfOfBooks('Books about film','Old books about the movies, in their own words, and some fantasy trilogy trivia.',(mvBooks||[]).concat(MV_BOXSET));} // the box set's three books live here now that the Kalimbasizer has its place
 fetch('movieroom/books.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.books)mvBooks=j.books.filter(b=>b.pages&&b.pages.length).map(b=>({t:b.title,by:b.by+', '+b.year,pages:b.pages}));}).catch(()=>{});
 function mvThingsWire(){const st2=mvEl.querySelector('.mvstage'),add=(k,label,fn)=>{const b=document.createElement('button');b.type='button';b.className='mvhot mvthing';b.dataset.k=k;b.setAttribute('aria-label',label);b.style.cssText=mvPct(MV_SPOTS[k]);b.onclick=fn;st2.insertBefore(b,mvEl.querySelector('.mvnote'));};
  {const b=document.createElement('button');b.type='button';b.className='mvhot mvthing mvlightshot';b.dataset.k='lights';b.setAttribute('aria-label','String lights');b.style.cssText=mvPct({x:380,y:0,w:910,h:44});b.onclick=mvLightsTap;st2.insertBefore(b,st2.querySelector('.mvhot')||mvEl.querySelector('.mvnote'));} /* the strand across the top, between the shelves; first among the tappable things so anything it crosses is still tapped first */
