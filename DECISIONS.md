@@ -2,6 +2,17 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Movie room: tappable string lights and a "Walking over" cover (Dec 2)
+
+- Jackie: "Make it so you can turn off the string lights by clicking them in the movie room". A tap on the strand across the top turns the lights off or on. They stay hanging, unlit.
+- Jackie: "We also need a loading screen for the movie room", "Maybe it should say like walking over". The first time the room opens, a cover in the look of the game's loading screen says "Walking over" until the room's pictures are in, eight seconds at most. With the pictures already on the phone there is no cover.
+
+### Scorimba: films by kind, the menu up top, and "Kalimba options" (Dec 2)
+
+- Jackie: "when choosing films to score in the scorimba, they should be listed by type ... so the composer has an idea of what kind of film it is". The list is under headings, one for each shelf of the film library, shortest first within each.
+- Jackie: "I think the menu should always be up top". With a film on, the two rows of buttons are above the picture. The round ? and close buttons moved to the picture's lower corners.
+- Jackie: "View: Set Up is kind of hard to understand as like setting up the kalimba". The button reads KALIMBA, options.
+
 ### Music is folded into Culture (Dec 2)
 
 - Jackie: "Fold Music into Culture or make it like PBS or something".
