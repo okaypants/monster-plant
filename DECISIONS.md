@@ -2,11 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
-### After a film, the screen goes back to the channel that was on (Dec 2)
+### After a film, the channel stays off (Dec 2)
 
-- Jackie: "When you have a channel on and then switch to film or something, it will default back to the channel after the film is done".
-- Read as a request: if a channel was on when a film was chosen, the channel comes back on when the film ends. The ticket is still earned and its note still shows.
-- With no channel on beforehand, the curtains close at the end as before.
+- Jackie: "When you have a channel on and then switch to film or something, it will default back to the channel after the film is done". Asked which she wanted: "Stay off".
+- It was first read as a request and built so the channel came back; that was undone the same day.
+- A film chosen while a channel is on leaves the channel off. When the film ends the curtains close. A channel number half typed on the remote is dropped when a film is chosen, so it cannot tune in over the film.
+- No place was found where the channel came back by itself before this; the power and TV keys still turn the channels on when pressed.
 
 ### The radio turns off when you leave the study (Dec 2)
 
