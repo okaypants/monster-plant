@@ -34,6 +34,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 #sheet .hd{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px;font-size:9px;letter-spacing:.16em;opacity:.7}
 #sheet .hd button{font:inherit;letter-spacing:.12em;border:1.4px solid var(--ink);background:transparent;border-radius:999px;padding:9px 16px;color:var(--text)}
 #sheet .grid{display:grid;gap:9px}
+.shhead{grid-column:1/-1;margin:10px 2px 0;font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);opacity:.75}.shhead:first-child{margin-top:0}
 .opt{position:relative;min-height:56px;border:1.4px solid var(--ink);border-radius:14px;background:var(--cap);box-shadow:3px 3px 0 var(--ink);font:inherit;color:var(--text);text-align:left;padding:9px 11px;-webkit-tap-highlight-color:transparent}
 .opt b{display:block;font-size:16px;font-weight:600}
 .opt small{display:block;font-size:8.5px;letter-spacing:.08em;opacity:.55;margin-top:4px}
@@ -128,6 +129,8 @@ html:not(.film) .kx{display:none}
 #ksetup{display:none}html.film.setup #ksetup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;flex:none;padding-right:3px}html.film #kv,html.film #kbar{box-sizing:border-box}html.film .cap{min-width:0}
 html.film #ksetup .cap{display:block;grid-column:auto;height:auto;min-height:0;padding:4px 6px;overflow:hidden}html.film #ksetup .cap .lbl{font-size:8px}html.film #ksetup .cap .val{margin-top:2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}html.film #ksetup .cap .num{display:none}
 html.film #ksetup .cap.oct{display:flex;padding:0}html.film #ksetup #bRec,html.film #ksetup #bKeys,html.film #ksetup #bMet{display:none} /* recording and the click have their own buttons under the film, and the number of keys is fixed here */
+/* THE MENU IS ALWAYS UP TOP (Jackie, Dec 2: "I think the menu should always be up top"): with a film on, the two rows of buttons sit above the picture, where the kalimba's own options also open, and the picture and its progress bar are under them. The two round corner buttons moved to the picture's lower corners so they do not sit on the menu. */
+html.film #kside{order:-1}html.film #kx,html.film #kq{top:auto;bottom:32px}
 #kx{position:absolute;right:9px;top:6px;z-index:3;width:36px;height:36px;border-radius:50%;border:1.4px solid #1C1C1B;background:#FBF8F1;color:#1C1C1B;box-shadow:2px 2px 0 #1C1C1B;font:700 17px 'IBM Plex Mono',ui-monospace,monospace;line-height:1;cursor:pointer;padding:0}html:not(.film) #kx{display:none}
 #kq{position:absolute;left:9px;top:6px;z-index:3;width:30px;height:30px;border-radius:50%;border:1.4px solid #1C1C1B;background:#FBF8F1;color:#1C1C1B;box-shadow:2px 2px 0 #1C1C1B;font:700 15px 'IBM Plex Mono',ui-monospace,monospace;line-height:1;cursor:pointer;padding:0;opacity:.85}html:not(.film) #kq{display:none}
 /* THE INTRODUCTION (Jackie, Nov 27: "I also want an intro page for kalimba-score saying that most of the films in this collection are early 20th century films often with no recoverable score so with the kalimba-score the viewer can become the live accompanist or write and record the score itself for future permanent viewing. and then note that the kalimba-score is adapted from the kalimbasizer, a pocket thumb synthesizer"). It is shown the first time the instrument is opened and again from the ? on the corner of the film. */
@@ -182,7 +185,7 @@ html.film #ksetup .cap.oct{display:flex;padding:0}html.film #ksetup #bRec,html.f
     <button class="cap kcap kx" id="kGo"><span class="lbl">RECORD</span><span class="val" id="kGoV">● rec</span><i class="led"></i></button>
     <button class="cap kcap kx" id="kSave"><span class="lbl" id="kSaveL">SAVE</span><span class="val" id="kSaveV">none</span></button>
     <button class="cap kcap" id="kPick"><span class="lbl">FILM</span><span class="val" id="kName">choose a film</span></button>
-    <button class="cap kcap" id="kView"><span class="lbl">VIEW</span><span class="val" id="kViewV">set up</span></button>
+    <button class="cap kcap" id="kView"><span class="lbl">KALIMBA</span><span class="val" id="kViewV">options</span></button>
     <button class="cap kcap" id="kBack"><span class="lbl">LEAVE</span><span class="val">close</span></button></div><button id="kx" type="button" aria-label="Close and go back to the movie room">✕</button><button id="kq" type="button" aria-label="About Scorimba">?</button></div>
 </div>
 <!-- renamed Scorimba (Jackie, Nov 27: "but i want to rename kalimbascore Scorimba"); it was Kalimba-Score -->
@@ -632,7 +635,7 @@ async function saveLocal(name,blob,mime){const file=new File([blob],name,{type:m
 const sheet=$('sheet'),shGrid=$('shGrid');
 function closeSheet(){sheet.classList.remove('open');stopPlay()}
 function openSheet(title,opts,minW){$('shTitle').textContent=title;shGrid.style.gridTemplateColumns=`repeat(auto-fill,minmax(${minW}px,1fr))`;shGrid.innerHTML='';
-  opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o.sel?' sel':'');b.innerHTML=`<b>${o.label}</b>${o.sub?`<small>${o.sub}</small>`:''}${o.sw?`<i class="sw" style="background:${o.sw}"></i>`:''}`;
+  opts.forEach(o=>{if(o.head){const h=document.createElement('h4');h.className='shhead';h.textContent=o.head;shGrid.appendChild(h);return}const b=document.createElement('button');b.className='opt'+(o.sel?' sel':'');b.innerHTML=`<b>${o.label}</b>${o.sub?`<small>${o.sub}</small>`:''}${o.sw?`<i class="sw" style="background:${o.sw}"></i>`:''}`;
     b.addEventListener('click',()=>{o.act();buzz(8);closeSheet();o.quiet||setTimeout(preview,60)});shGrid.appendChild(b)});sheet.classList.add('open')}
 sheet.querySelector('.bg').addEventListener('click',closeSheet);$('shDone').addEventListener('click',closeSheet);
 function syncCaps(){const sv=$('bSound').querySelector('.val');sv.textContent=SOUNDS[soundI][0];sv.style.fontSize=SOUNDS[soundI][0].length>5&&innerWidth<440?'11.5px':'';setSwatch();$('bRoot').querySelector('.val').textContent=ROOTS[rootI];$('bScale').querySelector('.val').textContent=SCALE_LIST[scaleI][0];
@@ -757,7 +760,7 @@ const kv=$('kv'),KCARDS=[['#1C1C1B','#FBF8F1','night'],['#F2B8A2','#1C1C1B','pea
    says to tap it to choose). SET UP no longer swaps to a different view: it opens the instrument's options (sound, key, scale,
    rows, shape, octave, glide, hold, takes) in a strip above the film, and DONE on the same button puts them away. */
 function kfView(){document.documentElement.classList.add('film');resize();}
-function kfSetup(on){const d=document.documentElement;d.classList.toggle('setup',on===undefined?!d.classList.contains('setup'):!!on);$('kViewV').textContent=d.classList.contains('setup')?'close':'set up';resize();}
+function kfSetup(on){const d=document.documentElement;d.classList.toggle('setup',on===undefined?!d.classList.contains('setup'):!!on);$('kViewV').textContent=d.classList.contains('setup')?'close':'options'; /* was VIEW · set up, which did not say it sets up the kalimba (Jackie, Dec 2: "View: Set Up is kind of hard to understand as like setting up the kalimba") */resize();}
 /* A FILM'S SOUNDTRACK IS BUILT IN PARTS (Jackie, Nov 27: "you should be able to record in parts and record the parts easily that will
    assemble into a single recording you can save into a finished movie"; "and maybe easily loop something? or multi track lol").
    Move to any moment of the film and RECORD: it counts 3, 2, 1 and records a part from there until you stop. Parts show orange on
@@ -770,7 +773,10 @@ function kfBar(){const d=kv.duration||0,b=$('kbarP'),L=$('kbarL');b.innerHTML=''
 function kfSet(f){kfQuiet();KF.film=f;{const tip=$('knofilm');if(tip)tip.style.display=f?'none':''}KF.parts=[];KF.dirty=false;KF.loop=null;$('kLoopV').textContent='off';$('kName').textContent=f?f.t:'choose a film';if(f){kv.src=KF.src(f);kv.load();
     scoreGet(f).then(r=>{if(KF.film!==f||KF.dirty)return;KF.parts=scoreParts(r).map(p=>({t:p.t,dur:p.dur,blob:p.blob,mime:p.mime}));KF.by=(r&&r.by)||'';KF.card=(r&&r.card)||0;kfPlayerMake();}).catch(()=>{});}kfPlayerMake();kfView();}
 function kfPick(){if(!KF.films.length){say('open me from the movie room for films');return}if(KF.dirty){kfKeep();return}
-  openSheet('FILM · shortest first',KF.films.map(f=>({label:f.t,sub:f.len+' · '+f.by,sel:KF.film===f,quiet:true,act:()=>kfSet(f)})),220)}
+  /* listed by kind of film, each kind under its own heading and shortest first within it (Jackie, Dec 2: "when choosing films to score in the
+     scorimba, they should be listed by type ... so the composer has an idea of what kind of film it is"); the kinds are the film library's shelves */
+  const kinds=[];KF.films.forEach(f=>{if(!kinds.includes(f.shelf))kinds.push(f.shelf)});const order=parent!==window&&parent.mvKalimbaFilms?parent.mvKalimbaFilms().map(sh=>sh.name):kinds;kinds.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  openSheet('CHOOSE A FILM TO SCORE',kinds.flatMap(k=>[{head:k}].concat(KF.films.filter(f=>f.shelf===k).map(f=>({label:f.t,sub:f.len+' · '+f.by,sel:KF.film===f,quiet:true,act:()=>kfSet(f)})))),220)}
 /* MOVING ABOUT WHILE YOU PRACTISE (Jackie, Nov 27: "you should also be able to easily go back or forward when practicing during
    playback"). BACK and ON step ten seconds; dragging along the bar goes anywhere. LOOP: the first tap marks where a stretch starts,
    the second where it ends, and the film then goes round that stretch until a third tap lets it run on. */
