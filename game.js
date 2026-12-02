@@ -219,7 +219,7 @@ function tsGlyphURL(name,color,px=2){const key=name+color+px;if(tsGlyphCache.has
    stuff nd the stars are lame in there"). Each pixel sign has an emoji that stands for it in the journal: a monster's own sign
    beside its name and on its ribbon, the cat's paw, and the small signs over the sections. Everywhere else (captions, name tags)
    the pixel sign stays, because it has to be told apart at a very small size. No stars. */
-const TS_EMO={star:'☁️',drop:'🌼',leaf:'🌿',triangle:'🍄',moon:'🌙',diamond:'🐚',ring:'🫧',paw:'🐾',sun:'☀️',heart:'💞',lock:'🔒',plane:'✈️',quirk:'🌀'};
+const TS_EMO={star:'☁️',drop:'🌼',leaf:'🌿',triangle:'🍄',moon:'🌙',diamond:'🐚',ring:'🫧',paw:'🐾',sun:'☀️',heart:'💞',lock:'🔒',plane:'✈️',quirk:'🌀',like:'👍'};
 function tsEmo(name,cls='tsemo'){const s=document.createElement('span');s.className=cls;s.dataset.e=TS_EMO[name]||''; /* drawn by the style sheet, so the words around it read the same to everything else */s.setAttribute('aria-hidden','true');return s;}
 function tsGlyph(name,color,cls='tssym',px=2){const im=document.createElement('img');im.className=cls;im.alt='';im.src=tsGlyphURL(name,color,px);im.setAttribute('aria-hidden','true');return im;}
 
@@ -3193,6 +3193,7 @@ const DRAWERS={x:1080,y:566,w:100,h:138};
 const JB={w:760,h:400,rib:46}; // the book's design size; scaled to fit the room
 const QUIRK_SHORT={moon:'Moon bouncer',bonk:'Bonks things',wander:'Wanders',tidy:'Tidy',usual:'Its usual',novel:'New treats',
  catfriend:'Cat buddy',share:'Shares joy',boo:'Spooky',dark:'Dark tastes',sweet:'Sweet tooth'};
+const NAP_NAME={bed:'The bed',rug:'The rug',chair:'The armchair',sill:'The windowsill',crate:'The milk crate',books:'The books',byplant:'Beside a plant'}; // said beside the sign, so the sign never has to be guessed
 const NAP_SPOTS=['bed','rug','chair','sill','crate','books','byplant'];
 const RIB_COLORS=[C.coral,C.lav,C.blue,C.g2];
 let jPage=null,jEl=null,jSub=0; // jSub: which spread of that animal (0 = its main pages, then one per relationship)
@@ -3222,7 +3223,7 @@ const ICONS={
 /* EMOJIS WHERE THE LITTLE PIXEL ICONS WERE ROUGH (Jackie, Dec 2: "There are a lot of icons in the journal that could be emojis and look
    rough rn. Like Idk what one of the weird grey blobs is as a like"). The grey blob was the icon for liking shade. Each of these is
    now an emoji at the size the icon had; the page arrows, the sloth and the rug (which has no emoji) are still drawn. */
-const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴'};
+const JEMO={sun:'☀️',shade:'⛱️',night:'🌙',heart:'❤️',squiggle:'💢',paw:'🐾',hand:'✋',leaf:'🌱',bed:'🛏️',chair:'🛋️',sill:'🪟',crate:'📦',books:'📚',byplant:'🪴',rug:'🟫',left:'⬅️',right:'➡️'}; /* the rug and the page arrows too (Jackie, Dec 2: "all the icons shold be rea lemojis"); there is no rug emoji, so the rug is a brown square */
 function pix(name,px=4,flip=false){if(JEMO[name]){const e=document.createElement('span');e.className='jemo';e.dataset.e=JEMO[name];e.dataset.n=name;e.setAttribute('aria-hidden','true');e.style.fontSize=Math.round((ICONS[name].length+2)*px*.82)+'px';if(flip)e.style.transform='scaleX(-1)';return e;}
  const m=ICONS[name],h=m.length,w=m[0].length,c=document.createElement('canvas');c.width=(w+2)*px;c.height=(h+2)*px;c.className='jpix';
  const x=c.getContext('2d'),cell=(i,j)=>{const ch=m[j]&&m[j][i];return ch&&ch!=='.';},at=i=>flip?w-1-i:i;
@@ -3265,7 +3266,7 @@ function bornLine(){return temperament().replace('It seems ','Born ').replace(/\
 
 /* ---------- the book ---------- */
 function jdiv(cls,kids=[],txt){const e=document.createElement('div');e.className=cls;if(txt!=null)e.textContent=txt;for(const k of kids)if(k)e.appendChild(k);return e;}
-const LAB_ICON={Likes:'sun',Friends:'heart',Quirks:'quirk'}; // small rust pixel icons over these sections
+const LAB_ICON={Likes:'like' /* a thumbs-up: it was a sun, which read as the plant's light and sat beside the real light sign (Jackie, Dec 2: "The Sun Next to likes is confusing.") */,Friends:'heart',Quirks:'quirk'}; // small rust pixel icons over these sections
 function jlabel(t){const l=jdiv('jlab',[],null);if(LAB_ICON[t])l.appendChild(tsEmo(LAB_ICON[t],'tslabicon tsemo'));l.appendChild(document.createTextNode(t));return l;}
 function fitBook(){if(!jEl)return;const noRib=jEl.classList.contains('archive'),r=wrap.getBoundingClientRect(),k=Math.min(r.width*.96/JB.w,r.height*.95/(JB.h+(noRib?0:JB.rib))),dy=noRib?-Math.round(JB.rib/2*k):0; // the Files have no ribbons: their room goes to the pages
  jEl.bookK=k;const bk=jEl.querySelector('.jbook');bk.style.setProperty('--jk',k);bk.style.transform=`translate(-50%,calc(-50% + ${dy}px)) scale(${k})`;} // --jk keeps small print at 14px or more on screen (css/textstyle.css)
@@ -3443,8 +3444,8 @@ function catPages(L,R){
  L.appendChild(jdiv('jpaws',[pix('hand',4,!!st.leftHand)].concat(Array.from({length:paws},()=>pix('paw',5))))); // you: how much he trusts you
  const pals=allRaw().filter(q=>q.stage>=0).map(q=>({q,m:catMark(q.id)})).filter(o=>o.m); // each monster: a heart if he naps by it, a squiggle if it spooks him
  if(pals.length)R.appendChild(jdiv('jgroup',[jlabel('Friends'),jdiv('jicons',pals.flatMap(o=>[jdiv('jpal',[plantPortrait(o.q.id,44,48)]),pix(o.m,4)]))]));
- const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,3);
- if(naps.length)R.appendChild(jdiv('jgroup',[jlabel('Favorite naps'),jdiv('jicons',naps.map(([k])=>pix(k,5)))]));
+ const naps=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((a,b)=>b[1]-a[1]).slice(0,1); /* one favourite, the spot napped in most (Jackie, Dec 2: "the cat should only have one favorite spot to nap"); it showed the top three */
+ if(naps.length)R.appendChild(jdiv('jgroup',[jlabel('Favorite nap'),jdiv('jicons',naps.flatMap(([k])=>[pix(k,5),jdiv('jnapname',[],NAP_NAME[k])]))]));
  const seen=st.catSeen||{};
  R.appendChild(jdiv('jgroup',[jlabel('Quirks'),jdiv('jstamps jquirks',Object.keys(CAT_QUIRKS).map(k=>seen[k]?jdiv('jstamp',[],CAT_QUIRKS[k]):jdiv('jstamp jfaint',[],'not seen yet')))]));}
 
@@ -3476,7 +3477,7 @@ function relPages(L,R,sp){const q=raw(sp.q),o=raw(sp.o),cb=q?((st.catBond||{})[q
   details.push(jdiv('jdetail',[],m==='heart'?'Naps close by':m==='squiggle'?'Keeps an eye on each other':'Still sniffing around'));}
  else{title=catName()+' & you';a=catPic(118,92);b=you();mark=pix('heart',5);
   details.push(jdiv('jdetail',[],['Still shy','Lets you pet','Fond of you','Adores you'][paws-1]));details.push(jdiv('jpaws',Array.from({length:paws},()=>pix('paw',4))));
-  const nap=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((x,y)=>y[1]-x[1])[0];if(nap)details.push(jdiv('jgroup',[jlabel('Favorite nap'),jdiv('jicons',[pix(nap[0],5)])]));}
+  const nap=Object.entries(st.catNaps||{}).filter(([k,n])=>n>0&&NAP_SPOTS.includes(k)).sort((x,y)=>y[1]-x[1])[0];if(nap)details.push(jdiv('jgroup',[jlabel('Favorite nap'),jdiv('jicons',[pix(nap[0],5),jdiv('jnapname',[],NAP_NAME[nap[0]])])]));}
  L.appendChild(tsNamify(jdiv('jname',[],title)));
  L.appendChild(jdiv('jpair',[jdiv('jpairpic',[a]),mark?jdiv('jpairmark',[mark]):jdiv('jpairmark'),jdiv('jpairpic',[b])]));
  L.appendChild(jdiv('jdetails',details)); // the fun details, side by side
