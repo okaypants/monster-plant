@@ -2,6 +2,13 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### More programmes for every channel, added in batches (Dec 2)
+
+- Jackie: "Then, deep dive to find even more selections for every single channel from commercials to content and mix them in with all the same rules."
+- Six searches of the Internet Archive, one per group of channels. Each find is checked by tools/tv_more.py before it goes in: not already on a channel, not in the film library, nothing the game leaves out, the file is really there as H.264 video under 400 MB. The finds are kept in tools/tv_more.json.
+- First batch: 29 for Space (NASA films, more Flash Gordon and Rocky Jones) and 64 light newsreel stories for News. Twelve doubtful ones were left out, among them the Apollo 13 accident film, two with military rocket footage and two with unclear rights.
+- None of the new programmes has been watched; they were chosen from titles and the Archive's descriptions.
+
 ### Music Videos is a channel again, with short pieces about music between runs of songs (Dec 2)
 
 - Jackie: "Actually let's also have a music video channel with short segments on music and stuff after 5-10 music videos - music videos themselves sould be no longer than 5 minutes".
