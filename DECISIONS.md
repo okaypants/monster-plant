@@ -2,6 +2,12 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### After a film, the screen goes back to the channel that was on (Dec 2)
+
+- Jackie: "When you have a channel on and then switch to film or something, it will default back to the channel after the film is done".
+- Read as a request: if a channel was on when a film was chosen, the channel comes back on when the film ends. The ticket is still earned and its note still shows.
+- With no channel on beforehand, the curtains close at the end as before.
+
 ### The radio turns off when you leave the study (Dec 2)
 
 - Jackie: "The radio keeps playing after you move to another room. Have it automatically turn off."
