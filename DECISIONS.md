@@ -2,6 +2,11 @@
 
 Everything Jackie has decided about Monster Plant, with the reason. Add new entries at the top. The rules that never change are in [RULES.md](RULES.md).
 
+### Movie room text boxes sit low on the couch (Dec 2)
+
+- Jackie: "The text boxes in the movie room often overlap the drawers. they should move toward the bottom of the couch."
+- The note now sits across the lower front of the couch, clear of the drawers, the monsters and their popcorn and cups. A long note wraps to two even lines.
+
 ### Text boxes keep up with what happens (Dec 2)
 
 - Jackie: "Sometimes text boxes lag behind the event - how can we correct that".
