@@ -19,7 +19,7 @@ function otherPos(){return allRaw().filter(p=>p.id!==st.id&&p._pos).map(p=>p._po
    on its way (saved as bugNote, bugJournal, bugSend), and a keepsake's or a leaving monster's destination reads with the new name. The old names appear only on the next lines (tests/old_names_test.py allows them here). */
 function migrateSave(s){if(!s)return s;for(const[a,b]of[['bugNote','slothNote'],['bugJournal','slothJournal'],['bugSend','slothSend']])if(a in s){if(s[b]==null)s[b]=s[a];delete s[a];}
  const fix=v=>typeof v==='string'?v.replace(/Slowmallow|Doctor Bug/g,'Sloth, PhD'):v; // OLD NAMES OK
- for(const e of s.archive||[]){e.dest=fix(e.dest);if(e.snap)e.snap.goDest=fix(e.snap.goDest);}
+ for(const e of s.archive||[]){e.dest=fix(e.dest);if(e.snap)e.snap.goDest=fix(e.snap.goDest);if(typeof archTrim==='function')archTrim(e);}
  for(const q of [s].concat(s.others||[]))if(q.goDest)q.goDest=fix(q.goDest);
  if((s.slothNote==='sill'||s.letterNote==='sill')&&!s.sillItem)s.sillItem='envelope'; // a note that was on the sill before the paw is an envelope there now (Nov 10)
  return s;}
